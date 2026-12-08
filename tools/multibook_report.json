@@ -1,0 +1,354 @@
+{
+  "z3_version": "5.3.0",
+  "total_symbolic_variables": 54,
+  "total_elapsed_ms": 144.7,
+  "intersections": {
+    "intersection_A": {
+      "name": "Intersection A: Book II Religious Temporal Goods x Book V Alienation x Book VI c. 1376 x Book VII Recourse",
+      "symbolic_variable_count": 28,
+      "elapsed_ms": 81.18,
+      "findings": {
+        "A1_civil_valid_canonical_null_criminal_gap": {
+          "query_class": "civil_valid_canonical_null_criminal_gap",
+          "z3_status": "sat",
+          "description": "Alienation of divisible stable patrimony by a diocesan-right religious institute with Major Superior, Council, Local Ordinary (c. 638 \u00a74), AND Holy See permissions is rendered canonically INVALID by an omitted prior-partial-alienation disclosure (c. 1292 \u00a73: 'secus licentia irrita est'), remains VALID under civil law (c. 1296), yet escapes ALL 2021 Book VI c. 1376 \u00a7\u00a71-2 criminal sanctions under slight culpability.",
+          "witness": {
+            "institute_kind": "diocesanRight",
+            "diocese_large_500k_plus": false,
+            "see_status": "occupied",
+            "has_diocesan_administrator": false,
+            "nihil_innovetur_applies": false,
+            "asset_value_usd": 100000,
+            "stable_patrimony": true,
+            "is_ex_voto": false,
+            "is_precious": false,
+            "is_divisible": true,
+            "had_prior_partial_alienation": true,
+            "disclosed_prior_alienations": false,
+            "buyer_is_administrator": false,
+            "buyer_kinship_degree": 0,
+            "negligible_value": false,
+            "has_c1298_written_perm": false,
+            "has_major_superior_perm": true,
+            "has_religious_council_consent": true,
+            "has_local_ordinary_written_consent": true,
+            "has_diocesan_bishop_perm": false,
+            "has_finance_council_consent": false,
+            "has_consultors_consent": false,
+            "has_holy_see_perm": true,
+            "civil_contract_valid": true,
+            "culpability": "slightCulpa",
+            "days_to_remonstratio": 0,
+            "days_to_recourse": 0,
+            "decree_by_bishop": false,
+            "outcomes": {
+              "canonical_valid": false,
+              "canonical_licit": false,
+              "c1298_nepotism_violated": false,
+              "requires_holy_see": false,
+              "needs_c638_4_consent": true,
+              "c1376_1_dolus_penalty": false,
+              "c1376_2_grave_culpa_penalty": false,
+              "any_c1376_criminal_sanction": false,
+              "c1737_recourse_admissible": true
+            }
+          }
+        },
+        "A1_culpability_boundary_verified": {
+          "z3_status": "unsat",
+          "property": "UNSAT: Any canonically invalid alienation with dolus or graveCulpa ALWAYS incurs c. 1376."
+        },
+        "A2_valid_yet_criminally_punished_c1298_c1376": {
+          "query_class": "canonical_valid_yet_criminal_sanction",
+          "z3_status": "sat",
+          "description": "Sale of stable patrimony to an administrator's 4th-degree relative (first cousin) without c. 1298 special written permission is canonically VALID (c. 10: c. 1298 is prohibitive, not expressly invalidating), ILLICIT, and still incurs mandatory 2021 c. 1376 \u00a71 n. 2\u00b0 penalties because c. 1376 expressly penalizes violations of requirements 'ad validitatem vel ad liceitatem imposito'.",
+          "witness": {
+            "institute_kind": "pontificalRight",
+            "diocese_large_500k_plus": false,
+            "see_status": "occupied",
+            "has_diocesan_administrator": false,
+            "nihil_innovetur_applies": false,
+            "asset_value_usd": 50000,
+            "stable_patrimony": true,
+            "is_ex_voto": false,
+            "is_precious": false,
+            "is_divisible": false,
+            "had_prior_partial_alienation": false,
+            "disclosed_prior_alienations": false,
+            "buyer_is_administrator": false,
+            "buyer_kinship_degree": 4,
+            "negligible_value": false,
+            "has_c1298_written_perm": false,
+            "has_major_superior_perm": true,
+            "has_religious_council_consent": true,
+            "has_local_ordinary_written_consent": false,
+            "has_diocesan_bishop_perm": false,
+            "has_finance_council_consent": false,
+            "has_consultors_consent": false,
+            "has_holy_see_perm": true,
+            "civil_contract_valid": false,
+            "culpability": "dolus",
+            "days_to_remonstratio": 0,
+            "days_to_recourse": 0,
+            "decree_by_bishop": false,
+            "outcomes": {
+              "canonical_valid": true,
+              "canonical_licit": false,
+              "c1298_nepotism_violated": true,
+              "requires_holy_see": false,
+              "needs_c638_4_consent": false,
+              "c1376_1_dolus_penalty": true,
+              "c1376_2_grave_culpa_penalty": false,
+              "any_c1376_criminal_sanction": true,
+              "c1737_recourse_admissible": true
+            }
+          }
+        },
+        "A3_sede_vacante_double_veto_and_recourse_trap": {
+          "query_class": "deontic_deadlock_and_competence_split",
+          "z3_status": "sat",
+          "description": "During sede vacante under c. 428 \u00a71 ('nihil innovetur'), a c. 615 autonomous monastery (or diocesan-right institute) holding full internal Major Superior and Council approval is blocked by c. 638 \u00a74's Local Ordinary written-consent requirement, while a pontifical-right institute in the exact same vacant diocese alienates the exact same asset validly. Moreover, filing recourse on day 11 (inside the 15-day c. 1737 \u00a72 deadline) without prior 10-day c. 1734 \u00a72 remonstratio renders recourse procedurally inadmissible.",
+          "monastery_stalled_witness": {
+            "institute_kind": "monasterySuiIuris615",
+            "diocese_large_500k_plus": false,
+            "see_status": "vacant",
+            "has_diocesan_administrator": true,
+            "nihil_innovetur_applies": true,
+            "asset_value_usd": 500000,
+            "stable_patrimony": true,
+            "is_ex_voto": false,
+            "is_precious": false,
+            "is_divisible": false,
+            "had_prior_partial_alienation": false,
+            "disclosed_prior_alienations": false,
+            "buyer_is_administrator": false,
+            "buyer_kinship_degree": 0,
+            "negligible_value": false,
+            "has_c1298_written_perm": false,
+            "has_major_superior_perm": true,
+            "has_religious_council_consent": true,
+            "has_local_ordinary_written_consent": false,
+            "has_diocesan_bishop_perm": false,
+            "has_finance_council_consent": false,
+            "has_consultors_consent": false,
+            "has_holy_see_perm": false,
+            "civil_contract_valid": false,
+            "culpability": "none",
+            "days_to_remonstratio": 11,
+            "days_to_recourse": 11,
+            "decree_by_bishop": true,
+            "outcomes": {
+              "canonical_valid": false,
+              "canonical_licit": false,
+              "c1298_nepotism_violated": false,
+              "requires_holy_see": false,
+              "needs_c638_4_consent": true,
+              "c1376_1_dolus_penalty": false,
+              "c1376_2_grave_culpa_penalty": false,
+              "any_c1376_criminal_sanction": false,
+              "c1737_recourse_admissible": false
+            }
+          },
+          "pontifical_unblocked_witness": {
+            "institute_kind": "pontificalRight",
+            "diocese_large_500k_plus": false,
+            "see_status": "vacant",
+            "has_diocesan_administrator": true,
+            "nihil_innovetur_applies": true,
+            "asset_value_usd": 500000,
+            "stable_patrimony": true,
+            "is_ex_voto": false,
+            "is_precious": false,
+            "is_divisible": false,
+            "had_prior_partial_alienation": false,
+            "disclosed_prior_alienations": false,
+            "buyer_is_administrator": false,
+            "buyer_kinship_degree": 0,
+            "negligible_value": false,
+            "has_c1298_written_perm": false,
+            "has_major_superior_perm": true,
+            "has_religious_council_consent": true,
+            "has_local_ordinary_written_consent": false,
+            "has_diocesan_bishop_perm": false,
+            "has_finance_council_consent": false,
+            "has_consultors_consent": false,
+            "has_holy_see_perm": false,
+            "civil_contract_valid": false,
+            "culpability": "none",
+            "days_to_remonstratio": 0,
+            "days_to_recourse": 0,
+            "decree_by_bishop": false,
+            "outcomes": {
+              "canonical_valid": true,
+              "canonical_licit": true,
+              "c1298_nepotism_violated": false,
+              "requires_holy_see": false,
+              "needs_c638_4_consent": false,
+              "c1376_1_dolus_penalty": false,
+              "c1376_2_grave_culpa_penalty": false,
+              "any_c1376_criminal_sanction": false,
+              "c1737_recourse_admissible": true
+            }
+          }
+        },
+        "A4_same_diocese_three_way_usd_threshold_split": {
+          "query_class": "cross_book_competence_split",
+          "description": "In the exact same USCCB diocese, because religious institutes use CICLSAL maximum sums (c. 638 \u00a73: $5,705,000 / $11,408,000) while diocesan entities use USCCB maximum sums (c. 1292 \u00a71: $3,500,000 / $7,500,000), Z3 Optimize() synthesizes exact USD bands where three Catholic entities alienating identical property face three strictly distinct canonical approval chains.",
+          "bands": {
+            "small_diocese_under_500k": {
+              "z3_status": "sat",
+              "min_split_usd": 3500001,
+              "max_split_usd": 5705000,
+              "band_width_usd": 2205000,
+              "diocesan_entity_chain": "Diocesan Bishop + Finance Council + College of Consultors + Holy See (c. 1292 \u00a7\u00a71-2)",
+              "pontifical_right_chain": "Major Superior + Religious Council ONLY (c. 638 \u00a73, below CICLSAL cap)",
+              "diocesan_right_chain": "Major Superior + Religious Council + Local Ordinary written consent (c. 638 \u00a7\u00a73-4, below CICLSAL cap)"
+            },
+            "large_diocese_500k_plus": {
+              "z3_status": "sat",
+              "min_split_usd": 7500001,
+              "max_split_usd": 11408000,
+              "band_width_usd": 3908000,
+              "diocesan_entity_chain": "Diocesan Bishop + Finance Council + College of Consultors + Holy See (c. 1292 \u00a7\u00a71-2)",
+              "pontifical_right_chain": "Major Superior + Religious Council ONLY (c. 638 \u00a73, below CICLSAL cap)",
+              "diocesan_right_chain": "Major Superior + Religious Council + Local Ordinary written consent (c. 638 \u00a7\u00a73-4, below CICLSAL cap)"
+            }
+          }
+        }
+      }
+    },
+    "intersection_B": {
+      "name": "Intersection B: Sanatio in Radice (CIC cc. 1161-1165) x Impediments x c. 144 x Consent x CCEO (cc. 795, 848-852)",
+      "symbolic_variable_count": 26,
+      "elapsed_ms": 60.94,
+      "findings": {
+        "B1_ceased_divine_impediment_and_patriarchal_sanation_split": {
+          "query_class": "cross_book_competence_split",
+          "z3_status": "sat + unsat_universal",
+          "description": "1) Even after a divine/natural-law impediment (e.g., prior valid bond) has completely ceased by the prior spouse's death and natural consent perseveres, BOTH CIC c. 1165 \u00a72 ('quod iam cessavit') and CCEO c. 852 ('impedimenti iuris divini iam cessati') strictly bar every non-papal authority (verified UNSAT); only the Apostolic See can grant radical sanation. 2) Exhaustive Z3 blocking enumeration isolates the exact 2 reserved impediments where an Eastern Patriarch CAN grant sanatio in radice (CCEO c. 852 + c. 795 \u00a72) while a Latin Diocesan Bishop CANNOT (CIC c. 1165 \u00a72 + c. 1078 \u00a72): public perpetual vow of chastity and crime (conjugicide).",
+          "ceased_divine_witness": {
+            "rite": "latin",
+            "defect": "divineImpedimentCeased",
+            "authority": "diocesanBishop",
+            "wedding_year_T1": 2000,
+            "consent_year_T2": 2000,
+            "child_birth_year_Tc": 2000,
+            "sanation_year_T3": 2001,
+            "spouse_died_year": 2000,
+            "natural_consent_perseveres": true,
+            "common_error": false,
+            "compound_eastern_dispensable": false,
+            "compound_eastern_cceo826_cond": false,
+            "renewal_of_consent": false,
+            "outcomes": {
+              "ecclesia_supplet_cures": false,
+              "cic_sanatio_valid": false,
+              "cceo_sanatio_valid": false,
+              "retroactive_start_year": 2000,
+              "child_in_unretroacted_gap": false
+            }
+          },
+          "non_papal_ceased_divine_unsat": "unsat",
+          "patriarch_over_diocesan_bishop_defects": [
+            {
+              "defect": "reservedPontificalVow",
+              "latin_diocesan_bishop_cic_valid": false,
+              "eastern_patriarch_cceo_valid": true
+            },
+            {
+              "defect": "reservedCrime",
+              "latin_diocesan_bishop_cic_valid": false,
+              "eastern_patriarch_cceo_valid": true
+            }
+          ]
+        },
+        "B2_retroactivity_boundary_window_gap": {
+          "query_class": "temporal_retroactivity_paradox",
+          "z3_status": "sat",
+          "description": "When natural consent was initially absent at wedding T1 (e.g., simulation or grave fear) and only truly given at T2 > T1, CIC c. 1162 \u00a72 and CCEO c. 851 \u00a72 permit valid radical sanation, but retroactivity is strictly capped at T2 rather than T1 (c. 1161 \u00a72). Z3 Optimize() synthesizes the exact minimal 1-year gap [T1=2020, T2=2021) leaving Tc=2020 outside the retroactive window.",
+          "witness": {
+            "rite": "latin",
+            "defect": "consentAbsentInitiallyThenGiven",
+            "authority": "diocesanBishop",
+            "wedding_year_T1": 2020,
+            "consent_year_T2": 2021,
+            "child_birth_year_Tc": 2020,
+            "sanation_year_T3": 2021,
+            "spouse_died_year": 2029,
+            "natural_consent_perseveres": true,
+            "common_error": false,
+            "compound_eastern_dispensable": false,
+            "compound_eastern_cceo826_cond": false,
+            "renewal_of_consent": false,
+            "outcomes": {
+              "ecclesia_supplet_cures": false,
+              "cic_sanatio_valid": true,
+              "cceo_sanatio_valid": false,
+              "retroactive_start_year": 2021,
+              "child_in_unretroacted_gap": true
+            }
+          }
+        },
+        "B3_mixed_rite_ecclesia_supplet_vs_sanatio_split": {
+          "query_class": "mixed_rite_sanatio_divergence",
+          "z3_status": "sat",
+          "description": "Defective lay marriage delegation under c. 1112 with common error falls outside literal c. 144 \u00a72 ('ecclesia supplet'). For two Latin Catholics, the Diocesan Bishop validly cures the marriage via sanatio in radice (c. 1165 \u00a72). For a mixed Latin-Eastern marriage also carrying an Eastern-only impediment (CCEO c. 809 \u00a71 collateral affinity or c. 811 \u00a71 spiritual relationship), the Latin Diocesan Bishop's sanatio cures the Latin defect yet leaves the marriage INVALID under CCEO c. 852!",
+          "latin_couple_cured_witness": {
+            "rite": "latin",
+            "defect": "layDelegateCommonError1112",
+            "authority": "diocesanBishop",
+            "wedding_year_T1": 2000,
+            "consent_year_T2": 2000,
+            "child_birth_year_Tc": 2000,
+            "sanation_year_T3": 2000,
+            "spouse_died_year": 2000,
+            "natural_consent_perseveres": true,
+            "common_error": true,
+            "compound_eastern_dispensable": false,
+            "compound_eastern_cceo826_cond": false,
+            "renewal_of_consent": false,
+            "outcomes": {
+              "ecclesia_supplet_cures": false,
+              "cic_sanatio_valid": true,
+              "cceo_sanatio_valid": false,
+              "retroactive_start_year": 2000,
+              "child_in_unretroacted_gap": false
+            }
+          },
+          "mixed_rite_split_witness": {
+            "rite": "mixedLatinEastern",
+            "defect": "layDelegateCommonError1112",
+            "authority": "diocesanBishop",
+            "wedding_year_T1": 2000,
+            "consent_year_T2": 2000,
+            "child_birth_year_Tc": 2000,
+            "sanation_year_T3": 2000,
+            "spouse_died_year": 2000,
+            "natural_consent_perseveres": true,
+            "common_error": true,
+            "compound_eastern_dispensable": true,
+            "compound_eastern_cceo826_cond": false,
+            "renewal_of_consent": false,
+            "outcomes": {
+              "ecclesia_supplet_cures": false,
+              "cic_sanatio_valid": true,
+              "cceo_sanatio_valid": false,
+              "retroactive_start_year": 2000,
+              "child_in_unretroacted_gap": false
+            }
+          }
+        },
+        "B4_universal_sanatio_invariants_unsat": {
+          "query_class": "universal_unsat_verification",
+          "checks": {
+            "active_divine_impediment_never_sanable": "unsat",
+            "lacking_consent_never_sanable": "unsat",
+            "sacred_orders_never_sanable_below_pope": "unsat",
+            "local_ordinary_non_bishop_never_sanates": "unsat"
+          }
+        }
+      }
+    }
+  },
+  "lean_certificate_module": "CanonLaw/MultiBookBlindHunter.lean"
+}

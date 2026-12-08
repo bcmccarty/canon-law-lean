@@ -1,0 +1,12 @@
+# Dependencies & build output
+node_modules
+dist
+dist-ssr
+*.local
+
+# Netlify CLI state (never commit)
+.netlify
+
+# Editor & OS files
+.DS_Store
+*.log

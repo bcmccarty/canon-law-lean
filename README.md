@@ -1,0 +1,197 @@
+# Codex Iuris Canonici (1983) & Codex Canonum Ecclesiarum Orientalium (1990) in Lean 4
+
+Machine-checked formalization of the complete **1983 Code of Canon Law (*Codex Iuris Canonici*, CIC)** and comparative **1990 *Codex Canonum Ecclesiarum Orientalium* (CCEO)** in pure Lean 4 (`leanprover/lean4:v4.35.0`, zero external or Mathlib dependencies), coupled with the complete 1984–2025 Authentic Interpretations corpus operationalized in defeasible logic, *Dignitas Connubii* & Roman Rota evidentiary jurisprudence bridged to $K_3$ open texture, **Z3 5.3.0** symbolic synthesis with Lean 4 kernel certificate replay, an empirical cross-reference audit of all **3,298** official Vatican Latin canons, and a JCD Canonist Amendment Proposal Dossier.
+
+- **Interactive Web Explorer:** [canon-law-lean-explorer.netlify.app](https://canon-law-lean-explorer.netlify.app)
+- **Research Paper Manuscript:** [`paper/main.tex`](paper/main.tex) | Typeset HTML: [`docs/paper.html`](docs/paper.html) | Printable PDF: [`docs/paper.pdf`](docs/paper.pdf)
+- **JCD Canonist Amendment Proposal Dossier:** [`dossier/AMENDMENT_PROPOSALS.md`](dossier/AMENDMENT_PROPOSALS.md) ([`dossier/amendment_proposals.json`](dossier/amendment_proposals.json))
+- **One-Command Reproducibility & CI:** [`./scripts/reproduce_all.sh`](scripts/reproduce_all.sh) | [`.github/workflows/verify.yml`](.github/workflows/verify.yml)
+
+---
+
+## Verified Baseline Metrics
+
+| Metric | Verified Value |
+| :--- | :--- |
+| Lean 4 Toolchain | `leanprover/lean4:v4.35.0` (pure Lean 4 stdlib, zero Mathlib) |
+| Library Size | **39 Lean files** (38 submodules + root `CanonLaw.lean`), **50,077 lines** |
+| Machine-Checked Theorems | **1,768 declared theorems** (**1,757 public** + 11 private helpers) |
+| Exhaustive `Lean.collectAxioms` Audit | **30,343 compiled constants** (`10,600` compiled `thmInfo`), **0 disallowed axioms** |
+| Kernel Axioms Used | Strictly `[propext, Classical.choice, Quot.sound]` |
+| Static Soundness | **0** `sorry`, **0** `admit`, **0** custom `axiom`, **0** `unsafe`/`partial`/`native_decide`/`opaque` |
+| Clean Rebuild (`lake clean && lake build`) | Exit `0`, **41 jobs**, **0 errors**, **0 warnings** |
+| Dual-Code Statutory Coverage | **3,298 / 3,298** universal canons partitioned cleanly (**1,752 CIC** + **1,546 CCEO**) |
+| Authentic Interpretations Corpus | **43** instruments (1984–2025: **30** *per modum legis* *AAS* *dubia* + **13** clarifications), **20** defeasible rule bases |
+| Tribunal Jurisprudence | *Dignitas Connubii* (2005) reconciled with 2015 *Mitis Iudex* + Pius XII / John Paul II Rota jurisprudence bridged to $K_3$ `OpenTexture` |
+| Amendment Proposal Dossier | **17** legislative drafts (`8` mechanical drifts + `5` *Vocare Peccatores* + `4` dual-code), **38** web lags, **12** preserved Eastern traditions (`81/81` Lean refs verified) |
+| Cross-Book Case Studies | **41** integrated case studies (`§1–§41` in `CanonLaw/Examples.lean`) |
+| Verbatim Latin Anchors | **54** official *Editio Typica* texts (`47 CIC + 7 CCEO`) across **12** enactments (1983–2025) |
+| Deterministic Python/Z3 Audit Suite | **7/7** scripts reproduced with bit-for-bit SHA-256 certificate verification |
+
+---
+
+## Complete 39-File Lean 4 Library
+
+### Books I–VII of the 1983 Code of Canon Law (15 Modules)
+
+| Module | Scope | Lines | Declared Theorems [Public] | Audited Constants |
+| :--- | :--- | ---: | ---: | ---: |
+| [`CanonLaw/Basic.lean`](CanonLaw/Basic.lean) | Shared core types (`Person`, `BaptismStatus`, `ClericalState`, `AuthorityLevel`, `LawOrigin`, `ActOutcome`, `KinshipRelation`, Roman consanguinity & affinity) | 392 | 21 [21] | 503 |
+| [`CanonLaw/GeneralNorms.lean`](CanonLaw/GeneralNorms.lean) | **Book I (Part I)** — cc. 1–16, 23–99, 108–110, 124–128, 145–163, 184–203: laws, custom, rescripts, privileges, dispensations, age/kinship, juridic acts, offices, prescription, computation of time | 2,050 | 114 [114] | 1,173 |
+| [`CanonLaw/GovernanceAndElections.lean`](CanonLaw/GovernanceAndElections.lean) | **Book I (Part II)** — cc. 17–22, 100–107, 111–123, 129–144, 164–183: strict interpretation, *lacuna legis*, civil canonization, domicile, 2016 *De Concordia* ascription, c. 119 voting, subdelegation & c. 144 *Ecclesia supplet*, elections & 2/3 postulation | 1,336 | 62 [62] | 1,439 |
+| [`CanonLaw/PeopleOfGod.lean`](CanonLaw/PeopleOfGod.lean) | **Book II (Part I)** — cc. 204–207, 265–272, 290–293, 330–341, 368–430, 515–552, 573–606, 641–661: incardination, indelible ordination & celibacy, supreme authority, *sede impedita*/*sede vacante*, pastors, novitiate & religious profession | 1,909 | 119 [119] | 1,732 |
+| [`CanonLaw/CuriaAndConsecratedLife.lean`](CanonLaw/CuriaAndConsecratedLife.lean) | **Book II (Part II)** — cc. 273–289, 298–329, 342–359, 431–514, 553–572, 607–616, 684–746: clerical bars & c. 288 exemption, associations, Synod, Cardinals (`< 80`), Episcopal Conferences (2/3 + *recognitio*), Diocesan Curia & councils, exclaustration (1983 vs. 2022), dismissal (2019/2022/2023) | 1,461 | 87 [87] | 1,317 |
+| [`CanonLaw/TeachingOffice.lean`](CanonLaw/TeachingOffice.lean) | **Book III** — cc. 747–833: 4-tier magisterial assent ladder (incl. 1998 *Ad Tuendam Fidem*), doctrinal deviations, homily reservation, missions, Catholic schools & universities, *mandatum*, censors & books, Profession of Faith | 1,399 | 68 [68] | 1,130 |
+| [`CanonLaw/Sacraments.lean`](CanonLaw/Sacraments.lean) | **Book IV (Part I)** — cc. 840–1054 (+ cc. 290, 1055, 1335 §2): validity vs. liceity across all seven sacraments, indelible character, c. 976 danger of death, c. 1013 episcopal consecration | 1,458 | 78 [78] | 718 |
+| [`CanonLaw/Marriage.lean`](CanonLaw/Marriage.lean) | **Book IV (Part I, Title VII)** — cc. 1055–1140 (incl. 2009 *Omnium in Mentem*): all 12 diriment impediments, c. 11/1059 non-Catholic scope, dispensation boundaries (cc. 1078–1080), consent defects, conditions, canonical form | 1,789 | 64 [64] | 970 |
+| [`CanonLaw/MarriageRemedies.lean`](CanonLaw/MarriageRemedies.lean) | **Book IV (Part I Remedies & Discipline)** — cc. 872–874, 892–893, 945–958, 992–997, 1141–1165: *ratum et consummatum* indissolubility, non-consummated/Pauline/Petrine dissolution, separation, convalidation & *sanatio in radice*, sponsors, Mass offerings, indulgences | 1,157 | 40 [40] | 969 |
+| [`CanonLaw/SacredTimesAndPlaces.lean`](CanonLaw/SacredTimesAndPlaces.lean) | **Book IV (Parts II–III)** — cc. 1166–1253: sacramentals, exorcism, Liturgy of the Hours, funerals, vows & oaths (1983 c. 1200 §2), churches/oratories/chapels/shrines/altars/cemeteries, 10 universal Holy Days, fasting & abstinence age partition | 1,544 | 85 [85] | 1,376 |
+| [`CanonLaw/TemporalGoods.lean`](CanonLaw/TemporalGoods.lean) | **Book V** — cc. 1254–1310: ecclesiastical goods, offerings, taxation, collections, prescription, clergy sustenance funds, collegial administration, *canonizatio legis civilis*, alienation thresholds/consents/worsening/leasing/c. 1298 kinship bar, pious wills (1983 vs. 2022) | 2,901 | 103 [103] | 1,799 |
+| [`CanonLaw/Penal.lean`](CanonLaw/Penal.lean) | **Book VI (Part I, 2021 *Pascite Gregem Dei*)** — cc. 1311–1312, 1321–1325, 1336–1340, 1354–1361, 1364–1365, 1370–1371, 1378–1379 §3, 1382, 1384, 1386–1388, 1397–1399 (+ c. 976): imputability, c. 1323 exemptions, c. 1324 §3 shield, core delicts, remission | 1,470 | 53 [53] | 937 |
+| [`CanonLaw/PenalProcedureAndDelicts.lean`](CanonLaw/PenalProcedureAndDelicts.lean) | **Book VI (Part II, 2021 *Pascite Gregem Dei*)** — cc. 1313–1320, 1326–1335, 1362–1363, 1366–1395: *lex mitior*, penal precepts, aggravating factors, attempt & accomplices, declared vs. undeclared censures, 3/7/20-year prescription, Book V → c. 1376 bridge | 1,501 | 54 [54] | 1,066 |
+| [`CanonLaw/Processes.lean`](CanonLaw/Processes.lean) | **Book VII (Part I, incl. 2015 *Mitis Iudex*)** — cc. 1404–1445, 1607–1627, 1641–1644, 1671–1712, 1732–1739: *Prima Sedes*, collegiate tribunals, Defender of the Bond, moral certitude, sentence nullity, *res iudicata*, *processus brevior*, documentary process, hierarchical recourse | 1,765 | 80 [80] | 1,432 |
+| [`CanonLaw/TrialsAndProcedures.lean`](CanonLaw/TrialsAndProcedures.lean) | **Book VII (Part II)** — cc. 1446–1606, 1628–1670, 1717–1731, 1740–1752 (+ c. 1342 §2): judge recusal, absolute confessional-seal witness incapacity (c. 1550 §2 n. 2°), appeals, *restitutio in integrum*, oral-process nullity, penal trial safeguards, pastor removal/transfer, c. 1752 *Salus animarum* | 1,372 | 60 [60] | 1,284 |
+
+### Comparative, Eastern Code, Tribunal Jurisprudence & Special Law (10 Modules)
+
+| Module | Scope | Lines | Declared Theorems [Public] | Audited Constants |
+| :--- | :--- | ---: | ---: | ---: |
+| [`CanonLaw/CrossCodeHunter.lean`](CanonLaw/CrossCodeHunter.lean) | Independent atomic clauses comparing CIC 1983 vs. CCEO 1990 across marriage impediments, conditions, and canonical form; historical calibration (*Omnium in Mentem*, *De Concordia*) and zero-regression patches | 1,125 | 25 [24] | 830 |
+| [`CanonLaw/LacunaHunter.lean`](CanonLaw/LacunaHunter.lean) | Statutory lacunae, competence deadlocks, and threshold asymmetries (2023 *Expedit ut iura* recourse asymmetry, c. 144 §2 × c. 1112 lay delegation, *sede vacante* × *processus brevior*, cc. 1078–1080 *omnia parata*) | 1,152 | 24 [24] | 701 |
+| [`CanonLaw/AmendmentAuditor.lean`](CanonLaw/AmendmentAuditor.lean) | Cross-reference drift auditor (rediscovering 2021–2022 c. 695 §1 drift), Book VI renumbering regression checks, 2021 c. 1362 §3 mid-trial prescription expiry & tolling, c. 1324 §3 × c. 1329 §2 accomplice split | 909 | 22 [21] | 492 |
+| [`CanonLaw/AuthenticInterpretations.lean`](CanonLaw/AuthenticInterpretations.lean) | Landmark 1984–2017 PCLT/DLT Authentic Interpretations (*per modum legis*, c. 16 §2) with *AAS* citations and a 15-topic Gap-Triage classifier | 702 | 24 [24] | 511 |
+| [`CanonLaw/AuthenticInterpretationsComplete.lean`](CanonLaw/AuthenticInterpretationsComplete.lean) | Complete verified 1984–2025 corpus of all **30** officially promulgated *per modum legis* *AAS* *dubia* (28 decrees, 1984–2016) + **13** official *Praedicate Evangelium* art. 177 Normative Clarifications & Papal Allocution (through April 7, 2025 *AAS* 117 [2025] 409–411 c. 535 Baptismal Register note), 16 executable evaluators, and 4-way library cross-check (`43` total) | 1,579 | 33 [33] | 1,058 |
+| [`CanonLaw/RefinedDefeasibleCorpus.lean`](CanonLaw/RefinedDefeasibleCorpus.lean) | Operationalizes all **18/18** refining Authentic Interpretations plus **2** landmark rule bases (`AI-1990-c119-1` third-scrutiny blank ballots & April 7, 2025 c. 535 Baptismal Register note) = **20** `DefeasibleLogic.resolveDefeasible` rule bases with two-way ID bijection and universal `List.Perm` order-invariance proofs | 1,575 | 23 [23] | 556 |
+| [`CanonLaw/DignitasAndRota.lean`](CanonLaw/DignitasAndRota.lean) | 2005 *Dignitas Connubii* reconciled across 6 verified article ranges with 2015 *Mitis Iudex*, Pius XII (1942 *AAS* 34) & St. John Paul II (1987 *AAS* 79, 1988 *AAS* 80) Papal Rota Allocutions, and `resolveOpenMarriageByRotaEvidence` bridged formally into $K_3$ `OpenTexture` | 984 | 30 [30] | 759 |
+| [`CanonLaw/SpecialLawsAndParticular.lean`](CanonLaw/SpecialLawsAndParticular.lean) | 2021 revised *Sacramentorum Sanctitatis Tutela*, 2022 *Praedicate Evangelium*, USCCB Complementary Norms (population-tiered c. 1292 thresholds, Friday penance, Holy Days), and Jan 23, 2025 DDW Note `Prot. n. 51/25` | 846 | 27 [27] | 813 |
+| [`CanonLaw/EasternCodeDivergences.lean`](CanonLaw/EasternCodeDivergences.lean) | Non-matrimonial CIC 1983 × CCEO 1990 structural divergences (zero *latae sententiae* in CCEO c. 1408, Chrismation minister, married presbyterate vs. universal episcopal celibacy, Patriarchal Synod vs. Episcopal Conference) | 750 | 19 [18] | 499 |
+| [`CanonLaw/EasternCodeCore.lean`](CanonLaw/EasternCodeCore.lean) | Deep institutional CCEO formalization & Z3 `5.3.0` replay (`tools/cceo_deep_smt.py`): unified initiation & infant Communion (cc. 675 §2, 696–697, 710), *ubique terrarum* marriage & 3-impediment Patriarchal dispensation advantage (c. 795 §2), Patriarchal Ordinary Tribunal 3rd-instance autonomy vs. diaspora (cc. 1059, 1063 §3, 1065), and Patriarchal `(maxSum, 2 * maxSum]` alienation autonomy (c. 1036 §§1–4) | 1,517 | 45 [45] | 940 |
+
+### Formal Legal Theory, Temporal Verification & SMT Certificate Replay (5 Modules)
+
+| Module | Scope | Lines | Declared Theorems [Public] | Audited Constants |
+| :--- | :--- | ---: | ---: | ---: |
+| [`CanonLaw/TemporalStateMachine.lean`](CanonLaw/TemporalStateMachine.lean) | Multi-step canonical world transition system, unbounded-trace safety/liveness invariants, and sound & complete bounded shortest-witness model checking | 906 | 31 [31] | 454 |
+| [`CanonLaw/DefeasibleLogic.lean`](CanonLaw/DefeasibleLogic.lean) | General Catala-style Defeasible / Default-Logic Meta-Interpreter encoding CIC cc. 16 §2, 18, 20, 85–86 with exact `List.Perm` permutation invariance, divine-law indefeasibility, autonomous-code separation, and 4 canonical rule bases | 836 | 29 [28] | 405 |
+| [`CanonLaw/OpenTexture.lean`](CanonLaw/OpenTexture.lean) | Strong Kleene ($K_3$) 3-valued bilattice (`TriVal`), classical-completion monotonicity soundness, generic `SensitivityModel` minimal decision-pivot engine, and statutory doubt tie-breakers across Matrimony, Book VI, and Book V | 1,454 | 82 [82] | 636 |
+| [`CanonLaw/SMTCertificates.lean`](CanonLaw/SMTCertificates.lean) | Lean 4 kernel-checked replay certificates for all 6 multi-canon Z3 5.3.0 queries (`tools/smt_hunter.py`): SAT witnesses, exhaustiveness/minimality bounds, and unbounded `Nat` UNSAT patch proofs | 873 | 26 [26] | 777 |
+| [`CanonLaw/LatinAnchors.lean`](CanonLaw/LatinAnchors.lean) | Verbatim Latin *Editio Typica* statutory anchor table (54 verified canons across Books I–VII + CCEO) and 1983–2025 legislative amendment timeline CI (12 chronologically strictly ordered enactments) | 1,126 | 36 [29] | 251 |
+
+### Empirical Full-Corpus, Blind Multi-Book Audits & Amendment Dossier (5 Modules)
+
+| Module | Scope | Lines | Declared Theorems [Public] | Audited Constants |
+| :--- | :--- | ---: | ---: | ---: |
+| [`CanonLaw/FullCorpusAudit.lean`](CanonLaw/FullCorpusAudit.lean) | Machine-checked certificates for the blind 3,298-canon Vatican Latin citation graph (`tools/corpus_audit.py`): 8 confirmed unpatched 2015 statutory drifts, 38 `vatican.va` web edition lags, 0 external penal drifts, SCC cycles | 791 | 16 [16] | 289 |
+| [`CanonLaw/VocarePeccatoresAudit.lean`](CanonLaw/VocarePeccatoresAudit.lean) | Differential formal audit of 2023 *Vocare Peccatores* (23 amended CCEO canons) vs. 2021 *Pascite Gregem Dei* (CIC Book VI): 24 certified findings (`14` technical gaps, `2` shared defects, `8` Eastern traditions) | 906 | 39 [39] | 715 |
+| [`CanonLaw/MultiBookBlindHunter.lean`](CanonLaw/MultiBookBlindHunter.lean) | Lean 4 certificates for 54-variable Z3 multi-book discovery (`tools/blind_multibook_smt.py`): Religious Temporal Goods × Books V–VII (3-way USD split bands & c. 1292 §3 / c. 1298 duality) and CIC × CCEO *Sanatio in Radice* | 743 | 14 [14] | 550 |
+| [`CanonLaw/BlindDiscoveryV2.lean`](CanonLaw/BlindDiscoveryV2.lean) | Lean 4 certificates for 46-variable Z3 blind discovery (`tools/blind_corpus_smt_v2.py`): *sui iuris* inter-ritual traps ("Invisible Eastern Catholic", c. 112 §1 n. 2° vs. CCEO c. 33 sex asymmetry, unwed-mother divergence) and *Universi Dominici Gregis* (1996/2007/2013) papal interregnum & conclave boundaries | 887 | 18 [18] | 338 |
+| [`CanonLaw/AmendmentDossier.lean`](CanonLaw/AmendmentDossier.lean) | Kernel-checked registry for the JCD Canonist Amendment Proposal Dossier (`tools/amendment_dossier.py`): **17** legislative drafts (`8` Part I + `5` Part II + `4` Part III), **38** non-legislative `vatican.va` web-lag canons, **12** preserved Eastern traditions, and `zero_overlap_with_preserved_eastern_traditions` | 404 | 11 [11] | 181 |
+
+### Dual-Code Catalogs, Cross-Book Integration & Root Aggregator (4 Files)
+
+| Module | Scope | Lines | Declared Theorems [Public] | Audited Constants |
+| :--- | :--- | ---: | ---: | ---: |
+| [`CanonLaw/Catalog.lean`](CanonLaw/Catalog.lean) | Machine-checked contiguous, zero-gap partition of all **1,752** canons of the 1983 CIC across Books I–VII and the 15 domain modules | 1,286 | 28 [28] | 330 |
+| [`CanonLaw/EasternCatalog.lean`](CanonLaw/EasternCatalog.lean) | Machine-checked contiguous, zero-gap partition of all **1,546** canons of the 1990 CCEO across all **31 official Titles** (Preliminary + Titles I–XXX) and **114 sections** (`419` dual-code formalized + `68` empirical audit + `541` parallel to CIC + `518` pastoral/particular = `1,546`), bridged to `Catalog.lean` (`1,752 + 1,546 = 3,298`) | 1,395 | 27 [27] | 324 |
+| [`CanonLaw/Examples.lean`](CanonLaw/Examples.lean) | **41** end-to-end cross-book case studies (`§1–§41`) exercising every module across Books I–VII, CCEO comparisons, Authentic Interpretations, *Dignitas Connubii* & Rota jurisprudence, meta-theory, SMT replay, empirical audits, and the Amendment Dossier | 3,561 | 51 [51] | 89 |
+| [`CanonLaw.lean`](CanonLaw.lean) | Root aggregator importing all 38 library submodules | 266 | 0 [0] | 0 |
+
+---
+
+## Key Methodological Contributions
+
+1. **Order-Invariant Defeasible Legal Meta-Interpreter & Operationalized Interpretations (`DefeasibleLogic.lean`, `RefinedDefeasibleCorpus.lean`):** Replaces ad hoc `if`/`else` precedence with a general defeasible resolution engine parameterized over arbitrary state `S` and outcome `O`, encoding CIC Book I meta-rules (cc. 16 §2, 18, 20, 85–86). Proves `resolveDefeasible_verdict_perm` (invariance under arbitrary `List.Perm` reordering of input canons), `divine_rule_never_defeated_by_ecclesiastical`, and `cross_code_ecclesiastical_rules_never_auto_defeat`, and operationalizes all **18/18** refining Authentic Interpretations plus **2** landmark bonus rule bases (`20` rule bases total) with machine-checked two-way ID bijection.
+2. **Strong Kleene ($K_3$) Open-Texture Bilattice, Minimal Decision-Pivot Engine & Rota Jurisprudence (`OpenTexture.lean`, `DignitasAndRota.lean`):** Formalizes H.L.A. Hart's open texture for prudential canonical predicates (*grave defect of discretion of judgment* c. 1095 n. 2°, *grave fear* c. 1103 / c. 1323 n. 4°, *dolus* c. 1321, *just cause* c. 1293 §1) via a 3-valued bilattice (`knownFalse`, `openPrudential`, `knownTrue`) with information refinement (`⊑ₖ`) and truth (`≤ₜ`) partial orders. Proves classical-completion soundness (`determined_implies_invariant_under_all_completions`), `determined_implies_zero_pivots`, and `non_pivot_resolution_invariant`, and bridges 2005 *Dignitas Connubii* plus Pius XII (1942) and St. John Paul II (1987–1988) Papal Rota Allocutions directly into `OpenTexture` via `resolveOpenMarriageByRotaEvidence`.
+3. **Z3 5.3.0 Counterexample Synthesis with Lean 4 Kernel Replay (7 Deterministic Scripts):** Uses Z3 5.3.0 (`Optimize` and blocking-clause enumeration) across `tools/smt_hunter.py`, `tools/vocare_peccatores_smt.py`, `tools/blind_multibook_smt.py`, `tools/cceo_deep_smt.py`, and `tools/blind_corpus_smt_v2.py` (together with `tools/corpus_audit.py` and `tools/amendment_dossier.py`) to discover concrete canonical collisions, minimal counterexamples, and UNSAT patch proofs across state spaces up to `120.69` billion configurations and unbounded integer arithmetic, then independently replays and proves every SAT witness, minimality bound, and unbounded `Nat` patch inside Lean 4's trusted kernel without trusting the external solver.
+4. **Dual-Code 3,298-Canon Partition, Verbatim Latin Anchors & JCD Amendment Dossier (`Catalog.lean`, `EasternCatalog.lean`, `LatinAnchors.lean`, `AmendmentDossier.lean`):** Partitions all **3,298** canons of the Latin and Eastern Codes with machine-checked contiguity (`1,752 CIC + 1,546 CCEO`), anchors **54** core canons verbatim to official `vatican.va` *Editio Typica* texts across **12** chronologically ordered enactments (1983–2025), and compiles a peer-review-ready **17-proposal JCD Amendment Dossier** with `81/81` verified Lean witness/patch theorem references and kernel-checked `zero_overlap_with_preserved_eastern_traditions`.
+
+---
+
+## Summary of Empirical Findings
+
+All empirical findings below are derived from cached official `vatican.va` Latin HTML sources in [`tools/corpus_data/`](tools/corpus_data/) and primary Vatican/DLT decrees, and independently certified in Lean 4:
+
+1. **8 Confirmed Unpatched 2015 Statutory Drifts (`FullCorpusAudit.lean`, `AmendmentDossier.lean` Part I):**
+   - **5 CIC Book VII drifts** pointing to pre-2015 numbering inside *Mitis Iudex Dominus Iesus* (`cc. 1671–1691`): `c. 1425 §1, 1° b) → cann. 1686 et 1688` (now `1688, 1690`), `c. 1639 §1 → can. 1683` (now `1680 §4`), `c. 1693 §2 → can. 1682, § 2` (now `1680 §2`), `c. 1694 → can. 1673` (now `1672`), and `c. 1700 §1 → can. 1681` (now `1678 §4`).
+   - **3 CCEO drifts** pointing to pre-2015 numbering inside *Mitis et Misericors Iesus* (`cc. 1357–1377`): `c. 1084 §1, 2° → cann. 1372–1374` (now `1374–1376`), `c. 1320 §1 → can. 1369` (now `1366 §4`), and **`CCEO c. 1380 → can. 1359, nn. 2 et 3`** (now `1358`) — the **sole literal broken structural item target** across all 3,298 canons (promulgated 2015 `CCEO c. 1359` has `§§ 1–5` and zero numbered items `nn.`).
+   - **Zero Unpatched External Penal Drifts:** `0` unpatched external pointers into 2021 *Pascite Gregem Dei* (the historical `CIC c. 695 §1` drift was patched by 2022 *Recognitum Librum VI*) and `0` into 2023 *Vocare Peccatores* (`8/8` intact).
+2. **38 Confirmed `vatican.va` Official Latin Web Edition Lags (`FullCorpusAudit.lean`, `AmendmentDossier.lean` Part IV):**
+   - All **21** canons of 2015 *Mitis et Misericors Iesus* (`CCEO cc. 1357–1377`) and **17** canons (`10 CIC + 7 CCEO`) of 2022 *Competentias quasdam decernere* still display pre-amendment Latin on live `vatican.va` code pages, strictly segregated as non-legislative web-publishing maintenance.
+3. **24 Differential Findings: 2023 *Vocare Peccatores* (CCEO) vs. 2021 *Pascite Gregem Dei* (CIC Book VI) (`VocarePeccatoresAudit.lean`, `AmendmentDossier.lean` Part II):**
+   - **14 technical harmonization gaps**, including: verbatim CSAM / vulnerable-adult divergence (`2021 CIC c. 1398 §1 n. 3°` covers `usum imperfectum rationis habent`, whereas `2023 CCEO c. 1453 §5 n. 3°` requires `usum rationis carent`, total lack of reason, with no Eastern general clause); unamended age-14 vs. age-16 exemption (`CCEO c. 1413` vs. `CIC c. 1323 n. 1°`); and three `[36, 84)`-month prescription gaps (`CIC c. 1393 §2` / `c. 1383` / `c. 1398 §2` vs. CCEO counterparts).
+   - **2 shared post-2023 defects:** verbatim copy of `CIC c. 1362 §3`'s 3-year trial-suspension cap into `CCEO c. 1152 §3` (enabling 4-year mid-trial prescription collapse in both Codes), and 7-year delict-date prescription for non-clerical minor abuse (`CIC c. 1398 §2`, `CCEO c. 1453 §7`), expiring before victim age 18 for any victim aged `≤ 10`.
+   - **8 intentional Eastern legal traditions** preserved intact (alongside `4` additional institutional traditions in the Dossier's `12` explicitly preserved Eastern traditions).
+4. **54-Variable Multi-Book Atomic Z3 Findings (`MultiBookBlindHunter.lean`):**
+   - **Intersection A (Religious Temporal Goods × Books V–VII):** Exact three-way USD split bands `$3,500,001..$5,705,000` (dioceses `< 500k` Catholics) and `$7,500,001..$11,408,000` (`≥ 500k` Catholics); inverse validity/criminality duality between `c. 1292 §3` and `c. 1298`; and *sede vacante* (`c. 428 §1` × `c. 638 §4`) & day-11 recourse (`c. 1734 §2` × `c. 1737 §2`) traps.
+   - **Intersection B (CIC × CCEO *Sanatio in Radice*):** Papal-only reservation of ceased divine-law impediments in both Codes; exact 2-impediment Eastern Patriarch advantage over a Latin Diocesan Bishop (`reservedPontificalVow`, `reservedCrime`); and `[T1, T2)` retroactivity gap.
+5. **61-Variable Deep CCEO Institutional Findings (`EasternCodeCore.lean`):**
+   - Unified initiation & infant Holy Communion (`CCEO cc. 675 §2, 696 §1, 697, 710` vs. `CIC cc. 849, 882, 913 §§1–2`); exact 3-impediment Patriarchal dispensation advantage (`CCEO c. 795 §2`); Patriarchal Ordinary Tribunal 3rd-instance autonomy vs. diaspora (`CCEO cc. 1059, 1063 §3, 1065`); and the exact double-maximum autonomous alienation band `(maxSum, 2 * maxSum]` (`CCEO c. 1036 §§1–4`).
+6. **46-Variable Inter-Ritual & Papal Interregnum Findings (`BlindDiscoveryV2.lean`):**
+   - "Invisible Eastern Catholic" 25-year attendance trap (`CIC c. 112 §2` / `CCEO c. 35`), asymmetric widowhood return right, `CIC c. 112 §1 n. 2°` (*coniux*) vs. `CCEO c. 33` (*mulieri*) sex asymmetry, residual unwed-mother divergence (`CCEO c. 29 §2 n. 1°`), and *Universi Dominici Gregis* (1996 + 2007 + 2013) conclave & interregnum boundaries (Art. 33 age-80 cutoff, Art. 14 Major Penitentiary continuity, post-2007 permanent 2/3 supermajority, non-bishop papal elect consecration boundary).
+
+---
+
+## Quick Start & Reproducibility
+
+### Prerequisites
+
+- **Lean 4 (`elan`):** Automatically installs `leanprover/lean4:v4.35.0` from [`lean-toolchain`](lean-toolchain).
+- **Python 3 + Z3 (`z3-solver`):** Tested with Python 3 and Z3 `5.3.0` (`pip install z3-solver`).
+- **Google Chrome** *(optional, for re-rendering `docs/paper.pdf` via `scripts/render_paper_html.py --pdf`)*.
+- **Node.js 20+** *(optional, for building the `web/` explorer locally)*.
+
+### One-Command Full Verification
+
+```bash
+./scripts/reproduce_all.sh          # Re-run all 7 Z3/corpus/dossier scripts, lake build, static scan & collectAxioms
+./scripts/reproduce_all.sh --clean  # Same, starting from `lake clean`
+```
+
+The script verifies:
+1. All **7** Python/Z3 audit & generator scripts (`tools/smt_hunter.py`, `tools/corpus_audit.py`, `tools/vocare_peccatores_smt.py`, `tools/blind_multibook_smt.py`, `tools/cceo_deep_smt.py`, `tools/blind_corpus_smt_v2.py`, `tools/amendment_dossier.py`) execute cleanly offline against cached `tools/corpus_data/` and regenerate `CanonLaw/SMTCertificates.lean`, `CanonLaw/FullCorpusAudit.lean`, `CanonLaw/AmendmentDossier.lean`, `tools/blind_v2_report.json`, `dossier/amendment_proposals.json`, and `dossier/AMENDMENT_PROPOSALS.md` **bit-for-bit identically** (verified via SHA-256).
+2. `lake build` compiles all **39** Lean files (`41` jobs) with **0 errors and 0 warnings**.
+3. Static soundness scanning confirms **0** occurrences of `sorry`, `admit`, `axiom`, `unsafe`, `partial`, `implemented_by`, `extern`, `native_decide`, or `opaque`.
+4. Exhaustive `Lean.collectAxioms` over every compiled `CanonLaw.*` constant confirms **`BAD_AXIOM_COUNT = 0`** across **30,343 compiled constants** (`10,600` `thmInfo`) and strictly standard Lean axioms `[propext, Classical.choice, Quot.sound]`.
+
+### Rendering the Paper & Running the Web Explorer Locally
+
+```bash
+# Render paper/main.tex + paper/references.bib -> docs/paper.html & docs/paper.pdf
+python3 scripts/render_paper_html.py --pdf
+
+# Build and serve the interactive Web Explorer locally
+cd web && npm install && npm run build && npm run dev
+```
+
+---
+
+## Repository Layout
+
+```text
+canon-law-lean/
+├── .github/workflows/verify.yml  # GitHub Actions CI running Lean 4 + Z3 + reproduce_all.sh
+├── CanonLaw.lean                 # Root aggregator importing all 38 submodules
+├── CanonLaw/                     # 38 Lean 4 formalization, meta-theory, catalog & audit modules
+├── tools/                        # 7 Z3 5.3.0 SMT, full-corpus & dossier scripts + JSON reports
+│   └── corpus_data/              # 18 cached official vatican.va Latin HTML source files
+├── dossier/                      # Peer-review-ready JCD Amendment Proposal Dossier (MD + JSON)
+├── scripts/
+│   ├── reproduce_all.sh          # One-command reproducible verification harness (7/7 scripts + Lean)
+│   └── render_paper_html.py      # LaTeX + BibTeX -> standalone HTML & headless-Chrome PDF renderer
+├── paper/                        # LaTeX research manuscript (main.tex, references.bib)
+├── docs/                         # Rendered standalone paper.html and printable paper.pdf
+├── web/                          # Interactive TypeScript/React Explorer (Netlify)
+├── lakefile.toml                 # Pure Lean 4 Lake build configuration (zero deps)
+└── lean-toolchain                # Pinned to leanprover/lean4:v4.35.0
+```
+
+---
+
+## Scope & Non-Substitution Disclaimer
+
+This repository is an **academic formal specification and automated statutory analysis** of selected norms of the 1983 *Codex Iuris Canonici*, the 1990 *Codex Canonum Ecclesiarum Orientalium*, and subsequent universal and particular legislation. It models explicit canonical rules, structural preconditions, and symbolic edge cases to verify logical consistency and detect statutory drift.
+
+**It is NOT ecclesiastical tribunal jurisprudence, pastoral governance, or canonical legal counsel.** Formalized models cannot substitute for:
+- The authentic interpretation of the Legislator or the Dicastery for Legislative Texts (c. 16 §1),
+- The judicial moral certitude of a competent ecclesiastical tribunal evaluating concrete proofs and open-textured facts (c. 1608),
+- The pastoral prudence and canonical equity of a Diocesan Bishop, Ordinary, or qualified canonist (*J.C.L.* / *J.C.D.*).

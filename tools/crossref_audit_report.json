@@ -1,0 +1,988 @@
+{
+  "corpus_sources": {
+    "cic_latin_vatican_files": [
+      "cic_liberI_la.html",
+      "cic_liberII_la.html",
+      "cic_liberIII_la.html",
+      "cic_liberIV_la.html",
+      "cic_liberV_la.html",
+      "cic_liberVI_la.html",
+      "cic_liberVII_la.html"
+    ],
+    "cceo_latin_vatican_files": [
+      "cceo_part1_la.html",
+      "cceo_part2_la.html",
+      "cceo_part3_la.html"
+    ],
+    "promulgated_motu_proprio_files": [
+      "mp_2015_mitis_iudex_la.html",
+      "mp_2015_mitis_et_misericors_la.html",
+      "mp_2016_de_concordia_la.html",
+      "mp_2019_communis_vita_la.html",
+      "mp_2021_pascite_la.html",
+      "mp_2022_recognitum_la.html",
+      "mp_2023_expedit_en.html",
+      "mp_2023_vocare_peccatores_la.html"
+    ]
+  },
+  "summary": {
+    "total_canons_parsed": 3298,
+    "cic_canons_parsed": 1752,
+    "cceo_canons_parsed": 1546,
+    "confirmed_unpatched_statutory_drifts": 8,
+    "confirmed_unpatched_drifts_cic": 5,
+    "confirmed_unpatched_drifts_cceo": 3,
+    "historical_drifts_subsequently_patched": 1,
+    "verified_intact_penal_incoming_pointers": 12,
+    "confirmed_vatican_web_edition_lag_canons": 38,
+    "confirmed_vatican_web_edition_lag_cic": 10,
+    "confirmed_vatican_web_edition_lag_cceo": 28,
+    "elapsed_ms": 226.28
+  },
+  "cic_graph": {
+    "code": "CIC",
+    "canons_parsed": 1752,
+    "unique_point_edges": 489,
+    "unique_all_edges_incl_ranges": 737,
+    "broken_paragraph_targets": [],
+    "broken_item_targets": [],
+    "top_15_hubs": [
+      {
+        "canon": 1336,
+        "division": "Book VI",
+        "point_in_degree": 19,
+        "all_in_degree": 19
+      },
+      {
+        "canon": 312,
+        "division": "Book II",
+        "point_in_degree": 9,
+        "all_in_degree": 9
+      },
+      {
+        "canon": 615,
+        "division": "Book II",
+        "point_in_degree": 6,
+        "all_in_degree": 6
+      },
+      {
+        "canon": 682,
+        "division": "Book II",
+        "point_in_degree": 6,
+        "all_in_degree": 7
+      },
+      {
+        "canon": 1127,
+        "division": "Book IV",
+        "point_in_degree": 5,
+        "all_in_degree": 5
+      },
+      {
+        "canon": 1439,
+        "division": "Book VII",
+        "point_in_degree": 5,
+        "all_in_degree": 6
+      },
+      {
+        "canon": 1600,
+        "division": "Book VII",
+        "point_in_degree": 5,
+        "all_in_degree": 5
+      },
+      {
+        "canon": 1734,
+        "division": "Book VII",
+        "point_in_degree": 5,
+        "all_in_degree": 5
+      },
+      {
+        "canon": 285,
+        "division": "Book II",
+        "point_in_degree": 4,
+        "all_in_degree": 4
+      },
+      {
+        "canon": 517,
+        "division": "Book II",
+        "point_in_degree": 4,
+        "all_in_degree": 4
+      },
+      {
+        "canon": 1041,
+        "division": "Book IV",
+        "point_in_degree": 4,
+        "all_in_degree": 4
+      },
+      {
+        "canon": 1326,
+        "division": "Book VI",
+        "point_in_degree": 4,
+        "all_in_degree": 4
+      },
+      {
+        "canon": 1504,
+        "division": "Book VII",
+        "point_in_degree": 4,
+        "all_in_degree": 4
+      },
+      {
+        "canon": 1645,
+        "division": "Book VII",
+        "point_in_degree": 4,
+        "all_in_degree": 4
+      },
+      {
+        "canon": 194,
+        "division": "Book I",
+        "point_in_degree": 3,
+        "all_in_degree": 4
+      }
+    ],
+    "nontrivial_sccs": [
+      [
+        144,
+        1108,
+        1111,
+        1112,
+        1127
+      ],
+      [
+        1619,
+        1622,
+        1623
+      ],
+      [
+        967,
+        974
+      ],
+      [
+        1323,
+        1324
+      ],
+      [
+        1358,
+        1361
+      ],
+      [
+        1734,
+        1735
+      ],
+      [
+        1736,
+        1737
+      ]
+    ],
+    "cross_division_point_matrix": {
+      "Book I": {
+        "Book II": 4,
+        "Book I": 24,
+        "Book IV": 4,
+        "Book VI": 1
+      },
+      "Book II": {
+        "Book II": 122,
+        "Book I": 7,
+        "Book VI": 3,
+        "Book IV": 7,
+        "Book V": 2,
+        "Book III": 1,
+        "Book VII": 1
+      },
+      "Book III": {
+        "Book III": 7,
+        "Book IV": 1
+      },
+      "Book IV": {
+        "Book IV": 71,
+        "Book II": 9,
+        "Book I": 2,
+        "Book V": 1
+      },
+      "Book V": {
+        "Book V": 10,
+        "Book I": 1,
+        "Book IV": 1,
+        "Book II": 4,
+        "Book VII": 1
+      },
+      "Book VI": {
+        "Book III": 2,
+        "Book VI": 59,
+        "Book VII": 7,
+        "Book I": 2,
+        "Book IV": 5,
+        "Book II": 3
+      },
+      "Book VII": {
+        "Book VII": 122,
+        "Book VI": 3,
+        "Book II": 1,
+        "Book I": 1
+      }
+    }
+  },
+  "cceo_graph": {
+    "code": "CCEO",
+    "canons_parsed": 1546,
+    "unique_point_edges": 392,
+    "unique_all_edges_incl_ranges": 777,
+    "broken_paragraph_targets": [],
+    "broken_item_targets": [
+      {
+        "code": "CCEO",
+        "source": 1380,
+        "target": 1359,
+        "cited_para": null,
+        "cited_item": 2,
+        "target_items": [],
+        "raw": "can. 1359, nn. 2 et 3."
+      },
+      {
+        "code": "CCEO",
+        "source": 1380,
+        "target": 1359,
+        "cited_para": null,
+        "cited_item": 3,
+        "target_items": [],
+        "raw": "can. 1359, nn. 2 et 3."
+      }
+    ],
+    "top_15_hubs": [
+      {
+        "canon": 149,
+        "division": "Part 1 (cc. 1-409)",
+        "point_in_degree": 5,
+        "all_in_degree": 5
+      },
+      {
+        "canon": 1283,
+        "division": "Part 3 (cc. 1007-1546)",
+        "point_in_degree": 5,
+        "all_in_degree": 5
+      },
+      {
+        "canon": 497,
+        "division": "Part 2 (cc. 410-1006)",
+        "point_in_degree": 4,
+        "all_in_degree": 4
+      },
+      {
+        "canon": 762,
+        "division": "Part 2 (cc. 410-1006)",
+        "point_in_degree": 4,
+        "all_in_degree": 4
+      },
+      {
+        "canon": 1062,
+        "division": "Part 3 (cc. 1007-1546)",
+        "point_in_degree": 4,
+        "all_in_degree": 4
+      },
+      {
+        "canon": 1187,
+        "division": "Part 3 (cc. 1007-1546)",
+        "point_in_degree": 4,
+        "all_in_degree": 4
+      },
+      {
+        "canon": 1391,
+        "division": "Part 3 (cc. 1007-1546)",
+        "point_in_degree": 4,
+        "all_in_degree": 5
+      },
+      {
+        "canon": 102,
+        "division": "Part 1 (cc. 1-409)",
+        "point_in_degree": 3,
+        "all_in_degree": 3
+      },
+      {
+        "canon": 396,
+        "division": "Part 1 (cc. 1-409)",
+        "point_in_degree": 3,
+        "all_in_degree": 3
+      },
+      {
+        "canon": 450,
+        "division": "Part 2 (cc. 410-1006)",
+        "point_in_degree": 3,
+        "all_in_degree": 3
+      },
+      {
+        "canon": 728,
+        "division": "Part 2 (cc. 410-1006)",
+        "point_in_degree": 3,
+        "all_in_degree": 3
+      },
+      {
+        "canon": 814,
+        "division": "Part 2 (cc. 410-1006)",
+        "point_in_degree": 3,
+        "all_in_degree": 3
+      },
+      {
+        "canon": 832,
+        "division": "Part 2 (cc. 410-1006)",
+        "point_in_degree": 3,
+        "all_in_degree": 3
+      },
+      {
+        "canon": 1084,
+        "division": "Part 3 (cc. 1007-1546)",
+        "point_in_degree": 3,
+        "all_in_degree": 3
+      },
+      {
+        "canon": 1303,
+        "division": "Part 3 (cc. 1007-1546)",
+        "point_in_degree": 3,
+        "all_in_degree": 4
+      }
+    ],
+    "nontrivial_sccs": [
+      [
+        102,
+        149
+      ],
+      [
+        488,
+        545
+      ],
+      [
+        1302,
+        1304
+      ]
+    ],
+    "cross_division_point_matrix": {
+      "Part 1 (cc. 1-409)": {
+        "Part 1 (cc. 1-409)": 73,
+        "Part 2 (cc. 410-1006)": 13,
+        "Part 3 (cc. 1007-1546)": 12
+      },
+      "Part 2 (cc. 410-1006)": {
+        "Part 2 (cc. 410-1006)": 116,
+        "Part 1 (cc. 1-409)": 16,
+        "Part 3 (cc. 1007-1546)": 6
+      },
+      "Part 3 (cc. 1007-1546)": {
+        "Part 3 (cc. 1007-1546)": 141,
+        "Part 1 (cc. 1-409)": 7,
+        "Part 2 (cc. 410-1006)": 8
+      }
+    }
+  },
+  "detector_b_incoming_audit": {
+    "total_external_source_canons_audited": 21,
+    "zone_counts": {
+      "cic_2015_mitis_iudex": 5,
+      "cceo_2015_mitis_et_misericors": 3,
+      "cic_2021_pascite_gregem_dei": 5,
+      "cceo_2023_vocare_peccatores": 8
+    },
+    "entries": [
+      {
+        "id": "CIC_MI_1",
+        "code": "CIC",
+        "amended_zone": "2015 Mitis Iudex (CIC cc. 1671-1691)",
+        "source_canon": 1425,
+        "source_ref": "c. 1425 §1, 1° b)",
+        "cited_target": "cann. 1686 et 1688",
+        "expected_post_amendment_target": "cann. 1688 et 1690",
+        "actual_current_target_topic": "c. 1686 is now processus brevior instructor proof-collection (15-day term), not 1st-instance documentary process",
+        "broken_structural_item": false,
+        "triage": "confirmed_unpatched_statutory_drift",
+        "verified_verbatim_excerpt": "§ 1. Reprobata contraria consuetudine, tribunali collegiali trium iudicum reservantur: 1° causae contentiosae: a) de vinculo sacrae ordinationis; b) de vinculo matrimonii, firmis p"
+      },
+      {
+        "id": "CIC_MI_2",
+        "code": "CIC",
+        "amended_zone": "2015 Mitis Iudex (CIC cc. 1671-1691)",
+        "source_canon": 1639,
+        "source_ref": "c. 1639 §1",
+        "cited_target": "can. 1683",
+        "expected_post_amendment_target": "can. 1680 §4",
+        "actual_current_target_topic": "c. 1683 is now Diocesan Bishop competence for processus brevior, not admission of new nullity ground on appeal",
+        "broken_structural_item": false,
+        "triage": "confirmed_unpatched_statutory_drift",
+        "verified_verbatim_excerpt": "§ 1. Salvo praescripto can. 1683, in gradu appellationis non potest admitti nova petendi causa, ne per modum quidem utilis cumulationis; ideoque litis contestatio in eo tantum vers"
+      },
+      {
+        "id": "CIC_MI_3",
+        "code": "CIC",
+        "amended_zone": "2015 Mitis Iudex (CIC cc. 1671-1691)",
+        "source_canon": 1693,
+        "source_ref": "c. 1693 §2",
+        "cited_target": "can. 1682, § 2",
+        "expected_post_amendment_target": "can. 1680 §2",
+        "actual_current_target_topic": "c. 1682 §2 is now Judicial Vicar notice to record nullity in baptism/marriage registers, not 2nd-instance decree confirmation",
+        "broken_structural_item": false,
+        "triage": "confirmed_unpatched_statutory_drift",
+        "verified_verbatim_excerpt": "§ 1. Nisi qua pars vel promotor iustitiae processum contentiosum ordinarium petant, processus contentiosus oralis adhibeatur. § 2. Si processus contentiosus ordinarius adhibitus sit et appellatio proponatur, tribunal sec"
+      },
+      {
+        "id": "CIC_MI_4",
+        "code": "CIC",
+        "amended_zone": "2015 Mitis Iudex (CIC cc. 1671-1691)",
+        "source_canon": 1694,
+        "source_ref": "c. 1694",
+        "cited_target": "can. 1673",
+        "expected_post_amendment_target": "can. 1672",
+        "actual_current_target_topic": "c. 1673 is now Diocesan Bishop as judge & tribunal constitution, not territorial competence titles",
+        "broken_structural_item": false,
+        "triage": "confirmed_unpatched_statutory_drift",
+        "verified_verbatim_excerpt": "Quod attinet ad tribunalis competentiam, serventur praescripta can. 1673."
+      },
+      {
+        "id": "CIC_MI_5",
+        "code": "CIC",
+        "amended_zone": "2015 Mitis Iudex (CIC cc. 1671-1691)",
+        "source_canon": 1700,
+        "source_ref": "c. 1700 §1",
+        "cited_target": "can. 1681",
+        "expected_post_amendment_target": "can. 1678 §4",
+        "actual_current_target_topic": "c. 1681 is now nova causae propositio at 3rd instance, not suspension of nullity trial for super rato instruction",
+        "broken_structural_item": false,
+        "triage": "confirmed_unpatched_statutory_drift",
+        "verified_verbatim_excerpt": "§ 1. Firmo praescripto can. 1681, horum processuum instructionem committat Episcopus, stabiliter vel in singulis casibus, tribunali suae vel alienae dioecesis aut idoneo sacerdoti."
+      },
+      {
+        "id": "CCEO_MMI_1",
+        "code": "CCEO",
+        "amended_zone": "2015 Mitis et Misericors Iesus (CCEO cc. 1357-1377)",
+        "source_canon": 1084,
+        "source_ref": "CCEO c. 1084 §1, 2°",
+        "cited_target": "cann. 1372-1374",
+        "expected_post_amendment_target": "cann. 1374-1376",
+        "actual_current_target_topic": "CCEO cc. 1372-1373 are now processus brevior instructor & Eparchial Bishop sentence, not documentary process",
+        "broken_structural_item": false,
+        "triage": "confirmed_unpatched_statutory_drift",
+        "verified_verbatim_excerpt": "§ 1. Tribunali collegiali trium iudicum reservantur: 1° causae de vinculo sacrae ordinationis; 2° causae de vinculo matrimonii firmis cann. 1372 - 1374; 3° causae poenales de delic"
+      },
+      {
+        "id": "CCEO_MMI_2",
+        "code": "CCEO",
+        "amended_zone": "2015 Mitis et Misericors Iesus (CCEO cc. 1357-1377)",
+        "source_canon": 1320,
+        "source_ref": "CCEO c. 1320 §1",
+        "cited_target": "can. 1369",
+        "expected_post_amendment_target": "can. 1366 §4",
+        "actual_current_target_topic": "CCEO c. 1369 is now Eparchial Bishop competence for processus brevior, not new nullity ground on appeal",
+        "broken_structural_item": false,
+        "triage": "confirmed_unpatched_statutory_drift",
+        "verified_verbatim_excerpt": "§ 1. Salvo can. 1369 in gradu appellationis non potest admitti nova petendi causa, ne per modum quidem utilis cumulationis; ideoque litis contestatio in eo tantum versari potest, u"
+      },
+      {
+        "id": "CCEO_MMI_3",
+        "code": "CCEO",
+        "amended_zone": "2015 Mitis et Misericors Iesus (CCEO cc. 1357-1377)",
+        "source_canon": 1380,
+        "source_ref": "CCEO c. 1380",
+        "cited_target": "can. 1359, nn. 2 et 3",
+        "expected_post_amendment_target": "can. 1358",
+        "actual_current_target_topic": "CCEO c. 1359 is now tribunal constitution (§§ 1-5) with ZERO numbered items nn. — literal broken item target!",
+        "broken_structural_item": true,
+        "triage": "confirmed_unpatched_statutory_drift",
+        "verified_verbatim_excerpt": "Quod attinet ad tribunalis competentiam, servetur can. 1359, nn. 2 et 3."
+      },
+      {
+        "id": "CIC_PGD_1",
+        "code": "CIC",
+        "amended_zone": "2021 Pascite Gregem Dei (CIC cc. 1311-1399)",
+        "source_canon": 198,
+        "source_ref": "c. 198",
+        "cited_target": "can. 1362",
+        "expected_post_amendment_target": "can. 1362",
+        "actual_current_target_topic": "Intact: c. 1362 remains criminal action prescription",
+        "broken_structural_item": false,
+        "triage": "verified_intact_or_range_citation",
+        "verified_verbatim_excerpt": "Nulla valet praescriptio, nisi bona fide nitatur, non solum initio, sed toto decursu temporis ad praescriptionem requisiti, salvo praescripto can. 1362."
+      },
+      {
+        "id": "CIC_PGD_2",
+        "code": "CIC",
+        "amended_zone": "2021 Pascite Gregem Dei (CIC cc. 1311-1399)",
+        "source_canon": 695,
+        "source_ref": "c. 695 §1",
+        "cited_target": "cann. 1395, 1397 et 1398; cann. 1395 §§2-3, et 1398 §1",
+        "expected_post_amendment_target": "cann. 1395 §§2-3, et 1398 §1",
+        "actual_current_target_topic": "Historical drift (Dec 2021-Apr 2022) formally patched by motu proprio Recognitum Librum VI (Apr 26, 2022)",
+        "broken_structural_item": false,
+        "triage": "historical_drift_subsequently_patched",
+        "verified_verbatim_excerpt": "§ 1. Sodalis dimitti debet ob delicta de quibus in cann. 1395, 1397 et 1398, nisi in delictis, de quibus in cann. 1395 §§2-3, et 1398 §1, Superior maior censeat dimissionem non esse omnino necessariam et emendationi soda"
+      },
+      {
+        "id": "CIC_PGD_3",
+        "code": "CIC",
+        "amended_zone": "2021 Pascite Gregem Dei (CIC cc. 1311-1399)",
+        "source_canon": 1718,
+        "source_ref": "c. 1718 §1, 2°",
+        "cited_target": "can. 1341",
+        "expected_post_amendment_target": "can. 1341",
+        "actual_current_target_topic": "Intact: c. 1341 remains pastoral prerequisites before initiating penal procedure",
+        "broken_structural_item": false,
+        "triage": "verified_intact_or_range_citation",
+        "verified_verbatim_excerpt": "§ 1. Cum satis collecta videantur elementa, decernat Ordinarius: 1° num processus ad poenam irrogandam vel declarandam promoveri possit; 2° num id, attento can. 1341, expediat; 3° "
+      },
+      {
+        "id": "CIC_PGD_4",
+        "code": "CIC",
+        "amended_zone": "2021 Pascite Gregem Dei (CIC cc. 1311-1399)",
+        "source_canon": 1720,
+        "source_ref": "c. 1720, 3°",
+        "cited_target": "cann. 1342-1350",
+        "expected_post_amendment_target": "cann. 1342-1350",
+        "actual_current_target_topic": "Intact range citation: application of penalties in Title V",
+        "broken_structural_item": false,
+        "triage": "verified_intact_or_range_citation",
+        "verified_verbatim_excerpt": "Si Ordinarius censuerit per decretum extra iudicium esse procedendum: 1° reo accusationem atque probationes, data facultate sese defendendi, significet, nisi reus, rite vocatus, co"
+      },
+      {
+        "id": "CIC_PGD_5",
+        "code": "CIC",
+        "amended_zone": "2021 Pascite Gregem Dei (CIC cc. 1311-1399)",
+        "source_canon": 1727,
+        "source_ref": "c. 1727 §1",
+        "cited_target": "cann. 1344 et 1345",
+        "expected_post_amendment_target": "cann. 1344 et 1345",
+        "actual_current_target_topic": "Intact: cc. 1344-1345 remain judicial discretion to defer/mitigate/abstain from penalty",
+        "broken_structural_item": false,
+        "triage": "verified_intact_or_range_citation",
+        "verified_verbatim_excerpt": "§ 1. Appellationem proponere potest reus, etiam si sententia ipsum ideo tantum dimiserit, quia poena erat facultativa, vel quia iudex potestate usus est, de qua in cann. 1344 et 13"
+      },
+      {
+        "id": "CCEO_VP_1",
+        "code": "CCEO",
+        "amended_zone": "2023 Vocare Peccatores (CCEO cc. 1401-1467 + c. 1152)",
+        "source_canon": 102,
+        "source_ref": "CCEO c. 102 §1",
+        "cited_target": "cann. 1433 et 1434",
+        "expected_post_amendment_target": "cann. 1433 et 1434",
+        "actual_current_target_topic": "Intact: CCEO cc. 1433-1434 remain clerical deposition and major excommunication",
+        "broken_structural_item": false,
+        "triage": "verified_intact_or_range_citation",
+        "verified_verbatim_excerpt": "§ 1. Ad Synodum Episcoporum Ecclesiae patriarchalis vocari debent omnes et soli Episcopi ordinati eiusdem Ecclesiae ubicumque constituti exclusis eis, de quibus in can. 953, § 1, v"
+      },
+      {
+        "id": "CCEO_VP_2",
+        "code": "CCEO",
+        "amended_zone": "2023 Vocare Peccatores (CCEO cc. 1401-1467 + c. 1152)",
+        "source_canon": 164,
+        "source_ref": "CCEO c. 164 §1",
+        "cited_target": "cann. 1433 et 1434",
+        "expected_post_amendment_target": "cann. 1433 et 1434",
+        "actual_current_target_topic": "Intact: CCEO cc. 1433-1434 remain clerical deposition and major excommunication",
+        "broken_structural_item": false,
+        "triage": "verified_intact_or_range_citation",
+        "verified_verbatim_excerpt": "§ 1. Ad Consilium Hierarcharum vocari debent omnes et soli Episcopi ordinati eiusdem Ecclesiae metropolitanae sui iuris ubicumque constituti exclusis eis, de quibus in can. 953, § "
+      },
+      {
+        "id": "CCEO_VP_3",
+        "code": "CCEO",
+        "amended_zone": "2023 Vocare Peccatores (CCEO cc. 1401-1467 + c. 1152)",
+        "source_canon": 450,
+        "source_ref": "CCEO c. 450, 2°",
+        "cited_target": "can. 1426, § 1",
+        "expected_post_amendment_target": "can. 1426, § 1",
+        "actual_current_target_topic": "Intact: CCEO c. 1426 §1 remains traditional Eastern religious/pious works penalties",
+        "broken_structural_item": false,
+        "triage": "verified_intact_or_range_citation",
+        "verified_verbatim_excerpt": "Firmis praescriptis typici, quae potiora exigunt, ad novitiatum valide admitti non possunt: 1° acatholici; 2° qui poena canonica puniti sunt exceptis poenis, de quibus in can. 1426"
+      },
+      {
+        "id": "CCEO_VP_4",
+        "code": "CCEO",
+        "amended_zone": "2023 Vocare Peccatores (CCEO cc. 1401-1467 + c. 1152)",
+        "source_canon": 1153,
+        "source_ref": "CCEO c. 1153 §1",
+        "cited_target": "can. 1152",
+        "expected_post_amendment_target": "can. 1152",
+        "actual_current_target_topic": "Intact: CCEO c. 1152 remains penal action prescription terms",
+        "broken_structural_item": false,
+        "triage": "verified_intact_or_range_citation",
+        "verified_verbatim_excerpt": "§ 1. Si intra terminos, de quibus in can. 1152, ex die, quo sententia condemnatoria in rem iudicatam transiit, computandos non est reo intimatum exsecutorium iudicis decretum, acti"
+      },
+      {
+        "id": "CCEO_VP_5",
+        "code": "CCEO",
+        "amended_zone": "2023 Vocare Peccatores (CCEO cc. 1401-1467 + c. 1152)",
+        "source_canon": 1469,
+        "source_ref": "CCEO c. 1469 §1",
+        "cited_target": "cann. 1403 et 1411",
+        "expected_post_amendment_target": "cann. 1403 et 1411",
+        "actual_current_target_topic": "Intact: CCEO cc. 1403 & 1411 remain abstention from penal action and extinction of penal action",
+        "broken_structural_item": false,
+        "triage": "verified_intact_or_range_citation",
+        "verified_verbatim_excerpt": "§ 1. Firmis cann. 1403 et 1411, si investigatio satis instructa esse videtur, decidat Hierarcha, num procedura in poenis irrogandis promovenda sit, et, si affirmative decidit, utru"
+      },
+      {
+        "id": "CCEO_VP_6",
+        "code": "CCEO",
+        "amended_zone": "2023 Vocare Peccatores (CCEO cc. 1401-1467 + c. 1152)",
+        "source_canon": 1481,
+        "source_ref": "CCEO c. 1481 §1",
+        "cited_target": "cann. 1409, § 1 et 1415",
+        "expected_post_amendment_target": "cann. 1409, § 1 et 1415",
+        "actual_current_target_topic": "Intact: CCEO cc. 1409 §1 & 1415 remain judicial mitigation and attenuating circumstances",
+        "broken_structural_item": false,
+        "triage": "verified_intact_or_range_citation",
+        "verified_verbatim_excerpt": "§ 1. Appellationem interponere potest reus, etsi iudex eum absolutum dimisit ideo tantum, quia poena erat facultativa vel quia iudex potestate usus est, de qua in cann. 1409, § 1 e"
+      },
+      {
+        "id": "CCEO_VP_7",
+        "code": "CCEO",
+        "amended_zone": "2023 Vocare Peccatores (CCEO cc. 1401-1467 + c. 1152)",
+        "source_canon": 1486,
+        "source_ref": "CCEO c. 1486 §1",
+        "cited_target": "can. 1426, § 1",
+        "expected_post_amendment_target": "can. 1426, § 1",
+        "actual_current_target_topic": "Intact: CCEO c. 1426 §1 remains pious/charitable penalties outside full extrajudicial procedure",
+        "broken_structural_item": false,
+        "triage": "verified_intact_or_range_citation",
+        "verified_verbatim_excerpt": "§ 1. Ad validitatem decreti, quo poena irrogatur, requiritur, ut: 1° accusatus de accusatione atque probationibus certior fiat data sibi opportunitate ius ad sui defensionem plene "
+      },
+      {
+        "id": "CCEO_VP_8",
+        "code": "CCEO",
+        "amended_zone": "2023 Vocare Peccatores (CCEO cc. 1401-1467 + c. 1152)",
+        "source_canon": 1541,
+        "source_ref": "CCEO c. 1541",
+        "cited_target": "can. 1152",
+        "expected_post_amendment_target": "can. 1152",
+        "actual_current_target_topic": "Intact: CCEO c. 1152 remains criminal prescription saving clause",
+        "broken_structural_item": false,
+        "triage": "verified_intact_or_range_citation",
+        "verified_verbatim_excerpt": "Nulla valet praescriptio, nisi bona fide nititur non solum initio, sed toto decursu temporis ad praescriptionem requisiti salvo can. 1152."
+      }
+    ]
+  },
+  "detector_c_edition_currency": {
+    "total_checkpoints": 32,
+    "current_checkpoints": 14,
+    "lagging_checkpoints": 18,
+    "lagging_cic_canons": 10,
+    "lagging_cceo_canons": 28,
+    "total_lagging_canons": 38,
+    "checkpoints": [
+      {
+        "code": "CIC",
+        "enactment_year": 1998,
+        "enactment": "Ad Tuendam Fidem",
+        "canon_scope": "c. 750 §2",
+        "canon_count": 1,
+        "is_current_on_vatican_va": true,
+        "triage": "current_on_vatican_va",
+        "evidence_note": "definitive tenenda § 2 present"
+      },
+      {
+        "code": "CIC",
+        "enactment_year": 2009,
+        "enactment": "Omnium in Mentem",
+        "canon_scope": "cc. 1086 §1, 1117",
+        "canon_count": 2,
+        "is_current_on_vatican_va": true,
+        "triage": "current_on_vatican_va",
+        "evidence_note": "formal-defection clause excised"
+      },
+      {
+        "code": "CIC",
+        "enactment_year": 2015,
+        "enactment": "Mitis Iudex Dominus Iesus",
+        "canon_scope": "cc. 1671-1691",
+        "canon_count": 21,
+        "is_current_on_vatican_va": true,
+        "triage": "current_on_vatican_va",
+        "evidence_note": "2015 nullity process live on cic_liberVII_la.html"
+      },
+      {
+        "code": "CIC",
+        "enactment_year": 2016,
+        "enactment": "De Concordia inter Codices",
+        "canon_scope": "cc. 111, 112, 1108 §3",
+        "canon_count": 3,
+        "is_current_on_vatican_va": true,
+        "triage": "current_on_vatican_va",
+        "evidence_note": "2016 ritual ascription & Solus sacerdos live"
+      },
+      {
+        "code": "CIC",
+        "enactment_year": 2017,
+        "enactment": "Magnum Principium",
+        "canon_scope": "c. 838 §3",
+        "canon_count": 1,
+        "is_current_on_vatican_va": true,
+        "triage": "current_on_vatican_va",
+        "evidence_note": "confirmatio text live"
+      },
+      {
+        "code": "CIC",
+        "enactment_year": 2019,
+        "enactment": "Communis Vita",
+        "canon_scope": "c. 694 §1 n. 3",
+        "canon_count": 1,
+        "is_current_on_vatican_va": true,
+        "triage": "current_on_vatican_va",
+        "evidence_note": "12-month illegitimate absence live"
+      },
+      {
+        "code": "CIC",
+        "enactment_year": 2020,
+        "enactment": "Authenticum Charismatis",
+        "canon_scope": "c. 579",
+        "canon_count": 1,
+        "is_current_on_vatican_va": true,
+        "triage": "current_on_vatican_va",
+        "evidence_note": "prior written permission live"
+      },
+      {
+        "code": "CIC",
+        "enactment_year": 2021,
+        "enactment": "Spiritus Domini",
+        "canon_scope": "c. 230 §1",
+        "canon_count": 1,
+        "is_current_on_vatican_va": true,
+        "triage": "current_on_vatican_va",
+        "evidence_note": "laici (replacing viri laici) live"
+      },
+      {
+        "code": "CIC",
+        "enactment_year": 2021,
+        "enactment": "Pascite Gregem Dei",
+        "canon_scope": "cc. 1311-1399",
+        "canon_count": 89,
+        "is_current_on_vatican_va": true,
+        "triage": "current_on_vatican_va",
+        "evidence_note": "full revised Book VI live on cic_liberVI_la.html"
+      },
+      {
+        "code": "CIC",
+        "enactment_year": 2022,
+        "enactment": "Recognitum Librum VI",
+        "canon_scope": "c. 695 §1",
+        "canon_count": 1,
+        "is_current_on_vatican_va": true,
+        "triage": "current_on_vatican_va",
+        "evidence_note": "repaired Book VI pointer live"
+      },
+      {
+        "code": "CIC",
+        "enactment_year": 2023,
+        "enactment": "Expedit ut iura",
+        "canon_scope": "c. 700",
+        "canon_count": 1,
+        "is_current_on_vatican_va": true,
+        "triage": "current_on_vatican_va",
+        "evidence_note": "30-day dismissal recourse live"
+      },
+      {
+        "code": "CIC",
+        "enactment_year": 2023,
+        "enactment": "Personal Prelatures Motu Proprio",
+        "canon_scope": "c. 295 §1",
+        "canon_count": 1,
+        "is_current_on_vatican_va": true,
+        "triage": "current_on_vatican_va",
+        "evidence_note": "Aug 8, 2023 amendment live"
+      },
+      {
+        "code": "CCEO",
+        "enactment_year": 2023,
+        "enactment": "Expedit ut iura",
+        "canon_scope": "CCEO c. 501 §2",
+        "canon_count": 1,
+        "is_current_on_vatican_va": true,
+        "triage": "current_on_vatican_va",
+        "evidence_note": "30-day Eastern dismissal recourse live"
+      },
+      {
+        "code": "CCEO",
+        "enactment_year": 2023,
+        "enactment": "Vocare Peccatores",
+        "canon_scope": "CCEO c. 1152 & Title XXVII (22 canons)",
+        "canon_count": 23,
+        "is_current_on_vatican_va": true,
+        "triage": "current_on_vatican_va",
+        "evidence_note": "2023 Eastern penal reform (23 amended canons: Arts. 1-22 Title XXVII + Art. 23 c. 1152) live on cceo_part3_la.html"
+      },
+      {
+        "code": "CCEO",
+        "enactment_year": 2015,
+        "enactment": "Mitis et Misericors Iesus",
+        "canon_scope": "CCEO cc. 1357-1377",
+        "canon_count": 21,
+        "is_current_on_vatican_va": false,
+        "triage": "confirmed_vatican_web_edition_lag",
+        "evidence_note": "cceo_part3_la.html still displays original 1990 pre-2015 text for all 21 canons!"
+      },
+      {
+        "code": "CIC",
+        "enactment_year": 2022,
+        "enactment": "Competentias quasdam decernere (Art. 1)",
+        "canon_scope": "c. 237 §2",
+        "canon_count": 1,
+        "is_current_on_vatican_va": false,
+        "triage": "confirmed_vatican_web_edition_lag",
+        "evidence_note": "still displays approbatio instead of confirmatio"
+      },
+      {
+        "code": "CIC",
+        "enactment_year": 2022,
+        "enactment": "Competentias quasdam decernere (Art. 2)",
+        "canon_scope": "c. 242 §1",
+        "canon_count": 1,
+        "is_current_on_vatican_va": false,
+        "triage": "confirmed_vatican_web_edition_lag",
+        "evidence_note": "still displays approbanda instead of confirmanda"
+      },
+      {
+        "code": "CIC",
+        "enactment_year": 2022,
+        "enactment": "Competentias quasdam decernere (Art. 3)",
+        "canon_scope": "c. 265",
+        "canon_count": 1,
+        "is_current_on_vatican_va": false,
+        "triage": "confirmed_vatican_web_edition_lag",
+        "evidence_note": "still omits public clerical association with incardination faculty"
+      },
+      {
+        "code": "CIC",
+        "enactment_year": 2022,
+        "enactment": "Competentias quasdam decernere (Art. 4)",
+        "canon_scope": "c. 604 §3",
+        "canon_count": 1,
+        "is_current_on_vatican_va": false,
+        "triage": "confirmed_vatican_web_edition_lag",
+        "evidence_note": "still omits newly added § 3 on associations of consecrated virgins"
+      },
+      {
+        "code": "CIC",
+        "enactment_year": 2022,
+        "enactment": "Competentias quasdam decernere (Art. 5)",
+        "canon_scope": "c. 686 §1",
+        "canon_count": 1,
+        "is_current_on_vatican_va": false,
+        "triage": "confirmed_vatican_web_edition_lag",
+        "evidence_note": "still displays triennium instead of quinquennium (3 yr -> 5 yr)"
+      },
+      {
+        "code": "CIC",
+        "enactment_year": 2022,
+        "enactment": "Competentias quasdam decernere (Art. 6)",
+        "canon_scope": "c. 688 §2",
+        "canon_count": 1,
+        "is_current_on_vatican_va": false,
+        "triage": "confirmed_vatican_web_edition_lag",
+        "evidence_note": "still retains diocesan-bishop confirmation requirement for temporary-vow departure"
+      },
+      {
+        "code": "CIC",
+        "enactment_year": 2022,
+        "enactment": "Competentias quasdam decernere (Art. 7)",
+        "canon_scope": "c. 699 §2",
+        "canon_count": 1,
+        "is_current_on_vatican_va": false,
+        "triage": "confirmed_vatican_web_edition_lag",
+        "evidence_note": "still assigns autonomous-monastery dismissal to Episcopum dioecesanum"
+      },
+      {
+        "code": "CIC",
+        "enactment_year": 2022,
+        "enactment": "Competentias quasdam decernere (Art. 8)",
+        "canon_scope": "c. 775 §2",
+        "canon_count": 1,
+        "is_current_on_vatican_va": false,
+        "triage": "confirmed_vatican_web_edition_lag",
+        "evidence_note": "still displays approbatione instead of confirmatione"
+      },
+      {
+        "code": "CIC",
+        "enactment_year": 2022,
+        "enactment": "Competentias quasdam decernere (Art. 9)",
+        "canon_scope": "c. 1308 §1",
+        "canon_count": 1,
+        "is_current_on_vatican_va": false,
+        "triage": "confirmed_vatican_web_edition_lag",
+        "evidence_note": "still reserves Mass-obligation reduction to Apostolic See instead of Diocesan Bishop"
+      },
+      {
+        "code": "CIC",
+        "enactment_year": 2022,
+        "enactment": "Competentias quasdam decernere (Art. 10)",
+        "canon_scope": "c. 1310 §1",
+        "canon_count": 1,
+        "is_current_on_vatican_va": false,
+        "triage": "confirmed_vatican_web_edition_lag",
+        "evidence_note": "still requires express founder grant for Ordinary modification of pious wills"
+      },
+      {
+        "code": "CCEO",
+        "enactment_year": 2022,
+        "enactment": "Competentias quasdam decernere (Art. 5)",
+        "canon_scope": "CCEO c. 489 §2",
+        "canon_count": 1,
+        "is_current_on_vatican_va": false,
+        "triage": "confirmed_vatican_web_edition_lag",
+        "evidence_note": "still displays triennium instead of quinquennium"
+      },
+      {
+        "code": "CCEO",
+        "enactment_year": 2022,
+        "enactment": "Competentias quasdam decernere (Art. 6)",
+        "canon_scope": "CCEO c. 496",
+        "canon_count": 1,
+        "is_current_on_vatican_va": false,
+        "triage": "confirmed_vatican_web_edition_lag",
+        "evidence_note": "still retains abrogated § 2"
+      },
+      {
+        "code": "CCEO",
+        "enactment_year": 2022,
+        "enactment": "Competentias quasdam decernere (Art. 7)",
+        "canon_scope": "CCEO c. 499",
+        "canon_count": 1,
+        "is_current_on_vatican_va": false,
+        "triage": "confirmed_vatican_web_edition_lag",
+        "evidence_note": "still requires eparchial-bishop confirmation of temporary-vow dismissal"
+      },
+      {
+        "code": "CCEO",
+        "enactment_year": 2022,
+        "enactment": "Competentias quasdam decernere (Art. 6)",
+        "canon_scope": "CCEO c. 546 §2",
+        "canon_count": 1,
+        "is_current_on_vatican_va": false,
+        "triage": "confirmed_vatican_web_edition_lag",
+        "evidence_note": "still requires eparchial-bishop confirmation for temporary-vow departure"
+      },
+      {
+        "code": "CCEO",
+        "enactment_year": 2022,
+        "enactment": "Competentias quasdam decernere (Art. 7)",
+        "canon_scope": "CCEO c. 552 §1",
+        "canon_count": 1,
+        "is_current_on_vatican_va": false,
+        "triage": "confirmed_vatican_web_edition_lag",
+        "evidence_note": "still displays pre-2022 c. 552 §1 wording"
+      },
+      {
+        "code": "CCEO",
+        "enactment_year": 2022,
+        "enactment": "Competentias quasdam decernere (Art. 9)",
+        "canon_scope": "CCEO c. 1052 §1",
+        "canon_count": 1,
+        "is_current_on_vatican_va": false,
+        "triage": "confirmed_vatican_web_edition_lag",
+        "evidence_note": "still reserves Divine Liturgy reduction to Apostolic See"
+      },
+      {
+        "code": "CCEO",
+        "enactment_year": 2022,
+        "enactment": "Competentias quasdam decernere (Art. 10)",
+        "canon_scope": "CCEO c. 1054 §1",
+        "canon_count": 1,
+        "is_current_on_vatican_va": false,
+        "triage": "confirmed_vatican_web_edition_lag",
+        "evidence_note": "still requires express founder grant for Hierarch modification of pious wills"
+      }
+    ]
+  }
+}

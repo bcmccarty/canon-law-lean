@@ -1,0 +1,420 @@
+{
+  "solver": "Z3",
+  "z3_version": "5.3.0",
+  "lean_certificate_module": "CanonLaw.SMTCertificates",
+  "lean_certificate_path": "CanonLaw/SMTCertificates.lean",
+  "total_queries": 6,
+  "total_smt_checks": 26,
+  "total_sat_witnesses": 13,
+  "total_unsat_proofs": 13,
+  "total_elapsed_ms": 105.98,
+  "queries": [
+    {
+      "id": "Q1",
+      "slug": "dual-code-marriage-collisions",
+      "title": "Dual-Code Marriage Collision Exhaustive Enumeration & Harmonization",
+      "canons": [
+        "CIC cc. 1083\u20131086, 1089, 1091\u20131092, 1102 \u00a7\u00a71\u20132, 1108 \u00a73",
+        "CCEO cc. 800\u2013803, 806, 809 \u00a71, 811 \u00a71, 826, 828"
+      ],
+      "symbolic_domain": "120,690,485,760 states (5\u00d75 rites \u00d7 sexes \u00d7 ages 14..99 \u00d7 ministers \u00d7 impediments \u00d7 conditions)",
+      "sat_status": "SAT (4 distinct divergence families discovered; 5th blocking check UNSAT)",
+      "patch_status": "UNSAT (0 collisions across full 120B+ symbolic space after 4-clause harmonization)",
+      "checks": 6,
+      "sat_count": 4,
+      "unsat_count": 2,
+      "elapsed_ms": 55.25,
+      "witnesses": [
+        {
+          "family": "conditioned_past_present_true",
+          "label": "Conditioned Marriage (CIC c. 1102 \u00a72 vs. CCEO c. 826)",
+          "p1_rite": "latinCatholic",
+          "p2_rite": "easternCatholic",
+          "p1_sex": "male",
+          "p2_sex": "female",
+          "p1_age": 16,
+          "p2_age": 14,
+          "minister": "priest",
+          "impotence": false,
+          "prior_bond": false,
+          "cons_line": "collateral",
+          "cons_deg": 8,
+          "aff_line": "noKinship",
+          "aff_deg": 0,
+          "spiritual_rel": false,
+          "abduction": "noAbduction",
+          "cond_kind": "pastOrPresentCondition",
+          "cond_true": true,
+          "cic_valid": true,
+          "cceo_valid": false
+        },
+        {
+          "family": "spiritual_relationship",
+          "label": "Spiritual Relationship (CIC 1983 abolished vs. CCEO c. 811 \u00a71)",
+          "p1_rite": "latinCatholic",
+          "p2_rite": "easternCatholic",
+          "p1_sex": "female",
+          "p2_sex": "male",
+          "p1_age": 14,
+          "p2_age": 16,
+          "minister": "priest",
+          "impotence": false,
+          "prior_bond": false,
+          "cons_line": "collateral",
+          "cons_deg": 8,
+          "aff_line": "noKinship",
+          "aff_deg": 0,
+          "spiritual_rel": true,
+          "abduction": "noAbduction",
+          "cond_kind": "noCondition",
+          "cond_true": false,
+          "cic_valid": true,
+          "cceo_valid": false
+        },
+        {
+          "family": "collateral_affinity_2nd_degree",
+          "label": "2nd-Degree Collateral Affinity (CIC c. 1092 vs. CCEO c. 809 \u00a71)",
+          "p1_rite": "latinCatholic",
+          "p2_rite": "easternCatholic",
+          "p1_sex": "female",
+          "p2_sex": "male",
+          "p1_age": 14,
+          "p2_age": 16,
+          "minister": "priest",
+          "impotence": false,
+          "prior_bond": false,
+          "cons_line": "collateral",
+          "cons_deg": 8,
+          "aff_line": "collateral",
+          "aff_deg": 2,
+          "spiritual_rel": false,
+          "abduction": "noAbduction",
+          "cond_kind": "noCondition",
+          "cond_true": false,
+          "cic_valid": true,
+          "cceo_valid": false
+        },
+        {
+          "family": "abduction_woman_abducts_man",
+          "label": "Abduction Gender Scope (CIC c. 1089 vs. CCEO c. 806)",
+          "p1_rite": "latinCatholic",
+          "p2_rite": "easternCatholic",
+          "p1_sex": "male",
+          "p2_sex": "female",
+          "p1_age": 16,
+          "p2_age": 14,
+          "minister": "priest",
+          "impotence": false,
+          "prior_bond": false,
+          "cons_line": "collateral",
+          "cons_deg": 8,
+          "aff_line": "noKinship",
+          "aff_deg": 0,
+          "spiritual_rel": false,
+          "abduction": "womanAbductsMan",
+          "cond_kind": "noCondition",
+          "cond_true": false,
+          "cic_valid": true,
+          "cceo_valid": false
+        }
+      ],
+      "unsat_proofs": [
+        {
+          "name": "exhaustiveness_no_5th_family",
+          "result": "UNSAT",
+          "description": "Blocking the 4 discovered divergence triggers leaves zero remaining CIC\u2194CCEO marriage collisions."
+        },
+        {
+          "name": "harmonization_patch_zero_collisions",
+          "result": "UNSAT",
+          "description": "Enabling all 4 harmonization clauses eliminates 100% of CIC\u2194CCEO marriage collisions across all 120B+ states."
+        }
+      ],
+      "lean_replay_theorems": [
+        "q1_all_four_z3_witnesses_diverge",
+        "q1_no_fifth_divergence_family",
+        "q1_harmonization_patch_eliminates_all_conflicts",
+        "q1_divine_law_invariants_preserved_under_patch"
+      ]
+    },
+    {
+      "id": "Q2",
+      "slug": "clerical-dismissal-marriage-absolution-paradox",
+      "title": "Three-Book Clerical Dismissal \u00d7 Marriage Bar \u00d7 Danger-of-Death Absolution",
+      "canons": [
+        "Book II cc. 290\u2013291",
+        "Book IV cc. 845 \u00a71, 965, 976, 1087",
+        "Book VI c. 1357 \u00a73"
+      ],
+      "symbolic_domain": "64 canonical clerical/sacramental/penal status states across Books II, IV, VI",
+      "sat_status": "SAT (dismissed priest under reserved excommunication synthesized)",
+      "patch_status": "UNSAT (c. 291 papal dispensation unlocks marriage; c. 965 bars non-priest absolution)",
+      "checks": 3,
+      "sat_count": 1,
+      "unsat_count": 2,
+      "elapsed_ms": 3.88,
+      "witnesses": [
+        {
+          "ordained_grade": "priest",
+          "dismissed_from_clerical_state": true,
+          "has_papal_celibacy_dispensation": false,
+          "under_reserved_excommunication": true,
+          "penitent_in_danger_of_death": true,
+          "in_clerical_state": false,
+          "can_validly_marry": false,
+          "can_absolve_reserved_in_dod": true
+        }
+      ],
+      "unsat_proofs": [
+        {
+          "name": "papal_celibacy_dispensation_unlocks_marriage",
+          "result": "UNSAT",
+          "description": "No dismissed cleric granted a c. 291 Roman Pontiff celibacy dispensation remains barred by c. 1087."
+        },
+        {
+          "name": "non_priest_cannot_absolve_even_in_danger_of_death",
+          "result": "UNSAT",
+          "description": "No layperson or deacon can validly absolve even in danger of death (c. 965)."
+        }
+      ],
+      "lean_replay_theorems": [
+        "q2_z3_witness_exhibits_three_book_paradox",
+        "q2_three_book_paradox_exact_characterization",
+        "q2_papal_dispensation_unlocks_marriage",
+        "q2_non_priest_cannot_absolve_in_danger_of_death"
+      ]
+    },
+    {
+      "id": "Q3",
+      "slug": "prescription-mid-trial-collapse-optimize",
+      "title": "Minimum-Duration Mid-Trial Prescription Collapse (Z3 Optimize + Unbounded UNSAT)",
+      "canons": [
+        "CIC 2021 c. 1362 \u00a7\u00a71\u20133",
+        "CIC 2021 c. 1398 \u00a71",
+        "SST 2021 Art. 8"
+      ],
+      "symbolic_domain": "Unbounded integer arithmetic (Int: commitYear, citationYear, trialDuration; victimAge \u2208 [0,17]; 3/7/20yr windows)",
+      "sat_status": "SAT / OPTIMAL (exact minimum trialDuration = 4 years for both standard and 20-year c. 1398 \u00a71 trials)",
+      "patch_status": "UNSAT (0 mid-trial expiries across unbounded Int under active-litigation full tolling patch)",
+      "checks": 4,
+      "sat_count": 2,
+      "unsat_count": 2,
+      "elapsed_ms": 24.18,
+      "witnesses": [
+        {
+          "scenario": "global_minimal_mid_trial_collapse",
+          "delict_kind": "standard3yr",
+          "victim_age": 0,
+          "commit_year": 2021,
+          "start_year": 2021,
+          "citation_year": 2023,
+          "trial_duration": 4,
+          "verdict_year": 2027,
+          "prescribed_current_c1362_3": true,
+          "prescribed_patched_tolling": false
+        },
+        {
+          "scenario": "c1398_minor_abuse_minimal_mid_trial_collapse",
+          "delict_kind": "minor20yr_c1398",
+          "victim_age": 0,
+          "commit_year": 2021,
+          "start_year": 2039,
+          "citation_year": 2058,
+          "trial_duration": 4,
+          "verdict_year": 2062,
+          "prescribed_current_c1362_3": true,
+          "prescribed_patched_tolling": false
+        }
+      ],
+      "unsat_proofs": [
+        {
+          "name": "strict_lower_bound_trial_duration_lt_4",
+          "result": "UNSAT",
+          "description": "No timely-cited prosecution can expire mid-trial in fewer than 4 years under 2021 c. 1362 \u00a73 (unbounded Int)."
+        },
+        {
+          "name": "active_litigation_tolling_zero_mid_trial_expiry",
+          "result": "UNSAT",
+          "description": "Full active-litigation tolling eliminates mid-trial expiry for all unbounded years, ages, and trial durations."
+        }
+      ],
+      "lean_replay_theorems": [
+        "q3_z3_optimal_witnesses_collapse_at_4_years",
+        "q3_min_mid_trial_collapse_duration_is_four",
+        "q3_active_tolling_patch_eliminates_all_mid_trial_expiry"
+      ]
+    },
+    {
+      "id": "Q4",
+      "slug": "dual-code-penal-and-accomplice-split",
+      "title": "Latin vs. Eastern Latae Sententiae & Minor Principal / Adult Accomplice Split",
+      "canons": [
+        "CIC 2021 cc. 1314, 1321, 1323 n. 1\u00b0, 1324 \u00a71 n. 4\u00b0 & \u00a73, 1329 \u00a72",
+        "CCEO c. 1408"
+      ],
+      "symbolic_domain": "Dual-code delict matrix + unbounded integer age pairs (principalAge, accompliceAge)",
+      "sat_status": "SAT / OPTIMAL (Latin vs. Eastern split at age 18; exact minimal 16/18 principal\u2013accomplice split)",
+      "patch_status": "UNSAT (unnecessary accomplice barred under c. 1329 \u00a72; minors < 18 shielded under c. 1324 \u00a73)",
+      "checks": 4,
+      "sat_count": 2,
+      "unsat_count": 2,
+      "elapsed_ms": 4.35,
+      "witnesses": [
+        {
+          "part": "4A_latin_vs_eastern_latae_sententiae",
+          "delict": "heresyApostasySchism",
+          "offender_age": 18,
+          "has_dolus": true,
+          "gravely_imputable": true,
+          "cic_incurs_latae_sententiae": true,
+          "cceo_incurs_latae_sententiae": false
+        },
+        {
+          "part": "4B_minor_principal_adult_necessary_accomplice_split",
+          "principal_age": 16,
+          "accomplice_age": 18,
+          "principal_dolus": true,
+          "accomplice_dolus": true,
+          "delict_possible_without_accomplice": false,
+          "penalty_can_affect_accomplice": true,
+          "principal_imputable_c1323": true,
+          "principal_latae_c1324_3": false,
+          "accomplice_latae_c1329_2": true
+        }
+      ],
+      "unsat_proofs": [
+        {
+          "name": "unnecessary_accomplice_never_incurs_latae_sententiae",
+          "result": "UNSAT",
+          "description": "When the delict could have been committed without the unnamed accomplice, c. 1329 \u00a72 bars latae sententiae."
+        },
+        {
+          "name": "minor_under_18_never_incurs_latae_sententiae",
+          "result": "UNSAT",
+          "description": "No person under age 18 can incur a latae sententiae penalty (2021 CIC c. 1324 \u00a73)."
+        }
+      ],
+      "lean_replay_theorems": [
+        "q4_z3_witnesses_penal_dual_code_and_accomplice_split",
+        "q4_dual_code_adult_grave_delict_always_diverges",
+        "q4_accomplice_split_age_minimality",
+        "q4_unnecessary_accomplice_never_latae",
+        "q4_minor_under_18_never_latae"
+      ]
+    },
+    {
+      "id": "Q5",
+      "slug": "dispensation-omnia-parata-non-monotonicity",
+      "title": "Dispensation Non-Monotonicity Across cc. 1078\u20131080 (Omnia Parata)",
+      "canons": [
+        "CIC cc. 1078 \u00a7\u00a71\u20133, 1079 \u00a71, 1080 \u00a71",
+        "CIC cc. 1087, 1088, 1090"
+      ],
+      "symbolic_domain": "81 ordered impediment pairs (9\u00d79 across divine, papal-reserved n. 1\u00b0/n. 2\u00b0, and ordinary impediments)",
+      "sat_status": "SAT (2 non-monotonic papal-reserved pairs discovered; 3rd check UNSAT)",
+      "patch_status": "UNSAT (0 non-monotonic pairs under harmonized c. 1080 \u00a71 excluding all c. 1078 \u00a72 impediments)",
+      "checks": 4,
+      "sat_count": 2,
+      "unsat_count": 2,
+      "elapsed_ms": 6.8,
+      "witnesses": [
+        {
+          "dispensable_in_omnia_parata": "crimeConjugicide_c1090",
+          "blocked_in_omnia_parata": "diaconate_c1087",
+          "both_papal_reserved_c1078_2": true,
+          "both_lo_dispensable_in_dod_c1079_1": true,
+          "imp1_lo_omnia_parata_literal": true,
+          "imp2_lo_omnia_parata_literal": false
+        },
+        {
+          "dispensable_in_omnia_parata": "crimeConjugicide_c1090",
+          "blocked_in_omnia_parata": "pontificalVow_c1088",
+          "both_papal_reserved_c1078_2": true,
+          "both_lo_dispensable_in_dod_c1079_1": true,
+          "imp1_lo_omnia_parata_literal": true,
+          "imp2_lo_omnia_parata_literal": false
+        }
+      ],
+      "unsat_proofs": [
+        {
+          "name": "exhaustiveness_only_two_non_monotonic_pairs",
+          "result": "UNSAT",
+          "description": "Only (crime, diaconate) and (crime, pontificalVow) exhibit papal-reserved omnia parata non-monotonicity."
+        },
+        {
+          "name": "harmonized_c1080_patch_zero_non_monotonicity",
+          "result": "UNSAT",
+          "description": "Excluding all of c. 1078 \u00a72 from c. 1080 \u00a71 restores complete uniformity across papal-reserved impediments."
+        }
+      ],
+      "lean_replay_theorems": [
+        "q5_z3_witnesses_omnia_parata_non_monotonicity",
+        "q5_exact_two_non_monotonic_pairs_exhaustive",
+        "q5_harmonized_c1080_patch_eliminates_non_monotonicity",
+        "q5_divine_and_presbyterate_invariants_preserved"
+      ]
+    },
+    {
+      "id": "Q6",
+      "slug": "particular-law-usccb-divergences",
+      "title": "Universal vs. USCCB Particular Law Divergences (Holy Days & c. 1292 Thresholds)",
+      "canons": [
+        "CIC c. 1246 \u00a7\u00a71\u20132",
+        "USCCB 1991 Holy Day Norms & DDW Prot. n. 51/25 (Jan 23, 2025)",
+        "CIC c. 1292 \u00a7\u00a71\u20132 & USCCB 2010 Alienation Thresholds"
+      ],
+      "symbolic_domain": "280 Holy Day states (10 feasts \u00d7 7 weekdays \u00d7 2 transfer \u00d7 2 Ascension) + unbounded USD Int \u2265 0",
+      "sat_status": "SAT / OPTIMAL (Jan 1 Monday abrogation; exact minimal $3,500,001 USCCB diocese tier split)",
+      "patch_status": "UNSAT (0 transfer divergences under DDW Prot. n. 51/25; Dec 8/25 never abrogated; ex-voto always Holy See)",
+      "checks": 5,
+      "sat_count": 2,
+      "unsat_count": 3,
+      "elapsed_ms": 9.01,
+      "witnesses": [
+        {
+          "part": "6A_holy_day_universal_vs_usccb_divergence",
+          "feast": "maryMotherOfGod",
+          "day": "mon",
+          "occasionally_transferred": false,
+          "ascension_to_sunday": false,
+          "universal_obligatory": true,
+          "usccb_obligatory": false
+        },
+        {
+          "part": "6B_usccb_alienation_tier_divergence",
+          "asset_value_usd": 3500001,
+          "is_ex_voto_or_precious": false,
+          "standard_diocese_max_usd": 3500000,
+          "large_diocese_max_usd": 7500000,
+          "standard_diocese_requires_holy_see": true,
+          "large_diocese_requires_holy_see": false
+        }
+      ],
+      "unsat_proofs": [
+        {
+          "name": "ddw_2025_occasional_transfer_zero_divergence",
+          "result": "UNSAT",
+          "description": "Under Jan 23, 2025 DDW Note Prot. n. 51/25, occasional liturgical transfer never creates a Universal/USCCB obligation divergence."
+        },
+        {
+          "name": "dec8_and_dec25_never_abrogated_proper_date",
+          "result": "UNSAT",
+          "description": "Immaculate Conception (Dec 8) and Nativity (Dec 25) never lose USCCB Mass obligation on their proper calendar dates."
+        },
+        {
+          "name": "c1292_2_ex_voto_precious_universal_holy_see_floor",
+          "result": "UNSAT",
+          "description": "Ex-voto and artistically/historically precious assets require Holy See permission across all unbounded USD values and USCCB tiers."
+        }
+      ],
+      "lean_replay_theorems": [
+        "q6_z3_witnesses_holy_day_and_usccb_alienation_divergence",
+        "q6_ddw_2025_occasional_transfer_never_diverges",
+        "q6_dec8_and_dec25_never_abrogated_on_proper_date",
+        "q6_usccb_alienation_tier_exact_divergence_interval",
+        "q6_usccb_four_million_tier_split",
+        "q6_ex_voto_or_precious_always_requires_holy_see"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <!-- Single vertical Papal key silhouette centered on x=32, crossing at (32,29), bit on +x (outward when rotated +42 deg) -->
+    <g id="papal-key">
+      <!-- Bit / ward with classic cross-cut -->
+      <path d="M 33.8 10.5 L 43.6 10.5 L 43.6 20.5 L 33.8 20.5 Z" />
+      <!-- Shaft with subtle top finial -->
+      <rect x="29.6" y="9.2" width="4.8" height="31.5" rx="1.6" />
+      <!-- Collar moldings -->
+      <rect x="28.3" y="21.4" width="7.4" height="2.4" rx="1" />
+      <rect x="28.3" y="37.4" width="7.4" height="2.4" rx="1" />
+      <!-- Heraldic key bow (outer ring) -->
+      <path fill-rule="evenodd" d="
+        M 32 39.2
+        C 36.6 39.2, 39.4 42.2, 39.4 46.2
+        C 39.4 50.3, 36.1 53.4, 32 53.4
+        C 27.9 53.4, 24.6 50.3, 24.6 46.2
+        C 24.6 42.2, 27.4 39.2, 32 39.2 Z
+        M 32 42.8
+        C 29.9 42.8, 28.3 44.3, 28.3 46.3
+        C 28.3 48.3, 29.9 49.8, 32 49.8
+        C 34.1 49.8, 35.7 48.3, 35.7 46.3
+        C 35.7 44.3, 34.1 42.8, 32 42.8 Z
+      " />
+    </g>
+    <!-- Cross-cut perforation in the ward (filled with crimson field) -->
+    <g id="ward-cutout">
+      <rect x="37.7" y="12.2" width="2.1" height="6.6" />
+      <rect x="35.6" y="14.4" width="6.3" height="2.1" />
+    </g>
+  </defs>
+
+  <!-- Heraldic Escutcheon: Deep Vatican Oxblood/Crimson with Antique Gold Hairline -->
+  <path
+    d="M 5 4.5 L 59 4.5 L 59 34.5 C 59 48.5, 46.5 56.8, 32 60.8 C 17.5 56.8, 5 48.5, 5 34.5 Z"
+    fill="#7A1C24"
+    stroke="#C9A23F"
+    stroke-width="2.6"
+    stroke-linejoin="round"
+  />
+  <!-- Subtle inner gold hairline for crisp archival framing -->
+  <path
+    d="M 8 7.5 L 56 7.5 L 56 34.2 C 56 46.2, 45 53.8, 32 57.5 C 19 53.8, 8 46.2, 8 34.2 Z"
+    fill="none"
+    stroke="#C9A23F"
+    stroke-opacity="0.45"
+    stroke-width="0.9"
+    stroke-linejoin="round"
+  />
+
+  <!-- Silver / Ivory Key (bottom-right -> top-left, wards outward left) -->
+  <g transform="translate(32, 29) scale(-1, 1) rotate(42) translate(-32, -29)">
+    <use href="#papal-key" fill="#EFECE4" stroke="#470F14" stroke-width="0.9" stroke-linejoin="round" />
+    <use href="#ward-cutout" fill="#7A1C24" />
+  </g>
+
+  <!-- Gold Key (bottom-left -> top-right, wards outward right, layered on top at saltire) -->
+  <g transform="translate(32, 29) rotate(42) translate(-32, -29)">
+    <use href="#papal-key" fill="#DFB94D" stroke="#470F14" stroke-width="0.9" stroke-linejoin="round" />
+    <use href="#ward-cutout" fill="#7A1C24" />
+  </g>
+
+  <!-- Heraldic Crimson & Gold Cordon Knot binding the saltire crossing -->
+  <path
+    d="M 30.2 32.2 C 29.8 36.2, 30.8 38.8, 29.4 42.2 M 33.8 32.2 C 34.2 36.2, 33.2 38.8, 34.6 42.2"
+    fill="none"
+    stroke="#C9A23F"
+    stroke-width="1.6"
+    stroke-linecap="round"
+  />
+  <circle cx="29.4" cy="42.8" r="1.2" fill="#DFB94D" />
+  <circle cx="34.6" cy="42.8" r="1.2" fill="#DFB94D" />
+  <rect
+    x="28.6"
+    y="26.1"
+    width="6.8"
+    height="5.8"
+    rx="1.8"
+    fill="#9E222C"
+    stroke="#DFB94D"
+    stroke-width="1.4"
+  />
+  <circle cx="32" cy="29" r="1.2" fill="#DFB94D" />
+</svg>

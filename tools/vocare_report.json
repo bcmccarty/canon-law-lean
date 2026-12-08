@@ -1,0 +1,564 @@
+{
+  "solver": "Z3",
+  "z3_version": "5.3.0",
+  "audit_target": "2023 Vocare Peccatores (CCEO) vs. 2021 Pascite Gregem Dei (CIC Book VI)",
+  "vocare_peccatores_signed": "2023-03-20",
+  "vocare_peccatores_effective": "2023-06-29",
+  "vocare_peccatores_amended_canon_count": 23,
+  "vocare_peccatores_amended_canons": [
+    1152,
+    1402,
+    1406,
+    1407,
+    1409,
+    1410,
+    1414,
+    1416,
+    1424,
+    1429,
+    1430,
+    1436,
+    1442,
+    1443,
+    1446,
+    1449,
+    1453,
+    1456,
+    1459,
+    1463,
+    1464,
+    1466,
+    1467
+  ],
+  "lean_certificate_module": "CanonLaw.VocarePeccatoresAudit",
+  "lean_certificate_path": "CanonLaw/VocarePeccatoresAudit.lean",
+  "total_dimensions": 5,
+  "total_smt_checks": 54,
+  "total_sat_checks": 45,
+  "total_unsat_proofs": 9,
+  "total_witnesses": 24,
+  "classification_summary": {
+    "technicalHarmonizationGap": 14,
+    "sharedPost2023Defect": 2,
+    "intentionalEasternTradition": 8
+  },
+  "total_elapsed_ms": 37.3,
+  "dimensions": [
+    {
+      "id": "DIFF1",
+      "slug": "criminal-prescription-matrix",
+      "title": "Criminal Prescription Matrix (2023 CCEO c. 1152 vs. 2021 CIC c. 1362)",
+      "canons": [
+        "CIC cc. 1362 §§1-3, 1376-1398",
+        "CCEO (2023) cc. 1152 §§2-4, 1449-1466"
+      ],
+      "symbolic_domain": "18 delict classes x 301 elapsed months + continuous trial/age arithmetic",
+      "exhaustive_divergence_delicts": [
+        "layOrReligiousPublicAdultSexual",
+        "illegitimateProfitMassLiturgyStipend",
+        "otherEconomicDelictClericReligious"
+      ],
+      "exhaustive_blocking_status": "SAT (3 distinct delict prescription gaps discovered; 4th check UNSAT) + 2 shared post-2023 defects + 1 UNSAT patch verification",
+      "checks": 7,
+      "sat_count": 5,
+      "unsat_count": 2,
+      "elapsed_ms": 11.68,
+      "witnesses": [
+        {
+          "id": "diff1_lay_public_sexual_1398s2_vs_1453s7",
+          "classification": "technicalHarmonizationGap",
+          "label": "CIC c. 1398 §2 (omits c. 1395 §2 -> 3-yr) vs. 2023 CCEO c. 1453 §7 (includes §3 -> 7-yr) Gap",
+          "cic_canons": "CIC cc. 1362 §1 n. 2°, 1395 §2, 1398 §2",
+          "cceo_canons": "CCEO (2023) cc. 1152 §2 n. 2°, 1453 §§3, 7",
+          "model": {
+            "delict": "layOrReligiousPublicAdultSexual",
+            "elapsed_months": 36,
+            "cic_limit_months": 36,
+            "cceo_limit_months": 84,
+            "cic_action_extinguished": true,
+            "cceo_action_extinguished": false
+          },
+          "explanation": "2023 CCEO c. 1453 §7 extends 7-yr prescription to lay office-holders/religious for §§ 3-5 (including §3 public sexual delicts); 2021 CIC c. 1398 §2 covers only c. 1398 §1 and c. 1395 §3, omitting c. 1395 §2."
+        },
+        {
+          "id": "diff1_stipend_profit_1383_vs_1449s1n3",
+          "classification": "technicalHarmonizationGap",
+          "label": "CIC c. 1383 (3-yr) vs. 2023 CCEO c. 1449 §1 n. 3° (7-yr) Mass/Liturgy Stipend Trafficking Gap",
+          "cic_canons": "CIC cc. 1362 §1 n. 2°, 1383",
+          "cceo_canons": "CCEO (2023) cc. 1152 §2 n. 2°, 1449 §1 n. 3°",
+          "model": {
+            "delict": "illegitimateProfitMassLiturgyStipend",
+            "elapsed_months": 83,
+            "cic_limit_months": 36,
+            "cceo_limit_months": 84,
+            "cic_action_extinguished": true,
+            "cceo_action_extinguished": false
+          },
+          "explanation": "2023 CCEO Art. 15 placed illegitimate profit from Divine Liturgy offerings inside c. 1449 §1 n. 3° (7-yr prescription under c. 1152 §2 n. 2°); 2021 CIC kept Mass-stipend trafficking in standalone c. 1383 (omitted from c. 1362 §1 n. 2°, hence 3 years)."
+        },
+        {
+          "id": "diff1_economic_delict_1393s2_vs_1466s2",
+          "classification": "technicalHarmonizationGap",
+          "label": "CIC c. 1393 §2 (3-yr) vs. 2023 CCEO c. 1466 §2 (7-yr) Economic Delict Prescription Gap",
+          "cic_canons": "CIC cc. 1362 §1 n. 2°, 1393 §2",
+          "cceo_canons": "CCEO (2023) cc. 1152 §2 n. 2°, 1466 §2",
+          "model": {
+            "delict": "otherEconomicDelictClericReligious",
+            "elapsed_months": 83,
+            "cic_limit_months": 36,
+            "cceo_limit_months": 84,
+            "cic_action_extinguished": true,
+            "cceo_action_extinguished": false
+          },
+          "explanation": "CIC c. 1362 §1 n. 2° restricts 7-yr prescription to '1393, § 1' (trade only), leaving c. 1393 §2 (other economic delicts & c. 285 §4 violations) at 3 years; 2023 CCEO c. 1152 §2 n. 2° lists all of '1466', giving newly added c. 1466 §2 a 7-year window."
+        },
+        {
+          "id": "diff1_shared_mid_trial_suspension_cap",
+          "classification": "sharedPost2023Defect",
+          "label": "Shared 3-Year Mid-Trial Prescription Expiry Trap (CIC c. 1362 §3 & 2023 CCEO c. 1152 §3)",
+          "cic_canons": "CIC c. 1362 §3",
+          "cceo_canons": "CCEO (2023) c. 1152 §3",
+          "model": {
+            "base_limit_months": 36,
+            "pre_citation_months": 30,
+            "trial_duration_months": 48,
+            "suspension_cap_months": 36,
+            "counted_prescription_months": 42,
+            "cic_expires_mid_trial": true,
+            "cceo_expires_mid_trial": true
+          },
+          "explanation": "Art. 23 of Vocare Peccatores copied CIC c. 1362 §3 verbatim ('praescriptio actionis poenalis suspenditur per tres annos') into CCEO c. 1152 §3. A timely citation at month 30 followed by a 48-month trial resumes the clock after 36 months and extinguishes the action at month 72 (counted months = 42 >= 36) while the trial is still active in BOTH codes."
+        },
+        {
+          "id": "diff1_shared_lay_minor_abuse_pre_adulthood_expiry",
+          "classification": "sharedPost2023Defect",
+          "label": "Shared Pre-Adulthood Expiry for Lay/Religious Minor Abuse (CIC c. 1398 §2 & 2023 CCEO c. 1453 §7)",
+          "cic_canons": "CIC cc. 1362 §§1-2, 1398 §2",
+          "cceo_canons": "CCEO (2023) cc. 1152 §§2, 4, 1453 §7",
+          "model": {
+            "victim_age_at_delict": 8,
+            "victim_age_at_report": 15,
+            "lay_officeholder_prescription_years": 7,
+            "cic_lay_action_extinguished": true,
+            "cceo_lay_action_extinguished": true,
+            "cleric_action_extinguished_under_sst": false
+          },
+          "explanation": "Both 2021 CIC c. 1362 §1 n. 2° (for c. 1398 §2) and 2023 CCEO c. 1152 §2 n. 2° (for c. 1453 §7) assign only 7 years running from the date of the delict (c. 1362 §2 / c. 1152 §4) to lay office-holders and non-clerical religious who abuse a minor, because SST Art. 6 & Art. 8 §2 (20 years from age 18) apply only to clerics. An 8-year-old victim's action prescribes at age 15—before adulthood—in BOTH codes."
+        }
+      ]
+    },
+    {
+      "id": "DIFF2",
+      "slug": "age-imputability-mitigation",
+      "title": "Age of Penal Exemption, Imputability & Mitigation (CCEO cc. 1413-1416 vs. CIC cc. 1321-1326)",
+      "canons": [
+        "CIC cc. 1321, 1323-1326",
+        "CCEO cc. 1413 (unamended), 1414 (2023), 1415, 1416 (2023)"
+      ],
+      "symbolic_domain": "100 ages (0..99) x 5 culpabilities x 2 express-culpa flags x presumption & mitigation states",
+      "exhaustive_age_gap": [
+        14,
+        15
+      ],
+      "exhaustive_adult_culpability_gaps": 2,
+      "exhaustive_blocking_status": "SAT (exact age gap [14,15] + 3 culpability/presumption gaps + 1 Eastern mitigation model; all remaining states UNSAT)",
+      "checks": 8,
+      "sat_count": 6,
+      "unsat_count": 2,
+      "elapsed_ms": 8.04,
+      "witnesses": [
+        {
+          "id": "diff2_age_exemption_gap_14_15",
+          "classification": "technicalHarmonizationGap",
+          "label": "Unamended CCEO c. 1413 §1 (<14) vs. CIC c. 1323 n. 1° (<16) Age of Penal Exemption Gap",
+          "cic_canons": "CIC c. 1323 n. 1°",
+          "cceo_canons": "CCEO c. 1413 §§1-2 (NOT among the 23 canons amended by Vocare Peccatores)",
+          "model": {
+            "all_divergent_ages_in_0_99": [
+              14,
+              15
+            ],
+            "representative_age": 14,
+            "culpability": "dolus",
+            "cic_exempt": true,
+            "cic_punishable": false,
+            "cceo_exempt": false,
+            "cceo_punishable": true,
+            "c1413_in_vocare_peccatores_23_canons": false
+          },
+          "explanation": "Vocare Peccatores amended 22 canons in Title XXVII and c. 1152, leaving CCEO c. 1413 untouched. Z3 exhaustively proves across ages 0..99 that ages 14 and 15—and ONLY ages 14 and 15—are 100% canonically exempt from all penalties under CIC c. 1323 n. 1° yet canonically punishable under CCEO c. 1413 §§1-2."
+        },
+        {
+          "id": "diff2_general_culpa_imputability_1321s3_vs_1414s2",
+          "classification": "technicalHarmonizationGap",
+          "label": "General Gravely Culpable Negligence & Ignorance Liability (2023 CCEO c. 1414 §2 vs. CIC c. 1321 §3)",
+          "cic_canons": "CIC c. 1321 §3",
+          "cceo_canons": "CCEO (2023) c. 1414 §2 (Art. 6 of Vocare Peccatores)",
+          "model": {
+            "adult_age": 30,
+            "all_divergent_culpability_pairs": [
+              {
+                "culpability": "graveCulpableIgnoranceOfLaw",
+                "canon_has_express_culpa_clause": false
+              },
+              {
+                "culpability": "graveCulpaNegligence",
+                "canon_has_express_culpa_clause": false
+              }
+            ],
+            "representative_case": {
+              "culpability": "graveCulpaNegligence",
+              "canon_has_express_culpa_clause": false,
+              "cic_punishable": false,
+              "cceo_punishable": true
+            }
+          },
+          "explanation": "Under 2021 CIC c. 1321 §3, violating a penal law through culpable omission of due diligence is NOT punished unless the specific canon expressly provides for culpa. Yet Art. 6 of Vocare Peccatores re-promulgated CCEO c. 1414 §2 making both gravely culpable omission of due diligence AND gravely culpable ignorance of law generally punishable across ALL penal laws."
+        },
+        {
+          "id": "diff2_presumption_imputability_vs_dolus_1321s4_vs_1414s3",
+          "classification": "technicalHarmonizationGap",
+          "label": "Presumption of Imputability (CIC c. 1321 §4) vs. Presumption of Deliberate Dolus (2023 CCEO c. 1414 §3)",
+          "cic_canons": "CIC c. 1321 §§1, 4",
+          "cceo_canons": "CCEO (2023) c. 1414 §§1, 3 (Art. 6)",
+          "model": {
+            "external_violation_proven": true,
+            "contrary_proven": false,
+            "cic_presumes": "imputabilityOnly",
+            "cceo_presumes": "deliberateDolus"
+          },
+          "explanation": "Although Art. 6 of Vocare Peccatores added c. 1414 §1 (presumption of innocence) verbatim from CIC c. 1321 §1, it left c. 1414 §3 presuming 'deliberate' violation (dolus) directly, whereas CIC c. 1321 §4 presumes only general imputability (which can be culpa rather than dolus)."
+        },
+        {
+          "id": "diff2_mitigation_judicial_abstention_1324_vs_1415",
+          "classification": "intentionalEasternTradition",
+          "label": "Enumerated Statutory Mitigation & Latae Sententiae Shield (CIC c. 1324) vs. Prudential Judicial Abstention (CCEO c. 1415)",
+          "cic_canons": "CIC cc. 1323-1324 §§1, 3",
+          "cceo_canons": "CCEO c. 1415",
+          "model": {
+            "mitigating_factor_present": true,
+            "judge_judges_better_reform_without_penalty": true,
+            "cic_temper_or_penance_only_in_1324s1": true,
+            "cceo_judge_may_abstain_completely_1415": true
+          },
+          "explanation": "CIC cc. 1323-1324 codify 7 statutory exemptions, 10 statutory mitigations, and the c. 1324 §3 latae sententiae shield; CCEO c. 1415 delegates attenuating circumstances to common canonical doctrine and expressly authorizes the judge to abstain completely from imposing any penalty."
+        }
+      ]
+    },
+    {
+      "id": "DIFF3",
+      "slug": "imposition-mode-and-procedural-ceilings",
+      "title": "Imposition Mode, Extrajudicial Decree Ceiling & Mandatory Sanctions (CCEO cc. 1402-1409, 1453 §2 vs. CIC cc. 1314, 1341-1349, 1394 §1)",
+      "canons": [
+        "CIC cc. 1314, 1341, 1342 §2, 1349, 1394 §1",
+        "CCEO cc. 1402 §3, 1403, 1408, 1409 §2, 1453 §2"
+      ],
+      "symbolic_domain": "12 latae-sententiae delicts + 9 penalty severities + clerical marriage & pre-trial abstention states",
+      "exhaustive_decree_ceiling_gaps": [
+        "suspensionOverOneYearFinite",
+        "majorExcommunicationCensure",
+        "temporaryPrivationOfOffice",
+        "temporaryPrivationTitleInsignia"
+      ],
+      "exhaustive_blocking_status": "SAT (12 latae-sententiae divergences + 4 extrajudicial decree ceiling divergences + 1 clerical-marriage inversion + 1 pre-trial abstention; remaining states UNSAT)",
+      "checks": 20,
+      "sat_count": 18,
+      "unsat_count": 2,
+      "elapsed_ms": 7.27,
+      "witnesses": [
+        {
+          "id": "diff3_zero_latae_sententiae_1314_vs_1408",
+          "classification": "intentionalEasternTradition",
+          "label": "Zero Latae Sententiae Penalties in Post-2023 CCEO (c. 1408) vs. 12 Automatic CIC Delicts (c. 1314)",
+          "cic_canons": "CIC cc. 1314, 1364 §1, 1370 §§1-2, 1379 §§1,3, 1382 §1, 1384, 1386 §1, 1387, 1394 §§1-2, 1397 §2",
+          "cceo_canons": "CCEO c. 1408 (unchanged by Vocare Peccatores; all 23 amended canons remain ferendae sententiae)",
+          "model": {
+            "sentence_or_decree_issued": false,
+            "divergent_delicts_count": 12,
+            "divergent_delicts": [
+              "physicalForceAgainstBishop",
+              "apostasyHeresySchism",
+              "physicalForceAgainstPope",
+              "attemptedMassOrConfessionByNonPriest",
+              "attemptedOrdinationOfWoman",
+              "eucharistProfanation",
+              "absolutionOfAccomplice",
+              "directSealViolation",
+              "bishopConsecrationWithoutMandate",
+              "procuredAbortion",
+              "clericAttemptedMarriage",
+              "perpetualReligiousAttemptedMarriage"
+            ],
+            "cic_bound_ipso_facto": true,
+            "cceo_bound_ipso_facto": false
+          },
+          "explanation": "Post-2023 CCEO deliberately preserves the ancient Eastern canonical principle (c. 1408) that no penalty binds before judicial sentence or extrajudicial decree. Across all 12 enumerated CIC latae sententiae delicts, Z3 verifies immediate divergence prior to formal adjudication."
+        },
+        {
+          "id": "diff3_extrajudicial_decree_ceiling_1342s2_vs_1402s3",
+          "classification": "intentionalEasternTradition",
+          "label": "Extrajudicial Decree Penalty Ceiling (2023 CCEO c. 1402 §3 vs. 2021 CIC c. 1342 §2)",
+          "cic_canons": "CIC cc. 1342 §2, 1349",
+          "cceo_canons": "CCEO (2023) cc. 1402 §§2-3, 1409 §2 (Arts. 1 & 4)",
+          "model": {
+            "penalties_allowed_by_decree_in_cic_but_barred_in_cceo": [
+              "suspensionOverOneYearFinite",
+              "majorExcommunicationCensure",
+              "temporaryPrivationOfOffice",
+              "temporaryPrivationTitleInsignia"
+            ],
+            "cic_allows_via_extrajudicial_decree": true,
+            "cceo_allows_via_extrajudicial_decree": false
+          },
+          "explanation": "2021 CIC c. 1342 §2 bars only perpetual penalties from extrajudicial decrees, permitting excommunication (a medicinal censure), finite suspensions exceeding one year, and temporary privations of office/title/insignia. Art. 1 of Vocare Peccatores retained CCEO c. 1402 §3's far stricter Eastern ban, forcing a full penal judicial trial for all 4 of those sanctions (and Art. 4 c. 1409 §2 similarly bars them whenever a canon specifies an indeterminate penalty)."
+        },
+        {
+          "id": "diff3_cleric_marriage_mandatory_deposition_1394s1_vs_1453s2",
+          "classification": "technicalHarmonizationGap",
+          "label": "Cleric Attempting Marriage: Immediate Mandatory Deposition (2023 CCEO c. 1453 §2) vs. Warning-Gated Progressive Dismissal (2021 CIC c. 1394 §1)",
+          "cic_canons": "CIC c. 1394 §1",
+          "cceo_canons": "CCEO (2023) c. 1453 §2 (Art. 16)",
+          "model": {
+            "prior_warning_ignored": false,
+            "cic_automatic_suspension": true,
+            "cic_immediate_dismissal_mandated": false,
+            "cceo_automatic_suspension": false,
+            "cceo_immediate_deposition_mandated": true
+          },
+          "explanation": "A striking statutory inversion: on a cleric's first unwarned attempted marriage, CIC c. 1394 §1 imposes automatic latae sententiae suspension but gates clerical dismissal behind a prior warning and continuing obstinacy/scandal ('gradatim privationibus vel etiam dimissione'), whereas 2023 CCEO c. 1453 §2 imposes no automatic suspension yet statutorily mandates direct deposition ('deponatur', subject only to general judicial moderation under c. 1409)."
+        },
+        {
+          "id": "diff3_pre_trial_spontaneous_confession_abstention_1341_vs_1403",
+          "classification": "intentionalEasternTradition",
+          "label": "Hierarch Pre-Trial Abstention Upon Spontaneous Confession (CCEO c. 1403 §1 vs. 2021 CIC c. 1341)",
+          "cic_canons": "CIC c. 1341",
+          "cceo_canons": "CCEO c. 1403 §§1-2 (unamended alongside 2023 c. 1402 §1)",
+          "model": {
+            "spontaneous_external_confession_before_delation": true,
+            "sincere_repentance_and_repair": true,
+            "remission_reserved_to_higher_authority": false,
+            "cceo_hierarch_may_abstain_even_mandatory": true,
+            "cic_has_equivalent_pre_trial_abstention_clause": false
+          },
+          "explanation": "Although Art. 1 of Vocare Peccatores aligned CCEO c. 1402 §1 ('promovere debet') with CIC c. 1341, CCEO retains c. 1403 §1 empowering the Hierarch (after hearing the Promoter of Justice) to abstain completely even from mandatory-penalty procedures when an unaccused offender spontaneously confesses in the external forum with sincere repentance and adequate repair of scandal and damage."
+        }
+      ]
+    },
+    {
+      "id": "DIFF4",
+      "slug": "censure-architecture-and-remission-authorities",
+      "title": "Censure Architecture & Remission Reservations (CCEO cc. 728, 1420-1435, 1442, 1459 vs. CIC cc. 1331-1357, 1370-1387)",
+      "canons": [
+        "CIC cc. 1331-1332, 1354-1357, 1370-1387",
+        "CCEO cc. 728, 1060 §1 n. 2°, 1420, 1423, 1431, 1434, 1442 §1, 1459 §§1, 3"
+      ],
+      "symbolic_domain": "6 sacramental/liturgical acts + patriarchal reservation states + 6 Apostolic-See-reserved delicts",
+      "exhaustive_interdict_vs_minor_excomm_diffs": [
+        "receivePenance",
+        "receiveAnointing",
+        "celebrateMarriage",
+        "activeLiturgicalMinistry"
+      ],
+      "exhaustive_unreserved_in_cceo_text": [
+        "eucharistProfanationLay",
+        "bishopConsecrationNoMandate"
+      ],
+      "exhaustive_blocking_status": "SAT (4 sacramental-scope diffs + patriarchal tier + 2 unreserved-text Apostolic-See delicts; remaining checks UNSAT)",
+      "checks": 10,
+      "sat_count": 8,
+      "unsat_count": 2,
+      "elapsed_ms": 4.03,
+      "witnesses": [
+        {
+          "id": "diff4_minor_excomm_vs_interdict_1332_vs_1431",
+          "classification": "intentionalEasternTradition",
+          "label": "Default Minor Excommunication (CCEO c. 1431 §1) vs. Interdict (CIC c. 1332 §1) Sacramental Scope",
+          "cic_canons": "CIC cc. 1331 §1 nn. 1-4, 1332 §1",
+          "cceo_canons": "CCEO c. 1431 §1",
+          "model": {
+            "acts_barred_by_cic_interdict_but_not_default_cceo_minor_excomm": [
+              "receivePenance",
+              "receiveAnointing",
+              "celebrateMarriage",
+              "activeLiturgicalMinistry"
+            ],
+            "receiveEucharist_barred_in_both": true
+          },
+          "explanation": "CIC Interdict (c. 1332 §1) automatically bars all sacraments and active liturgical roles (c. 1331 §1 nn. 1-4). CCEO Minor Excommunication (c. 1431 §1) by default deprives only of the Divine Eucharist (with optional sentence/decree extension to Divine Liturgy/church entry), leaving reception of Penance, Anointing, and Matrimony unbarred."
+        },
+        {
+          "id": "diff4_patriarchal_synod_reservation_1355_vs_1423",
+          "classification": "intentionalEasternTradition",
+          "label": "3-Tier Patriarchal/Synodal Reservation (CCEO c. 1423 §1) vs. 2-Tier Latin Remission Hierarchy (CIC cc. 1354-1356)",
+          "cic_canons": "CIC cc. 1354-1356",
+          "cceo_canons": "CCEO cc. 1420, 1423 §1",
+          "model": {
+            "synod_reserved_to_patriarch": true,
+            "subject_domicile_in_patriarchal_territory": true,
+            "in_danger_of_death": false,
+            "cic_diocesan_bishop_can_remit": true,
+            "cceo_eparchial_bishop_can_remit": false,
+            "cceo_patriarch_can_remit": true
+          },
+          "explanation": "CCEO c. 1423 §1 creates an intermediate Patriarchal/Major Archiepiscopal reservation tier (enacted by the Synod of Bishops for subjects domiciled within the patriarchal territory) between Eparchial Bishop and Apostolic See; CIC cc. 1354-1356 contain only a two-tier Ordinary vs. Apostolic See reservation hierarchy."
+        },
+        {
+          "id": "diff4_apostolic_reservation_asymmetry_1442s1_1459s1_vs_1459s3",
+          "classification": "technicalHarmonizationGap",
+          "label": "Post-2023 Textual & Pre-Trial Apostolic-See Reservation Gap (Eucharist Profanation c. 1442 §1 & Episcopal Consecration c. 1459 §1 vs. Woman Ordination c. 1459 §3)",
+          "cic_canons": "CIC cc. 1370 §1, 1379 §3, 1382 §1, 1384, 1386 §1, 1387",
+          "cceo_canons": "CCEO (2023) cc. 728 §1, 1060 §1 n. 2°, 1420 §3, 1442 §1, 1445 §1, 1456 §1, 1457, 1459 §§1, 3",
+          "model": {
+            "cic_explicit_apostolic_see_reserved_count": 6,
+            "cceo_title27_explicit_apostolic_reserved": [
+              "physicalForceAgainstPope",
+              "attemptedOrdinationOfWoman"
+            ],
+            "cceo_c728_sin_apostolic_reserved": [
+              "directSealViolation",
+              "absolutionOfAccomplice"
+            ],
+            "delicts_with_zero_textual_reservation_in_cceo_title27_or_c728": [
+              "eucharistProfanationLay",
+              "bishopConsecrationNoMandate"
+            ],
+            "eucharist_profanation_pre_trial_ordinary_confessor_can_absolve_cic": false,
+            "eucharist_profanation_pre_trial_ordinary_confessor_can_absolve_cceo": true
+          },
+          "explanation": "In Art. 18 of Vocare Peccatores, CCEO c. 1459 §3 explicitly added 'Sedi Apostolicae reservata' for attempted ordination of a woman, yet the VERY SAME CANON c. 1459 §1 (unauthorized episcopal consecration) and Art. 12 c. 1442 §1 (Eucharist profanation) omit 'Sedi Apostolicae reservata', and neither sin is in CCEO c. 728 §1. While post-trial remission falls to the Apostolic See via c. 1420 §3 once DDF (SST Art. 3) or the Pope (c. 1060 §1 n. 2°) imposes the penalty, BEFORE trial a lay Eastern Catholic who profanes the Eucharist incurs no latae sententiae excommunication and no c. 728 §1 reserved sin—so an ordinary confessor can absolve unconditionally without recourse to Rome, unlike CIC c. 1382 §1."
+        }
+      ]
+    },
+    {
+      "id": "DIFF5",
+      "slug": "newly-harmonized-delicts-scope",
+      "title": "Newly-Harmonized Delict Scope & Textual Divergences (2023 CCEO Arts. 5-21 vs. 2021 CIC Book VI)",
+      "canons": [
+        "CIC cc. 1350 §2, 1376-1399",
+        "CCEO (2023) cc. 1410, 1442-1467"
+      ],
+      "symbolic_domain": "18 canonical delict scenarios (11 matched + 7 boundary) + married-cleric support clause",
+      "exhaustive_delict_scope_divergences": [
+        "divulgingConfessionNonMediaNoRecording",
+        "perpetualReligiousConcubinageNoMarriage",
+        "negligentOfficeActPureScandalNoHarm",
+        "layOfficeHolderPublicAdultSexualNoForce",
+        "attemptingToObtainConfessionInfo",
+        "uncodifiedGraveViolationNoPriorPrecept",
+        "clericCsamAdultImperfectUseOfReason"
+      ],
+      "exhaustive_blocking_status": "SAT (7 delict-scope divergences + 1 married-cleric family clause; 11 matched scenarios confirmed UNSAT)",
+      "checks": 9,
+      "sat_count": 8,
+      "unsat_count": 1,
+      "elapsed_ms": 4.63,
+      "witnesses": [
+        {
+          "id": "diff5_confession_divulgation_non_media_1386s3_vs_1456s3",
+          "classification": "technicalHarmonizationGap",
+          "label": "Malicious Divulgation of Confession Outside Social/Mass Media (2023 CCEO c. 1456 §3 vs. 2021 CIC c. 1386 §3)",
+          "cic_canons": "CIC c. 1386 §3 ('captat aut in communicationis socialis mediis malitiose evulgat')",
+          "cceo_canons": "CCEO (2023) c. 1456 §3 ('captavit aut malitiose in communicationis socialis mediis vel aliquo alio modo evulgavit')",
+          "model": {
+            "scenario": "divulgingConfessionNonMediaNoRecording",
+            "cic_is_statutory_delict": false,
+            "cceo_is_statutory_delict": true
+          },
+          "explanation": "Here 2023 Vocare Peccatores Art. 17 improved upon 2021 CIC c. 1386 §3 by adding 'vel aliquo alio modo', closing a loophole where malicious divulgation of confessional words without technical recording and outside social/mass media escapes literal CIC c. 1386 §3."
+        },
+        {
+          "id": "diff5_religious_concubinage_1394s2_vs_1453s6",
+          "classification": "technicalHarmonizationGap",
+          "label": "Non-Clerical Perpetual Religious Concubinage / Scandalous Unchastity (2023 CCEO c. 1453 §6 vs. 2021 CIC cc. 1394 §2, 1395 §1)",
+          "cic_canons": "CIC cc. 1394 §2, 1395 §1",
+          "cceo_canons": "CCEO (2023) c. 1453 §§1, 6 (Art. 16)",
+          "model": {
+            "scenario": "perpetualReligiousConcubinageNoMarriage",
+            "cic_is_statutory_delict": false,
+            "cceo_is_statutory_delict": true
+          },
+          "explanation": "2023 CCEO c. 1453 §6 explicitly penalizes non-clerical perpetual religious who commit either §1 (concubinage/scandalous sin against chastity) or §2 (attempted marriage); 2021 CIC c. 1394 §2 penalizes only attempted marriage while c. 1395 §1 applies only to clerics."
+        },
+        {
+          "id": "diff5_negligent_office_scandal_1378s2_vs_1464s2",
+          "classification": "technicalHarmonizationGap",
+          "label": "Culpable Negligence in Office Causing Pure Scandal Without Harm to Another (2021 CIC c. 1378 §2 vs. 2023 CCEO c. 1464 §2)",
+          "cic_canons": "CIC c. 1378 §2 ('cum damno alieno vel scandalo')",
+          "cceo_canons": "CCEO (2023) c. 1464 §2 ('cum damno alieno' — omits 'vel scandalo')",
+          "model": {
+            "scenario": "negligentOfficeActPureScandalNoHarm",
+            "cic_is_statutory_delict": true,
+            "cceo_is_statutory_delict": false
+          },
+          "explanation": "2021 CIC c. 1378 §2 added 'vel scandalo' so negligent acts/omissions in office causing grave scandal alone are punishable; Art. 20 of Vocare Peccatores amended CCEO c. 1464 §2 to add damage repair yet retained 'cum damno alieno' without 'vel scandalo'."
+        },
+        {
+          "id": "diff5_lay_public_sexual_scope_1398s2_vs_1453s7",
+          "classification": "technicalHarmonizationGap",
+          "label": "Lay Office-Holder / Religious Public Adult Sexual Delict Without Coercion (2023 CCEO c. 1453 §7 vs. 2021 CIC c. 1398 §2)",
+          "cic_canons": "CIC cc. 1395 §2, 1398 §2",
+          "cceo_canons": "CCEO (2023) c. 1453 §§3, 7 (Art. 16)",
+          "model": {
+            "scenario": "layOfficeHolderPublicAdultSexualNoForce",
+            "cic_is_statutory_delict": false,
+            "cceo_is_statutory_delict": true
+          },
+          "explanation": "2023 CCEO c. 1453 §7 explicitly covers '§§ 3-5' (bringing §3 public sexual delicts within the specific canon and 7-year prescription), whereas 2021 CIC c. 1398 §2 references only '§ 1 vel in can. 1395, § 3' (omitting c. 1395 §2)."
+        },
+        {
+          "id": "diff5_attempt_obtain_confession_info_1386s2_vs_1456s2",
+          "classification": "technicalHarmonizationGap",
+          "label": "Attempt to Obtain Confessional Information by Any Means (2023 CCEO c. 1456 §2 vs. 2021 CIC c. 1386 §2)",
+          "cic_canons": "CIC c. 1386 §2",
+          "cceo_canons": "CCEO (2023) c. 1456 §2 (Art. 17: 'et item qui notitias ex confessione habere quoquo modo conatus est')",
+          "model": {
+            "scenario": "attemptingToObtainConfessionInfo",
+            "cic_is_statutory_delict": false,
+            "cceo_is_statutory_delict": true
+          },
+          "explanation": "2023 CCEO c. 1456 §2 explicitly criminalizes anyone who attempts by any means to obtain information from sacramental confession, an offense completely absent from 2021 CIC c. 1386 §2."
+        },
+        {
+          "id": "diff5_general_penal_clause_1399_vs_cceo_strict_legality",
+          "classification": "intentionalEasternTradition",
+          "label": "General Penal Clause (CIC c. 1399) vs. Strict Legality Principle in CCEO (No Equivalent Canon)",
+          "cic_canons": "CIC c. 1399",
+          "cceo_canons": "CCEO Title XXVII (ends at c. 1467; no general penal clause without prior penal precept under c. 1406 §2)",
+          "model": {
+            "scenario": "uncodifiedGraveViolationNoPriorPrecept",
+            "cic_is_statutory_delict": true,
+            "cceo_is_statutory_delict": false
+          },
+          "explanation": "CCEO intentionally preserves strict penal legality (nulla poena sine lege) by omitting any Eastern counterpart to CIC c. 1399, requiring either a statutory delict or a prior individual penal precept/warning (c. 1406 §2)."
+        },
+        {
+          "id": "diff5_csam_imperfect_reason_1398s1n3_vs_1453s5n3",
+          "classification": "technicalHarmonizationGap",
+          "label": "Adult With Habitual Imperfect Use of Reason in Pornographic-Images Clause (CIC c. 1398 §1 n. 3° vs. 2023 CCEO c. 1453 §5 n. 3°)",
+          "cic_canons": "CIC c. 1398 §1 n. 3° ('personarum quae habitualiter usum imperfectum rationis habent')",
+          "cceo_canons": "CCEO (2023) c. 1453 §5 n. 3° ('personarum quae habitualiter usum rationis carent')",
+          "model": {
+            "scenario": "clericCsamAdultImperfectUseOfReason",
+            "cic_is_statutory_delict": true,
+            "cceo_is_statutory_delict": false
+          },
+          "explanation": "CIC c. 1398 §1 nn. 1-3 use the broadened 2021 standard 'habitualiter usum imperfectum rationis habet/habent', whereas Art. 16 of Vocare Peccatores wrote the narrower total-incapacity phrase 'habitualiter usu rationis caret / usum rationis carent' in CCEO c. 1453 §5 nn. 1-3. Crucially, unlike nn. 1-2, n. 3° (pornographic images) contains NO 'vel cui ius parem tutelam agnoscit' catch-all clause—and CCEO has no general penal clause (CIC c. 1399)—leaving images of adults with habitual imperfect (but non-absent) use of reason outside literal CCEO c. 1453 §5 n. 3°."
+        },
+        {
+          "id": "diff5_married_deposed_cleric_family_support_1350s2_vs_1410",
+          "classification": "intentionalEasternTradition",
+          "label": "Deposed Married Cleric Family Social Security & Healthcare Protection (2023 CCEO c. 1410 vs. 2021 CIC c. 1350 §2)",
+          "cic_canons": "CIC c. 1350 §2",
+          "cceo_canons": "CCEO (2023) c. 1410 (Art. 5: 'in favorem eius eiusque familiae, si coniugatus est')",
+          "model": {
+            "cleric_is_married": true,
+            "cleric_deposed": true,
+            "cic_statutory_family_healthcare_clause": false,
+            "cceo_statutory_family_healthcare_clause": true
+          },
+          "explanation": "Reflecting the Eastern discipline of married clergy, Art. 5 of Vocare Peccatores expanded CCEO c. 1410 to guarantee acquired social security, pension, and healthcare rights for a deposed cleric 'and his family, if he is married', a clause absent from Latin CIC c. 1350 §2."
+        }
+      ]
+    }
+  ]
+}

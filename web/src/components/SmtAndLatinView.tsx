@@ -1,0 +1,394 @@
+import React, { useState, useMemo } from 'react'
+import type { CanonDataset } from '../types/canon'
+import { LeanCodeBlock } from '../utils/leanHighlight'
+
+interface SmtAndLatinViewProps {
+  data: CanonDataset
+  onJumpToTheorem: (theoremName: string, moduleName?: string) => void
+}
+
+const ENACTMENT_KIND_META: Record<string, { tag: string; tone: 'pass' | 'warn' | 'neutral' }> = {
+  apostolicConstitution: { tag: 'APOSTOLIC CONSTITUTION', tone: 'pass' },
+  motuProprio: { tag: 'MOTU PROPRIO', tone: 'warn' },
+  dicasterialNote: { tag: 'DICASTERIAL NOTE', tone: 'neutral' },
+}
+
+export const SmtAndLatinView: React.FC<SmtAndLatinViewProps> = ({ data, onJumpToTheorem }) => {
+  const smt = data.smtReport ?? null
+  const latin = data.latinCorpus ?? null
+
+  const [anchorQuery, setAnchorQuery] = useState<string>('')
+  const [bookFilter, setBookFilter] = useState<string>('ALL')
+  const [copiedSmt, setCopiedSmt] = useState<boolean>(false)
+
+  const enactmentTitleMap = useMemo(() => {
+    const map = new Map<string, string>()
+    for (const e of latin?.enactments ?? []) map.set(e.id, e.latinTitle)
+    return map
+  }, [latin])
+
+  const filteredAnchors = useMemo(() => {
+    const rows = latin?.anchors ?? []
+    const q = anchorQuery.trim().toLowerCase()
+    return rows.filter((a) => {
+      if (bookFilter === 'CCEO' && a.code !== 'CCEO 1990') return false
+      if (bookFilter !== 'ALL' && bookFilter !== 'CCEO') {
+        const bNum = Number(bookFilter)
+        if (a.code !== 'CIC 1983' || a.bookNumber !== bNum) return false
+      }
+      if (!q) return true
+      return (
+        String(a.canon).includes(q) ||
+        `c. ${a.canon}`.includes(q) ||
+        a.latinIncipit.toLowerCase().includes(q) ||
+        a.leanModule.toLowerCase().includes(q) ||
+        a.keyPredicate.toLowerCase().includes(q) ||
+        a.code.toLowerCase().includes(q)
+      )
+    })
+  }, [latin, anchorQuery, bookFilter])
+
+  const smtLeanCheckSnippet = `import CanonLaw.SMTCertificates
+open CanonLaw.SMTCertificates
+
+#check q1_harmonization_patch_eliminates_all_conflicts
+#check q2_z3_witness_exhibits_three_book_paradox
+#check q3_min_mid_trial_collapse_duration_is_four
+#check q4_accomplice_split_age_minimality
+#check q5_exact_two_non_monotonic_pairs_exhaustive
+#check q6_usccb_alienation_tier_exact_divergence_interval`
+
+  return (
+    <div className="space-y-10">
+      {/* ═══════════════════════════════════════════════════════════════════ */}
+      {/* SECTION 1: Z3 SMT SYNTHESIS & LEAN 4 KERNEL CERTIFICATES           */}
+      {/* ═══════════════════════════════════════════════════════════════════ */}
+      <section className="space-y-4">
+        <div className="border-b pb-2" style={{ borderColor: 'var(--ink)' }}>
+          <h3 className="text-[18px] font-bold" style={{ color: 'var(--ink)' }}>
+            Z3 SMT Counterexample Synthesis &amp; Lean 4 Kernel Certificates
+          </h3>
+          <p className="text-[14px]" style={{ color: 'var(--ink-secondary)' }}>
+            {smt
+              ? `Measured results from ${smt.solver} ${smt.z3_version} across ${smt.total_queries} symbolic multi-canon queries (${smt.total_smt_checks} checks: ${smt.total_sat_witnesses} SAT/Optimal witnesses and ${smt.total_unsat_proofs} UNSAT proofs in ${smt.total_elapsed_ms.toFixed(1)} ms), with every witness, minimality bound, and patched soundness theorem independently certified in ${smt.lean_certificate_path}.`
+              : 'SMT synthesis report unavailable.'}
+          </p>
+        </div>
+
+        {smt && (
+          <>
+            <div className="overflow-x-auto">
+              <table
+                className="w-full border-collapse text-left text-[13.5px]"
+                style={{
+                  borderTop: '2px solid var(--ink)',
+                  borderBottom: '2px solid var(--ink)',
+                  backgroundColor: 'var(--bg)',
+                }}
+              >
+                <thead>
+                  <tr style={{ borderBottom: '1px solid var(--ink)', color: 'var(--ink-secondary)' }}>
+                    <th className="py-2 pr-3 font-bold">Query</th>
+                    <th className="py-2 pr-3 font-bold">Symbolic Space &amp; Findings</th>
+                    <th className="py-2 pr-3 font-bold">Checks</th>
+                    <th className="py-2 pr-3 text-right font-bold">Z3 Time</th>
+                    <th className="py-2 font-bold">Lean 4 Replay Certificates</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {smt.queries.map((q, idx) => (
+                    <tr
+                      key={q.id}
+                      style={{
+                        borderBottom:
+                          idx === smt.queries.length - 1 ? undefined : '1px solid var(--rule-subtle)',
+                      }}
+                    >
+                      <td className="whitespace-nowrap py-2.5 pr-3 align-top font-mono-code font-bold" style={{ color: 'var(--accent)' }}>
+                        {q.id}
+                      </td>
+                      <td className="py-2.5 pr-3 align-top">
+                        <div className="font-bold" style={{ color: 'var(--ink)' }}>
+                          {q.title}
+                        </div>
+                        <div className="mt-0.5 font-mono-code text-[11.5px]" style={{ color: 'var(--ink-muted)' }}>
+                          {q.canons.join(' · ')}
+                        </div>
+                        <div className="mt-1 text-[13px]" style={{ color: 'var(--ink-secondary)' }}>
+                          <strong>Domain:</strong> {q.symbolic_domain}
+                        </div>
+                        <div className="mt-1 flex items-start gap-2 text-[13px]">
+                          <span className="rect-tag rect-tag-warn mt-0.5 shrink-0">SAT</span>
+                          <span style={{ color: 'var(--ink-secondary)' }}>{q.sat_status}</span>
+                        </div>
+                        <div className="mt-1 flex items-start gap-2 text-[13px]">
+                          <span className="rect-tag rect-tag-pass mt-0.5 shrink-0">UNSAT</span>
+                          <span style={{ color: 'var(--ink-secondary)' }}>{q.patch_status}</span>
+                        </div>
+                      </td>
+                      <td className="whitespace-nowrap py-2.5 pr-3 align-top font-mono-code text-[12px]" style={{ color: 'var(--ink-secondary)' }}>
+                        {q.sat_count} SAT / {q.unsat_count} UNSAT
+                      </td>
+                      <td className="whitespace-nowrap py-2.5 pr-3 text-right align-top font-mono-code text-[12.5px]" style={{ color: 'var(--ink)' }}>
+                        {q.elapsed_ms.toFixed(2)} ms
+                      </td>
+                      <td className="py-2.5 align-top">
+                        <div className="flex flex-col items-start gap-1">
+                          {q.lean_replay_theorems.map((thm) => (
+                            <button
+                              key={thm}
+                              type="button"
+                              onClick={() => onJumpToTheorem(thm, 'SMTCertificates')}
+                              className="cursor-pointer text-left font-mono-code text-[11.5px] underline"
+                              style={{ color: 'var(--accent)' }}
+                            >
+                              {thm} ↗
+                            </button>
+                          ))}
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <details className="details-90s">
+              <summary>
+                <span className="details-caret">
+                  Lean 4 <code className="font-mono-code text-[12.5px]">#check</code> (Kernel Replay Certificates)
+                </span>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.preventDefault()
+                    navigator.clipboard?.writeText(smtLeanCheckSnippet)
+                    setCopiedSmt(true)
+                    setTimeout(() => setCopiedSmt(false), 1400)
+                  }}
+                  className="btn-90s font-mono-code text-[11.5px]"
+                >
+                  {copiedSmt ? '✓ Copied' : 'Copy Lean'}
+                </button>
+              </summary>
+              <div className="p-2.5">
+                <LeanCodeBlock code={smtLeanCheckSnippet} />
+              </div>
+            </details>
+          </>
+        )}
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════════════ */}
+      {/* SECTION 2: 1983–2025 LEGISLATIVE AMENDMENT TIMELINE                */}
+      {/* ═══════════════════════════════════════════════════════════════════ */}
+      <section className="space-y-4">
+        <div className="border-b pb-2" style={{ borderColor: 'var(--ink)' }}>
+          <h3 className="text-[18px] font-bold" style={{ color: 'var(--ink)' }}>
+            Legislative Amendment Timeline (1983–2025)
+          </h3>
+          <p className="text-[14px]" style={{ color: 'var(--ink-secondary)' }}>
+            Chronologically verified registry of papal and dicasterial enactments governing the 1983 Code of Canon Law parsed from <code className="font-mono-code text-[12.5px]">CanonLaw/LatinAnchors.lean</code>.
+          </p>
+        </div>
+
+        {latin && (
+          <>
+            <div className="overflow-x-auto">
+              <table
+                className="w-full border-collapse text-left text-[13.5px]"
+                style={{
+                  borderTop: '2px solid var(--ink)',
+                  borderBottom: '2px solid var(--ink)',
+                  backgroundColor: 'var(--bg)',
+                }}
+              >
+                <thead>
+                  <tr style={{ borderBottom: '1px solid var(--ink)', color: 'var(--ink-secondary)' }}>
+                    <th className="py-2 pr-3 font-bold">Promulgated / Effective</th>
+                    <th className="py-2 pr-3 font-bold">Enactment &amp; Authority</th>
+                    <th className="py-2 pr-3 font-bold">Instrument</th>
+                    <th className="py-2 pr-3 font-bold">Key Canons</th>
+                    <th className="py-2 font-bold">Summary</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {latin.enactments.map((en, idx) => {
+                    const km = ENACTMENT_KIND_META[en.kind] ?? { tag: en.kind.toUpperCase(), tone: 'neutral' as const }
+                    return (
+                      <tr
+                        key={en.id}
+                        style={{
+                          borderBottom:
+                            idx === latin.enactments.length - 1 ? undefined : '1px solid var(--rule-subtle)',
+                        }}
+                      >
+                        <td className="whitespace-nowrap py-2 pr-3 align-top font-mono-code text-[12px]" style={{ color: 'var(--ink-secondary)' }}>
+                          <div>{en.promulgatedDate}</div>
+                          <div style={{ color: 'var(--ink-muted)' }}>eff. {en.effectiveDate}</div>
+                        </td>
+                        <td className="py-2 pr-3 align-top">
+                          <div className="font-bold italic" style={{ color: 'var(--ink)' }}>
+                            {en.latinTitle}
+                          </div>
+                          <div className="text-[12.5px]" style={{ color: 'var(--ink-muted)' }}>
+                            {en.issuer}
+                          </div>
+                        </td>
+                        <td className="py-2 pr-3 align-top">
+                          <span className={`rect-tag rect-tag-${km.tone}`}>{km.tag}</span>
+                        </td>
+                        <td className="py-2 pr-3 align-top font-mono-code text-[11.5px]" style={{ color: 'var(--accent)' }}>
+                          {en.keyCanonsAffected.slice(0, 4).join(', ')}
+                          {en.keyCanonsAffected.length > 4 ? '…' : ''}
+                        </td>
+                        <td className="py-2 align-top text-[13.5px]" style={{ color: 'var(--ink-secondary)' }}>
+                          {en.summary}
+                        </td>
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px]">
+              <span className="font-bold" style={{ color: 'var(--ink-secondary)' }}>
+                Verified timeline theorems:
+              </span>
+              {[
+                'enactments_strictly_chronological',
+                'all_anchor_amendments_registered',
+                'c695_drift_window_exact_dates',
+                'holy_day_transfer_clarified_in_2025',
+              ].map((thm) => (
+                <button
+                  key={thm}
+                  type="button"
+                  onClick={() => onJumpToTheorem(thm, 'LatinAnchors')}
+                  className="font-mono-code text-[12.5px] underline"
+                  style={{ color: 'var(--accent)' }}
+                >
+                  {thm} ↗
+                </button>
+              ))}
+            </div>
+          </>
+        )}
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════════════ */}
+      {/* SECTION 3: VERBATIM LATIN EDITIO TYPICA STATUTORY ANCHOR TABLE     */}
+      {/* ═══════════════════════════════════════════════════════════════════ */}
+      <section className="space-y-4">
+        <div className="border-b pb-2" style={{ borderColor: 'var(--ink)' }}>
+          <h3 className="text-[18px] font-bold" style={{ color: 'var(--ink)' }}>
+            Verbatim Latin Editio Typica Statutory Anchors
+          </h3>
+          <p className="text-[14px]" style={{ color: 'var(--ink-secondary)' }}>
+            Official Latin statutory texts spanning Books I–VII of CIC 1983 and CCEO 1990, anchored directly to formalized Lean 4 declarations.
+          </p>
+        </div>
+
+        {latin && (
+          <>
+            <div
+              className="flex flex-wrap items-center justify-between gap-2 border p-2.5"
+              style={{ borderColor: 'var(--rule)', backgroundColor: 'var(--bg-subtle)' }}
+            >
+              <div className="flex flex-wrap items-center gap-2">
+                <select
+                  value={bookFilter}
+                  onChange={(e) => setBookFilter(e.target.value)}
+                  className="acad-select"
+                  aria-label="Filter Latin anchors by Book or Code"
+                >
+                  <option value="ALL">All Books &amp; Codes</option>
+                  <option value="1">CIC Book I — General Norms</option>
+                  <option value="2">CIC Book II — People of God</option>
+                  <option value="3">CIC Book III — Teaching Office</option>
+                  <option value="4">CIC Book IV — Sanctifying Office</option>
+                  <option value="5">CIC Book V — Temporal Goods</option>
+                  <option value="6">CIC Book VI — Penal Sanctions</option>
+                  <option value="7">CIC Book VII — Processes</option>
+                  <option value="CCEO">CCEO 1990 — Eastern Canons</option>
+                </select>
+                <input
+                  type="text"
+                  value={anchorQuery}
+                  onChange={(e) => setAnchorQuery(e.target.value)}
+                  placeholder="Search canon (1108, 1362), Latin text, or predicate..."
+                  className="acad-input font-mono-code w-72 sm:w-80"
+                />
+              </div>
+              <span className="font-mono-code text-[12.5px]" style={{ color: 'var(--ink-muted)' }}>
+                {filteredAnchors.length} of {latin.anchors.length}
+              </span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table
+                className="w-full table-fixed border-collapse text-left text-[13.5px]"
+                style={{
+                  borderTop: '2px solid var(--ink)',
+                  borderBottom: '2px solid var(--ink)',
+                  backgroundColor: 'var(--bg)',
+                }}
+              >
+                <thead>
+                  <tr style={{ borderBottom: '1px solid var(--ink)', color: 'var(--ink-secondary)' }}>
+                    <th className="w-[9%] py-2 pr-3 font-bold">Canon</th>
+                    <th className="w-[16%] py-2 pr-3 font-bold">Code / Status</th>
+                    <th className="w-[49%] py-2 pr-4 font-bold">Verbatim Latin Editio Typica</th>
+                    <th className="w-[26%] py-2 font-bold">Lean 4 Anchor</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filteredAnchors.map((a, idx) => (
+                    <tr
+                      key={`${a.code}-${a.canon}-${a.paragraph}`}
+                      style={{
+                        borderBottom:
+                          idx === filteredAnchors.length - 1 ? undefined : '1px solid var(--rule-subtle)',
+                      }}
+                    >
+                      <td className="py-2 pr-3 align-top font-mono-code font-bold" style={{ color: 'var(--accent)' }}>
+                        c. {a.canon}
+                        {a.paragraph ? ` ${a.paragraph}` : ''}
+                      </td>
+                      <td className="py-2 pr-3 align-top">
+                        <div className="flex flex-col items-start gap-1">
+                          <span className={`rect-tag ${a.code === 'CCEO 1990' ? 'rect-tag-warn' : 'rect-tag-neutral'}`}>
+                            {a.code}
+                          </span>
+                          {a.amendedBy && (
+                            <span className="font-mono-code text-[11px] leading-snug" style={{ color: 'var(--ink-muted)' }}>
+                              {a.effectiveYear} · {enactmentTitleMap.get(a.amendedBy) ?? a.amendedBy}
+                            </span>
+                          )}
+                        </div>
+                      </td>
+                      <td className="py-2 pr-4 align-top text-[14px] italic leading-snug" style={{ color: 'var(--ink)' }}>
+                        “{a.latinIncipit}”
+                      </td>
+                      <td className="py-2 align-top">
+                        <button
+                          type="button"
+                          onClick={() => onJumpToTheorem(a.keyPredicate, a.leanModule)}
+                          className="cursor-pointer break-words text-left font-mono-code text-[12px] leading-snug underline [overflow-wrap:anywhere]"
+                          style={{ color: 'var(--accent)' }}
+                        >
+                          {a.leanModule}.<wbr />{a.keyPredicate} ↗
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+      </section>
+    </div>
+  )
+}

@@ -1,0 +1,604 @@
+{
+  "z3_version": "5.3.0",
+  "total_symbolic_variables": 61,
+  "total_queries": 29,
+  "sat_witness_queries": 18,
+  "unsat_invariant_proofs": 11,
+  "total_elapsed_ms": 61.58,
+  "lean_kernel_module": "CanonLaw/EasternCodeCore.lean",
+  "modules": {
+    "module_1_initiation_eucharist": {
+      "name": "Module 1: Unified Sacraments of Initiation & Infant Holy Communion",
+      "symbolic_variable_count": 11,
+      "elapsed_ms": 9.44,
+      "findings": {
+        "M1_infant_eucharist_ordinary_split": {
+          "z3_status": "sat",
+          "canons": [
+            "CCEO c. 697",
+            "CCEO c. 710",
+            "CIC c. 913 \u00a71"
+          ],
+          "description": "A baptized, chrismated infant (age 0) outside danger of death receives the Divine Eucharist validly and licitly under CCEO cc. 697, 710, whereas under CIC c. 913 \u00a71 admission is strictly illicit for lack of sufficient knowledge and careful preparation (while ontologically valid by Baptism under CIC c. 849).",
+          "witness": {
+            "age_years": 0,
+            "baptized": true,
+            "chrismated": true,
+            "in_danger_of_death": false,
+            "has_sufficient_knowledge_prep": false,
+            "can_discern_body_of_christ": false,
+            "can_receive_reverently": false,
+            "minister_is_eastern_presbyter": true,
+            "minister_is_bishop": false,
+            "latin_presbyter_has_faculty": false,
+            "liturgical_cautions_observed": true,
+            "outcomes": {
+              "cceo_eucharist_valid": true,
+              "cceo_eucharist_licit": true,
+              "cic_eucharist_valid": true,
+              "cic_eucharist_licit": false,
+              "cceo_chrismation_valid": true,
+              "cic_confirmation_valid": false
+            }
+          }
+        },
+        "M1_danger_of_death_newborn_split": {
+          "z3_status": "sat",
+          "canons": [
+            "CCEO c. 710",
+            "CIC c. 913 \u00a72"
+          ],
+          "description": "Even in danger of death, a newborn infant (age 0) who cannot yet distinguish the Body of Christ from ordinary food remains inadmissible under CIC c. 913 \u00a72, while remaining fully admissible under CCEO c. 710.",
+          "witness": {
+            "age_years": 0,
+            "baptized": true,
+            "chrismated": true,
+            "in_danger_of_death": true,
+            "has_sufficient_knowledge_prep": false,
+            "can_discern_body_of_christ": false,
+            "can_receive_reverently": false,
+            "minister_is_eastern_presbyter": true,
+            "minister_is_bishop": false,
+            "latin_presbyter_has_faculty": false,
+            "liturgical_cautions_observed": true,
+            "outcomes": {
+              "cceo_eucharist_valid": true,
+              "cceo_eucharist_licit": true,
+              "cic_eucharist_valid": true,
+              "cic_eucharist_licit": false,
+              "cceo_chrismation_valid": true,
+              "cic_confirmation_valid": true
+            }
+          }
+        },
+        "M1_danger_of_death_discerning_child_convergence": {
+          "z3_status": "sat",
+          "canons": [
+            "CCEO c. 710",
+            "CIC c. 913 \u00a72"
+          ],
+          "description": "In danger of death, a baptized and chrismated young child below age 7 (lacking CIC c. 913 \u00a71 catechetical preparation) who can distinguish the Body of Christ from ordinary food and receive reverently is validly and licitly admitted to Holy Communion in BOTH Codes.",
+          "witness": {
+            "age_years": 4,
+            "baptized": true,
+            "chrismated": true,
+            "in_danger_of_death": true,
+            "has_sufficient_knowledge_prep": false,
+            "can_discern_body_of_christ": true,
+            "can_receive_reverently": true,
+            "minister_is_eastern_presbyter": true,
+            "minister_is_bishop": false,
+            "latin_presbyter_has_faculty": false,
+            "liturgical_cautions_observed": true,
+            "outcomes": {
+              "cceo_eucharist_valid": true,
+              "cceo_eucharist_licit": true,
+              "cic_eucharist_valid": true,
+              "cic_eucharist_licit": true,
+              "cceo_chrismation_valid": true,
+              "cic_confirmation_valid": true
+            }
+          }
+        },
+        "M1_baptism_gateway_universal_unsat": {
+          "z3_status": "unsat",
+          "canons": [
+            "CCEO c. 675 \u00a72",
+            "CIC c. 849"
+          ],
+          "property": "UNSAT: No unbaptized person can validly receive Chrismation/Confirmation or Holy Eucharist in either CCEO or CIC."
+        }
+      }
+    },
+    "module_2_marriage_form_dispensation": {
+      "name": "Module 2: Eastern Marriage Form, Faculties & Patriarchal Dispensation Scope",
+      "symbolic_variable_count": 18,
+      "elapsed_ms": 24.59,
+      "findings": {
+        "M2_deacon_sacred_blessing_split": {
+          "z3_status": "sat",
+          "canons": [
+            "CCEO c. 828 \u00a7\u00a71-2",
+            "CIC c. 1108 \u00a7\u00a71, 3"
+          ],
+          "description": "A Catholic deacon with valid territorial faculty assisting before two witnesses satisfies Latin canonical form (CIC c. 1108 \u00a71), but FAILS Eastern canonical form (CCEO c. 828 \u00a7\u00a71-2), which requires the sacred rite defined as the intervention of a priest assisting and blessing.",
+          "witness": {
+            "party_a": "latinCatholic",
+            "party_b": "latinCatholic",
+            "minister": "catholicDeacon",
+            "faculty": "localTerritorialOwnChurch",
+            "two_witnesses": true,
+            "inside_territory": true,
+            "extraordinary_conditions": false,
+            "form_dispensation_authority": "none",
+            "public_form_observed": false,
+            "grave_cause": false,
+            "gravissima_causa": false,
+            "danger_of_death": false,
+            "outcomes": {
+              "cceo_form_valid": false,
+              "cic_form_valid": true
+            }
+          }
+        },
+        "M2_orthodox_mixed_marriage_priest_blessing_valid": {
+          "z3_status": "sat",
+          "canons": [
+            "CCEO c. 834 \u00a72",
+            "CIC c. 1127 \u00a71"
+          ],
+          "description": "An Eastern Catholic marrying an Eastern non-Catholic (Orthodox) party before an Orthodox priest imparting the sacred blessing is VALID (though illicit absent permission) in BOTH Codes, whereas a ceremony without a priest's blessing is invalid.",
+          "witness": {
+            "party_a": "easternCatholic",
+            "party_b": "easternNonCatholicOrthodox",
+            "minister": "orthodoxPriestWithBlessing",
+            "faculty": "none",
+            "two_witnesses": true,
+            "inside_territory": false,
+            "extraordinary_conditions": false,
+            "form_dispensation_authority": "none",
+            "public_form_observed": false,
+            "grave_cause": false,
+            "gravissima_causa": false,
+            "danger_of_death": false,
+            "outcomes": {
+              "cceo_form_valid": true,
+              "cic_form_valid": true
+            }
+          }
+        },
+        "M2_orthodox_mixed_marriage_without_priest_invalid": {
+          "z3_status": "sat",
+          "canons": [
+            "CCEO c. 834 \u00a72",
+            "CIC c. 1127 \u00a71"
+          ],
+          "description": "An Eastern Catholic marrying an Orthodox party without a priest's sacred blessing (e.g., civil ceremony without extraordinary form or dispensation) is INVALID in both CCEO c. 834 \u00a72 and CIC c. 1127 \u00a71.",
+          "witness": {
+            "party_a": "easternCatholic",
+            "party_b": "easternNonCatholicOrthodox",
+            "minister": "witnessesOnly",
+            "faculty": "none",
+            "two_witnesses": true,
+            "inside_territory": false,
+            "extraordinary_conditions": false,
+            "form_dispensation_authority": "none",
+            "public_form_observed": false,
+            "grave_cause": false,
+            "gravissima_causa": false,
+            "danger_of_death": false,
+            "outcomes": {
+              "cceo_form_valid": false,
+              "cic_form_valid": false
+            }
+          }
+        },
+        "M2_form_dispensation_reservation_split": {
+          "z3_status": "sat",
+          "canons": [
+            "CCEO c. 835",
+            "CIC c. 1127 \u00a72"
+          ],
+          "description": "Outside danger of death, a Local Ordinary can dispense a mixed marriage with a Western non-Catholic from canonical form under CIC c. 1127 \u00a72 (preserving a public form), whereas CCEO c. 835 reserves dispensation from Eastern canonical form strictly to the Apostolic See or the Patriarch (only for a gravissima causa).",
+          "witness": {
+            "party_a": "easternCatholic",
+            "party_b": "otherNonCatholic",
+            "minister": "witnessesOnly",
+            "faculty": "none",
+            "two_witnesses": true,
+            "inside_territory": false,
+            "extraordinary_conditions": false,
+            "form_dispensation_authority": "localHierarchOrOrdinary",
+            "public_form_observed": true,
+            "grave_cause": true,
+            "gravissima_causa": false,
+            "danger_of_death": false,
+            "outcomes": {
+              "cceo_form_valid": false,
+              "cic_form_valid": true
+            }
+          }
+        },
+        "M2_patriarch_ubique_terrarum_faculty": {
+          "z3_status": "sat",
+          "canons": [
+            "CCEO c. 829 \u00a73"
+          ],
+          "description": "By ipso iure faculty under CCEO c. 829 \u00a73, a Patriarch validly blesses a marriage personally anywhere in the world (even outside patriarchal territory) whenever at least one party is ascribed to his Church sui iuris.",
+          "witness": {
+            "party_a": "easternCatholic",
+            "party_b": "easternCatholic",
+            "minister": "catholicPriestWithBlessing",
+            "faculty": "patriarchUbiqueOwnChurch",
+            "two_witnesses": true,
+            "inside_territory": false,
+            "extraordinary_conditions": false,
+            "form_dispensation_authority": "none",
+            "public_form_observed": false,
+            "grave_cause": false,
+            "gravissima_causa": false,
+            "danger_of_death": false,
+            "outcomes": {
+              "cceo_form_valid": true,
+              "cic_form_valid": false
+            }
+          }
+        },
+        "M2_eastern_priest_blessing_universal_unsat": {
+          "z3_status": "unsat",
+          "canons": [
+            "CCEO c. 828 \u00a7\u00a71-2",
+            "CCEO c. 834 \u00a7\u00a71-2"
+          ],
+          "property": "UNSAT: Outside extraordinary form (c. 832) and valid dispensation (c. 835 / c. 796 \u00a71), no marriage bound by CCEO c. 834 \u00a71 is valid without a priest's sacred blessing."
+        },
+        "M2_patriarchal_dispensation_advantage_enumerated": {
+          "z3_status": "sat_exhausted",
+          "canons": [
+            "CCEO c. 152",
+            "CCEO c. 505 \u00a72",
+            "CCEO c. 795 \u00a7\u00a71-2",
+            "CCEO c. 807",
+            "CIC c. 1078 \u00a72"
+          ],
+          "count": 3,
+          "impediments": [
+            "conjugicide",
+            "vowCongregationPatriarchal",
+            "vowCongregationPontifical"
+          ],
+          "description": "Complete blocking-clause enumeration of all diriment impediments outside danger of death dispensable by a Patriarch/Major Archbishop under CCEO c. 795 \u00a72 (c. 152) yet NOT dispensable by a Latin Diocesan Bishop/Local Ordinary under CIC c. 1078 \u00a72 (nor by an Eastern Local Hierarch under CCEO c. 795 \u00a71): conjugicide (c. 807), perpetual public vow in a pontifical-right congregation, and perpetual public vow in a patriarchal-right congregation."
+        },
+        "M2_patriarch_cannot_dispense_orders_or_monastic_vows_unsat": {
+          "z3_status": "unsat",
+          "canons": [
+            "CCEO cc. 433, 504 \u00a71, 795 \u00a72, 804-805"
+          ],
+          "property": "UNSAT: Outside danger of death, neither a Local Hierarch nor a Patriarch/Major Archbishop can dispense sacred orders (diaconate or presbyterate) or perpetual public vows of chastity in a monastery or order."
+        },
+        "M2_never_dispensable_impediments_universal_unsat": {
+          "z3_status": "unsat",
+          "canons": [
+            "CCEO c. 795 \u00a73",
+            "CCEO cc. 801-802, 808",
+            "CIC c. 1078 \u00a73",
+            "CIC cc. 1084-1085, 1091"
+          ],
+          "property": "UNSAT: No authority (including the Apostolic See, even in danger of death) can dispense impotence, prior bond, direct-line consanguinity, or 2nd-degree collateral consanguinity in either Code."
+        },
+        "M2_danger_of_death_presbyterate_reserved_unsat": {
+          "z3_status": "unsat",
+          "canons": [
+            "CCEO c. 796 \u00a71",
+            "CIC c. 1079 \u00a71"
+          ],
+          "property": "UNSAT: Even in urgent danger of death, neither a Local Hierarch nor a Local Ordinary (nor a Patriarch under c. 796 \u00a71) can dispense the sacred order of the presbyterate."
+        }
+      }
+    },
+    "module_3_processes_tribunals_recourse": {
+      "name": "Module 3: Patriarchal Ordinary Tribunal, 2015 Mitis et Misericors Iesus & Eastern Recourse",
+      "symbolic_variable_count": 17,
+      "elapsed_ms": 11.53,
+      "findings": {
+        "M3_third_instance_routing_split": {
+          "z3_status": "sat",
+          "canons": [
+            "CCEO c. 1063 \u00a73",
+            "CCEO c. 1065",
+            "CIC c. 1444 \u00a71 n. 2\u00b0"
+          ],
+          "description": "Inside patriarchal territory, a 3rd-instance appeal is adjudicated autonomously by the Patriarchal Ordinary Tribunal via rotating panels of judges (CCEO c. 1063 \u00a73), whereas in the Latin Church a 3rd-instance appeal goes to the Roman Rota (CIC c. 1444 \u00a71 n. 2\u00b0).",
+          "witness": {
+            "church_structure": "patriarchalOrMajorArchiepiscopal",
+            "inside_patriarchal_territory": true,
+            "instance_level": 3,
+            "party_invokes_roman_pontiff": false,
+            "cceo_forum": "patriarchalOrdinaryTribunal",
+            "cic_forum": "romanRotaOrApostolicSee"
+          }
+        },
+        "M3_diaspora_third_instance_convergence": {
+          "z3_status": "sat",
+          "canons": [
+            "CCEO c. 78 \u00a72",
+            "CCEO c. 1065",
+            "CIC c. 1444 \u00a71 n. 2\u00b0"
+          ],
+          "description": "Outside the territorial boundaries of the Patriarchal Church (diaspora eparchies), CCEO c. 1065 routes 3rd-instance appeals to the Apostolic See (Roman Rota), converging with CIC c. 1444 \u00a71 n. 2\u00b0.",
+          "witness": {
+            "church_structure": "patriarchalOrMajorArchiepiscopal",
+            "inside_patriarchal_territory": false,
+            "instance_level": 3,
+            "cceo_forum": "romanRotaOrApostolicSee",
+            "cic_forum": "romanRotaOrApostolicSee"
+          }
+        },
+        "M3_papal_primacy_universal_unsat": {
+          "z3_status": "unsat",
+          "canons": [
+            "CCEO c. 1059 \u00a71",
+            "CIC c. 1417 \u00a71"
+          ],
+          "property": "UNSAT: At every judicial instance and regardless of patriarchal territory, any faithful's right to defer their cause directly to the Roman Pontiff is universally preserved in both CCEO and CIC."
+        },
+        "M3_non_suspensive_papal_recourse_unsat": {
+          "z3_status": "unsat",
+          "canons": [
+            "CCEO c. 1059 \u00a72",
+            "CIC c. 1417 \u00a72"
+          ],
+          "property": "UNSAT: Outside formal appeal, recourse to the Roman Pontiff without express papal advocation never suspends the lower judge's jurisdiction."
+        },
+        "M3_mmi_2015_single_executable_sentence": {
+          "z3_status": "sat",
+          "canons": [
+            "CCEO c. 1365 (MMI 2015)",
+            "CCEO c. 1369",
+            "CCEO c. 1373 \u00a71"
+          ],
+          "description": "Under the 2015 Motu Proprio Mitis et Misericors Iesus, an Eparchial Bishop's affirmative processus brevior nullity sentence (joint/consented petition + manifest nullity + moral certitude) becomes executable as a single sentence once appeal terms lapse without appeal (CCEO c. 1365).",
+          "witness": {
+            "both_spouses_consent": true,
+            "manifest_nullity": true,
+            "bishop_moral_certitude": true,
+            "appeal_filed_in_time": false,
+            "executable_single_sentence": true
+          }
+        },
+        "M3_mmi_2015_brevior_safety_unsat": {
+          "z3_status": "unsat",
+          "canons": [
+            "CCEO c. 1369",
+            "CCEO c. 1373 \u00a71"
+          ],
+          "property": "UNSAT: An Eparchial Bishop can never issue an affirmative processus brevior nullity sentence lacking spousal consent, manifest nullity, or moral certitude; lacking moral certitude, remission to the ordinary process is mandatory."
+        },
+        "M3_recourse_time_and_emendation_split": {
+          "z3_status": "sat",
+          "canons": [
+            "CCEO cc. 999 \u00a71, 1004, 1006, 1544",
+            "CIC cc. 201 \u00a72, 1734 \u00a72, 1739"
+          ],
+          "description": "At 11 calendar days (10 useful days), a remonstratio is timely under CIC c. 1734 \u00a72 (10 useful days) yet time-barred under CCEO c. 999 \u00a71 (10 continuous days). Furthermore, absent particular law, an Eastern superior deciding recourse cannot emend the decree (CCEO c. 1004: 'non vero emendare'), whereas a Latin superior may emend (CIC c. 1739).",
+          "witness": {
+            "calendar_days_remonstratio": 11,
+            "useful_days_remonstratio": 10,
+            "cceo_remonstratio_timely": false,
+            "cic_remonstratio_timely": true,
+            "superior_seeks_emendation": true,
+            "particular_law_grants_emendation": false,
+            "cceo_can_emend": false,
+            "cic_can_emend": true,
+            "decree_author_is_patriarch_c1006": true
+          }
+        }
+      }
+    },
+    "module_4_temporal_goods_alienation": {
+      "name": "Module 4: Eastern Temporal Goods & Patriarchal Alienation Tiers",
+      "symbolic_variable_count": 15,
+      "elapsed_ms": 12.22,
+      "findings": {
+        "M4_patriarchal_double_max_autonomous_band": {
+          "z3_status": "sat_optimized",
+          "canons": [
+            "CCEO c. 1036 \u00a72",
+            "CIC c. 1292 \u00a72"
+          ],
+          "benchmark_min_usd": 25000,
+          "benchmark_max_usd": 3500000,
+          "synthesized_band_min_usd": 3500001,
+          "synthesized_band_max_usd": 7000000,
+          "band_width_usd": 3500000,
+          "description": "Z3 Optimize synthesizes the exact USD band (maxSum, 2*maxSum] = [$3,500,001, $7,000,000] where an Eastern Patriarch with Permanent Synod consent validly alienates eparchial property inside patriarchal territory without Full Synod or Apostolic See consent (CCEO c. 1036 \u00a72), while a Latin Diocesan Bishop without Holy See license acts invalidly (CIC c. 1292 \u00a72).",
+          "lower_boundary_witness": {
+            "min_sum_usd": 25000,
+            "max_sum_usd": 3500000,
+            "double_max_sum_usd": 7000000,
+            "asset_value_usd": 3500001,
+            "stable_patrimony": true,
+            "is_precious": false,
+            "is_ex_voto": false,
+            "in_patriarchal_church": true,
+            "inside_patriarchal_territory": true,
+            "owner_kind": "eparchyGoods",
+            "had_prior_alienations": false,
+            "expressed_prior_alienations": false,
+            "has_eparchial_consents": true,
+            "has_patriarch_permanent_synod": true,
+            "has_patriarch_full_synod": false,
+            "has_apostolic_see_consent": false,
+            "outcomes": {
+              "cceo_alienation_valid": true,
+              "cic_alienation_valid": false
+            }
+          },
+          "upper_boundary_witness": {
+            "min_sum_usd": 25000,
+            "max_sum_usd": 3500000,
+            "double_max_sum_usd": 7000000,
+            "asset_value_usd": 7000000,
+            "stable_patrimony": true,
+            "is_precious": false,
+            "is_ex_voto": false,
+            "in_patriarchal_church": true,
+            "inside_patriarchal_territory": true,
+            "owner_kind": "eparchyGoods",
+            "had_prior_alienations": false,
+            "expressed_prior_alienations": false,
+            "has_eparchial_consents": true,
+            "has_patriarch_permanent_synod": true,
+            "has_patriarch_full_synod": false,
+            "has_apostolic_see_consent": false,
+            "outcomes": {
+              "cceo_alienation_valid": true,
+              "cic_alienation_valid": false
+            }
+          }
+        },
+        "M4_double_max_full_synod_escalation_boundary": {
+          "z3_status": "sat_optimized",
+          "canons": [
+            "CCEO c. 1036 \u00a73",
+            "CCEO c. 1037 n. 3\u00b0"
+          ],
+          "description": "At exactly 2*maxSum + 1 ($7,000,001), Permanent Synod consent becomes insufficient inside patriarchal territory: CCEO c. 1036 \u00a73 requires the Patriarch to obtain the consent of the full Synod of Bishops of the Patriarchal Church (still without requiring Apostolic See consent).",
+          "witness": {
+            "min_sum_usd": 25000,
+            "max_sum_usd": 3500000,
+            "double_max_sum_usd": 7000000,
+            "asset_value_usd": 7000001,
+            "stable_patrimony": true,
+            "is_precious": false,
+            "is_ex_voto": false,
+            "in_patriarchal_church": true,
+            "inside_patriarchal_territory": true,
+            "owner_kind": "eparchyGoods",
+            "had_prior_alienations": false,
+            "expressed_prior_alienations": false,
+            "has_eparchial_consents": true,
+            "has_patriarch_permanent_synod": true,
+            "has_patriarch_full_synod": false,
+            "has_apostolic_see_consent": false,
+            "outcomes": {
+              "cceo_alienation_valid": false,
+              "cic_alienation_valid": false
+            }
+          }
+        },
+        "M4_above_double_full_synod_valid_vs_cic_holy_see": {
+          "z3_status": "sat",
+          "canons": [
+            "CCEO c. 1036 \u00a73",
+            "CIC c. 1292 \u00a72"
+          ],
+          "description": "At $7,000,001 (above 2*maxSum), inside patriarchal territory, Patriarch + full Synod of Bishops consent validly authorizes alienation without Apostolic See consent (CCEO c. 1036 \u00a73), whereas CIC c. 1292 \u00a72 requires Holy See license.",
+          "witness": {
+            "min_sum_usd": 25000,
+            "max_sum_usd": 3500000,
+            "double_max_sum_usd": 7000000,
+            "asset_value_usd": 7000001,
+            "stable_patrimony": true,
+            "is_precious": false,
+            "is_ex_voto": false,
+            "in_patriarchal_church": true,
+            "inside_patriarchal_territory": true,
+            "owner_kind": "eparchyGoods",
+            "had_prior_alienations": false,
+            "expressed_prior_alienations": false,
+            "has_eparchial_consents": true,
+            "has_patriarch_permanent_synod": true,
+            "has_patriarch_full_synod": true,
+            "has_apostolic_see_consent": false,
+            "outcomes": {
+              "cceo_alienation_valid": true,
+              "cic_alienation_valid": false
+            }
+          }
+        },
+        "M4_diaspora_c1036_4_holy_see_required": {
+          "z3_status": "sat",
+          "canons": [
+            "CCEO c. 1036 \u00a74",
+            "CIC c. 1292 \u00a72"
+          ],
+          "description": "For an Eastern Patriarchal Church eparchy outside patriarchal territory, alienating $5,000,000 of stable patrimony (within (maxSum, 2*maxSum]) is INVALID even with both Permanent Synod and Full Synod consent absent Apostolic See consent (CCEO c. 1036 \u00a74).",
+          "witness": {
+            "min_sum_usd": 25000,
+            "max_sum_usd": 3500000,
+            "double_max_sum_usd": 7000000,
+            "asset_value_usd": 5000000,
+            "stable_patrimony": true,
+            "is_precious": false,
+            "is_ex_voto": false,
+            "in_patriarchal_church": true,
+            "inside_patriarchal_territory": false,
+            "owner_kind": "eparchyGoods",
+            "had_prior_alienations": false,
+            "expressed_prior_alienations": false,
+            "has_eparchial_consents": true,
+            "has_patriarch_permanent_synod": true,
+            "has_patriarch_full_synod": true,
+            "has_apostolic_see_consent": false,
+            "outcomes": {
+              "cceo_alienation_valid": false,
+              "cic_alienation_valid": false
+            }
+          }
+        },
+        "M4_ex_voto_sub_threshold_trigger": {
+          "z3_status": "sat_optimized",
+          "canons": [
+            "CCEO c. 1036 \u00a7\u00a73-4",
+            "CIC c. 1292 \u00a72"
+          ],
+          "description": "Even for an ex-voto item valued at $1 (far below minSum), Permanent Synod consent is insufficient inside patriarchal territory (requiring the full Synod of Bishops under CCEO c. 1036 \u00a73), while outside patriarchal territory and in CIC Apostolic See consent is mandatory.",
+          "witness": {
+            "min_sum_usd": 25000,
+            "max_sum_usd": 3500000,
+            "double_max_sum_usd": 7000000,
+            "asset_value_usd": 1,
+            "stable_patrimony": true,
+            "is_precious": false,
+            "is_ex_voto": true,
+            "in_patriarchal_church": true,
+            "inside_patriarchal_territory": true,
+            "owner_kind": "eparchyGoods",
+            "had_prior_alienations": false,
+            "expressed_prior_alienations": false,
+            "has_eparchial_consents": true,
+            "has_patriarch_permanent_synod": true,
+            "has_patriarch_full_synod": false,
+            "has_apostolic_see_consent": false,
+            "outcomes": {
+              "cceo_alienation_valid": false,
+              "cic_alienation_valid": false
+            }
+          }
+        },
+        "M4_inside_territory_above_double_or_precious_full_synod_unsat": {
+          "z3_status": "unsat",
+          "canons": [
+            "CCEO c. 1036 \u00a73"
+          ],
+          "property": "UNSAT (all 0 < minSum < maxSum): Inside patriarchal territory, alienation exceeding 2*maxSum or involving precious/ex-voto goods can never be valid without Full Synod of Bishops (or Apostolic See) consent."
+        },
+        "M4_outside_territory_holy_see_mandatory_unsat": {
+          "z3_status": "unsat",
+          "canons": [
+            "CCEO c. 1036 \u00a74"
+          ],
+          "property": "UNSAT (all 0 < minSum < maxSum): Outside patriarchal territory (or in non-patriarchal Eastern Churches sui iuris), alienation exceeding maxSum or involving precious/ex-voto goods can never be valid without Apostolic See consent."
+        },
+        "M4_c1038_2_prior_alienation_disclosure_unsat": {
+          "z3_status": "unsat",
+          "canons": [
+            "CCEO c. 1038 \u00a72"
+          ],
+          "property": "UNSAT: Failure to express prior alienations when petitioning consent renders every advice, consent, or confirmation invalid (pro non datis)."
+        }
+      }
+    }
+  }
+}

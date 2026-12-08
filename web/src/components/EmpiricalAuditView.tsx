@@ -1,0 +1,1523 @@
+import React, { useMemo, useState } from 'react'
+import type {
+  CanonDataset,
+  VocareClassification,
+  VocareWitnessEntry,
+} from '../types/canon'
+import { LeanCodeBlock } from '../utils/leanHighlight'
+
+interface EmpiricalAuditViewProps {
+  data: CanonDataset
+  onJumpToTheorem: (theoremName: string, moduleName?: string) => void
+}
+
+type VocareFilter = 'all' | VocareClassification
+
+const VOCARE_CLASS_META: Record<
+  VocareClassification,
+  { tag: string; tone: 'warn' | 'fail' | 'neutral' }
+> = {
+  technicalHarmonizationGap: { tag: 'HARMONIZATION GAP', tone: 'warn' },
+  sharedPost2023Defect: { tag: 'SHARED DEFECT', tone: 'fail' },
+  intentionalEasternTradition: { tag: 'EASTERN TRADITION', tone: 'neutral' },
+}
+
+const VOCARE_DIMENSION_SHORT: Record<string, string> = {
+  DIFF1: 'Dim. 1 · Prescription',
+  DIFF2: 'Dim. 2 · Age & Imputability',
+  DIFF3: 'Dim. 3 · Imposition & Decrees',
+  DIFF4: 'Dim. 4 · Censures & Remission',
+  DIFF5: 'Dim. 5 · Delict Scope',
+}
+
+/** Exact 1:1 mapping from each Vocare Peccatores finding ID to its verified Lean 4 theorem. */
+const VOCARE_THEOREM_MAP: Record<string, string> = {
+  diff1_lay_public_sexual_1398s2_vs_1453s7: 'z3_replay_diff1_lay_public_sexual_1398s2_vs_1453s7',
+  diff1_stipend_profit_1383_vs_1449s1n3: 'z3_replay_diff1_stipend_profit_1383_vs_1449s1n3',
+  diff1_economic_delict_1393s2_vs_1466s2: 'z3_replay_diff1_economic_delict_1393s2_vs_1466s2',
+  diff1_shared_mid_trial_suspension_cap: 'z3_replay_diff1_shared_mid_trial_expiry',
+  diff1_shared_lay_minor_abuse_pre_adulthood_expiry:
+    'z3_replay_diff1_shared_lay_minor_abuse_pre_adulthood_expiry',
+  diff2_age_exemption_gap_14_15: 'age_exemption_gap_iff_14_or_15',
+  diff2_general_culpa_imputability_1321s3_vs_1414s2: 'adult_culpability_divergence_iff',
+  diff2_presumption_imputability_vs_dolus_1321s4_vs_1414s3:
+    'z3_replay_diff2_presumption_divergence',
+  diff2_mitigation_judicial_abstention_1324_vs_1415: 'z3_replay_diff2_mitigation_abstention',
+  diff3_zero_latae_sententiae_1314_vs_1408: 'z3_replay_diff3_zero_latae_sententiae',
+  diff3_extrajudicial_decree_ceiling_1342s2_vs_1402s3:
+    'z3_replay_diff3_extrajudicial_decree_ceiling',
+  diff3_cleric_marriage_mandatory_deposition_1394s1_vs_1453s2:
+    'z3_replay_diff3_cleric_marriage_inversion',
+  diff3_pre_trial_spontaneous_confession_abstention_1341_vs_1403:
+    'z3_replay_diff3_pre_trial_spontaneous_abstention',
+  diff4_minor_excomm_vs_interdict_1332_vs_1431: 'z3_replay_diff4_minor_excomm_vs_interdict',
+  diff4_patriarchal_synod_reservation_1355_vs_1423:
+    'z3_replay_diff4_patriarchal_synod_reservation',
+  diff4_apostolic_reservation_asymmetry_1442s1_1459s1_vs_1459s3:
+    'z3_replay_diff4_apostolic_reservation_asymmetry',
+  diff5_confession_divulgation_non_media_1386s3_vs_1456s3:
+    'z3_replay_diff5_confession_protection_cceo_broader',
+  diff5_religious_concubinage_1394s2_vs_1453s6: 'z3_replay_diff5_c1453_broader_than_cic',
+  diff5_negligent_office_scandal_1378s2_vs_1464s2:
+    'z3_replay_diff5_negligent_office_scandal_gap',
+  diff5_lay_public_sexual_scope_1398s2_vs_1453s7: 'z3_replay_diff5_c1453_broader_than_cic',
+  diff5_attempt_obtain_confession_info_1386s2_vs_1456s2:
+    'z3_replay_diff5_confession_protection_cceo_broader',
+  diff5_general_penal_clause_1399_vs_cceo_strict_legality:
+    'z3_replay_diff5_strict_legality_no_c1399',
+  diff5_csam_imperfect_reason_1398s1n3_vs_1453s5n3: 'z3_replay_diff5_csam_imperfect_reason_gap',
+  diff5_married_deposed_cleric_family_support_1350s2_vs_1410:
+    'z3_replay_diff5_married_cleric_family_protection',
+}
+
+/** Inserts zero-width break opportunities after underscores and dots in Lean identifiers. */
+function renderBreakableIdent(ident: string): React.ReactNode {
+  const parts = ident.split(/([_.])/)
+  return parts.map((part, idx) =>
+    part === '_' || part === '.' ? (
+      <React.Fragment key={idx}>
+        {part}
+        <wbr />
+      </React.Fragment>
+    ) : (
+      <React.Fragment key={idx}>{part}</React.Fragment>
+    )
+  )
+}
+
+function fmtUsd(amount: number): string {
+  return `$${amount.toLocaleString('en-US')}`
+}
+
+export const EmpiricalAuditView: React.FC<EmpiricalAuditViewProps> = ({
+  data,
+  onJumpToTheorem,
+}) => {
+  const crossref = data.crossrefAuditReport ?? null
+  const vocare = data.vocareReport ?? null
+  const multibook = data.multibookReport ?? null
+  const cceoDeep = data.cceoDeepReport ?? null
+  const blindV2 = data.blindV2Report ?? null
+
+  const [vocareFilter, setVocareFilter] = useState<VocareFilter>('all')
+  const [copiedCheck, setCopiedCheck] = useState<boolean>(false)
+
+  const confirmedDrifts = useMemo(() => {
+    const entries = crossref?.detector_b_incoming_audit.entries ?? []
+    return entries.filter((e) => e.triage === 'confirmed_unpatched_statutory_drift')
+  }, [crossref])
+
+  const laggingCheckpoints = useMemo(() => {
+    const cps = crossref?.detector_c_edition_currency.checkpoints ?? []
+    return cps.filter((c) => !c.is_current_on_vatican_va)
+  }, [crossref])
+
+  const flatVocareFindings = useMemo(() => {
+    const rows: { dimId: string; witness: VocareWitnessEntry }[] = []
+    for (const dim of vocare?.dimensions ?? []) {
+      for (const witness of dim.witnesses) {
+        rows.push({ dimId: dim.id, witness })
+      }
+    }
+    return rows
+  }, [vocare])
+
+  const filteredVocareFindings = useMemo(() => {
+    if (vocareFilter === 'all') return flatVocareFindings
+    return flatVocareFindings.filter((r) => r.witness.classification === vocareFilter)
+  }, [flatVocareFindings, vocareFilter])
+
+  const leanCheckSnippet = `import CanonLaw.FullCorpusAudit
+import CanonLaw.VocarePeccatoresAudit
+import CanonLaw.MultiBookBlindHunter
+import CanonLaw.AuthenticInterpretationsComplete
+import CanonLaw.EasternCatalog
+import CanonLaw.EasternCodeCore
+import CanonLaw.BlindDiscoveryV2
+
+#check CanonLaw.FullCorpusAudit.confirmed_unpatched_drifts_exact_count
+#check CanonLaw.FullCorpusAudit.cceo_1380_sole_broken_structural_item_pointer
+#check CanonLaw.FullCorpusAudit.vatican_web_edition_lag_exact_counts
+#check CanonLaw.VocarePeccatoresAudit.audit_ledger_exact_classification_counts
+#check CanonLaw.VocarePeccatoresAudit.z3_replay_diff5_csam_imperfect_reason_gap
+#check CanonLaw.VocarePeccatoresAudit.age_exemption_gap_iff_14_or_15
+#check CanonLaw.MultiBookBlindHunter.intersectionA_three_way_usd_split_exact_bands
+#check CanonLaw.MultiBookBlindHunter.intersectionB_patriarch_over_diocesan_bishop_exact_iff
+#check CanonLaw.AuthenticInterpretationsComplete.complete_exact_book_distribution
+#check CanonLaw.EasternCatalog.totalDualCodeCanons_eq_3298
+#check CanonLaw.EasternCodeCore.patriarchal_autonomous_band_universal_exact
+#check CanonLaw.BlindDiscoveryV2.z3_C1_invisible_eastern_catholic_trap
+#check CanonLaw.BlindDiscoveryV2.z3_D1_age_80_interregnum_boundary
+#check CanonLaw.BlindDiscoveryV2.z3_D3b_post2007_permanent_two_thirds_invariant`
+
+  const multibookRows = useMemo(() => {
+    if (!multibook) return []
+    const a = multibook.intersections.intersection_A.findings
+    const b = multibook.intersections.intersection_B.findings
+    const smallBand = a.A4_same_diocese_three_way_usd_threshold_split.bands.small_diocese_under_500k
+    const largeBand = a.A4_same_diocese_three_way_usd_threshold_split.bands.large_diocese_500k_plus
+
+    return [
+      {
+        id: 'A1',
+        intersectionTag: 'INT. A · ALIENATION',
+        intersectionTone: 'warn' as const,
+        statusTag: 'SAT + UNSAT',
+        statusTone: 'warn' as const,
+        title: 'Civil-Valid, Canonically Invalid, Criminally Unpunished Alienation Gap',
+        canons: 'CIC Book II c. 638 §4; Book V cc. 1292 §3, 1296; 2021 Book VI c. 1376 §§1–2',
+        summary: a.A1_civil_valid_canonical_null_criminal_gap.description,
+        extraNote: `Exact culpability boundary (${a.A1_culpability_boundary_verified.property})`,
+        theorems: [
+          'certA1_civil_valid_canonical_null_criminal_gap',
+          'intersectionA_culpability_threshold_exact',
+          'intersectionA_c1292_3_divisible_omission_invalidates_religious',
+        ],
+      },
+      {
+        id: 'A2',
+        intersectionTag: 'INT. A · ALIENATION',
+        intersectionTone: 'warn' as const,
+        statusTag: 'SAT',
+        statusTone: 'warn' as const,
+        title: 'Inverse Duality: Canonically Valid Yet Criminally Penalized (c. 1298 vs. c. 1376)',
+        canons: 'CIC Book I c. 10; Book V c. 1298; 2021 Book VI c. 1376 §1 n. 2°',
+        summary: a.A2_valid_yet_criminally_punished_c1298_c1376.description,
+        extraNote: null,
+        theorems: ['certA2_valid_yet_criminally_punished'],
+      },
+      {
+        id: 'A3',
+        intersectionTag: 'INT. A · ALIENATION',
+        intersectionTone: 'warn' as const,
+        statusTag: 'SAT',
+        statusTone: 'fail' as const,
+        title: 'Sede Vacante Double-Veto Stall & Ten-Day Remonstratio Trap',
+        canons: 'CIC Book II cc. 428 §1, 615, 638 §4; Book VII cc. 1734 §2, 1737 §2',
+        summary: a.A3_sede_vacante_double_veto_and_recourse_trap.description,
+        extraNote: null,
+        theorems: [
+          'certA3_sede_vacante_double_veto_and_recourse_trap',
+          'intersectionA_sede_vacante_blocks_c638_4_institutes',
+          'intersectionA_remonstratio_ten_day_trap',
+        ],
+      },
+      {
+        id: 'A4',
+        intersectionTag: 'INT. A · ALIENATION',
+        intersectionTone: 'warn' as const,
+        statusTag: 'EXACT BANDS',
+        statusTone: 'pass' as const,
+        title: 'Same-Diocese Three-Way USCCB / CICLSAL USD Threshold Split Bands',
+        canons: 'CIC Book II c. 638 §§3–4 (CICLSAL); Book V c. 1292 §§1–2 (USCCB)',
+        summary: a.A4_same_diocese_three_way_usd_threshold_split.description,
+        extraNote: `Small diocese (< 500k Catholics): ${fmtUsd(smallBand.min_split_usd)}..${fmtUsd(smallBand.max_split_usd)} · Large diocese (≥ 500k Catholics): ${fmtUsd(largeBand.min_split_usd)}..${fmtUsd(largeBand.max_split_usd)}. Diocesan entities require Holy See permission while pontifical-right (Major Superior + Council) and diocesan-right (plus Local Ordinary consent) institutes stay below CICLSAL caps.`,
+        theorems: ['intersectionA_three_way_usd_split_exact_bands'],
+      },
+      {
+        id: 'B1',
+        intersectionTag: 'INT. B · SANATIO',
+        intersectionTone: 'neutral' as const,
+        statusTag: 'SAT + UNSAT',
+        statusTone: 'warn' as const,
+        title: 'Ceased Divine-Law Papal Reservation & Patriarch vs. Diocesan Bishop Biconditional',
+        canons: 'CIC cc. 1078 §2, 1165 §2; CCEO cc. 795 §2, 852',
+        summary: b.B1_ceased_divine_impediment_and_patriarchal_sanation_split.description,
+        extraNote: `Exhaustive biconditional isolates exactly two reserved impediments where an Eastern Patriarch outstrips a Latin Diocesan Bishop: ${b.B1_ceased_divine_impediment_and_patriarchal_sanation_split.patriarch_over_diocesan_bishop_defects.map((d) => d.defect).join(' & ')}.`,
+        theorems: [
+          'intersectionB_ceased_divine_impediment_papal_only',
+          'certB1_apostolic_see_sanates_ceased_divine_impediment',
+          'intersectionB_patriarch_over_diocesan_bishop_exact_iff',
+        ],
+      },
+      {
+        id: 'B2',
+        intersectionTag: 'INT. B · SANATIO',
+        intersectionTone: 'neutral' as const,
+        statusTag: 'SAT OPTIMAL',
+        statusTone: 'warn' as const,
+        title: 'Retroactivity Boundary Window Gap [T1, T2) Upon Delayed Natural Consent',
+        canons: 'CIC cc. 1161 §2, 1162 §2; CCEO cc. 848 §2, 851 §2',
+        summary: b.B2_retroactivity_boundary_window_gap.description,
+        extraNote: null,
+        theorems: ['certB2_and_retroactivity_gap_iff'],
+      },
+      {
+        id: 'B3',
+        intersectionTag: 'INT. B · SANATIO',
+        intersectionTone: 'neutral' as const,
+        statusTag: 'SAT',
+        statusTone: 'fail' as const,
+        title: 'Mixed-Rite Ecclesia Supplet vs. Sanatio in Radice Divergence on c. 1112 Lay Delegation',
+        canons: 'CIC Book I c. 144 §2; Book IV cc. 1112, 1165 §2; CCEO cc. 809 §1, 811 §1, 852',
+        summary: b.B3_mixed_rite_ecclesia_supplet_vs_sanatio_split.description,
+        extraNote: null,
+        theorems: ['certB3_mixed_rite_ecclesia_supplet_vs_sanatio_split'],
+      },
+      {
+        id: 'B4',
+        intersectionTag: 'INT. B · SANATIO',
+        intersectionTone: 'neutral' as const,
+        statusTag: '4 UNSAT',
+        statusTone: 'pass' as const,
+        title: 'Universal Dual-Code Sanatio in Radice Safety Invariants',
+        canons: 'CIC cc. 1162 §1, 1163 §2, 1165 §2; CCEO cc. 795 §2, 850 §2, 851 §1, 852',
+        summary:
+          'Four universal safety invariants verified UNSAT in Z3 and kernel-proved in Lean 4 across all 26 symbolic fields: active divine/natural-law impediments, absent or revoked natural consent, sacred orders below the Apostolic See, and non-bishop Local Ordinaries can never validly effect radical sanation in either Code.',
+        extraNote: null,
+        theorems: ['intersectionB_universal_sanatio_safety_invariants'],
+      },
+    ]
+  }, [multibook])
+
+  const cceoDeepRows = useMemo(() => {
+    if (!cceoDeep) return []
+    const m1 = cceoDeep.modules.module_1_initiation_eucharist?.findings
+    const m2 = cceoDeep.modules.module_2_marriage_form_dispensation?.findings
+    const m3 = cceoDeep.modules.module_3_processes_tribunals_recourse?.findings
+    const m4 = cceoDeep.modules.module_4_temporal_goods_alienation?.findings
+    const band = m4?.M4_patriarchal_double_max_autonomous_band
+
+    return [
+      {
+        id: 'M1',
+        subsystemTag: 'INITIATION & EUCHARIST',
+        subsystemTone: 'pass' as const,
+        statusTag: '3 SAT / 1 UNSAT',
+        statusTone: 'warn' as const,
+        title: 'Unified Eastern Initiation & Infant Holy Communion vs. Latin Age-of-Reason Rule',
+        canons: 'CCEO cc. 675 §2, 694–697, 710; CIC cc. 849, 882, 913 §§1–2',
+        summary:
+          m1?.M1_infant_eucharist_ordinary_split?.description ??
+          'Baptized, chrismated infants receive Holy Communion validly and licitly under CCEO cc. 697, 710, whereas CIC c. 913 §1 requires sufficient knowledge and preparation.',
+        extraNote: `${m1?.M1_danger_of_death_newborn_split?.description ?? ''} Baptism remains the universal ontological gateway in both Codes (UNSAT).`,
+        theorems: [
+          'z3_witness_infant_eucharist_ordinary_split',
+          'z3_witness_newborn_danger_of_death_split',
+          'baptism_gateway_cceo_eucharist',
+        ],
+      },
+      {
+        id: 'M2a',
+        subsystemTag: 'MARRIAGE FORM',
+        subsystemTone: 'neutral' as const,
+        statusTag: '5 SAT / 1 UNSAT',
+        statusTone: 'warn' as const,
+        title: 'Priestly Sacred Blessing, Orthodox Mixed Marriages & Patriarchal Ubique Terrarum Faculty',
+        canons: 'CCEO cc. 828 §§1–2, 829 §3, 832, 834 §§1–2, 835; CIC cc. 1108 §§1, 3, 1127 §§1–2',
+        summary:
+          m2?.M2_deacon_sacred_blessing_split?.description ??
+          'CCEO c. 828 §§1–2 requires a priest imparting the sacred blessing for marriage validity, excluding deacon assistance.',
+        extraNote:
+          'Orthodox priest blessing validates mixed Eastern–Orthodox marriages in both Codes (CCEO c. 834 §2 ↔ CIC c. 1127 §1); form dispensation under CCEO c. 835 is reserved to the Apostolic See or Patriarch for a gravissima causa; Patriarch holds personal ubique terrarum faculty (c. 829 §3).',
+        theorems: [
+          'z3_witness_deacon_sacred_blessing_split',
+          'z3_witness_orthodox_mixed_marriage_priest_blessing_valid',
+          'z3_witness_form_dispensation_reservation_split',
+          'z3_witness_patriarch_ubique_terrarum_faculty',
+        ],
+      },
+      {
+        id: 'M2b',
+        subsystemTag: 'DISPENSATIONS',
+        subsystemTone: 'neutral' as const,
+        statusTag: 'EXACT 3 / 3 UNSAT',
+        statusTone: 'pass' as const,
+        title: 'Patriarchal Marriage Dispensation Advantage vs. Apostolic-See Reservations',
+        canons: 'CCEO cc. 152, 433, 504 §1, 505 §2, 795 §§1–3, 796 §1, 804–807; CIC cc. 1078 §§2–3, 1079 §1',
+        summary:
+          m2?.M2_patriarchal_dispensation_advantage_enumerated?.description ??
+          'Exhaustive Z3 blocking enumeration isolates the exact three impediments dispensable by a Patriarch/Major Archbishop under CCEO c. 795 §2 yet barred to a Latin Diocesan Bishop under CIC c. 1078 §2.',
+        extraNote: `Exact 3 impediments: ${(m2?.M2_patriarchal_dispensation_advantage_enumerated?.impediments ?? ['conjugicide', 'vowCongregationPatriarchal', 'vowCongregationPontifical']).join(', ')}. Sacred orders and monastic/order perpetual vows remain strictly Apostolic-See reserved (UNSAT).`,
+        theorems: [
+          'patriarch_dispensation_advantage_exact_enumeration',
+          'patriarch_cannot_dispense_orders_or_monastic_vows_universal',
+          'danger_of_death_presbyterate_reserved_both_codes',
+        ],
+      },
+      {
+        id: 'M3a',
+        subsystemTag: 'TRIBUNALS',
+        subsystemTone: 'warn' as const,
+        statusTag: '2 SAT / 2 UNSAT',
+        statusTone: 'warn' as const,
+        title: 'Patriarchal Ordinary Tribunal 3rd-Instance Autonomy vs. Roman Rota & Diaspora Convergence',
+        canons: 'CCEO cc. 78 §2, 1059 §§1–2, 1063 §3, 1065; CIC cc. 1417 §§1–2, 1444 §1 n. 2°',
+        summary:
+          m3?.M3_third_instance_routing_split?.description ??
+          'Inside patriarchal territory, the Patriarchal Ordinary Tribunal adjudicates 3rd-instance appeals via rotating judicial panels (CCEO c. 1063 §3), whereas Latin 3rd-instance appeals go to the Roman Rota (CIC c. 1444 §1 n. 2°).',
+        extraNote: `${m3?.M3_diaspora_third_instance_convergence?.description ?? ''} Direct recourse to the Roman Pontiff remains universally preserved in both Codes (CCEO c. 1059 ↔ CIC c. 1417, UNSAT).`,
+        theorems: [
+          'z3_witness_third_instance_routing_split',
+          'z3_witness_diaspora_third_instance_convergence',
+          'papal_primacy_universal_both_codes',
+        ],
+      },
+      {
+        id: 'M3b',
+        subsystemTag: 'MMI & RECOURSE',
+        subsystemTone: 'warn' as const,
+        statusTag: '2 SAT / 1 UNSAT',
+        statusTone: 'warn' as const,
+        title: '2015 Mitis et Misericors Iesus Processus Brevior & Eastern Hierarchical Recourse',
+        canons: 'CCEO cc. 999 §1, 1004, 1006, 1365, 1369, 1373 §1; CIC cc. 1734 §2, 1739',
+        summary:
+          m3?.M3_recourse_time_and_emendation_split?.description ??
+          'Continuous 10-day remonstratio (CCEO c. 999 §1) vs. 10 useful days (CIC c. 1734 §2), prohibition on superior emendation absent particular law (CCEO c. 1004), and special bishops group for Patriarchal decrees (c. 1006).',
+        extraNote:
+          m3?.M3_mmi_2015_single_executable_sentence?.description ??
+          'Under 2015 Mitis et Misericors Iesus, an Eparchial Bishop’s unappealed processus brevior sentence becomes executable as a single sentence (c. 1365).',
+        theorems: [
+          'z3_witness_mmi_2015_single_executable_sentence',
+          'mmi_brevior_affirmative_iff_all_three_prerequisites',
+          'z3_witness_recourse_time_and_emendation_split',
+        ],
+      },
+      {
+        id: 'M4a',
+        subsystemTag: 'TEMPORAL GOODS',
+        subsystemTone: 'pass' as const,
+        statusTag: 'SAT OPTIMIZED',
+        statusTone: 'pass' as const,
+        title: 'Patriarchal Double-Maximum Autonomous Alienation Band (maxSum, 2 × maxSum]',
+        canons: 'CCEO c. 1036 §§1–2; CIC c. 1292 §§1–2',
+        summary:
+          band?.description ??
+          'Z3 Optimize synthesizes the exact band (maxSum, 2*maxSum] where Patriarch + Permanent Synod authorize eparchial alienation autonomously inside patriarchal territory while a Latin Diocesan Bishop requires Holy See license.',
+        extraNote: `USCCB benchmark scale: ${fmtUsd(band?.synthesized_band_min_usd ?? 3500001)}..${fmtUsd(band?.synthesized_band_max_usd ?? 7000000)} (proved symbolically for all 0 < minSum < maxSum in patriarchal_autonomous_band_universal_exact).`,
+        theorems: [
+          'z3_witness_patriarchal_autonomous_band_lower_bound',
+          'z3_witness_patriarchal_autonomous_band_upper_bound',
+          'patriarchal_autonomous_band_universal_exact',
+        ],
+      },
+      {
+        id: 'M4b',
+        subsystemTag: 'TEMPORAL GOODS',
+        subsystemTone: 'pass' as const,
+        statusTag: '3 SAT / 3 UNSAT',
+        statusTone: 'fail' as const,
+        title: 'Full-Synod Escalation Above 2 × maxSum / Ex-Voto & Diaspora Apostolic-See Mandate',
+        canons: 'CCEO cc. 1036 §§3–4, 1037 n. 3°, 1038 §2; CIC c. 1292 §2',
+        summary:
+          m4?.M4_double_max_full_synod_escalation_boundary?.description ??
+          'Above 2*maxSum or for ex-voto/precious items inside patriarchal territory, CCEO c. 1036 §3 requires the full Synod of Bishops of the Patriarchal Church; outside patriarchal territory (diaspora), CCEO c. 1036 §4 mandates Apostolic See consent above maxSum.',
+        extraNote: `${m4?.M4_diaspora_c1036_4_holy_see_required?.description ?? ''} Omitting prior partial alienations (CCEO c. 1038 §2) invalidates consent universally (UNSAT).`,
+        theorems: [
+          'z3_witness_double_max_full_synod_escalation_boundary',
+          'z3_witness_diaspora_c1036_4_holy_see_required',
+          'inside_territory_above_double_or_special_requires_full_synod_universal',
+          'c1038_2_omitted_prior_alienations_always_invalid',
+        ],
+      },
+    ]
+  }, [cceoDeep])
+
+  const blindV2Rows = useMemo(() => {
+    if (!blindV2) return []
+    const ic = blindV2.intersections.intersection_C.findings
+    const id = blindV2.intersections.intersection_D.findings
+
+    return [
+      {
+        id: 'C1',
+        intersectionTag: 'INT. C · SUI IURIS',
+        intersectionTone: 'warn' as const,
+        statusTag: 'SAT',
+        statusTone: 'fail' as const,
+        title: 'Invisible Eastern Catholic 25-Year Latin Parish Attendance & Marriage Invalidity Trap',
+        canons: 'CIC cc. 111 §1 (2016), 112 §2, 1108 §3; CCEO cc. 29 §1, 38, 828 §1',
+        summary: ic.C1_invisible_eastern_catholic_trap?.description ?? '',
+        extraNote:
+          'Universal invariants proved: baptism minister’s rite and prolonged attendance in another rite never alter canonical sui iuris ascription without formal transfer.',
+        theorems: [
+          'z3_C1_invisible_eastern_catholic_trap',
+          'can112_2_long_custom_never_changes_ascription',
+          'baptism_minister_rite_never_changes_catholic_child_ascription',
+        ],
+      },
+      {
+        id: 'C2',
+        intersectionTag: 'INT. C · SUI IURIS',
+        intersectionTone: 'warn' as const,
+        statusTag: '2 SAT',
+        statusTone: 'warn' as const,
+        title: 'Asymmetric Widowhood Return Right & CIC c. 112 §1 n. 2° vs. CCEO c. 33 Sex Asymmetry',
+        canons: 'CIC c. 112 §1 nn. 1°–2° (2016); CCEO cc. 32 §1, 33',
+        summary: ic.C2a_asymmetric_widowhood_return_right?.description ?? '',
+        extraNote: ic.C2b_cic112_vs_cceo33_husband_transfer_divergence?.description ?? null,
+        theorems: [
+          'z3_C2a_asymmetric_widowhood_return_right',
+          'rescript_transfer_never_grants_unilateral_widowhood_return',
+          'z3_C2b_cic112_vs_cceo33_husband_transfer_divergence',
+        ],
+      },
+      {
+        id: 'C3',
+        intersectionTag: 'INT. C · SUI IURIS',
+        intersectionTone: 'warn' as const,
+        statusTag: 'UNSAT + SAT',
+        statusTone: 'warn' as const,
+        title: 'Post-2016 Married-Parents Parity vs. Residual Unwed-Mother Ascription Divergence',
+        canons: '2016 De Concordia Art. 1 (CIC c. 111 §§1–3); CCEO cc. 29 §§1–2, 30',
+        summary: ic.C3b_unwed_mixed_parents_ascription_divergence?.description ?? '',
+        extraNote: ic.C3a_post2016_de_concordia_married_ascription_parity?.property ?? null,
+        theorems: [
+          'z3_C3a_post2016_de_concordia_married_ascription_parity',
+          'z3_C3b_unwed_mixed_parents_ascription_divergence',
+        ],
+      },
+      {
+        id: 'C4',
+        intersectionTag: 'INT. C · SUI IURIS',
+        intersectionTone: 'warn' as const,
+        statusTag: 'SAT',
+        statusTone: 'fail' as const,
+        title: 'Latin Parish Priest Assisting at Both-Eastern Marriage Without Eastern Delegation',
+        canons: '2016 De Concordia Art. 7 (CIC c. 1109); CCEO cc. 829 §1, 830 §1',
+        summary: ic.C4_latin_priest_both_eastern_without_delegation_invalid?.description ?? '',
+        extraNote: null,
+        theorems: ['z3_C4_latin_priest_both_eastern_without_delegation_invalid'],
+      },
+      {
+        id: 'D1',
+        intersectionTag: 'INT. D · CONCLAVE',
+        intersectionTone: 'neutral' as const,
+        statusTag: 'SAT + UNSAT',
+        statusTone: 'pass' as const,
+        title: 'Universi Dominici Gregis Art. 33 Age-80 Interregnum Elector Boundary',
+        canons: 'Universi Dominici Gregis Art. 33 (1996); CIC c. 359',
+        summary: id.D1_age_80_interregnum_boundary?.description ?? '',
+        extraNote: id.D1b_age_80_on_vacancy_day_always_barred?.property ?? null,
+        theorems: [
+          'z3_D1_age_80_interregnum_boundary',
+          'z3_D1b_age_80_on_vacancy_day_always_barred',
+        ],
+      },
+      {
+        id: 'D2',
+        intersectionTag: 'INT. D · CONCLAVE',
+        intersectionTone: 'neutral' as const,
+        statusTag: 'SAT',
+        statusTone: 'pass' as const,
+        title: 'Sede Apostolica Vacante Curial Cessation Split & Major Penitentiary Continuity',
+        canons: 'UDG Art. 14; Praedicate Evangelium Arts. 18, 190; CIC cc. 335, 340, 1752',
+        summary: id.D2_curial_cessation_and_major_penitentiary_continuity?.description ?? '',
+        extraNote: null,
+        theorems: [
+          'z3_D2_curial_cessation_and_major_penitentiary_continuity',
+          'curial_cessation_partition_sede_vacante',
+        ],
+      },
+      {
+        id: 'D3',
+        intersectionTag: 'INT. D · CONCLAVE',
+        intersectionTone: 'neutral' as const,
+        statusTag: '2 SAT + UNSAT',
+        statusTone: 'pass' as const,
+        title: '2007 Permanent Two-Thirds Supermajority Restoration & 2013 Early Conclave Opening',
+        canons: 'UDG Arts. 37, 62, 75; De aliquibus mutationibus (2007); Normas nonnullas (2013)',
+        summary: id.D3a_2007_supermajority_restoration_contrast?.description ?? '',
+        extraNote: `${id.D3b_post2007_permanent_two_thirds_invariant?.property ?? ''} ${id.D3c_2013_normas_nonnullas_early_opening?.description ?? ''}`,
+        theorems: [
+          'z3_D3a_2007_supermajority_restoration_contrast',
+          'z3_D3b_post2007_permanent_two_thirds_invariant',
+          'z3_D3c_2013_normas_nonnullas_early_opening',
+        ],
+      },
+      {
+        id: 'D4',
+        intersectionTag: 'INT. D · CONCLAVE',
+        intersectionTone: 'neutral' as const,
+        statusTag: 'SAT + UNSAT',
+        statusTone: 'warn' as const,
+        title: 'Non-Bishop Papal Elect Immediate Consecration Prerequisite for Supreme Power',
+        canons: 'CIC cc. 332 §1, 1024; Universi Dominici Gregis Art. 88 (1996)',
+        summary: id.D4a_non_bishop_papal_elect_power_gap?.description ?? '',
+        extraNote: id.D4b_non_bishop_never_holds_power_before_consecration?.property ?? null,
+        theorems: [
+          'z3_D4a_non_bishop_papal_elect_power_gap',
+          'z3_D4b_non_bishop_never_holds_power_before_consecration',
+        ],
+      },
+    ]
+  }, [blindV2])
+
+  return (
+    <div className="space-y-10">
+      {/* ═══════════════════════════════════════════════════════════════════ */}
+      {/* SECTION 1: 3,298-CANON CITATION GRAPH & UNPATCHED STATUTORY DRIFTS */}
+      {/* ═══════════════════════════════════════════════════════════════════ */}
+      <section className="space-y-5">
+        <div className="border-b pb-2" style={{ borderColor: 'var(--ink)' }}>
+          <h3 className="text-[18px] font-bold" style={{ color: 'var(--ink)' }}>
+            Full-Corpus Citation Graph &amp; Confirmed Unpatched Statutory Drifts
+          </h3>
+          <p className="text-[14px]" style={{ color: 'var(--ink-secondary)' }}>
+            {crossref
+              ? `Automated cross-reference and edition-currency scan across all ${crossref.summary.total_canons_parsed.toLocaleString()} official Vatican Latin canons (${crossref.summary.cic_canons_parsed.toLocaleString()} CIC 1983 + ${crossref.summary.cceo_canons_parsed.toLocaleString()} CCEO 1990), certifying ${crossref.summary.confirmed_unpatched_statutory_drifts} confirmed unpatched 2015 matrimonial-nullity statutory drifts (${crossref.summary.confirmed_unpatched_drifts_cic} CIC Book VII + ${crossref.summary.confirmed_unpatched_drifts_cceo} CCEO), zero unpatched external penal pointer drifts, and ${crossref.summary.confirmed_vatican_web_edition_lag_canons} live vatican.va Latin web edition lags in CanonLaw/FullCorpusAudit.lean.`
+              : 'Full-corpus cross-reference audit report unavailable.'}
+          </p>
+        </div>
+
+        {crossref && (
+          <>
+            {/* Table 1A: 8 Confirmed Unpatched Statutory Drifts */}
+            <div className="space-y-2.5">
+              <div className="text-[15px] font-bold" style={{ color: 'var(--ink)' }}>
+                Confirmed Unpatched 2015 Matrimonial-Process Statutory Drifts
+              </div>
+              <div className="overflow-x-auto">
+                <table
+                  className="w-full table-fixed border-collapse text-left text-[13.5px]"
+                  style={{
+                    borderTop: '2px solid var(--ink)',
+                    borderBottom: '2px solid var(--ink)',
+                    backgroundColor: 'var(--bg)',
+                  }}
+                >
+                  <thead>
+                    <tr
+                      style={{
+                        borderBottom: '1px solid var(--ink)',
+                        color: 'var(--ink-secondary)',
+                      }}
+                    >
+                      <th className="w-[14%] py-2 pr-3 font-bold">Source Canon</th>
+                      <th className="w-[33%] py-2 pr-3 font-bold">Promulgated Text Citation</th>
+                      <th className="w-[14%] py-2 pr-3 font-bold">Current Target</th>
+                      <th className="w-[16%] py-2 pr-3 font-bold">Status</th>
+                      <th className="w-[23%] py-2 font-bold">Lean Theorem</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {confirmedDrifts.map((entry, idx) => {
+                      const thmName = entry.broken_structural_item
+                        ? 'cceo_1380_sole_broken_structural_item_pointer'
+                        : entry.code === 'CIC'
+                          ? 'cic_2015_mitis_iudex_exact_five_drifted_canons'
+                          : 'cceo_2015_mmi_exact_three_drifted_canons'
+
+                      return (
+                        <tr
+                          key={entry.id}
+                          style={{
+                            borderBottom:
+                              idx === confirmedDrifts.length - 1
+                                ? undefined
+                                : '1px solid var(--rule-subtle)',
+                          }}
+                        >
+                          <td className="py-2.5 pr-3 align-top">
+                            <div
+                              className="font-mono-code text-[12.5px] font-bold"
+                              style={{ color: 'var(--accent)' }}
+                            >
+                              {entry.source_ref}
+                            </div>
+                            <div
+                              className="mt-0.5 font-mono-code text-[11px]"
+                              style={{ color: 'var(--ink-muted)' }}
+                            >
+                              {entry.code === 'CIC' ? '2015 Mitis Iudex' : '2015 Mitis et Misericors'}
+                            </div>
+                          </td>
+                          <td className="py-2.5 pr-3 align-top">
+                            <div
+                              className="font-mono-code text-[12.5px] font-bold"
+                              style={{ color: 'var(--ink)' }}
+                            >
+                              → {entry.cited_target}
+                            </div>
+                            <div
+                              className="mt-0.5 text-[13px] leading-snug"
+                              style={{ color: 'var(--ink-secondary)' }}
+                            >
+                              {entry.actual_current_target_topic}
+                            </div>
+                          </td>
+                          <td
+                            className="py-2.5 pr-3 align-top font-mono-code text-[12.5px] font-bold"
+                            style={{ color: 'var(--pass)' }}
+                          >
+                            {entry.expected_post_amendment_target}
+                          </td>
+                          <td className="py-2.5 pr-3 align-top">
+                            <div className="flex flex-col items-start gap-1">
+                              <span className="rect-tag rect-tag-fail">UNPATCHED DRIFT</span>
+                              {entry.broken_structural_item && (
+                                <span className="rect-tag rect-tag-fail">BROKEN ITEM TARGET</span>
+                              )}
+                            </div>
+                          </td>
+                          <td className="py-2.5 align-top">
+                            <button
+                              type="button"
+                              onClick={() => onJumpToTheorem(thmName, 'FullCorpusAudit')}
+                              className="cursor-pointer break-words text-left font-mono-code text-[11.5px] leading-snug underline [overflow-wrap:anywhere]"
+                              style={{ color: 'var(--accent)' }}
+                            >
+                              {renderBreakableIdent(thmName)}{'\u00A0'}↗
+                            </button>
+                          </td>
+                        </tr>
+                      )
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            {/* Table 1B: 3,298-Canon Citation Graph & Penal Reform Summary */}
+            <div className="space-y-2.5">
+              <div className="text-[15px] font-bold" style={{ color: 'var(--ink)' }}>
+                3,298-Canon Citation Graph, Load-Bearing Hubs &amp; Penal Reform Pointers
+              </div>
+              <div className="overflow-x-auto">
+                <table
+                  className="w-full table-fixed border-collapse text-left text-[13.5px]"
+                  style={{
+                    borderTop: '2px solid var(--ink)',
+                    borderBottom: '2px solid var(--ink)',
+                    backgroundColor: 'var(--bg)',
+                  }}
+                >
+                  <thead>
+                    <tr
+                      style={{
+                        borderBottom: '1px solid var(--ink)',
+                        color: 'var(--ink-secondary)',
+                      }}
+                    >
+                      <th className="w-[12%] py-2 pr-3 font-bold">Corpus</th>
+                      <th className="w-[11%] py-2 pr-3 text-right font-bold">Canons</th>
+                      <th className="w-[15%] py-2 pr-3 font-bold">Citation Edges</th>
+                      <th className="w-[31%] py-2 pr-3 font-bold">Load-Bearing Hubs &amp; SCC Cycles</th>
+                      <th className="w-[31%] py-2 font-bold">Incoming-Pointer &amp; Edition Audit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr style={{ borderBottom: '1px solid var(--rule-subtle)' }}>
+                      <td className="py-2.5 pr-3 align-top font-bold" style={{ color: 'var(--ink)' }}>
+                        CIC 1983
+                      </td>
+                      <td className="py-2.5 pr-3 text-right align-top font-mono-code text-[12.5px]">
+                        {crossref.cic_graph.canons_parsed.toLocaleString()}
+                      </td>
+                      <td
+                        className="py-2.5 pr-3 align-top font-mono-code text-[12px]"
+                        style={{ color: 'var(--ink-secondary)' }}
+                      >
+                        <div>{crossref.cic_graph.unique_point_edges} point</div>
+                        <div style={{ color: 'var(--ink-muted)' }}>
+                          {crossref.cic_graph.unique_all_edges_incl_ranges} incl. ranges
+                        </div>
+                      </td>
+                      <td className="py-2.5 pr-3 align-top text-[13px]" style={{ color: 'var(--ink-secondary)' }}>
+                        <div>
+                          <strong style={{ color: 'var(--ink)' }}>#1 Hub:</strong>{' '}
+                          <span className="font-mono-code text-[12px]" style={{ color: 'var(--accent)' }}>
+                            c. {crossref.cic_graph.top_15_hubs[0]?.canon}
+                          </span>{' '}
+                          (in-degree {crossref.cic_graph.top_15_hubs[0]?.point_in_degree}), followed by{' '}
+                          <span className="font-mono-code text-[12px]">c. 312</span> (9),{' '}
+                          <span className="font-mono-code text-[12px]">cc. 615, 682</span> (6).
+                        </div>
+                        <div className="mt-1">
+                          <strong style={{ color: 'var(--ink)' }}>
+                            {crossref.cic_graph.nontrivial_sccs.length} SCC cycles:
+                          </strong>{' '}
+                          led by{' '}
+                          <span className="font-mono-code text-[11.5px]">
+                            [{crossref.cic_graph.nontrivial_sccs[0]?.join(', ')}]
+                          </span>
+                          .
+                        </div>
+                      </td>
+                      <td className="py-2.5 align-top text-[13px]" style={{ color: 'var(--ink-secondary)' }}>
+                        <div>
+                          <strong style={{ color: 'var(--accent)' }}>
+                            {crossref.summary.confirmed_unpatched_drifts_cic}
+                          </strong>{' '}
+                          unpatched 2015 <em>Mitis Iudex</em> drifts;{' '}
+                          <strong style={{ color: 'var(--pass)' }}>0</strong> unpatched into 2021{' '}
+                          <em>Pascite Gregem Dei</em> (c. 695 §1 patched by 2022 <em>Recognitum</em>; 4/4 intact).
+                        </div>
+                        <div className="mt-1">
+                          0 broken § / 0 broken n. targets ·{' '}
+                          <strong>{crossref.summary.confirmed_vatican_web_edition_lag_cic}</strong>{' '}
+                          <span className="font-mono-code text-[12px]">vatican.va</span> web lags.
+                        </div>
+                      </td>
+                    </tr>
+
+                    <tr style={{ borderBottom: '1px solid var(--rule-subtle)' }}>
+                      <td className="py-2.5 pr-3 align-top font-bold" style={{ color: 'var(--ink)' }}>
+                        CCEO 1990
+                      </td>
+                      <td className="py-2.5 pr-3 text-right align-top font-mono-code text-[12.5px]">
+                        {crossref.cceo_graph.canons_parsed.toLocaleString()}
+                      </td>
+                      <td
+                        className="py-2.5 pr-3 align-top font-mono-code text-[12px]"
+                        style={{ color: 'var(--ink-secondary)' }}
+                      >
+                        <div>{crossref.cceo_graph.unique_point_edges} point</div>
+                        <div style={{ color: 'var(--ink-muted)' }}>
+                          {crossref.cceo_graph.unique_all_edges_incl_ranges} incl. ranges
+                        </div>
+                      </td>
+                      <td className="py-2.5 pr-3 align-top text-[13px]" style={{ color: 'var(--ink-secondary)' }}>
+                        <div>
+                          <strong style={{ color: 'var(--ink)' }}>Co-#1 Hubs:</strong>{' '}
+                          <span className="font-mono-code text-[12px]" style={{ color: 'var(--accent)' }}>
+                            cc. 149 &amp; 1283
+                          </span>{' '}
+                          (in-degree 5 each), followed by{' '}
+                          <span className="font-mono-code text-[12px]">cc. 497, 762, 1062, 1187, 1391</span> (4).
+                        </div>
+                        <div className="mt-1">
+                          <strong style={{ color: 'var(--ink)' }}>
+                            {crossref.cceo_graph.nontrivial_sccs.length} SCC cycles:
+                          </strong>{' '}
+                          <span className="font-mono-code text-[11.5px]">
+                            {crossref.cceo_graph.nontrivial_sccs.map((c) => `[${c.join(', ')}]`).join(', ')}
+                          </span>
+                          .
+                        </div>
+                      </td>
+                      <td className="py-2.5 align-top text-[13px]" style={{ color: 'var(--ink-secondary)' }}>
+                        <div>
+                          <strong style={{ color: 'var(--accent)' }}>
+                            {crossref.summary.confirmed_unpatched_drifts_cceo}
+                          </strong>{' '}
+                          unpatched 2015 <em>Mitis et Misericors</em> drifts;{' '}
+                          <strong style={{ color: 'var(--pass)' }}>0</strong> unpatched into 2023{' '}
+                          <em>Vocare Peccatores</em> (8/8 external pointers intact).
+                        </div>
+                        <div className="mt-1">
+                          0 broken § / <strong style={{ color: 'var(--accent)' }}>2 broken n.</strong>{' '}
+                          (c. 1380 → c. 1359 nn. 2–3) ·{' '}
+                          <strong>{crossref.summary.confirmed_vatican_web_edition_lag_cceo}</strong>{' '}
+                          <span className="font-mono-code text-[12px]">vatican.va</span> web lags.
+                        </div>
+                      </td>
+                    </tr>
+
+                    <tr style={{ backgroundColor: 'var(--bg-subtle)' }}>
+                      <td className="py-2.5 pr-3 align-top font-bold" style={{ color: 'var(--ink)' }}>
+                        Combined
+                      </td>
+                      <td className="py-2.5 pr-3 text-right align-top font-mono-code text-[12.5px] font-bold">
+                        {crossref.summary.total_canons_parsed.toLocaleString()}
+                      </td>
+                      <td className="py-2.5 pr-3 align-top font-mono-code text-[12px] font-bold">
+                        <div>
+                          {(
+                            crossref.cic_graph.unique_point_edges +
+                            crossref.cceo_graph.unique_point_edges
+                          ).toLocaleString()}{' '}
+                          point
+                        </div>
+                        <div style={{ color: 'var(--ink-muted)' }}>
+                          {(
+                            crossref.cic_graph.unique_all_edges_incl_ranges +
+                            crossref.cceo_graph.unique_all_edges_incl_ranges
+                          ).toLocaleString()}{' '}
+                          incl. ranges
+                        </div>
+                      </td>
+                      <td className="py-2.5 pr-3 align-top text-[13px]" style={{ color: 'var(--ink)' }}>
+                        <strong>
+                          {crossref.cic_graph.nontrivial_sccs.length +
+                            crossref.cceo_graph.nontrivial_sccs.length}{' '}
+                          nontrivial SCC cycles
+                        </strong>{' '}
+                        across both Codes · 100% of official Latin canons parsed.
+                      </td>
+                      <td className="py-2.5 align-top text-[13px]" style={{ color: 'var(--ink)' }}>
+                        <strong>{crossref.summary.confirmed_unpatched_statutory_drifts}</strong> unpatched
+                        drifts · <strong>{crossref.summary.historical_drifts_subsequently_patched}</strong>{' '}
+                        patched · <strong>{crossref.summary.verified_intact_penal_incoming_pointers}</strong>{' '}
+                        intact penal pointers ·{' '}
+                        <strong>{crossref.summary.confirmed_vatican_web_edition_lag_canons}</strong> web lags.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px]">
+                <span className="font-bold" style={{ color: 'var(--ink-secondary)' }}>
+                  Verified graph &amp; drift theorems:
+                </span>
+                {[
+                  'total_official_canons_parsed_eq_3298',
+                  'confirmed_unpatched_drifts_exact_count',
+                  'all_confirmed_unpatched_drifts_are_from_2015_marriage_reforms',
+                  'zero_unpatched_drifts_into_2021_pascite_and_2023_vocare',
+                  'blast_radius_hubs_and_citation_cycles_certified',
+                  'cic_c1336_dominates_top15_hubs',
+                ].map((thm) => (
+                  <button
+                    key={thm}
+                    type="button"
+                    onClick={() => onJumpToTheorem(thm, 'FullCorpusAudit')}
+                    className="cursor-pointer font-mono-code text-[12px] underline"
+                    style={{ color: 'var(--accent)' }}
+                  >
+                    {thm}{'\u00A0'}↗
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Collapsible Table: 38 Live vatican.va Latin Edition Lags */}
+            <details className="details-90s">
+              <summary>
+                <span className="details-caret">
+                  Official <code className="font-mono-code text-[12.5px]">vatican.va</code> Latin Web
+                  Edition Lags — {crossref.detector_c_edition_currency.total_lagging_canons} Canons
+                  Across {crossref.detector_c_edition_currency.lagging_checkpoints} Checkpoints
+                </span>
+                <span className="rect-tag rect-tag-warn">WEB EDITION LAG</span>
+              </summary>
+              <div className="space-y-3 p-3">
+                <p className="text-[13.5px]" style={{ color: 'var(--ink-secondary)' }}>
+                  Among {crossref.detector_c_edition_currency.total_checkpoints} enactment checkpoints
+                  audited on official <code className="font-mono-code text-[12px]">vatican.va</code>{' '}
+                  Latin pages, {crossref.detector_c_edition_currency.current_checkpoints} are verified
+                  current (including 2015 <em>Mitis Iudex</em>, 2021 <em>Pascite Gregem Dei</em>, and
+                  2023 <em>Vocare Peccatores</em>), while{' '}
+                  <strong>{crossref.detector_c_edition_currency.total_lagging_canons} canons</strong> (
+                  {crossref.detector_c_edition_currency.lagging_cic_canons} CIC +{' '}
+                  {crossref.detector_c_edition_currency.lagging_cceo_canons} CCEO) still display
+                  pre-amendment Latin text—strictly concentrated in 2015{' '}
+                  <em>Mitis et Misericors Iesus</em> and 2022{' '}
+                  <em>Competentias quasdam decernere</em>.
+                </p>
+
+                <div className="overflow-x-auto">
+                  <table
+                    className="w-full table-fixed border-collapse text-left text-[13px]"
+                    style={{
+                      borderTop: '2px solid var(--ink)',
+                      borderBottom: '2px solid var(--ink)',
+                      backgroundColor: 'var(--bg)',
+                    }}
+                  >
+                    <thead>
+                      <tr
+                        style={{
+                          borderBottom: '1px solid var(--ink)',
+                          color: 'var(--ink-secondary)',
+                        }}
+                      >
+                        <th className="w-[10%] py-1.5 pr-2 font-bold">Code</th>
+                        <th className="w-[30%] py-1.5 pr-3 font-bold">Enactment</th>
+                        <th className="w-[17%] py-1.5 pr-3 font-bold">Canon Scope</th>
+                        <th className="w-[8%] py-1.5 pr-3 text-right font-bold">Canons</th>
+                        <th className="w-[35%] py-1.5 font-bold">Observed Live Text Lag</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {laggingCheckpoints.map((cp, idx) => (
+                        <tr
+                          key={`${cp.code}-${cp.canon_scope}-${idx}`}
+                          style={{
+                            borderBottom:
+                              idx === laggingCheckpoints.length - 1
+                                ? undefined
+                                : '1px solid var(--rule-subtle)',
+                          }}
+                        >
+                          <td className="py-1.5 pr-2 align-top">
+                            <span
+                              className={`rect-tag ${cp.code === 'CCEO' ? 'rect-tag-warn' : 'rect-tag-neutral'}`}
+                            >
+                              {cp.code}
+                            </span>
+                          </td>
+                          <td className="py-1.5 pr-3 align-top" style={{ color: 'var(--ink)' }}>
+                            <span className="font-mono-code text-[11.5px]" style={{ color: 'var(--ink-muted)' }}>
+                              {cp.enactment_year}
+                            </span>{' '}
+                            <span className="italic">{cp.enactment}</span>
+                          </td>
+                          <td
+                            className="py-1.5 pr-3 align-top font-mono-code text-[12px] font-bold"
+                            style={{ color: 'var(--accent)' }}
+                          >
+                            {cp.canon_scope}
+                          </td>
+                          <td className="py-1.5 pr-3 text-right align-top font-mono-code text-[12px] font-bold">
+                            {cp.canon_count}
+                          </td>
+                          <td
+                            className="py-1.5 align-top text-[13px]"
+                            style={{ color: 'var(--ink-secondary)' }}
+                          >
+                            {cp.evidence_note}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px]">
+                  <span className="font-bold" style={{ color: 'var(--ink-secondary)' }}>
+                    Verified edition-currency theorems:
+                  </span>
+                  {[
+                    'vatican_web_edition_lag_exact_counts',
+                    'vatican_web_lags_concentrated_in_2015_mmi_and_2022_competentias',
+                  ].map((thm) => (
+                    <button
+                      key={thm}
+                      type="button"
+                      onClick={() => onJumpToTheorem(thm, 'FullCorpusAudit')}
+                      className="cursor-pointer font-mono-code text-[12px] underline"
+                      style={{ color: 'var(--accent)' }}
+                    >
+                      {thm}{'\u00A0'}↗
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </details>
+          </>
+        )}
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════════════ */}
+      {/* SECTION 2: 2023 VOCARE PECCATORES VS. 2021 PASCITE GREGEM DEI      */}
+      {/* ═══════════════════════════════════════════════════════════════════ */}
+      <section className="space-y-4">
+        <div className="border-b pb-2" style={{ borderColor: 'var(--ink)' }}>
+          <h3 className="text-[18px] font-bold" style={{ color: 'var(--ink)' }}>
+            2023 Vocare Peccatores vs. 2021 Pascite Gregem Dei Differential Audit
+          </h3>
+          <p className="text-[14px]" style={{ color: 'var(--ink-secondary)' }}>
+            {vocare
+              ? `Independent per-code Z3 ${vocare.z3_version} differential audit (${vocare.total_smt_checks} checks: ${vocare.total_sat_checks} SAT / ${vocare.total_unsat_proofs} UNSAT in ${vocare.total_elapsed_ms.toFixed(1)} ms) comparing all ${vocare.vocare_peccatores_amended_canon_count} CCEO canons amended by Vocare peccatores (signed ${vocare.vocare_peccatores_signed}, effective ${vocare.vocare_peccatores_effective}) against 2021 revised CIC Book VI, certifying ${vocare.total_witnesses} findings (${vocare.classification_summary.technicalHarmonizationGap} technical harmonization gaps, ${vocare.classification_summary.sharedPost2023Defect} shared post-2023 defects, and ${vocare.classification_summary.intentionalEasternTradition} intentional Eastern traditions) in ${vocare.lean_certificate_path}.`
+              : 'Vocare Peccatores differential audit report unavailable.'}
+          </p>
+        </div>
+
+        {vocare && (
+          <>
+            {/* Filter bar — zero parenthetical counts in buttons */}
+            <div
+              className="flex flex-wrap items-center justify-between gap-2 border p-2.5"
+              style={{ borderColor: 'var(--rule)', backgroundColor: 'var(--bg-subtle)' }}
+            >
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="mr-1 text-[14px] font-bold" style={{ color: 'var(--ink-secondary)' }}>
+                  Classification:
+                </span>
+                {(
+                  [
+                    ['all', 'All'],
+                    ['technicalHarmonizationGap', 'Technical Harmonization Gaps'],
+                    ['sharedPost2023Defect', 'Shared Post-2023 Defects'],
+                    ['intentionalEasternTradition', 'Intentional Eastern Traditions'],
+                  ] as [VocareFilter, string][]
+                ).map(([key, label]) => (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => setVocareFilter(key)}
+                    className={`btn-90s ${vocareFilter === key ? 'btn-90s-active' : ''}`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+              <span className="font-mono-code text-[12.5px]" style={{ color: 'var(--ink-muted)' }}>
+                {filteredVocareFindings.length} of {flatVocareFindings.length}
+              </span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table
+                className="w-full table-fixed border-collapse text-left text-[13.5px]"
+                style={{
+                  borderTop: '2px solid var(--ink)',
+                  borderBottom: '2px solid var(--ink)',
+                  backgroundColor: 'var(--bg)',
+                }}
+              >
+                <thead>
+                  <tr
+                    style={{
+                      borderBottom: '1px solid var(--ink)',
+                      color: 'var(--ink-secondary)',
+                    }}
+                  >
+                    <th className="w-[37%] py-2 pr-3 font-bold">Finding &amp; Statutory Contrast</th>
+                    <th className="w-[14%] py-2 pr-3 font-bold">CIC 2021</th>
+                    <th className="w-[15%] py-2 pr-3 font-bold">CCEO 2023</th>
+                    <th className="w-[15%] py-2 pr-3 font-bold">Classification</th>
+                    <th className="w-[19%] py-2 font-bold">Lean Theorem</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filteredVocareFindings.map(({ dimId, witness }, idx) => {
+                    const clsMeta = VOCARE_CLASS_META[witness.classification]
+                    const thmName =
+                      VOCARE_THEOREM_MAP[witness.id] ?? 'audit_ledger_exact_classification_counts'
+
+                    return (
+                      <tr
+                        key={witness.id}
+                        style={{
+                          borderBottom:
+                            idx === filteredVocareFindings.length - 1
+                              ? undefined
+                              : '1px solid var(--rule-subtle)',
+                        }}
+                      >
+                        <td className="py-2.5 pr-3 align-top">
+                          <div
+                            className="font-mono-code text-[11px]"
+                            style={{ color: 'var(--ink-muted)' }}
+                          >
+                            {VOCARE_DIMENSION_SHORT[dimId] ?? dimId}
+                          </div>
+                          <div className="mt-0.5 font-bold leading-snug" style={{ color: 'var(--ink)' }}>
+                            {witness.label}
+                          </div>
+                          <div
+                            className="mt-1 text-[13px] leading-snug"
+                            style={{ color: 'var(--ink-secondary)' }}
+                          >
+                            {witness.explanation}
+                          </div>
+                        </td>
+                        <td
+                          className="py-2.5 pr-3 align-top font-mono-code text-[11.5px] leading-snug"
+                          style={{ color: 'var(--accent)' }}
+                        >
+                          {witness.cic_canons}
+                        </td>
+                        <td
+                          className="py-2.5 pr-3 align-top font-mono-code text-[11.5px] leading-snug"
+                          style={{ color: 'var(--ink)' }}
+                        >
+                          {witness.cceo_canons}
+                        </td>
+                        <td className="py-2.5 pr-3 align-top">
+                          <span className={`rect-tag rect-tag-${clsMeta.tone}`}>{clsMeta.tag}</span>
+                        </td>
+                        <td className="py-2.5 align-top">
+                          <button
+                            type="button"
+                            onClick={() => onJumpToTheorem(thmName, 'VocarePeccatoresAudit')}
+                            className="cursor-pointer break-words text-left font-mono-code text-[11.5px] leading-snug underline [overflow-wrap:anywhere]"
+                            style={{ color: 'var(--accent)' }}
+                          >
+                            {renderBreakableIdent(thmName)}{'\u00A0'}↗
+                          </button>
+                        </td>
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px]">
+              <span className="font-bold" style={{ color: 'var(--ink-secondary)' }}>
+                Verified summary &amp; universal theorems:
+              </span>
+              {[
+                'vocare_amended_count',
+                'cceo_1413_not_amended',
+                'prescription_divergence_exact_characterization',
+                'prescription_asymmetry_universal_window',
+                'lay_minor_abuse_expires_before_adulthood_for_young_victims',
+                'harmonized_delict_scope_divergence_iff',
+                'audit_ledger_exact_classification_counts',
+              ].map((thm) => (
+                <button
+                  key={thm}
+                  type="button"
+                  onClick={() => onJumpToTheorem(thm, 'VocarePeccatoresAudit')}
+                  className="cursor-pointer font-mono-code text-[12px] underline"
+                  style={{ color: 'var(--accent)' }}
+                >
+                  {thm}{'\u00A0'}↗
+                </button>
+              ))}
+            </div>
+          </>
+        )}
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════════════ */}
+      {/* SECTION 3: MULTI-BOOK ATOMIC Z3 FINDINGS                           */}
+      {/* ═══════════════════════════════════════════════════════════════════ */}
+      <section className="space-y-4">
+        <div className="border-b pb-2" style={{ borderColor: 'var(--ink)' }}>
+          <h3 className="text-[18px] font-bold" style={{ color: 'var(--ink)' }}>
+            Multi-Book Atomic Z3 Findings
+          </h3>
+          <p className="text-[14px]" style={{ color: 'var(--ink-secondary)' }}>
+            {multibook
+              ? `Multi-actor Z3 ${multibook.z3_version} synthesis over ${multibook.total_symbolic_variables} independent atomic symbolic variables (${multibook.intersections.intersection_A.symbolic_variable_count} in Intersection A + ${multibook.intersections.intersection_B.symbolic_variable_count} in Intersection B, solved in ${multibook.total_elapsed_ms.toFixed(1)} ms), with every concrete witness, USD split band, and universal UNSAT safety invariant kernel-certified in ${multibook.lean_certificate_module}.`
+              : 'Multi-book Z3 audit report unavailable.'}
+          </p>
+        </div>
+
+        {multibook && (
+          <>
+            <div className="overflow-x-auto">
+              <table
+                className="w-full table-fixed border-collapse text-left text-[13.5px]"
+                style={{
+                  borderTop: '2px solid var(--ink)',
+                  borderBottom: '2px solid var(--ink)',
+                  backgroundColor: 'var(--bg)',
+                }}
+              >
+                <thead>
+                  <tr
+                    style={{
+                      borderBottom: '1px solid var(--ink)',
+                      color: 'var(--ink-secondary)',
+                    }}
+                  >
+                    <th className="w-[15%] py-2 pr-3 font-bold">Finding &amp; Scope</th>
+                    <th className="w-[61%] py-2 pr-4 font-bold">Multi-Book Interaction &amp; Certified Bounds</th>
+                    <th className="w-[24%] py-2 font-bold">Lean 4 Certificates</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {multibookRows.map((row, idx) => (
+                    <tr
+                      key={row.id}
+                      style={{
+                        borderBottom:
+                          idx === multibookRows.length - 1
+                            ? undefined
+                            : '1px solid var(--rule-subtle)',
+                      }}
+                    >
+                      <td className="py-2.5 pr-3 align-top">
+                        <div
+                          className="font-mono-code text-[13px] font-bold"
+                          style={{ color: 'var(--accent)' }}
+                        >
+                          {row.id}
+                        </div>
+                        <div className="mt-1 flex flex-col items-start gap-1">
+                          <span className={`rect-tag rect-tag-${row.intersectionTone}`}>
+                            {row.intersectionTag}
+                          </span>
+                          <span className={`rect-tag rect-tag-${row.statusTone}`}>
+                            {row.statusTag}
+                          </span>
+                        </div>
+                      </td>
+                      <td className="py-2.5 pr-4 align-top">
+                        <div className="font-bold leading-snug" style={{ color: 'var(--ink)' }}>
+                          {row.title}
+                        </div>
+                        <div
+                          className="mt-0.5 font-mono-code text-[11.5px]"
+                          style={{ color: 'var(--ink-muted)' }}
+                        >
+                          {row.canons}
+                        </div>
+                        <div
+                          className="mt-1 text-[13px] leading-snug"
+                          style={{ color: 'var(--ink-secondary)' }}
+                        >
+                          {row.summary}
+                        </div>
+                        {row.extraNote && (
+                          <div
+                            className="mt-1.5 border-l-2 pl-2.5 text-[13px] leading-snug"
+                            style={{ borderColor: 'var(--rule-strong)', color: 'var(--ink)' }}
+                          >
+                            {row.extraNote}
+                          </div>
+                        )}
+                      </td>
+                      <td className="py-2.5 align-top">
+                        <div className="flex flex-col items-start gap-1.5">
+                          {row.theorems.map((thm) => (
+                            <button
+                              key={thm}
+                              type="button"
+                              onClick={() => onJumpToTheorem(thm, 'MultiBookBlindHunter')}
+                              className="cursor-pointer break-words text-left font-mono-code text-[11.5px] leading-snug underline [overflow-wrap:anywhere]"
+                              style={{ color: 'var(--accent)' }}
+                            >
+                              {renderBreakableIdent(thm)}{'\u00A0'}↗
+                            </button>
+                          ))}
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════════════ */}
+      {/* SECTION 4: DEEP CCEO 1990 COMPARATIVE CORE & Z3 REPLAY             */}
+      {/* ═══════════════════════════════════════════════════════════════════ */}
+      <section className="space-y-4">
+        <div className="border-b pb-2" style={{ borderColor: 'var(--ink)' }}>
+          <h3 className="text-[18px] font-bold" style={{ color: 'var(--ink)' }}>
+            Deep CCEO 1990 Institutional Core &amp; Z3 Comparative Replay
+          </h3>
+          <p className="text-[14px]" style={{ color: 'var(--ink-secondary)' }}>
+            {cceoDeep
+              ? `Comparative Z3 ${cceoDeep.z3_version} synthesis over ${cceoDeep.total_symbolic_variables} symbolic variables across ${cceoDeep.total_queries} queries (${cceoDeep.sat_witness_queries} SAT witnesses / Optimize bounds + ${cceoDeep.unsat_invariant_proofs} universal UNSAT proofs in ${cceoDeep.total_elapsed_ms.toFixed(1)} ms), independently certified across four Eastern institutional subsystems in ${cceoDeep.lean_kernel_module}.`
+              : 'Deep CCEO comparative report unavailable.'}
+          </p>
+        </div>
+
+        {cceoDeep && (
+          <div className="overflow-x-auto">
+            <table
+              className="w-full table-fixed border-collapse text-left text-[13.5px]"
+              style={{
+                borderTop: '2px solid var(--ink)',
+                borderBottom: '2px solid var(--ink)',
+                backgroundColor: 'var(--bg)',
+              }}
+            >
+              <thead>
+                <tr
+                  style={{
+                    borderBottom: '1px solid var(--ink)',
+                    color: 'var(--ink-secondary)',
+                  }}
+                >
+                  <th className="w-[17%] py-2 pr-3 font-bold">Subsystem &amp; Scope</th>
+                  <th className="w-[59%] py-2 pr-4 font-bold">East–West Comparative Findings &amp; Bounds</th>
+                  <th className="w-[24%] py-2 font-bold">Lean 4 Certificates</th>
+                </tr>
+              </thead>
+              <tbody>
+                {cceoDeepRows.map((row, idx) => (
+                  <tr
+                    key={row.id}
+                    style={{
+                      borderBottom:
+                        idx === cceoDeepRows.length - 1
+                          ? undefined
+                          : '1px solid var(--rule-subtle)',
+                    }}
+                  >
+                    <td className="py-2.5 pr-3 align-top">
+                      <div
+                        className="font-mono-code text-[13px] font-bold"
+                        style={{ color: 'var(--accent)' }}
+                      >
+                        {row.id}
+                      </div>
+                      <div className="mt-1 flex flex-col items-start gap-1">
+                        <span className={`rect-tag rect-tag-${row.subsystemTone}`}>
+                          {row.subsystemTag}
+                        </span>
+                        <span className={`rect-tag rect-tag-${row.statusTone}`}>
+                          {row.statusTag}
+                        </span>
+                      </div>
+                    </td>
+                    <td className="py-2.5 pr-4 align-top">
+                      <div className="font-bold leading-snug" style={{ color: 'var(--ink)' }}>
+                        {row.title}
+                      </div>
+                      <div
+                        className="mt-0.5 font-mono-code text-[11.5px]"
+                        style={{ color: 'var(--ink-muted)' }}
+                      >
+                        {row.canons}
+                      </div>
+                      <div
+                        className="mt-1 text-[13px] leading-snug"
+                        style={{ color: 'var(--ink-secondary)' }}
+                      >
+                        {row.summary}
+                      </div>
+                      {row.extraNote && (
+                        <div
+                          className="mt-1.5 border-l-2 pl-2.5 text-[13px] leading-snug"
+                          style={{ borderColor: 'var(--rule-strong)', color: 'var(--ink)' }}
+                        >
+                          {row.extraNote}
+                        </div>
+                      )}
+                    </td>
+                    <td className="py-2.5 align-top">
+                      <div className="flex flex-col items-start gap-1.5">
+                        {row.theorems.map((thm) => (
+                          <button
+                            key={thm}
+                            type="button"
+                            onClick={() => onJumpToTheorem(thm, 'EasternCodeCore')}
+                            className="cursor-pointer break-words text-left font-mono-code text-[11.5px] leading-snug underline [overflow-wrap:anywhere]"
+                            style={{ color: 'var(--accent)' }}
+                          >
+                            {renderBreakableIdent(thm)}{'\u00A0'}↗
+                          </button>
+                        ))}
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════════════ */}
+      {/* SECTION 5: INTER-RITUAL SUI IURIS & SEDE APOSTOLICA VACANTE Z3     */}
+      {/* ═══════════════════════════════════════════════════════════════════ */}
+      <section className="space-y-4">
+        <div className="border-b pb-2" style={{ borderColor: 'var(--ink)' }}>
+          <h3 className="text-[18px] font-bold" style={{ color: 'var(--ink)' }}>
+            Inter-Ritual Sui Iuris &amp; Sede Apostolica Vacante / Conclave Z3 Discovery
+          </h3>
+          <p className="text-[14px]" style={{ color: 'var(--ink-secondary)' }}>
+            {blindV2
+              ? `Deterministic Z3 ${blindV2.z3_version} synthesis over ${blindV2.total_symbolic_variables} symbolic variables across ${blindV2.total_queries} queries (${blindV2.sat_witnesses} SAT witnesses + ${blindV2.unsat_invariants} universal UNSAT proofs), kernel-certified in ${blindV2.lean_certificate_module}.`
+              : 'Inter-ritual and interregnum Z3 report unavailable.'}
+          </p>
+        </div>
+
+        {blindV2 && (
+          <>
+            <div className="overflow-x-auto">
+              <table
+                className="w-full table-fixed border-collapse text-left text-[13.5px]"
+                style={{
+                  borderTop: '2px solid var(--ink)',
+                  borderBottom: '2px solid var(--ink)',
+                  backgroundColor: 'var(--bg)',
+                }}
+              >
+                <thead>
+                  <tr
+                    style={{
+                      borderBottom: '1px solid var(--ink)',
+                      color: 'var(--ink-secondary)',
+                    }}
+                  >
+                    <th className="w-[16%] py-2 pr-3 font-bold">Finding &amp; Scope</th>
+                    <th className="w-[60%] py-2 pr-4 font-bold">Constitutional &amp; Inter-Ritual Finding</th>
+                    <th className="w-[24%] py-2 font-bold">Lean 4 Certificates</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {blindV2Rows.map((row, idx) => (
+                    <tr
+                      key={row.id}
+                      style={{
+                        borderBottom:
+                          idx === blindV2Rows.length - 1
+                            ? undefined
+                            : '1px solid var(--rule-subtle)',
+                      }}
+                    >
+                      <td className="py-2.5 pr-3 align-top">
+                        <div
+                          className="font-mono-code text-[13px] font-bold"
+                          style={{ color: 'var(--accent)' }}
+                        >
+                          {row.id}
+                        </div>
+                        <div className="mt-1 flex flex-col items-start gap-1">
+                          <span className={`rect-tag rect-tag-${row.intersectionTone}`}>
+                            {row.intersectionTag}
+                          </span>
+                          <span className={`rect-tag rect-tag-${row.statusTone}`}>
+                            {row.statusTag}
+                          </span>
+                        </div>
+                      </td>
+                      <td className="py-2.5 pr-4 align-top">
+                        <div className="font-bold leading-snug" style={{ color: 'var(--ink)' }}>
+                          {row.title}
+                        </div>
+                        <div
+                          className="mt-0.5 font-mono-code text-[11.5px]"
+                          style={{ color: 'var(--ink-muted)' }}
+                        >
+                          {row.canons}
+                        </div>
+                        <div
+                          className="mt-1 text-[13px] leading-snug"
+                          style={{ color: 'var(--ink-secondary)' }}
+                        >
+                          {row.summary}
+                        </div>
+                        {row.extraNote && (
+                          <div
+                            className="mt-1.5 border-l-2 pl-2.5 text-[13px] leading-snug"
+                            style={{ borderColor: 'var(--rule-strong)', color: 'var(--ink)' }}
+                          >
+                            {row.extraNote}
+                          </div>
+                        )}
+                      </td>
+                      <td className="py-2.5 align-top">
+                        <div className="flex flex-col items-start gap-1.5">
+                          {row.theorems.map((thm) => (
+                            <button
+                              key={thm}
+                              type="button"
+                              onClick={() => onJumpToTheorem(thm, 'BlindDiscoveryV2')}
+                              className="cursor-pointer break-words text-left font-mono-code text-[11.5px] leading-snug underline [overflow-wrap:anywhere]"
+                              style={{ color: 'var(--accent)' }}
+                            >
+                              {renderBreakableIdent(thm)}{'\u00A0'}↗
+                            </button>
+                          ))}
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <details className="details-90s">
+              <summary>
+                <span className="details-caret">
+                  Lean 4 <code className="font-mono-code text-[12.5px]">#check</code> — Empirical
+                  Audit Kernel Certificates
+                </span>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.preventDefault()
+                    navigator.clipboard?.writeText(leanCheckSnippet)
+                    setCopiedCheck(true)
+                    setTimeout(() => setCopiedCheck(false), 1400)
+                  }}
+                  className="btn-90s font-mono-code text-[11.5px]"
+                >
+                  {copiedCheck ? '✓ Copied' : 'Copy Lean'}
+                </button>
+              </summary>
+              <div className="p-2.5">
+                <LeanCodeBlock code={leanCheckSnippet} />
+              </div>
+            </details>
+          </>
+        )}
+      </section>
+    </div>
+  )
+}

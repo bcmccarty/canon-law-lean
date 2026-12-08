@@ -1,0 +1,6 @@
+name = "CanonLaw"
+version = "0.1.0"
+defaultTargets = ["CanonLaw"]
+
+[[lean_lib]]
+name = "CanonLaw"

@@ -1,0 +1,517 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!55!black,
+  pdftitle={Formalizing a Living Dual-Code Legal System in Lean 4},
+  pdfauthor={CanonLaw-Lean Project}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\lstdefinelanguage{Lean4}{
+  keywords={inductive,structure,def,theorem,private,where,deriving,if,then,else,match,with,let,in,fun,by,namespace,end,open,import,forall,exists},
+  sensitive=true,
+  comment=[l]{--},
+  morecomment=[s]{/-}{-/},
+  morestring=[b]"
+}
+
+\lstset{
+  language=Lean4,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\bfseries\color{blue!50!black},
+  commentstyle=\itshape\color{gray!70!black},
+  stringstyle=\color{teal!60!black},
+  columns=fullflexible,
+  keepspaces=true,
+  frame=single,
+  framesep=4pt,
+  rulecolor=\color{black!25},
+  breaklines=true,
+  showstringspaces=false,
+  xleftmargin=2pt,
+  xrightmargin=2pt,
+  extendedchars=true,
+  literate=
+    {->}{{$\to$}}2
+    {=>}{{$\Rightarrow$}}2
+    {!=}{{$\neq$}}2
+    {<=}{{$\le$}}2
+    {>=}{{$\ge$}}2
+    {\\alpha}{{$\alpha$}}1
+    {\\kappa}{{$\kappa$}}1
+    {\\in}{{$\in$}}1
+    {\\notin}{{$\notin$}}1
+    {\\cdot}{{$\cdot$}}1
+    {|-}{{$\vdash$}}2
+}
+
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\cic}{\textsc{CIC}}
+\newcommand{\cceo}{\textsc{CCEO}}
+
+\title{\textbf{Formalizing a Living Dual-Code Legal System in Lean 4:}\\
+Defeasible Precedence, Open-Texture Sensitivity, and SMT-Assisted Empirical Auditing of the 1983 CIC and 1990 CCEO}
+
+\author{CanonLaw-Lean Formalization Project\\
+\small Interactive Companion Artifact: \url{https://canon-law-lean-explorer.netlify.app}}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Large statutory codes evolve over decades through piecemeal amendments, authoritative interpretations, and interactions across parallel jurisdictions, making manual verification of cross-statutory consistency notoriously error-prone. We present a comprehensive, self-contained formalization and empirical audit of Catholic canon law in Lean~4 (\code{leanprover/lean4:v4.35.0}, zero external dependencies), spanning all seven books of the 1983 \emph{Codex Iuris Canonici} (\cic{}) alongside deep comparative formalizations and differential analyses of the 1990 \emph{Codex Canonum Ecclesiarum Orientalium} (\cceo{}). The verified library comprises \textbf{39 Lean~4 files}, \textbf{50,077 lines of code}, and \textbf{1,768 declared theorems} (\textbf{1,757 public} and \textbf{11 private helpers}); exhaustive kernel inspection via \code{Lean.collectAxioms} confirms that all \textbf{30,343 compiled constants} (\textbf{10,600} compiled theorems) depend strictly on the standard Lean axioms \code{[propext, Classical.choice, Quot.sound]} with zero \code{sorry}, zero custom axioms, and zero compiler warnings.
+
+On the formal-methods side, we contribute: (i)~constructive, zero-gap partitions of all \textbf{3,298 universal canons} across both codes---1,752 \cic{} canons (1,534 formally modeled, 87.56\%; 218 pastoral or delegated, 12.44\%) and 1,546 \cceo{} canons across all 31 official titles and 114 sections (487 directly formalized or audited, 541 parallel to \cic{}, 518 pastoral or particular law)---paired with the complete official 1984--2025 Authentic Interpretations and Normative Clarifications corpus (all 30 promulgated \emph{AAS} \emph{dubia} plus 13 Art.\ 177 clarifications); (ii)~a Catala-inspired defeasible meta-interpreter implementing Book~I precedence rules (cc.\ 16~\S 2, 18, 20, 24~\S 1, 85--86) with a machine-checked \code{List.Perm} permutation-invariance theorem eliminating rule-ordering bias, operationalizing all 18/18 library-refining interpretive rulings plus 2 landmark rule bases; (iii)~a Fitting Strong Kleene ($K_3$) bilattice model of open texture equipped with a generic minimal decision-pivot engine, formally bridged to \emph{Dignitas Connubii} (2005, reconciled with 2015 \emph{Mitis Iudex}) and landmark Papal Rota allocutions (Pius~XII 1942; John Paul~II 1987--1988); and (iv)~an untrusted-oracle verification pipeline pairing Z3~5.3.0 symbolic synthesis and \code{z3.Optimize()} minimization with independent Lean~4 kernel certificate replay across seven deterministic Python/Z3 engines. Applying this pipeline to all \textbf{3,298 official Vatican Latin canons}, deep \cceo{} institutional structures, inter-ritual \emph{sui iuris} law, papal interregnum legislation (\emph{Universi Dominici Gregis}), and the 2023 Eastern penal reform \emph{Vocare Peccatores} yields \textbf{8 confirmed unpatched 2015 statutory cross-reference drifts}, \textbf{38 live \code{vatican.va} web lags}, \textbf{24 certified post-2023 differential findings}, and a machine-readable \textbf{17-proposal JCD Amendment Dossier} (zero overlap with 12 preserved Eastern Catholic traditions).
+\end{abstract}
+
+% ==============================================================================
+\section{Introduction and Contributions}
+\label{sec:intro}
+
+Statutory legal systems are living, multi-layered specifications. Unlike static toy benchmarks, a mature legal code combines black-letter rules, explicit statutory exceptions, hierarchical precedence norms, open-textured prudential standards, temporal amendment layers, and interactions with parallel legal codes. Formal methods research in computational law---tracing back to Sergot et al.'s Prolog encoding of the British Nationality Act~\cite{sergot1986british} and Bench-Capon and Coenen's isomorphism principle~\cite{benchcapon1992isomorphism}---has progressed substantially through modern legal domain-specific languages and verification frameworks. Catala~\cite{merigoux2021catala}, inspired by Sarah Lawsky's default-logic analysis of tax statutes~\cite{lawsky2017logic,lawsky2020form}, embeds literate statutory exceptions directly into a functional compiler; eFLINT~\cite{vanbinsbergen2020eflint} models executable Hohfeldian norm transitions; L4~\cite{wong2020l4} targets decidable contract and statutory reasoning; and LogiKEy~\cite{benzmuller2020logikey} embeds normative deontic logics in Isabelle/HOL.
+
+Yet existing legal formalizations rarely confront four simultaneous challenges that arise in real-world codifications: (1)~\emph{dual autonomous codes} governing overlapping populations without mutual abrogation; (2)~\emph{explicitly typed open texture}~\cite{hart1961concept}, where black-letter invalidity must provably short-circuit unsettled judicial evaluations; (3)~\emph{end-to-end scale across an entire multi-book codex} without dropping inconvenient titles; and (4)~\emph{empirical auditing of live legislative text} to detect drafting drifts introduced by piecemeal reforms.
+
+Catholic canon law offers a uniquely well-structured, publicly promulgated, and actively amended testbed for studying all four challenges simultaneously. The Latin Church is governed by the 1983 \emph{Codex Iuris Canonici} (\cic{}, 1,752 canons across seven books)~\cite{cic1983}, while the 23 Eastern Catholic Churches \emph{sui iuris} are governed by the parallel 1990 \emph{Codex Canonum Ecclesiarum Orientalium} (\cceo{}, 1,546 canons across 30 titles plus preliminary canons)~\cite{cceo1990}. Both codes have undergone substantial post-promulgation legislation---including \emph{Universi Dominici Gregis} (1996)~\cite{udg1996} with Benedict~XVI's conclave amendments \emph{De aliquibus mutationibus} (2007)~\cite{dealiquibus2007} and \emph{Normas nonnullas} (2013)~\cite{normasnonnullas2013}, \emph{Ad Tuendam Fidem} (1998)~\cite{adtuendamfidem1998}, \emph{Dignitas Connubii} (2005)~\cite{dignitasconnubii2005}, \emph{Omnium in Mentem} (2009)~\cite{omniuminmentem2009}, the 2015 matrimonial procedural reforms \emph{Mitis Iudex Dominus Iesus} and \emph{Mitis et Misericors Iesus}~\cite{mitisiudex2015}, \emph{De Concordia inter Codices} (2016)~\cite{deconcordia2016}, the complete 2021 Latin penal overhaul \emph{Pascite Gregem Dei}~\cite{pascitegregemdei2021}, \emph{Competentias quasdam decernere} (2022)~\cite{competentias2022}, \emph{Recognitum Librum VI} (2022)~\cite{recognitum2022}, \emph{Praedicate Evangelium} (2022)~\cite{praedicateevangelium2022}, \emph{Vocare Peccatores} (2023)~\cite{vocarepeccatores2023}, \emph{Expedit ut iura} (2023)~\cite{expeditutiura2023}, and the January~23, 2025 liturgical note \emph{Prot.\ n.\ 51/25}~\cite{ddw2025note}---alongside four decades of official Authentic Interpretations and Dicastery normative clarifications (1984--2025)~\cite{pclt_interpretations}.
+
+\paragraph{Distinguishing Formal-Methods Novelty from Canonical Novelty.}
+We explicitly separate our \emph{formal-methods contributions} from our \emph{empirical canonical findings}. As computer scientists and formalization engineers, we make no claim to exercise ecclesiastical magisterium or replace tribunal adjudication by doctors of canon law (JCD). Rather, our formalization provides a transparent, mechanically checkable specification whose deductions can be audited down to individual Latin clauses and triaged by qualified canonists.
+
+\paragraph{Summary of Contributions.}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Complete Dual-Code Lean~4 Library and Zero-Gap 3,298-Canon Partition (Section~\ref{sec:architecture}):} A 39-file, 50,077-line, 1,768-theorem pure Lean~4~\cite{demoura2021lean4} formalization with zero external dependencies, zero \code{sorry}, zero custom axioms across 30,343 audited constants, constructive zero-gap partitions covering all 1,752 \cic{} and all 1,546 \cceo{} canons (3,298 total), the complete official 1984--2025 Authentic Interpretations and Clarifications registry (43 instruments) with library cross-check, 54 verbatim Latin \emph{Editio Typica} anchors, and a multi-step temporal labeled transition system with unbounded trace induction.
+  \item \textbf{Permutation-Invariant Defeasible Precedence Closing All 18 Interpretive Refinements (Section~\ref{sec:defeasible}):} A general Catala-style defeasible meta-interpreter over arbitrary state and outcome types implementing \cic{} Book~I meta-rules, proved order-invariant via \code{List.Perm} (\code{resolveDefeasible\_verdict\_perm}) and operationalized across 20 complete rule bases covering 18/18 library-refining official interpretations (\code{CanonLaw/RefinedDefeasibleCorpus.lean}).
+  \item \textbf{Open-Texture $K_3$ Bilattice, Decision-Pivot Engine, and Roman Rota Jurisprudence Bridge (Section~\ref{sec:opentexture}):} A Fitting $K_3$ bilattice~\cite{fitting1991bilattices} formalization of open texture with universal classical-completion soundness and a generic \code{SensitivityModel}, instantiated across Matrimony, Book~VI \emph{latae sententiae} penalties, and Book~V Alienation, and formally bridged to \emph{Dignitas Connubii} (2005)~\cite{dignitasconnubii2005} and Papal Rota allocutions~\cite{piusxii1942rota,jp2_1987_rota,jp2_1988_rota} (\code{CanonLaw/DignitasAndRota.lean}).
+  \item \textbf{Untrusted Z3~5.3.0 Synthesis with Lean~4 Kernel Replay (Section~\ref{sec:smt}):} A verification architecture treating Z3~5.3.0~\cite{demoura2008z3} purely as an untrusted counterexample and optimization oracle across spaces exceeding $1.2 \times 10^{11}$ states, 54-variable four-book intersections, a 61-variable deep \cceo{} comparative engine, and a 46-variable inter-ritual and papal-conclave engine, replaying every witness, exact \code{z3.Optimize()} boundary, and unbounded \code{Nat} UNSAT invariant inside Lean~4's trusted kernel.
+  \item \textbf{Empirical Audit of All 3,298 Official Vatican Canons, 2023 \emph{Vocare Peccatores}, and JCD Amendment Proposal Dossier (Section~\ref{sec:empirical}):} Full-text citation-graph parsing of all 1,752 \cic{} and 1,546 \cceo{} Latin canons from \code{vatican.va}, confirming 8 unpatched 2015 statutory cross-reference drifts, 38 live \code{vatican.va} web edition lags, and 24 post-2023 \emph{Vocare Peccatores} differential findings---synthesized into a machine-readable 17-proposal JCD Amendment Dossier (\code{CanonLaw/AmendmentDossier.lean}) with 81/81 verified theorem links and zero overlap against 12 preserved Eastern Catholic traditions.
+\end{enumerate}
+Sections~\ref{sec:threats} and~\ref{sec:reproducibility} discuss threats to validity, the formalization gap, and artifact reproducibility.
+
+% ==============================================================================
+\section{Corpus Architecture and Complete 3,298-Canon Dual-Code Partition}
+\label{sec:architecture}
+
+All formal modules compile under \code{leanprover/lean4:v4.35.0} using only the Lean~4 standard library (no Mathlib dependency), allowing a full clean rebuild (\code{lake clean \&\& lake build}, 41 Lake jobs) in seconds with zero warnings. Table~\ref{tab:architecture} summarizes the 39-file library by architectural layer.
+
+\begin{table}[t]
+\centering
+\caption{Complete 39-file Lean~4 library inventory (\code{leanprover/lean4:v4.35.0}, pure stdlib, 0 errors, 0 warnings, 0 \code{sorry}, 0 custom axioms). Exhaustive \code{Lean.collectAxioms} verification covers all 30,343 compiled constants (10,600 \code{thmInfo}).}
+\label{tab:architecture}
+\small
+\begin{tabularx}{\textwidth}{l X r r r}
+\toprule
+\textbf{Layer} & \textbf{Modules} & \textbf{Lines} & \textbf{Theorems (Pub)} & \textbf{Constants} \\
+\midrule
+Foundations \& Book~I & \code{Basic}, \code{GeneralNorms}, \code{GovernanceAndElections} & 3,778 & 197 (197) & 3,115 \\
+Book~II (People of God) & \code{PeopleOfGod}, \code{CuriaAndConsecratedLife} & 3,370 & 206 (206) & 3,049 \\
+Book~III (Teaching Office) & \code{TeachingOffice} & 1,399 & 68 (68) & 1,130 \\
+Book~IV (Sanctifying) & \code{Sacraments}, \code{Marriage}, \code{MarriageRemedies}, \code{SacredTimesAndPlaces} & 5,948 & 267 (267) & 4,033 \\
+Book~V (Temporal Goods) & \code{TemporalGoods} & 2,901 & 103 (103) & 1,799 \\
+Book~VI (Penal Sanctions) & \code{Penal}, \code{PenalProcedureAndDelicts} & 2,971 & 107 (107) & 2,003 \\
+Book~VII (Processes) & \code{Processes}, \code{TrialsAndProcedures} & 3,137 & 140 (140) & 2,716 \\
+Comparative, Eastern \& AI & \code{SpecialLawsAndParticular}, \code{EasternCodeDivergences}, \code{EasternCodeCore}, \code{AuthenticInterpretations}, \code{AuthenticInterpretationsComplete}, \code{DignitasAndRota} & 6,378 & 178 (177) & 4,580 \\
+Formal Theory \& Replay & \code{DefeasibleLogic}, \code{RefinedDefeasibleCorpus}, \code{OpenTexture}, \code{TemporalStateMachine}, \code{SMTCertificates}, \code{LatinAnchors} & 6,770 & 227 (219) & 3,079 \\
+Static, Empirical \& Dossier & \code{CrossCodeHunter}, \code{LacunaHunter}, \code{AmendmentAuditor}, \code{FullCorpusAudit}, \code{VocarePeccatoresAudit}, \code{MultiBookBlindHunter}, \code{BlindDiscoveryV2}, \code{AmendmentDossier} & 6,917 & 169 (167) & 4,096 \\
+Dual-Code Catalogs \& Integ. & \code{Catalog}, \code{EasternCatalog}, \code{Examples} (\S 1--\S 41), \code{CanonLaw} (root) & 6,508 & 106 (106) & 743 \\
+\midrule
+\textbf{Total (39 files)} & \textbf{38 submodules + root aggregator} & \textbf{50,077} & \textbf{1,768 (1,757)} & \textbf{30,343} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Shared Foundations (\code{CanonLaw/Basic.lean}).}
+All 38 submodules share a single foundation defining \code{Sex}, \code{BaptismStatus} (with \code{isBaptized} and \code{isCatholic} per c.~11), \code{ClericalState}, a decidably ordered \code{AuthorityLevel} lattice (\code{anyPriest} through \code{apostolicSee}), \code{LawOrigin} (distinguishing divine natural, divine positive, and merely ecclesiastical norms), \code{Validity}/\code{Liceity}/\code{ActOutcome}, \code{Person}, and Roman-method consanguinity/affinity primitives (cc.~108--109). In \code{GeneralNorms.lean}, Roman consanguinity is proved sound and symmetric over both an inductive \code{Pedigree} relation and an executable \code{FinitePedigree} evaluator (\code{computeConsanguinity\_symm}, \code{direct\_collateral\_disjoint}).
+
+\paragraph{Constructive Zero-Gap Dual-Code Partition of All 3,298 Canons (\code{Catalog.lean} \& \code{EasternCatalog.lean}).}
+Rather than cherry-picking convenient canons, \code{Catalog.lean} partitions every official title and chapter of the 1983 \cic{} into 138 contiguous \code{CanonSection} records spanning Canons~1 through~1752, proving constructively---without brute-force 1,752-case enumeration---that the catalog starts at Canon~1, ends at Canon~1752, has zero gaps and zero overlaps (\code{all\_1752\_canons\_covered}, \code{canon\_lookup\_unique}), references all 15 core domain modules, and yields the certified exact breakdown (\code{exact\_coverage\_counts}):
+\[
+  \underbrace{1{,}420}_{\text{formalizedLogic}} + \underbrace{114}_{\text{formalizedBoundary}}
+  = \underbrace{1{,}534\ (87.56\%)}_{\text{formally modeled}}, \qquad
+  \underbrace{134}_{\text{pastoral}} + \underbrace{84}_{\text{delegated}}
+  = \underbrace{218\ (12.44\%)}_{\text{explicitly non-mechanical}}, \qquad
+  1{,}534 + 218 = 1{,}752.
+\]
+Extending the same constructive partition architecture to the Eastern Code, \code{CanonLaw/EasternCatalog.lean} (1,395 lines, 27 theorems) partitions all \textbf{1,546 canons} of the 1990 \cceo{} across all \textbf{31 official titles} (Preliminary Canons cc.~1--6 plus Titles~I--XXX, cc.~7--1546) and \textbf{114 contiguous, non-overlapping sections} verified directly against the locally cached Vatican Latin \emph{Editio Typica} HTML (also documenting Vatican's HTML TOC typo printing ``410--571'' for Title~XII where promulgated Canon~572 closes Title~XII immediately prior to Title~XIII c.~573). Constructive induction over \code{isContiguousPartition} establishes \code{all\_1546\_cceo\_canons\_covered}, \code{cceo\_lookup\_unique}, \code{cceo\_title\_spans\_exact}, \code{every\_eastern\_module\_referenced} (all 8 \cceo{}-covering modules), and the combined dual-code total \code{totalDualCodeCanons\_eq\_3298} ($1{,}752 + 1{,}546 = 3{,}298$), together with the certified four-way \cceo{} breakdown (\code{cceo\_exact\_coverage\_counts}):
+\[
+  \underbrace{419}_{\text{dualCode}} + \underbrace{68}_{\text{empiricalAudit}}
+  = \underbrace{487\ (31.50\%)}_{\text{directly formalized/audited}}, \qquad
+  \underbrace{541\ (34.99\%)}_{\text{parallelToCICOnly}} + \underbrace{518\ (33.51\%)}_{\text{pastoralOrParticular}}
+  = 1{,}059, \qquad
+  487 + 1{,}059 = 1{,}546.
+\]
+
+\paragraph{Verbatim Latin Anchors and Legislative Timeline (\code{CanonLaw/LatinAnchors.lean}).}
+To preserve traceability between formal rules and authentic promulgated text (Bench-Capon's isomorphism principle~\cite{benchcapon1992isomorphism}), \code{LatinAnchors.lean} records \textbf{54 verbatim official Latin \emph{Editio Typica} excerpts} (47 \cic{} across all seven books and 7 \cceo{}, verified against \code{vatican.va}) anchored across \textbf{12 strictly increasing chronological enactments} from \emph{Sacrae Disciplinae Leges} (Jan.\ 25, 1983) through the Dicastery for Divine Worship Note \emph{Prot.\ n.\ 51/25} (Jan.\ 23, 2025). Every anchor is cross-checked against actual repository declarations, and amendment-window continuous-integration theorems isolate historical transition windows (e.g., the Dec.\ 8, 2021--Apr.\ 25, 2022 drift window on \cic{} c.\ 695~\S 1 prior to \emph{Recognitum Librum VI}).
+
+\paragraph{Complete Official Authentic Interpretations Corpus (1984--2025) and Library Cross-Check (\code{AuthenticInterpretations.lean} \& \code{AuthenticInterpretationsComplete.lean}).}
+Static analysis of raw statutory text yields false positives when an apparent ambiguity has already been closed by an authentic interpretation under c.~16~\S 2. Building on the 9 foundational rulings and 15-topic gap-triage engine in \code{AuthenticInterpretations.lean} (\code{triage\_cleanly\_separates\_settled\_from\_open\_lacunae}, \code{all\_settled\_topics\_cite\_authentic\_interpretation}), \code{AuthenticInterpretationsComplete.lean} (1,579 lines, 33 theorems) encodes the \textbf{complete officially promulgated corpus of all 30 \emph{per modum legis} Authentic Interpretation \emph{dubia}} (across all 28 papal-approved \emph{AAS} decrees, \emph{AAS} vols.\ 76--108, 1984--2016) verified directly against \code{delegumtextibus.va} and \code{vatican.va}~\cite{pclt_interpretations}, together with \textbf{13 landmark official \emph{Praedicate Evangelium} art.\ 177 Normative Clarifications and Papal Allocution} (1997--2025, through April~7, 2025 \emph{AAS} 117 [2025] 409--411, \emph{Prot.\ N.\ 18626/2025} barring parochial Baptismal Register erasure under c.~535)~\cite{francis2017rota,dignitasconnubii2005}. Machine-checked metadata theorems prove strict chronological ordering across all 43 instruments (\code{all\_interpretations\_chronological}), pairwise unique identifiers (\code{no\_duplicate\_interpretation\_ids}), verified \emph{AAS} or official protocol citations (\code{all\_interpretations\_cite\_aas\_or\_official\_protocol}, 31 entries directly in \emph{AAS}), and full seven-book representation within the 30 \emph{AAS} \emph{dubia} alone (\code{all\_seven\_books\_represented}, \code{aas\_exact\_book\_distribution}: Books~I--VII $= 3, 12, 2, 6, 1, 2, 4$).
+
+Crucially, auditing all 43 official instruments against our core library (\code{cross\_check\_partition\_exact}: 12 aligned + 18 refining existing modules + 10 new provisions + 3 superseded) surfaced concrete statutory nuances formalized via 16 new executable decision evaluators, including:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item \emph{Taxation \& Mass Stipends:} May~20, 1989 AI (\emph{AAS} 81, 991) exempting external schools of pontifical-right religious institutes from ordinary c.~1263 diocesan taxation (\code{pontifical\_religious\_external\_school\_exempt\_from\_ordinary\_tax\_1989}); April~23, 1987 AI (\emph{AAS} 79, 1132) routing surplus c.~951~\S 1 binated Mass stipends to the celebrant's proper Ordinary except for pastors and parochial vicars (\code{binated\_stipend\_ordinary\_three\_way\_split\_1987}).
+  \item \emph{Governance, Consecrated Life \& Elections:} July~11, 1984 AIs on c.~502~\S 1 consultor tenure and the $<6$ replacement threshold (\code{consultors\_1984\_tenure\_and\_minimum\_threshold}); July~5, 1985 AI extending c.~455~\S\S 1--2 to general executory decrees (\code{conference\_executory\_decree\_requires\_recognitio\_and\_two\_thirds\_1985}); May~17, 1986 AIs on post-confirmation-only c.~700 dismissal notification and DICLSAL recourse forum (\code{canon700\_1986\_notification\_and\_recourse\_forum}); June~28, 1990 AI on third-scrutiny relative majority with blank ballots (\code{third\_scrutiny\_blank\_ballots\_contrast\_1990}) paired with DLT \emph{Prot.\ N.\ 18135/2023} on the 2/3 Diocesan Administrator rule (\code{diocesan\_admin\_election\_requires\_two\_thirds\_2023}).
+  \item \emph{Sacraments, Penal Scope \& Registers:} June~1, 1988 AI barring extraordinary Eucharistic ministers when unimpeded ordinary ministers are present (\code{extraordinary\_minister\_barred\_when\_unimpeded\_ordinary\_present\_1988}); May~31, 2016 AI (\emph{AAS} 108, 707) binding non-Catholics to c.~1041 nn.~4--5 ordination irregularities (\code{canon1041\_4\_5\_binds\_non\_catholics\_2016}); May~19, 1997 Declaration barring c.~1335 requests to married clerics (\code{married\_cleric\_c1335\_just\_cause\_bar\_1997}); \emph{Dignitas Connubii} art.~13~\S 5 cross-verification of the 1986 c.~1673 n.~3$^\circ$ ruling~\cite{dignitasconnubii2005}; and the April~7, 2025 \emph{AAS} 117 (2025) 409--411 non-erasure invariant for parochial Baptismal Registers (\code{baptismal\_register\_permitted\_iff\_not\_erasure\_2025}).
+\end{itemize}
+
+\paragraph{Multi-Step Temporal State Machine (\code{CanonLaw/TemporalStateMachine.lean}).}
+Beyond single-shot state predicates, \code{TemporalStateMachine.lean} models canonical lifecycles as a deterministic labeled transition system (\code{CanonicalWorld} with 23 state fields, 24-constructor \code{CanonicalEvent}, \code{step}, and \code{runTrace}). Unbounded structural induction over arbitrary traces \code{trace : List CanonicalEvent} establishes permanent safety and liveness invariants:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item \emph{Sacramental indelibility} (cc.\ 290, 845~\S 1): \code{baptism\_irreversible\_for\_all\_traces} and \code{ordination\_grade\_monotone\_for\_all\_traces} (even after clerical dismissal).
+  \item \emph{Indissolubility of ratum et consummatum} (c.\ 1141): \code{ratum\_et\_consummatum\_indissoluble\_for\_all\_non\_death\_traces}.
+  \item \emph{Status-of-persons liveness} (cc.\ 1643--1644): \code{status\_of\_persons\_always\_reopenable\_for\_all\_traces}.
+  \item \emph{Lex mitior monotonicity} (c.\ 1313~\S\S 1--2): \code{lex\_mitior\_monotone\_for\_all\_traces}.
+\end{itemize}
+A structurally recursive bounded model checker (\code{boundedTraceExplore} / \code{findShortestWitness}), proved both sound (\code{boundedTraceExplore\_sound}) and complete (\code{boundedTraceExplore\_complete}), automatically synthesizes minimal multi-step witnesses for mid-trial prescription collapse (c.~1362~\S 3), \emph{sede vacante} \emph{processus brevior} deadlock (cc.\ 427--428, 1687~\S 1), and the dismissed-priest marriage trap (cc.\ 290--291, 1087).
+
+% ==============================================================================
+\section{Permutation-Invariant Defeasible Precedence}
+\label{sec:defeasible}
+
+Hard-coding statutory priority into nested \code{if}/\code{else} branches risks silently encoding programmer ordering bias rather than statutory precedence. Following Catala~\cite{merigoux2021catala} and Lawsky's default logic~\cite{lawsky2017logic}, \code{CanonLaw/DefeasibleLogic.lean} separates declarative rule representation from a verified meta-interpreter parameterized over arbitrary factual state \code{S} and decidable outcome type \code{O}.
+
+\subsection{Formal Syntax and Canonical Defeat Relation}
+Each \code{DefeasibleRule S O} declares its identifier, canon citation, originating \code{CodeSystem} (\code{cic1983}, \code{cceo1990}, \code{specialUniversal}, \code{authenticInterp}, or \code{particularLaw}), hierarchical \code{NormTier} (\code{particularEcclesiastical} $=0$ up to \code{divineNatural} $=5$), promulgation year, c.~18 strict-interpretation flag, explicit override list (cc.\ 16~\S 2, 20), trigger \code{condition : S -> Bool}, and \code{conclusion : O}. Listing~\ref{lst:defeasible} gives the exact Lean~4 definitions of \code{defeats} and \code{resolveDefeasible}.
+
+\begin{lstlisting}[caption={Verified canonical defeat relation and three-way defeasible meta-interpreter (\code{CanonLaw/DefeasibleLogic.lean}).},label={lst:defeasible}]
+def defeats {S O : Type} (r1 r2 : DefeasibleRule S O) : Bool :=
+  if r2.tier.isDivine then false
+  else if r1.tier.isDivine then true
+  else if r1.id != r2.id && r1.explicitOverrides.contains r2.id then true
+  else if r1.tier == .authenticInterpretation && r1.code == .authenticInterp &&
+      r2.tier != .authenticInterpretation then true
+  else if r1.code == r2.code then
+    decide (r1.tier.rank > r2.tier.rank) ||
+      (r1.tier == r2.tier && decide (r1.promulgationYear > r2.promulgationYear))
+  else false
+
+def resolveDefeasible {S O : Type} [DecidableEq O]
+    (rules : List (DefeasibleRule S O)) (s : S) : ResolutionResult O :=
+  let undefeated := undefeatedRules rules s
+  let defeated := defeatedRules rules s
+  match undefeated with
+  | [] => .lacuna
+  | r :: rs =>
+    if rs.all (fun r' => decide (r'.conclusion = r.conclusion)) then
+      .determinate r.conclusion ((r :: rs).map (\cdot.id)) (defeated.map (\cdot.id))
+    else
+      .conflict ((r :: rs).map (fun r' => (r'.id, r'.canon, r'.conclusion)))
+\end{lstlisting}
+
+Observe two crucial canonical design properties of \code{defeats}:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Divine Indefeasibility and Supremacy (cc.\ 24~\S 1, 85, 86, 1290):} No rule of any tier ever defeats a divine natural or divine positive norm (\code{divine\_rule\_never\_defeated}), whereas any firing divine rule defeats every non-divine ecclesiastical rule (\code{divine\_rule\_defeats\_ecclesiastical}). Consequently, any firing divine rule survives in \code{undefeatedRules} (\code{active\_divine\_rule\_always\_undefeated}), and a sole divine conclusion dominates arbitrarily many ecclesiastical norms (\code{unique\_divine\_rule\_overrides\_all\_ecclesiastical}).
+  \item \textbf{Autonomous Dual-Code Non-Defeat:} Same-code \emph{lex specialis} and \emph{lex posterior} (c.~20) are strictly gated by \code{r1.code == r2.code}. Because the \cceo{} was promulgated in 1990---seven years after the 1983 \cic{}---an ungated \emph{lex posterior} clause would erroneously cause Eastern canons to abrogate Latin canons. Theorem \code{cross\_code\_ecclesiastical\_rules\_never\_auto\_defeat} proves that non-divine rules from distinct \code{CodeSystem}s never automatically defeat each other without an explicit override.
+\end{enumerate}
+
+\subsection{General Permutation-Invariance Meta-Theory}
+Projecting \code{ResolutionResult O} onto its order-independent verdict \code{VerdictKind O} (\code{.lacuna}, \code{.determinate o}, or \code{.conflict}), Theorem~\ref{thm:perm} proves that the resolved canonical ruling is completely invariant under arbitrary rule permutations.
+
+\begin{theorem}[Exact Permutation Invariance, \code{resolveDefeasible\_verdict\_perm}]
+\label{thm:perm}
+For all types \code{S}, \code{O} with \code{[DecidableEq O]}, all states \code{s : S}, and all rule lists \code{rules1 rules2 : List (DefeasibleRule S O)},
+\[
+  \code{rules1.Perm rules2} \;\Longrightarrow\;
+  (\code{resolveDefeasible rules1 s}).\code{verdict} = (\code{resolveDefeasible rules2 s}).\code{verdict}.
+\]
+\end{theorem}
+
+\noindent The proof proceeds constructively (using only \code{[propext, Quot.sound]}, without even \code{Classical.choice}): \code{List.Perm.filter} preserves \code{activeRules} up to permutation; list membership invariance makes the defeat predicate \code{active.any (defeats $\cdot$ r)} pointwise identical across permuted active lists, yielding \code{undefeatedRules\_perm}; and agreement of all conclusions in a non-empty list is invariant under \code{List.Perm}. Companion theorems establish \code{lacuna\_iff\_no\_undefeated\_rules}, \code{unique\_outcome\_yields\_determinate}, \code{two\_undefeated\_disagreeing\_rules\_yield\_conflict}, and \code{explicit\_override\_resolves\_conflict}.
+
+\subsection{Four Core Rule Bases and 18/18 Refined Interpretive Layer}
+Table~\ref{tab:rulebases} summarizes the four foundational rule bases in \code{DefeasibleLogic.lean} exhibiting all three resolution modes without ad-hoc conditional logic. Building directly on this meta-interpreter, \code{CanonLaw/RefinedDefeasibleCorpus.lean} (1,575 lines, 23 theorems) operationalizes \textbf{all 18/18} library-refining official instruments from \code{AuthenticInterpretationsComplete.surfacedLibraryRefinements} plus 2 landmark rule bases---the June~28, 1990 c.~119 n.~1$^\circ$ third-scrutiny blank-ballot ruling (\emph{AAS} 82, 845; \code{c119\_1990\_blank\_ballots\_and\_relative\_majority\_perm}) and the April~7, 2025 c.~535 parochial Baptismal Register non-erasure Note (\emph{AAS} 117 [2025] 409--411, \emph{Prot.\ N.\ 18626/2025}; \code{c535\_2025\_baptismal\_register\_no\_erasure\_only\_annotation})---yielding \textbf{20 complete \code{resolveDefeasible} rule bases}. For every rule base, Lean~4 proves both that bare pre-interpretation rules trigger a \code{.conflict} or \code{.lacuna} resolved deterministically by appending the \code{.authenticInterpretation} rule, and that the resolved ruling is invariant under arbitrary \code{List.Perm} permutations via \code{refined\_verdict\_perm\_invariant}. A machine-checked two-way ID bijection (\code{all\_eighteen\_refinements\_operationalized}, \code{all\_twenty\_defeasible\_rulebases\_verified\_in\_corpus}) guarantees 18/18 coverage across Books~I--VII (e.g., \code{ref01\_dlt2023\_diocesan\_admin\_two\_thirds\_and\_perm}, \code{ref08\_ai1987\_c951\_1\_binated\_stipend\_ordinary\_and\_perm}, \code{ref11\_ai2016\_c1041\_non\_catholics\_and\_perm}, \code{ref12\_c1263\_religious\_schools\_tax\_boundary\_and\_perm}, and \code{ref18\_resp2015\_15139\_brevior\_silence\_bar\_and\_perm}).
+
+\begin{table}[t]
+\centering
+\caption{Canonical rule bases evaluated by \code{resolveDefeasible} (\code{CanonLaw/DefeasibleLogic.lean}).}
+\label{tab:rulebases}
+\small
+\begin{tabularx}{\textwidth}{l l X l}
+\toprule
+\textbf{Rule Base} & \textbf{Canons / Enactments} & \textbf{Active Scenario} & \textbf{Verdict} \\
+\midrule
+1A. Homily (bare text) & \cic{} c.\ 87~\S 1 $\times$ c.\ 767~\S 1 & Bishop attempts lay homily dispensation & \code{.conflict} \\
+1B. Homily + 1987 AI & + AI May 26, 1987 (\emph{AAS} 79, 1249) & Same; AI defeats both 1983 rules & \code{.determinate false} \\
+2A. \emph{Ecclesia supplet} & \cic{} c.\ 144~\S 2 (cc.\ 882, 966, 1111) & Cleric marriage delegation + common error & \code{.determinate true} \\
+2B. \emph{Ecclesia supplet} & Literal c.\ 144~\S 2 (omits c.\ 1112) & Lay marriage witness + common error & \code{.lacuna} \\
+3A. Dual-code marriage & \cic{} c.\ 1102~\S 2 $\times$ \cceo{} c.\ 826 & Fulfilled past condition, no prior bond & \code{.conflict} \\
+3B. + Divine prior bond & + Divine natural law c.\ 1085 / c.\ 802 & Same, with prior valid bond & \code{.determinate false} \\
+4A. Transferred feast & DLT Letter Sept.\ 4, 2024 alone & Dec.\ 8 transferred to Monday Dec.\ 9 & \code{.determinate true} \\
+4B. + 2025 \emph{lex post.} & + DDW Note Jan.\ 23, 2025 (\emph{Prot.\ 51/25}) & Pure c.\ 20 \emph{lex posterior} ($2025 > 2024$) & \code{.determinate false} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==============================================================================
+\section{Open-Texture $K_3$ Bilattice and Minimal Decision-Pivot Sensitivity}
+\label{sec:opentexture}
+
+A classic objection to legal formalization, rooted in H.\ L.\ A.\ Hart's jurisprudence~\cite{hart1961concept}, is \emph{open texture}: legal predicates such as ``grave defect of discretion of judgment'' (c.~1095 n.~2$^\circ$), ``grave fear'' (c.~1103), ``deliberate \emph{dolus}'' (c.~1321), or ``just cause'' (c.~1293~\S 1) require human judicial prudence rather than mechanical calculation. Rather than collapsing prudential predicates into Boolean guesses, \code{CanonLaw/OpenTexture.lean} (1,454 lines, 82 theorems) models open texture directly using Fitting's Strong Kleene ($K_3$) bilattice~\cite{fitting1991bilattices}.
+
+\subsection{Strong Kleene Bilattice and Classical-Completion Soundness}
+We define \code{TriVal} with three values---\code{knownFalse}, \code{openPrudential}, and \code{knownTrue}---equipped with two orthogonal partial orders: the \emph{information order} \code{refines} ($\sqsubseteq_k$, where \code{openPrudential} $\sqsubseteq_k v$ for all $v$, and classical values are maximal) and the \emph{truth order} \code{truthLe} ($\le_t$, where \code{knownFalse} $\le_t$ \code{openPrudential} $\le_t$ \code{knownTrue}). Kleene connectives \code{kNot}, \code{kAnd}, \code{kOr}, and \code{kImplies} are proved monotone in $\sqsubseteq_k$, yielding the fundamental soundness guarantee:
+
+\begin{theorem}[Classical-Completion Soundness, \code{determined\_implies\_invariant\_under\_all\_completions}]
+Let \code{f : $\alpha$ -> TriVal} be information-monotone with respect to a state refinement relation \code{ref}. Whenever \code{f x = ofBool r} (black-letter law already determines the verdict \code{r}), then for \emph{every} refinement or classical judicial completion \code{y} with \code{ref x y}, \code{f y = ofBool r}.
+\end{theorem}
+
+\subsection{Generic Minimal Decision-Pivot Sensitivity Engine}
+When a case evaluates to \code{.openPrudential}, a tribunal or canonist wants to know \emph{which} unsettled prudential facts actually matter---and which are mooted by already-known facts. \code{OpenTexture.lean} defines a generic \code{SensitivityModel} over state type $\alpha$ and factor type $\kappa$, pairing a 3-valued evaluator \code{eval : $\alpha$ -> TriVal} with inspectable/updatable prudential factors \code{factors : List $\kappa$}. A factor $k$ is an \emph{active decision pivot} (\code{isPivot}) in state $s$ iff \code{eval s = .openPrudential}, \code{getFactor s k = .openPrudential}, and resolving $k$ to \code{.knownTrue} vs.\ \code{.knownFalse} yields distinct outcomes. As formalized in Listing~\ref{lst:pivot}, non-pivot factors are provably invariant under refinement.
+
+\begin{lstlisting}[caption={Bilattice non-pivot invariance meta-theorem (\code{CanonLaw/OpenTexture.lean}).},label={lst:pivot}]
+theorem non_pivot_resolution_invariant {\alpha \kappa : Type}
+    (m : SensitivityModel \alpha \kappa)
+    (s : \alpha) (k : \kappa) (pol : FactorPolarity) (v : TriVal)
+    (hw : m.WellBehavedOn k pol) (hmem : k \in m.factors)
+    (hnotpiv : k \notin m.computePivots s)
+    (href : (m.getFactor s k).refines v = true) :
+    m.eval (m.setFactor s k v) = m.eval s
+\end{lstlisting}
+
+Together with \code{determined\_implies\_zero\_pivots} (black-letter rulings yield \code{computePivots s = []}) and \code{pivot\_has\_determined\_resolution} (every active pivot possesses at least one resolving direction), \code{non\_pivot\_resolution\_invariant} certifies that any well-behaved factor absent from \code{computePivots} can be safely pruned from judicial fact-finding without affecting the ruling.
+
+\subsection{Canonical Instantiations and Statutory Doubt Tie-Breakers}
+We instantiate \code{SensitivityModel} and prove \code{WellBehavedOn} across three domains:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Matrimonial Nullity (cc.\ 1084--1103):} Any black-letter undispensed diriment impediment or form defect overrides all unsettled prudential consent factors (\code{black\_letter\_impediment\_overrides\_all\_open\_texture}), yielding zero pivots; a single open consent factor (e.g., c.~1095 discretion) is isolated as the unique complete hinge (\code{single\_open\_discretion\_exact\_pivot}); and a confirmed simulation moots all remaining open consent questions (\code{confirmed\_simulation\_moots\_all\_other\_open\_defects}).
+  \item \textbf{Book~VI \emph{Latae Sententiae} Penalties (cc.\ 11, 1321--1324):} Being under age~18 (c.~1324~\S 3) or non-Catholic (c.~11) strictly blocks automatic penalties regardless of open \emph{dolus} or grave fear (\code{minor\_under\_18\_strictly\_blocks\_latae\_despite\_open\_texture}); for an adult Catholic with proven \emph{dolus}, disputed grave fear is isolated as the exact pivot (\code{adult\_disputed\_grave\_fear\_is\_exact\_pivot}).
+  \item \textbf{Book~V Alienation Validity vs.\ Liceity (cc.\ 1291--1293):} Validity is proved entirely immune to open-textured prudential factors (\code{alienation\_validity\_immune\_to\_open\_texture}), while for a valid alienation an open c.~1293~\S 1 just cause is the exact liceity pivot (\code{valid\_alienation\_open\_justCause\_exact\_liceity\_pivot}).
+\end{enumerate}
+Finally, \code{OpenTexture.lean} formalizes canon law's two asymmetric statutory tie-breakers for closing \code{.openPrudential} verdicts: \emph{favor iuris} presumptions (c.~90~\S 2 dispensation cause doubt; c.~1060 \emph{favor matrimonii}) map \code{.openPrudential} to \code{true}, whereas moral-certitude standards (c.~1608~\S 4 judicial sentence; c.~1321~\S 1 presumption of innocence) map it to \code{false} (\code{statutory\_tieBreakers\_agree\_on\_determined\_and\_diverge\_on\_open}).
+
+\subsection{Bridging Open Texture to \emph{Dignitas Connubii} and Roman Rota Jurisprudence (\code{CanonLaw/DignitasAndRota.lean})}
+To narrow the formalization gap between raw matrimonial statutes and actual ecclesiastical tribunal practice, \code{CanonLaw/DignitasAndRota.lean} (984 lines, 30 theorems) formalizes the 2005 instruction \emph{Dignitas Connubii}~\cite{dignitasconnubii2005} reconciled with 2015 \emph{Mitis Iudex Dominus Iesus}~\cite{mitisiudex2015}, together with landmark Papal Rota allocutions, and bridges them directly into \code{OpenTexture}'s $K_3$ lattice:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{\emph{Dignitas Connubii} Post-2015 Reconciliation:} Classifies six core article ranges (\code{dc\_art56\_and\_art247\_remain\_in\_force}, \code{dc\_art10\_and\_arts203\_205\_modified\_by\_mitis\_iudex}, \code{dc\_arts264\_268\_abrogated\_by\_mitis\_iudex}), proving strict competence expansion under 2015 c.~1672 (\code{mitis\_iudex\_strictly\_expands\_dc\_art10\_competence}), Defender of the Bond duties under Art.~56 (\code{defender\_can\_never\_act\_for\_nullity}, \code{defender\_must\_scrutinize\_c1095\_experts}), mandatory c.~1095/impotence court experts under Arts.~203--213 (\code{c1095\_and\_impotence\_require\_court\_expert}), and abrogation of mandatory automatic double-conforming sentences under 2015 c.~1679 (\code{mitis\_iudex\_abrogates\_mandatory\_double\_conforming}).
+  \item \textbf{Papal Rota Jurisprudence (Verified \emph{AAS} Citations):} Formalizes Pius~XII's Oct.\ 1, 1942 allocution (\emph{AAS} 34, 338--343~\cite{piusxii1942rota}) and Art.~247 on moral certitude (proving \code{absolute\_certitude\_not\_required\_for\_nullity} and \code{preponderance\_of\_evidence\_must\_yield\_non\_constat}); St.\ John Paul~II's Feb.\ 5, 1987 (\emph{AAS} 79, 1453--1459~\cite{jp2_1987_rota}) and Jan.\ 25, 1988 (\emph{AAS} 80, 1178--1185~\cite{jp2_1988_rota}) allocutions on c.~1095 (proving \code{rota\_difficulty\_never\_invalidates\_c1095} and \code{post\_nuptial\_onset\_never\_invalidates\_c1095}); and Rota proof standards for c.~1101~\S 2 simulation (\code{mere\_attitude\_without\_positive\_act\_never\_invalidates\_c1101}) and c.~1097~\S 2 \emph{error redundans} (\code{error\_qualitatis\_without\_direct\_principal\_intention\_never\_invalidates}).
+  \item \textbf{Sound $K_3$ Evidentiary Bridge:} The function \code{resolveOpenMarriageByRotaEvidence} maps structured Rota evidentiary dossiers onto \code{OpenMarriageCase}, proving sound $K_3$ information refinement (\code{rota\_evidence\_refines\_open\_case}), absolute immunity of black-letter determinations via \code{OpenTexture.evalMarriageTri\_monotone} (\code{rota\_evidence\_preserves\_black\_letter\_determinations}), single-pivot c.~1095 resolution to nullity when moral certitude of antecedent true incapacity is established (\code{rota\_moral\_certitude\_resolves\_c1095\_pivot}), and bond preservation under \emph{favor matrimonii} when only \code{mereDifficulty} or weak preponderance is proved (\code{rota\_difficulty\_leaves\_c1095\_open\_and\_favor\_upholds\_bond}).
+\end{itemize}
+
+% ==============================================================================
+\section{Untrusted Z3 5.3.0 Synthesis with Lean 4 Kernel Certificate Replay}
+\label{sec:smt}
+
+Formalizing statutes inside a proof assistant verifies properties the author already suspects, whereas SMT solvers excel at discovering unexpected cross-statutory counterexamples across vast combinatorial and arithmetic state spaces. However, trusting an external SMT solver expands the Trusted Computing Base (TCB) to hundreds of thousands of lines of C++. We resolve this tension by treating \textbf{Z3~5.3.0}~\cite{demoura2008z3} strictly as an \emph{untrusted oracle}: Python scripts encode canonical rules directly in Z3 to synthesize SAT counterexamples, \code{z3.Optimize()} exact minimal thresholds, and UNSAT patch verifications, and then emit standalone Lean~4 certificate modules whose theorems are re-proved from scratch inside Lean~4's trusted kernel without invoking Z3 at check time.
+
+\subsection{Six Core Cross-Book Queries (\code{CanonLaw/SMTCertificates.lean})}
+Table~\ref{tab:smt} summarizes the six multi-canon symbolic queries in \code{tools/smt\_hunter.py} (reproducing \code{CanonLaw/SMTCertificates.lean} bit-for-bit, 873 lines, 26 theorems; 26 SMT checks: 13 SAT/Optimal + 13 UNSAT in \textbf{131.31~ms}).
+
+\begin{table}[t]
+\centering
+\caption{Z3~5.3.0 symbolic synthesis and Lean~4 kernel replay queries (\code{tools/smt\_report.json}, \code{CanonLaw/SMTCertificates.lean}; total runtime 131.31~ms).}
+\label{tab:smt}
+\small
+\begin{tabularx}{\textwidth}{l l X r r}
+\toprule
+\textbf{ID} & \textbf{Canons} & \textbf{Domain \& Synthesized Result (SAT / UNSAT)} & \textbf{Checks} & \textbf{Time (ms)} \\
+\midrule
+Q1 & \cic{} cc.\ 1083--1108 $\times$ \cceo{} cc.\ 800--828 & 120,690,485,760 dual-code marriage states: 4 divergence families found; 5th check UNSAT; 4-clause patch UNSAT & 6 (4S/2U) & 52.26 \\
+Q2 & cc.\ 290--291, 845, 965, 976, 1087, 1357 & 64 clerical-dismissal states: dismissed priest cannot marry yet absolves in danger of death; c.\ 291 UNSAT & 3 (1S/2U) & 3.71 \\
+Q3 & 2021 cc.\ 1362, 1398~\S 1; SST Art.\ 8 & Unbounded \code{Int}: \code{z3.Optimize()} proves exact min 4-yr mid-trial expiry; full active-trial tolling UNSAT & 4 (2S/2U) & 36.47 \\
+Q4 & 2021 cc.\ 1314--1329 $\times$ \cceo{} c.\ 1408 & Dual-code automatic penalty split + \code{z3.Optimize()} minimal 16/18 principal--accomplice split & 4 (2S/2U) & 8.41 \\
+Q5 & \cic{} cc.\ 1078--1080, 1087--1090 & 81 impediment pairs: exact 2 non-monotonic \emph{omnia parata} pairs (\emph{crimen} vs.\ diaconate/vow); patch UNSAT & 4 (2S/2U) & 8.54 \\
+Q6 & cc.\ 1246, 1292; USCCB; DDW 51/25 & 280 Holy Day states + unbounded USD: Jan.\ 1 Mon.\ split; exact min \$3,500,001 tier split; DDW 51/25 UNSAT & 5 (2S/3U) & 16.96 \\
+\midrule
+\multicolumn{3}{l}{\textbf{Total (6 queries, 26 Lean~4 kernel replay theorems)}} & \textbf{26 (13S/13U)} & \textbf{131.31} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Two optimization results merit highlighting. In \textbf{Q3}, \code{z3.Optimize()} discovers that under 2021 \cic{} c.~1362~\S 3 (which caps citation-triggered suspension of criminal prescription at exactly 3 years, alongside \emph{Sacramentorum Sanctitatis Tutela} Art.~8~\cite{sst2021}), a timely cited prosecution collapses mid-trial at an exact minimum trial duration of \textbf{4 years} for both 3-year delicts and 20-year c.~1398~\S 1 minor-abuse trials. As shown in Listing~\ref{lst:smt_replay}, Lean~4 independently certifies both the universal lower bound and the unbounded active-litigation full-tolling patch over all \code{Nat} values. In \textbf{Q6}, \code{z3.Optimize()} isolates \textbf{\$3,500,001} as the exact minimal USD asset value splitting standard (<500k Catholics) vs.\ large ($\ge$500k) USCCB dioceses on Holy See alienation permission (c.~1292~\S 1), while proving that ex-voto and precious objects universally require Holy See permission across all unbounded USD amounts (\code{q6\_ex\_voto\_or\_precious\_always\_requires\_holy\_see}).
+
+\begin{lstlisting}[caption={Lean~4 kernel replay certifying Z3 \code{Optimize()} minimality and unbounded \code{Nat} patch soundness for Query~Q3 (\code{CanonLaw/SMTCertificates.lean}).},label={lst:smt_replay}]
+theorem q3_min_mid_trial_collapse_duration_is_four
+    (kind : SMTDelictWindow) (commitYear victimAge citationYear trialDuration : Nat)
+    (htimely : citationYear < prescriptionStartYear kind commitYear victimAge + kind.baseYears)
+    (hlt4 : trialDuration < 4) :
+    isPrescribedCurrentC1362 kind commitYear victimAge citationYear trialDuration = false := by
+  unfold isPrescribedCurrentC1362; dsimp only
+  rw [decide_eq_false_iff_not]
+  cases kind <;> simp only [SMTDelictWindow.baseYears] at htimely |- <;> omega
+
+theorem q3_active_tolling_patch_eliminates_all_mid_trial_expiry
+    (kind : SMTDelictWindow) (commitYear victimAge citationYear trialDuration : Nat)
+    (htimely : citationYear < prescriptionStartYear kind commitYear victimAge + kind.baseYears) :
+    isPrescribedPatchedTolling kind commitYear victimAge citationYear trialDuration = false := by
+  unfold isPrescribedPatchedTolling; dsimp only
+  rw [decide_eq_false_iff_not]
+  cases kind <;> simp only [SMTDelictWindow.baseYears] at htimely |- <;> omega
+\end{lstlisting}
+
+\subsection{54-Variable Four-Book Blind Hunts (\code{CanonLaw/MultiBookBlindHunter.lean})}
+To test whether SMT can uncover subtle cross-book interactions without preconceived targets, \code{tools/blind\_multibook\_smt.py} encodes atomic canons across \textbf{54 symbolic variables} in two four-book intersections (\textbf{141.83~ms}), replaying all witnesses and universal UNSAT invariants in \code{MultiBookBlindHunter.lean} (743 lines, 14 theorems).
+
+\paragraph{Intersection A (28 variables: Book~II Religious Temporal Goods $\times$ Book~V $\times$ 2021 Book~VI c.~1376 $\times$ Book~VII).}
+Using verified USCCB/CICLSAL alienation caps (\$3,500,000 / \$7,500,000 for diocesan entities vs.\ \$5,705,000 / \$11,408,000 for religious institutes) and verbatim 2021 c.~1376~\S\S 1--2, Z3 synthesizes four notable structural phenomena:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Validity--Criminality Duality (A1/A2):} A divisible-patrimony alienation holding Major Superior, Council, Local Ordinary (c.~638~\S 4), and Holy See permission is rendered canonically \emph{invalid} by an omitted prior-partial-alienation disclosure (c.~1292~\S 3: \emph{secus licentia irrita est}), remains civilly valid (c.~1296), yet escapes all 2021 c.~1376 sanctions under \code{slightCulpa} (\code{certA1\_civil\_valid\_canonical\_null\_criminal\_gap}). Conversely, selling stable patrimony to an administrator's 4th-degree relative without c.~1298 written permission is canonically \emph{valid} (c.~10: prohibitive only), illicit, yet criminally penalized under c.~1376~\S 1 n.~2$^\circ$ because c.~1376 covers requirements \emph{ad validitatem vel ad liceitatem imposito} (\code{certA2\_valid\_yet\_criminally\_punished}).
+  \item \emph{Sede Vacante Double-Veto and Recourse Trap (A3):} Under c.~428~\S 1 (\emph{nihil innovetur}), a c.~615 autonomous monastery holding full internal approvals is stalled by c.~638~\S 4's Local Ordinary consent requirement while a pontifical-right institute in the exact same vacant diocese alienates identically and validly; moreover, filing hierarchical recourse on day~11 (inside c.~1737~\S 2's 15-day window) without prior 10-day c.~1734~\S 2 \emph{remonstratio} is procedurally inadmissible (\code{certA3\_sede\_vacante\_double\_veto\_and\_recourse\_trap}).
+  \item \emph{Exact Three-Way USD Competence Split Bands (A4):} Because diocesan and religious caps diverge in the same USCCB diocese, \code{z3.Optimize()} synthesizes exact intervals \textbf{\$3,500,001--\$5,705,000} (<500k Catholics) and \textbf{\$7,500,001--\$11,408,000} ($\ge$500k Catholics) where diocesan entities, pontifical-right institutes, and diocesan-right institutes alienating identical property face three strictly distinct canonical approval chains (\code{intersectionA\_three\_way\_usd\_split\_exact\_bands}).
+\end{itemize}
+
+\paragraph{Intersection B (26 variables: \cic{} $\times$ \cceo{} \emph{Sanatio in Radice}, Impediments, c.~144, and Consent).}
+Z3 and Lean~4 establish: (i)~even after a divine-law impediment (e.g., prior valid bond) has ceased by the spouse's death, both \cic{} c.~1165~\S 2 (\emph{quod iam cessavit}) and \cceo{} c.~852 (\emph{impedimenti iuris divini iam cessati}) strictly reserve radical sanation to the Apostolic See (UNSAT for all non-papal authorities, \code{intersectionB\_ceased\_divine\_impediment\_papal\_only}); (ii)~an exact biconditional (\code{intersectionB\_patriarch\_over\_diocesan\_bishop\_exact\_iff}) isolating the two reserved impediments where an Eastern Patriarch outstrips a Latin Diocesan Bishop (\code{reservedPontificalVow} per \cceo{} c.~795~\S 2 and \code{reservedCrime}); (iii)~a minimal 1-year unretroacted gap $[T_1, T_2)$ when natural consent is supplied after the wedding (\cic{} c.~1162~\S 2 / \cceo{} c.~851~\S 2, \code{certB2\_and\_retroactivity\_gap\_iff}); (iv)~a mixed-rite split where a Latin Diocesan Bishop's \emph{sanatio} cures defective c.~1112 lay delegation under \cic{} yet leaves a mixed marriage carrying an Eastern-only impediment invalid under \cceo{} c.~852 (\code{certB3\_mixed\_rite\_ecclesia\_supplet\_vs\_sanatio\_split}); and (v)~four universal UNSAT safety invariants (\code{intersectionB\_universal\_sanatio\_safety\_invariants}).
+
+\subsection{Deep Eastern Code Comparative Synthesis (\code{CanonLaw/EasternCodeCore.lean})}
+To model non-penal Eastern institutional law at full fidelity, \code{tools/cceo\_deep\_smt.py} encodes \textbf{61 symbolic variables} and runs \textbf{29 Z3~5.3.0 queries} (18 SAT witnesses, \code{Optimize()} boundaries, and blocking-clause enumerations plus 11 universal UNSAT invariants in \textbf{58.66~ms}), replaying every certificate into \code{CanonLaw/EasternCodeCore.lean} (1,517 lines, 45 theorems) across four domains:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Unified Initiation \& Infant Eucharist (\cceo{} cc.\ 675~\S 2, 696~\S 1, 697, 710 vs.\ \cic{} cc.\ 849, 882, 913~\S\S 1--2):} Proves universal Baptism gateway validity in both codes while contrasting valid/licit Eastern infant Chrismation and infant Holy Communion against Latin age-of-reason restrictions (\code{z3\_witness\_infant\_eucharist\_ordinary\_split}, \code{z3\_witness\_newborn\_danger\_of\_death\_split}) and isolating convergence solely for a discerning child in danger of death (\code{z3\_witness\_discerning\_child\_danger\_of\_death\_convergence}).
+  \item \textbf{Eastern Marriage Form \& Exact 3-Impediment Patriarchal Advantage (\cceo{} cc.\ 795, 828--835):} Verifies Eastern priestly sacred-blessing validity (\code{z3\_witness\_deacon\_sacred\_blessing\_split}), mandatory priestly blessing for Orthodox mixed marriages (\code{z3\_witness\_orthodox\_mixed\_marriage\_without\_priest\_invalid}), patriarchal \emph{ubique terrarum} faculty (\code{z3\_witness\_patriarch\_ubique\_terrarum\_faculty}), and exact Z3 blocking-clause enumeration of the \textbf{3} impediments where a Patriarch outstrips a Latin Diocesan Bishop (\code{conjugicide}, patriarchal-right congregation vow, and pontifical-right congregation vow; \code{patriarch\_dispensation\_advantage\_exact\_enumeration}), while sacred orders and monastic perpetual vows remain Apostolic-See reserved (\code{patriarch\_cannot\_dispense\_orders\_or\_monastic\_vows\_universal}).
+  \item \textbf{Patriarchal Ordinary Tribunal, 2015 \emph{Mitis et Misericors Iesus} \& Recourse (\cceo{} cc.\ 999--1006, 1059, 1063~\S 3, 1065, 1365--1373):} Contrasts third-instance Patriarchal Ordinary Tribunal autonomy inside patriarchal territory against Roman Rota competence in the Latin Code and diaspora eparchies (\code{z3\_witness\_third\_instance\_routing\_split}, \code{z3\_witness\_diaspora\_third\_instance\_convergence}), preserves universal direct papal appeal (\code{papal\_primacy\_universal\_both\_codes}), models 2015 single-sentence execution and \emph{processus brevior} remission (\code{z3\_witness\_mmi\_2015\_single\_executable\_sentence}, \code{mmi\_brevior\_lack\_of\_moral\_certitude\_must\_remit}), and formalizes Eastern recourse emendation limits (\code{cceo\_c1004\_no\_emendation\_without\_particular\_law}, \code{cceo\_c1006\_patriarch\_decree\_special\_bishops\_group}).
+  \item \textbf{Patriarchal Temporal-Goods Alienation Tiers (\cceo{} c.\ 1036~\S\S 1--4, c.\ 1038~\S 2):} Both \code{z3.Optimize()} at USCCB scale (\code{\$3,500,001}--\code{\$7,000,000}) and universal symbolic arithmetic over all $0 < \code{minSum} < \code{maxSum}$ prove the exact double-maximum autonomous band $(\code{maxSum},\, 2 \cdot \code{maxSum}]$ where Patriarch + Permanent Synod approves alienation autonomously inside patriarchal territory (\code{patriarchal\_autonomous\_band\_universal\_exact}); above $2 \cdot \code{maxSum}$ or for precious/ex-voto goods inside territory escalates to Patriarch + full Synod of Bishops (\code{inside\_territory\_above\_double\_or\_special\_requires\_full\_synod\_universal}, c.\ 1036~\S 3), whereas outside patriarchal territory (\code{c.\ 1036 \S 4}) Apostolic See consent is required above \code{maxSum} (\code{outside\_territory\_above\_max\_or\_special\_requires\_apostolic\_see\_universal}).
+\end{enumerate}
+
+\subsection{Inter-Ritual \emph{Sui Iuris} Law \& Conclave Boundaries (\code{CanonLaw/BlindDiscoveryV2.lean})}
+Extending blind multi-variable synthesis to two further constitutional domains, \code{tools/blind\_corpus\_smt\_v2.py} encodes \textbf{46 symbolic variables} across \textbf{14 Z3~5.3.0 queries} (10 SAT + 4 UNSAT in \textbf{104.54~ms}, bit-for-bit deterministic JSON output), replayed in \code{CanonLaw/BlindDiscoveryV2.lean} (887 lines, 18 theorems):
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Intersection C (24 variables: \emph{Sui Iuris} Ascription, Transfer, Bi-Ritualism \& Marriage Form; 2016 \emph{De Concordia} \cic{} cc.\ 111--112, 1108~\S 3, 1109 vs.\ \cceo{} cc.\ 29--38, 828--830):} Synthesizes the ``invisible Eastern Catholic'' trap---a child of an Eastern father baptized by a Latin priest and attending a Latin parish for 25 years without formal transfer remains canonically Eastern (\code{can112\_2\_long\_custom\_never\_changes\_ascription}), rendering a delegated Latin deacon's marriage assistance \emph{invalid} under 2016 \cic{} c.~1108~\S 3 and \cceo{} c.~828~\S 1 (\code{z3\_C1\_invisible\_eastern\_catholic\_trap}). Also certifies the asymmetric widowhood return right (\code{z3\_C2a\_asymmetric\_widowhood\_return\_right}), the live sex asymmetry between 2016 \cic{} c.~112~\S 1 n.~2$^\circ$ (\emph{coniux}) and \cceo{} c.~33 (\emph{mulieri}, \code{z3\_C2b\_cic112\_vs\_cceo33\_husband\_transfer\_divergence}), universal post-2016 married-parents parity (\code{z3\_C3a\_post2016\_de\_concordia\_married\_ascription\_parity}) contrasted with a blindly discovered residual unwed-mother divergence under \cceo{} c.~29~\S 2 n.~1$^\circ$ (\code{z3\_C3b\_unwed\_mixed\_parents\_ascription\_divergence}), and the bar on an undelegated Latin pastor assisting when both spouses are Eastern (\code{z3\_C4\_latin\_priest\_both\_eastern\_without\_delegation\_invalid}).
+  \item \textbf{Intersection D (22 variables: \emph{Sede Apostolica Vacante} \& Conclave State Machine; \emph{Universi Dominici Gregis}~\cite{udg1996}, 2007 \emph{De aliquibus mutationibus}~\cite{dealiquibus2007}, 2013 \emph{Normas nonnullas}~\cite{normasnonnullas2013}, \cic{} cc.\ 332--335, 340, \emph{Praedicate Evangelium} Arts.\ 18, 190~\cite{praedicateevangelium2022}):} Certifies the Art.~33 age-80 interregnum boundary (a Cardinal aged 79 on vacancy day who turns 80 before the conclave opens remains a valid elector, while one already 80 on vacancy day is universally barred; \code{z3\_D1\_age\_80\_interregnum\_boundary}, \code{z3\_D1b\_age\_80\_on\_vacancy\_day\_always\_barred}); the Art.~14 curial cessation split where dicastery prefects cease office and an active Ecumenical Council is suspended \emph{ipso iure} (c.~340), yet the Major Penitentiary retains uninterrupted internal-forum authority to remit Apostolic-See-reserved censures (\code{z3\_D2\_curial\_cessation\_and\_major\_penitentiary\_continuity}, \code{curial\_cessation\_partition\_sede\_vacante}); Benedict~XVI's 2007 permanent 2/3 supermajority restoration eliminating 1996 simple-majority runoffs (\code{z3\_D3a\_2007\_supermajority\_restoration\_contrast}, \code{z3\_D3b\_post2007\_permanent\_two\_thirds\_invariant}) and 2013 early opening (\code{z3\_D3c\_2013\_normas\_nonnullas\_early\_opening}); and the \cic{} c.~332~\S 1 / Art.~88 consecration power gap for a non-bishop papal elect (\code{z3\_D4a\_non\_bishop\_papal\_elect\_power\_gap}, \code{z3\_D4b\_non\_bishop\_never\_holds\_power\_before\_consecration}).
+\end{itemize}
+
+% ==============================================================================
+\section{Empirical Audit of All 3,298 Official Vatican Canons and 2023 \emph{Vocare Peccatores}}
+\label{sec:empirical}
+
+Beyond formalizing domain logic, we applied automated citation-graph parsing and differential SMT verification directly to the complete official Latin texts of both codes downloaded from \code{vatican.va}.
+
+\subsection{Full-Corpus Citation Graph, Statutory Drifts, and Web Edition Lags}
+\code{tools/corpus\_audit.py} (214.38~ms over cached official \code{vatican.va} Latin HTML files and eight promulgated \emph{motu proprio} texts) parses all \textbf{3,298 canons} (\textbf{1,752 \cic{}} and \textbf{1,546 \cceo{}}), certifying every metric in \code{CanonLaw/FullCorpusAudit.lean} (791 lines, 16 theorems).
+
+\paragraph{Graph Structure.}
+The \cic{} citation graph contains 489 unique point edges (737 including ranges), topped by \code{CIC c.\ 1336} (expiatory penalties, in-degree~19) and exhibiting 7 strongly connected component (SCC) cycles led by the 5-canon marriage-delegation cluster \code{[144, 1108, 1111, 1112, 1127]}. The \cceo{} citation graph contains 392 unique point edges (777 including ranges), topped jointly by \code{CCEO c.\ 149} and \code{c.\ 1283} (in-degree~5), with 3 SCC cycles.
+
+\paragraph{8 Confirmed Unpatched 2015 Statutory Cross-Reference Drifts.}
+Auditing all 21 external incoming pointers aimed into the four major post-2015 renumbered zones reveals a stark empirical asymmetry: \textbf{8 of 8} external pointers into the 2015 matrimonial reforms (\emph{Mitis Iudex Dominus Iesus} and \emph{Mitis et Misericors Iesus}) remain \textbf{unpatched in promulgated universal law} (Table~\ref{tab:drifts}, \code{confirmed\_unpatched\_drifts\_exact\_count}), whereas \textbf{0} external pointers remain unpatched into 2021 \emph{Pascite Gregem Dei} (the sole historical drift, \cic{} c.~695~\S 1, was explicitly repaired by \emph{Recognitum Librum VI} on Apr.\ 26, 2022) and \textbf{0} remain unpatched into 2023 \emph{Vocare Peccatores} (8/8 pointers intact, \code{zero\_unpatched\_drifts\_into\_2021\_pascite\_and\_2023\_vocare}). Crucially, \textbf{\code{CCEO c.\ 1380 -> can.\ 1359, nn.\ 2 et 3}} is the \textbf{sole literal broken structural item target across all 3,298 canons} (0 broken paragraph/item targets in \cic{}, 0 broken paragraph and 2 broken item targets in \cceo{}, \code{cceo\_1380\_sole\_broken\_structural\_item\_pointer}): promulgated 2015 \code{CCEO c.\ 1359} contains \S\S 1--5 with zero numbered items \code{nn.}, because the territorial-competence list moved to \code{CCEO c.\ 1358}.
+
+\begin{table}[t]
+\centering
+\caption{All 8 confirmed unpatched 2015 statutory cross-reference drifts across the 3,298 official Vatican Latin canons (\code{tools/crossref\_audit\_report.json}, \code{CanonLaw/FullCorpusAudit.lean}).}
+\label{tab:drifts}
+\small
+\begin{tabularx}{\textwidth}{l l l l X}
+\toprule
+\textbf{Code} & \textbf{Source} & \textbf{Promulgated Citation} & \textbf{Post-2015 Target} & \textbf{Semantic / Structural Drift} \\
+\midrule
+\cic{} & c.\ 1425~\S 1, 1$^\circ$ b) & \code{cann.\ 1686 et 1688} & \code{cann.\ 1688 et 1690} & c.\ 1686 is now \emph{brevior} 15-day proof term, not documentary process \\
+\cic{} & c.\ 1639~\S 1 & \code{can.\ 1683} & \code{can.\ 1680 \S 4} & c.\ 1683 is now bishop \emph{brevior} competence, not appeal ground \\
+\cic{} & c.\ 1693~\S 2 & \code{can.\ 1682, \S 2} & \code{can.\ 1680 \S 2} & c.\ 1682~\S 2 is now register notice, not 2nd-instance confirmation \\
+\cic{} & c.\ 1694 & \code{can.\ 1673} & \code{can.\ 1672} & c.\ 1673 is now tribunal constitution, not territorial competence \\
+\cic{} & c.\ 1700~\S 1 & \code{can.\ 1681} & \code{can.\ 1678 \S 4} & c.\ 1681 is now 3rd-instance \emph{nova propositio}, not \emph{super rato} \\
+\cceo{} & c.\ 1084~\S 1, 2$^\circ$ & \code{cann.\ 1372--1374} & \code{cann.\ 1374--1376} & cc.\ 1372--1373 are now \emph{brevior} instructor/sentence, not doc.\ process \\
+\cceo{} & c.\ 1320~\S 1 & \code{can.\ 1369} & \code{can.\ 1366 \S 4} & c.\ 1369 is now Eparchial Bishop \emph{brevior}, not appeal ground \\
+\cceo{} & \textbf{c.\ 1380} & \textbf{\code{can.\ 1359, nn.\ 2 et 3}} & \textbf{\code{can.\ 1358}} & \textbf{Sole literal broken item target}: 2015 c.\ 1359 has \S\S 1--5, zero \code{nn.} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{38 Live \code{vatican.va} Official Latin Web Edition Lags.}
+Checking 32 post-1983 legislative amendment checkpoints against the live consolidated Latin pages on \code{vatican.va} reveals 14 current checkpoints (including 2021 \emph{Pascite Gregem Dei} and 2023 \emph{Vocare Peccatores}) and \textbf{38 lagging canons} (\code{vatican\_web\_edition\_lag\_exact\_counts}): all \textbf{21 canons} of 2015 \emph{Mitis et Misericors Iesus} (\code{CCEO cc.\ 1357--1377}, still displaying original 1990 text on \code{cceo\_part3\_la.html}) plus all \textbf{17 canons} (10 \cic{} + 7 \cceo{}) amended by 2022 \emph{Competentias quasdam decernere} (e.g., \cic{} c.~686~\S 1 and \cceo{} c.~489~\S 2 still printing \emph{triennium} rather than \emph{quinquennium}).
+
+\subsection{Differential Audit: 2023 \emph{Vocare Peccatores} vs.\ 2021 \emph{Pascite Gregem Dei}}
+On March~20, 2023 (effective June~29, 2023), \emph{Vocare Peccatores}~\cite{vocarepeccatores2023} amended exactly \textbf{23 \cceo{} canons} (Arts.\ 1--22 in Title~XXVII plus Art.\ 23 on c.~1152) to harmonize Eastern penal law with the 2021 Latin Book~VI overhaul \emph{Pascite Gregem Dei}~\cite{pascitegregemdei2021}. Using \code{tools/vocare\_peccatores\_smt.py} (54 Z3~5.3.0 checks: 45 SAT, 9 UNSAT in 41.59~ms) and Lean~4 kernel replay in \code{CanonLaw/VocarePeccatoresAudit.lean} (906 lines, 39 theorems), we differentially audited both revised penal systems across five dimensions, certifying \textbf{24 findings} partitioned into \textbf{14 technical harmonization gaps}, \textbf{2 shared post-2023 defects}, and \textbf{8 intentional Eastern canonical traditions} (\code{audit\_ledger\_exact\_classification\_counts}). Table~\ref{tab:vocare} highlights the highest-impact verified findings.
+
+\begin{table}[t]
+\centering
+\caption{Selected certified differential findings between 2023 \emph{Vocare Peccatores} (\cceo{}) and 2021 \emph{Pascite Gregem Dei} (\cic{} Book~VI) (\code{tools/vocare\_report.json}, \code{CanonLaw/VocarePeccatoresAudit.lean}).}
+\label{tab:vocare}
+\small
+\begin{tabularx}{\textwidth}{l l l X}
+\toprule
+\textbf{Category} & \textbf{\cic{} 2021} & \textbf{\cceo{} 2023} & \textbf{Verified Divergence / Defect (Lean~4 Theorem)} \\
+\midrule
+Tech.\ Gap & c.\ 1398~\S 1 n.\ 3$^\circ$ & c.\ 1453~\S 5 n.\ 3$^\circ$ & Verbatim CSAM/vulnerable-adult gap: \cic{} \emph{usum imperfectum rationis habent} vs.\ \cceo{} \emph{usum rationis carent} (no \emph{parem tutelam}, no c.\ 1399; \code{z3\_replay\_diff5\_csam\_imperfect\_reason\_gap}) \\
+Tech.\ Gap & c.\ 1323 n.\ 1$^\circ$ & c.\ 1413 (unam.) & Unamended age threshold: ages 14--15 exempt in \cic{} ($<16$) yet punishable in post-2023 \cceo{} ($<14$; \code{age\_exemption\_gap\_iff\_14\_or\_15}) \\
+Tech.\ Gap & cc.\ 1362, 1383, 1393~\S 2, 1398~\S 2 & cc.\ 1152, 1449~\S 1, 1453~\S 7, 1466~\S 2 & Exact 3 delict classes diverge over $[36, 84)$ months (3-yr \cic{} vs.\ 7-yr \cceo{}; \code{prescription\_asymmetry\_universal\_window}) \\
+Tech.\ Gap & c.\ 1321~\S\S 3--4 & c.\ 1414~\S\S 2--3 & General gravely culpable negligence/ignorance liability \& direct \emph{dolus} presumption in 2023 \cceo{} (\code{adult\_culpability\_divergence\_iff}) \\
+Tech.\ Gap & c.\ 1394~\S 1 & c.\ 1453~\S 2 & Cleric marriage inversion: automatic suspension + warning-gated dismissal (\cic{}) vs.\ immediate mandatory deposition (\cceo{}) \\
+Tech.\ Gap & cc.\ 1382~\S 1, 1387 & cc.\ 1442~\S 1, 1459~\S\S 1, 3 & Art.\ 18 added \emph{Sedi Apostolicae reservata} to c.\ 1459~\S 3 (woman ordination) while omitting it in c.\ 1459~\S 1 \& c.\ 1442~\S 1 \\
+Tech.\ Gap & c.\ 1386~\S\S 2--3 & c.\ 1456~\S\S 2--3 & \cceo{} broader: adds \emph{vel aliquo alio modo} (\S 3) \& attempting to obtain confessional info (\S 2; \code{z3\_replay\_diff5\_confession\_protection\_cceo\_broader}) \\
+Shared Defect & c.\ 1362~\S 3 & c.\ 1152~\S 3 & Art.\ 23 copied the 3-yr citation-suspension cap verbatim: timely prosecutions expire mid-trial in both codes \\
+Shared Defect & c.\ 1398~\S 2 & c.\ 1453~\S 7 & Lay/religious minor abuse gets 7 yrs from delict date (SST Art.\ 6/8~\cite{sst2021} 20-yr rule covers clerics only): expires before age 18 for \code{victimAge <= 10} (\code{lay\_minor\_abuse\_expires\_before\_adulthood\_for\_young\_victims}) \\
+Eastern Trad. & cc.\ 1314, 1342~\S 2, 1350~\S 2 & cc.\ 1408, 1402~\S 3, 1410 & Zero \emph{latae sententiae}, stricter extrajudicial decree ceiling, and deposed married-cleric family healthcare/social security \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Particularly striking is the verbatim wording discrepancy uncovered in \code{DIFF5}: 2021 \cic{} c.~1398~\S 1 n.~3$^\circ$ covers pornographic images of minors and ``persons who habitually have an \emph{imperfect} use of reason'' (\emph{personarum quae habitualiter usum imperfectum rationis habent}), whereas Art.~16 of 2023 \emph{Vocare Peccatores} wrote \emph{personarum quae habitualiter usum rationis carent} (total absence of reason) in \cceo{} c.~1453~\S 5 n.~3$^\circ$. Unlike nn.~1--2 of the same paragraph, n.~3$^\circ$ contains no catch-all ``or to whom the law recognizes equal protection'' (\emph{vel cui ius parem tutelam agnoscit}) clause, and \cceo{} deliberately lacks a Latin c.~1399 general penal clause---leaving images of adults with habitual imperfect (non-absent) use of reason outside literal \cceo{} c.~1453~\S 5 n.~3$^\circ$. Equally noteworthy is the symmetrical discovery that in \code{CCEO c.\ 1456 \S\S 2--3} and \code{c.\ 1453 \S\S 6--7}, the 2023 Eastern reform actually \emph{improved} upon 2021 \cic{} (closing a non-media confessional divulgation loophole with \emph{vel aliquo alio modo} and explicitly covering non-clerical religious concubinage).
+
+\subsection{Machine-Readable JCD Amendment Proposal Dossier (\code{CanonLaw/AmendmentDossier.lean})}
+To render our empirical and SMT findings directly actionable for peer review by doctors of canon law (JCD) and competent Roman dicasteries, \code{tools/amendment\_dossier.py} deterministically generates a machine-readable dossier (\code{dossier/amendment\_proposals.json}, \code{dossier/AMENDMENT\_PROPOSALS.md}, and \code{CanonLaw/AmendmentDossier.lean}, 404 lines, 11 theorems) while cross-checking all \textbf{81/81} cited Lean witness and patch theorem references live against \code{CanonLaw/*.lean}. Table~\ref{tab:dossier} summarizes the exact four-part dossier structure (\code{dossier\_exact\_tier\_counts}, \code{all\_proposals\_substantive\_and\_nonempty}, \code{all\_proposals\_backed\_by\_lean\_theorems}): \textbf{17 concrete legislative amendment drafts} giving verbatim Latin \emph{Textus Vigens} alongside minimal \emph{Textus Emendatus Propositus}, strictly separated from \textbf{38 non-legislative \code{vatican.va} HTML web-edition synchronization items} (\code{web\_edition\_sync\_exact\_counts}) and an explicit exclusion ledger of \textbf{12 preserved intentional Eastern Catholic traditions} with kernel-checked zero overlap (\code{zero\_overlap\_with\_preserved\_eastern\_traditions}).
+
+\begin{table}[t]
+\centering
+\caption{JCD Canonist Amendment Proposal Dossier summary (\code{tools/amendment\_dossier.py}, \code{CanonLaw/AmendmentDossier.lean}, 81/81 verified Lean theorem links).}
+\label{tab:dossier}
+\small
+\begin{tabularx}{\textwidth}{l r X l}
+\toprule
+\textbf{Dossier Section} & \textbf{Count} & \textbf{Scope (\emph{Textus Vigens} $\to$ \emph{Textus Emendatus Propositus})} & \textbf{Lean~4 Certificate} \\
+\midrule
+Part~I: Mechanical Cross-Refs & 8 & All 5 \cic{} + 3 \cceo{} unpatched 2015 drifts (incl.\ \code{AP-1.8} \cceo{} c.~1380 sole broken structural item target) & \code{tier1\_exact\_code\_split} \\
+Part~II: \emph{Vocare} Harmonizations & 5 & \cceo{} c.~1453~\S 5 n.~3$^\circ$ (\emph{usum imperfectum}), c.~1413 age $14 \to 16$, \cic{} c.~1362 3-yr gaps, 20-yr minor-abuse clock from age 18, active-trial tolling & \code{ap24\_twenty\_year\_from\_age18\_eliminates\_pre\_adulthood\_expiry} \\
+Part~III: Dual-Code \& \emph{Lacunae} & 4 & \cic{} c.~1089 (\emph{personam abductam}), \cceo{} c.~33 (\emph{coniugi}), \cic{} c.~144~\S 2 (c.~1112 scope), \cic{} c.~1687~\S 1 (\emph{sede vacante} routing) & \code{dossier\_exact\_tier\_counts} \\
+\midrule
+\textbf{Legislative Draft Total} & \textbf{17} & \textbf{All 17 pairwise unique, substantive Latin diffs backed by Lean witnesses} & \code{total\_proposals\_eq\_tier\_sum} \\
+\midrule
+Part~IV: Web Edition Sync & 38 & Strictly non-legislative \code{vatican.va} HTML lags (21 \cceo{} 2015 MMI + 17 2022 \emph{Competentias}) & \code{web\_edition\_sync\_exact\_counts} \\
+Section~V: Eastern Traditions & 12 & Protected \cceo{} institutions (no \emph{latae sententiae}, infant Eucharist, Patriarchal tribunals/alienation, etc.) & \code{zero\_overlap\_with\_preserved\_eastern\_traditions} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==============================================================================
+\section{Threats to Validity, Formalization Gap, and Canonical Peer Review}
+\label{sec:threats}
+
+A credible formalization of statutory law must state its boundaries candidly. Five methodological limitations constrain the interpretation of our results:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{The Formalization Gap (Statutory Text vs.\ Encoding):} Lean~4's kernel guarantees that every theorem follows deductively from our formal definitions with zero logical loopholes, but no theorem prover can prove that a human-authored Lean definition captures every nuance of a Latin legal sentence. We mitigate this gap through Bench-Capon isomorphism~\cite{benchcapon1992isomorphism}, 54 verbatim Latin \emph{Editio Typica} anchors, and direct parsing of raw \code{vatican.va} HTML for the 3,298-canon audit, yet encoding fidelity always remains subject to expert review.
+  \item \textbf{Tribunal Jurisprudence Beyond Statutory Text:} Living canonical practice depends heavily on the \emph{Decisiones} of the Apostolic Tribunal of the Roman Rota, the jurisprudence of the Supreme Tribunal of the Apostolic Signatura, and dicasterial instructions (e.g., \emph{Dignitas Connubii}~\cite{dignitasconnubii2005}, \emph{Vademecum} on SST). While we formalize all 30 officially promulgated \emph{per modum legis} \emph{AAS} Authentic Interpretation \emph{dubia} (1984--2016), 13 landmark Art.~177 normative clarifications (1997--2025), \emph{Dignitas Connubii} reconciled with 2015 \emph{Mitis Iudex}, and key Papal Rota allocutions~\cite{piusxii1942rota,jp2_1987_rota,jp2_1988_rota}, the vast corpus of individual Rotal \emph{coram} sentences lies outside our statutory model.
+  \item \textbf{Latin Hermeneutics and Canonical Equity:} Book~I cc.~17--19 and Book~VII c.~1752 (\emph{salus animarum suprema lex}) govern how judges weigh legislative intent, parallel passages, and canonical equity (\emph{aequitas canonica}). Our $K_3$ open-texture layer explicitly refuses to mechanize prudential judgments, flagging them as \code{.openPrudential} and isolating minimal decision pivots, rather than usurping judicial discernment.
+  \item \textbf{Particular Law Diversity:} Universal canons delegate numerous norms to over 100 Episcopal Conferences, 23 Eastern \emph{sui iuris} Churches, and individual dioceses. Our parameterized particular-law module (\code{SpecialLawsAndParticular.lean}) models Universal vs.\ USCCB norms (Holy Days, Friday penance, and c.~1292/c.~638 alienation thresholds) as an extensible template, not an exhaustive global registry of particular law.
+  \item \textbf{Need for JCD Canonical Triage:} Several findings discovered by our automated hunters---such as the 8 unpatched 2015 cross-reference drifts (corroborated by the Gregorian Faculty database \code{iuscangreg.it}) and the 14 post-2023 \emph{Vocare Peccatores} harmonization gaps---represent concrete drafting anomalies in promulgated text, yet determining whether a given discrepancy is resolved in practice by implicit canonical interpretation or warrants formal \emph{motu proprio} amendment requires canonical peer review by JCD specialists and competent dicasteries. This artifact is a research specification and auditing instrument, not canonical or legal advice.
+\end{enumerate}
+
+% ==============================================================================
+\section{Artifact Availability and Reproducibility}
+\label{sec:reproducibility}
+
+The complete artifact---comprising all 39 Lean~4 modules, the seven deterministic Python/Z3~5.3.0 audit, synthesis, and dossier scripts (\code{tools/smt\_hunter.py}, \code{tools/corpus\_audit.py}, \code{tools/vocare\_peccatores\_smt.py}, \code{tools/blind\_multibook\_smt.py}, \code{tools/cceo\_deep\_smt.py}, \code{tools/blind\_corpus\_smt\_v2.py}, and \code{tools/amendment\_dossier.py}), cached official \code{vatican.va} HTML snapshots, JSON reports, the JCD Amendment Proposal Dossier (\code{dossier/AMENDMENT\_PROPOSALS.md}), and the interactive companion web explorer---is fully self-contained and reproducible.
+
+\paragraph{Environment and One-Command Reproduction.}
+Verification requires only \code{elan} / Lean~\code{v4.35.0} (pinned in \code{lean-toolchain}, zero external Lean packages) and Python~3 with \code{z3-solver==5.3.0}. Running \code{./scripts/reproduce\_all.sh} from the repository root performs:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item Full Lean~4 library compilation (\code{lake build}, or \code{lake clean \&\& lake build} with \code{--clean}; 41 jobs, 0 errors, 0 warnings).
+  \item Exhaustive \code{Lean.collectAxioms} inspection across all 39 files (confirming 30,343 constants and 10,600 compiled theorems depend strictly on \code{[propext, Classical.choice, Quot.sound]} with \code{BAD\_AXIOM\_COUNT = 0}).
+  \item Static soundness scanning asserting zero occurrences of \code{sorry}, \code{admit}, custom \code{axiom}, \code{unsafe}, \code{partial}, \code{native\_decide}, \code{opaque}, \code{extern}, or \code{implemented\_by}.
+  \item Deterministic re-execution of all seven Python/Z3~5.3.0 audit and dossier scripts against cached official texts, verifying deterministic reproduction of the Lean certificate files, JSON reports, and JCD Amendment Dossier.
+\end{enumerate}
+
+An interactive web explorer exposing all 39 modules, dual-code 3,298-canon lookup (1,752 \cic{} + 1,546 \cceo{}), all 41 cross-book case studies (\S 1--\S 41), live calculators (including Conclave and Eastern Patriarchal autonomy) with copyable Lean~4 \code{\#eval} queries, interactive defeasible-logic and open-texture pivot workbenches, multi-step temporal simulation, the complete 1984--2025 Authentic Interpretations registry, interactive JCD Draft Amendments sandbox, and all empirical and Z3 comparative audit tables is deployed at \url{https://canon-law-lean-explorer.netlify.app}.
+
+% ==============================================================================
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,750 @@
+export interface SafetyAudit {
+  sorryCount: number
+  admitCount: number
+  customAxiomCount: number
+  nativeDecideCount: number
+  unsafeCount: number
+  partialCount: number
+}
+
+export interface VerificationReport {
+  status: string
+  verifiedAt: string
+  toolchain: string
+  dependencies: string
+  lakeBuild: {
+    command: string
+    summary?: string
+    exitCode: number
+    warnings: number
+    errors: number
+  }
+  safetyAudit: SafetyAudit
+  collectAxioms: {
+    constantsAudited: number
+    standardAxioms: string[]
+    customAxiomsDetected: string[]
+    perModuleConstants?: Record<string, number>
+    notes: string
+  }
+  auditHighlights: string[]
+}
+
+export type CoverageKind =
+  | 'formalizedLogic'
+  | 'formalizedBoundary'
+  | 'pastoralOrExhortatory'
+  | 'particularLawDelegated'
+
+export interface CatalogSectionEntry {
+  bookKey: string
+  bookNumber: number
+  bookNumeral: string
+  bookLabel: string
+  startCanon: number
+  endCanon: number
+  canonCount: number
+  title: string
+  coverageKind: CoverageKind
+  module: string | null
+  note: string
+}
+
+export interface CatalogBookBreakdown {
+  bookKey: string
+  number: number
+  numeral: string
+  label: string
+  englishTitle: string
+  latinTitle: string
+  startCanon: number
+  endCanon: number
+  sectionCount: number
+  totalCanons: number
+  formalizedLogic: number
+  formalizedBoundary: number
+  formalizedTotal: number
+  pastoralOrExhortatory: number
+  particularLawDelegated: number
+  pastoralOrDelegatedTotal: number
+  formalizedPct: number
+}
+
+export interface CatalogData {
+  totals: {
+    sectionCount: number
+    totalCanons: number
+    formalizedLogic: number
+    formalizedBoundary: number
+    formalizedTotal: number
+    pastoralOrExhortatory: number
+    particularLawDelegated: number
+    pastoralOrDelegatedTotal: number
+    formalizedPct: number
+  }
+  byBook: CatalogBookBreakdown[]
+  sections: CatalogSectionEntry[]
+}
+
+export interface ModuleCounts {
+  total: number
+  theorem: number
+  def: number
+  inductive: number
+  structure: number
+}
+
+export interface CanonModule {
+  module: string
+  fileName: string
+  order: number
+  bookKey: string
+  bookNumeral: string
+  bookLabel: string
+  latinTitle: string
+  englishTitle: string
+  canonRange: string
+  summary: string
+  highlights: string[]
+  lineCount: number
+  counts: ModuleCounts
+  declarationCount: number
+  safety: SafetyAudit
+  moduleDoc: string
+  sections: string[]
+  canonNumbers: number[]
+}
+
+export type DeclKind = 'theorem' | 'def' | 'inductive' | 'structure' | 'abbrev'
+
+export interface CanonDeclaration {
+  id: string
+  module: string
+  name: string
+  shortName: string
+  qualifiedName: string
+  namespace: string
+  kind: DeclKind
+  rawKind: string
+  section: string | null
+  subsection: string | null
+  startLine: number
+  docStartLine: number
+  endLine: number
+  doc: string
+  signature: string
+  source: string
+  canonRefs: string[]
+  canonNumbers: number[]
+}
+
+export interface CaseStudyTheorem {
+  id: string
+  name: string
+  qualifiedName: string
+  startLine: number
+  endLine: number
+  doc: string
+  signature: string
+  source: string
+  canonRefs: string[]
+}
+
+export interface CaseStudy {
+  index: number
+  rawTitle: string
+  title: string
+  books: string[]
+  canonRefs: string[]
+  canonNumbers: number[]
+  theoremCount: number
+  theoremIds: string[]
+  theorems: CaseStudyTheorem[]
+}
+
+export interface SmtUnsatProof {
+  name: string
+  result: string
+  description: string
+}
+
+export interface SmtQueryEntry {
+  id: string
+  slug: string
+  title: string
+  canons: string[]
+  symbolic_domain: string
+  sat_status: string
+  patch_status: string
+  checks: number
+  sat_count: number
+  unsat_count: number
+  elapsed_ms: number
+  witnesses: Record<string, unknown>[]
+  unsat_proofs: SmtUnsatProof[]
+  lean_replay_theorems: string[]
+}
+
+export interface SmtReport {
+  solver: string
+  z3_version: string
+  lean_certificate_module: string
+  lean_certificate_path: string
+  total_queries: number
+  total_smt_checks: number
+  total_sat_witnesses: number
+  total_unsat_proofs: number
+  total_elapsed_ms: number
+  queries: SmtQueryEntry[]
+}
+
+export interface LatinEnactmentEntry {
+  id: string
+  latinTitle: string
+  issuer: string
+  kind: 'apostolicConstitution' | 'motuProprio' | 'dicasterialNote' | string
+  promulgatedDate: string
+  effectiveDate: string
+  promulgatedYear: number
+  modifiedCodes: string[]
+  keyCanonsAffected: string[]
+  summary: string
+}
+
+export interface LatinAnchorEntry {
+  canon: number
+  paragraph: string
+  code: string
+  bookNumber: number | null
+  latinIncipit: string
+  effectiveYear: number
+  amendedBy: string | null
+  leanModule: string
+  keyPredicate: string
+}
+
+export interface LatinCorpusData {
+  enactments: LatinEnactmentEntry[]
+  anchors: LatinAnchorEntry[]
+}
+
+export interface CrossrefHubEntry {
+  canon: number
+  division: string
+  point_in_degree: number
+  all_in_degree: number
+}
+
+export interface CrossrefGraphStats {
+  code: string
+  canons_parsed: number
+  unique_point_edges: number
+  unique_all_edges_incl_ranges: number
+  broken_paragraph_targets: Record<string, unknown>[]
+  broken_item_targets: Record<string, unknown>[]
+  top_15_hubs: CrossrefHubEntry[]
+  nontrivial_sccs: number[][]
+}
+
+export interface CrossrefIncomingEntry {
+  id: string
+  code: 'CIC' | 'CCEO' | string
+  amended_zone: string
+  source_canon: number
+  source_ref: string
+  cited_target: string
+  expected_post_amendment_target: string
+  actual_current_target_topic: string
+  broken_structural_item: boolean
+  triage:
+    | 'confirmed_unpatched_statutory_drift'
+    | 'historical_drift_subsequently_patched'
+    | 'verified_intact_or_range_citation'
+    | string
+  verified_verbatim_excerpt: string
+}
+
+export interface CrossrefEditionCheckpoint {
+  code: 'CIC' | 'CCEO' | string
+  enactment_year: number
+  enactment: string
+  canon_scope: string
+  canon_count: number
+  is_current_on_vatican_va: boolean
+  triage: string
+  evidence_note: string
+}
+
+export interface CrossrefAuditReport {
+  summary: {
+    total_canons_parsed: number
+    cic_canons_parsed: number
+    cceo_canons_parsed: number
+    confirmed_unpatched_statutory_drifts: number
+    confirmed_unpatched_drifts_cic: number
+    confirmed_unpatched_drifts_cceo: number
+    historical_drifts_subsequently_patched: number
+    verified_intact_penal_incoming_pointers: number
+    confirmed_vatican_web_edition_lag_canons: number
+    confirmed_vatican_web_edition_lag_cic: number
+    confirmed_vatican_web_edition_lag_cceo: number
+    elapsed_ms: number
+  }
+  cic_graph: CrossrefGraphStats
+  cceo_graph: CrossrefGraphStats
+  detector_b_incoming_audit: {
+    total_external_source_canons_audited: number
+    zone_counts: Record<string, number>
+    entries: CrossrefIncomingEntry[]
+  }
+  detector_c_edition_currency: {
+    total_checkpoints: number
+    current_checkpoints: number
+    lagging_checkpoints: number
+    lagging_cic_canons: number
+    lagging_cceo_canons: number
+    total_lagging_canons: number
+    checkpoints: CrossrefEditionCheckpoint[]
+  }
+}
+
+export type VocareClassification =
+  | 'technicalHarmonizationGap'
+  | 'sharedPost2023Defect'
+  | 'intentionalEasternTradition'
+
+export interface VocareWitnessEntry {
+  id: string
+  classification: VocareClassification
+  label: string
+  cic_canons: string
+  cceo_canons: string
+  model: Record<string, unknown>
+  explanation: string
+}
+
+export interface VocareDimensionEntry {
+  id: string
+  slug: string
+  title: string
+  canons: string[]
+  symbolic_domain: string
+  exhaustive_blocking_status: string
+  checks: number
+  sat_count: number
+  unsat_count: number
+  elapsed_ms: number
+  witnesses: VocareWitnessEntry[]
+}
+
+export interface VocareReport {
+  solver: string
+  z3_version: string
+  audit_target: string
+  vocare_peccatores_signed: string
+  vocare_peccatores_effective: string
+  vocare_peccatores_amended_canon_count: number
+  vocare_peccatores_amended_canons: number[]
+  lean_certificate_module: string
+  lean_certificate_path: string
+  total_dimensions: number
+  total_smt_checks: number
+  total_sat_checks: number
+  total_unsat_proofs: number
+  total_witnesses: number
+  classification_summary: Record<VocareClassification, number>
+  total_elapsed_ms: number
+  dimensions: VocareDimensionEntry[]
+}
+
+export interface MultibookUsdBand {
+  z3_status: string
+  min_split_usd: number
+  max_split_usd: number
+  band_width_usd: number
+  diocesan_entity_chain: string
+  pontifical_right_chain: string
+  diocesan_right_chain: string
+}
+
+export interface MultibookReport {
+  z3_version: string
+  total_symbolic_variables: number
+  total_elapsed_ms: number
+  lean_certificate_module: string
+  intersections: {
+    intersection_A: {
+      name: string
+      symbolic_variable_count: number
+      elapsed_ms: number
+      findings: {
+        A1_civil_valid_canonical_null_criminal_gap: {
+          query_class: string
+          z3_status: string
+          description: string
+        }
+        A1_culpability_boundary_verified: {
+          z3_status: string
+          property: string
+        }
+        A2_valid_yet_criminally_punished_c1298_c1376: {
+          query_class: string
+          z3_status: string
+          description: string
+        }
+        A3_sede_vacante_double_veto_and_recourse_trap: {
+          query_class: string
+          z3_status: string
+          description: string
+        }
+        A4_same_diocese_three_way_usd_threshold_split: {
+          query_class: string
+          description: string
+          bands: {
+            small_diocese_under_500k: MultibookUsdBand
+            large_diocese_500k_plus: MultibookUsdBand
+          }
+        }
+      }
+    }
+    intersection_B: {
+      name: string
+      symbolic_variable_count: number
+      elapsed_ms: number
+      findings: {
+        B1_ceased_divine_impediment_and_patriarchal_sanation_split: {
+          query_class: string
+          z3_status: string
+          description: string
+          non_papal_ceased_divine_unsat: string
+          patriarch_over_diocesan_bishop_defects: {
+            defect: string
+            latin_diocesan_bishop_cic_valid: boolean
+            eastern_patriarch_cceo_valid: boolean
+          }[]
+        }
+        B2_retroactivity_boundary_window_gap: {
+          query_class: string
+          z3_status: string
+          description: string
+        }
+        B3_mixed_rite_ecclesia_supplet_vs_sanatio_split: {
+          query_class: string
+          z3_status: string
+          description: string
+        }
+        B4_universal_sanatio_invariants_unsat: {
+          query_class: string
+          checks: Record<string, string>
+        }
+      }
+    }
+  }
+}
+
+export type EasternCoverageKind =
+  | 'formalizedDualCode'
+  | 'formalizedEmpiricalAudit'
+  | 'parallelToCICOnly'
+  | 'pastoralOrParticularLaw'
+
+export interface EasternCatalogSectionEntry {
+  titleKey: string
+  titleNumber: number
+  titleNumeral: string
+  titleLabel: string
+  startCanon: number
+  endCanon: number
+  canonCount: number
+  heading: string
+  coverageKind: EasternCoverageKind
+  module: string | null
+  note: string
+}
+
+export interface EasternCatalogTitleBreakdown {
+  titleKey: string
+  number: number
+  numeral: string
+  label: string
+  latinTitle: string
+  englishTitle: string
+  startCanon: number
+  endCanon: number
+  sectionCount: number
+  totalCanons: number
+  formalizedDualCode: number
+  formalizedEmpiricalAudit: number
+  directlyFormalizedTotal: number
+  parallelToCICOnly: number
+  pastoralOrParticularLaw: number
+  directlyFormalizedPct: number
+}
+
+export interface EasternCatalogData {
+  totals: {
+    titleCount: number
+    sectionCount: number
+    totalCanons: number
+    formalizedDualCode: number
+    formalizedEmpiricalAudit: number
+    directlyFormalizedTotal: number
+    parallelToCICOnly: number
+    pastoralOrParticularLaw: number
+    directlyFormalizedPct: number
+  }
+  byTitle: EasternCatalogTitleBreakdown[]
+  sections: EasternCatalogSectionEntry[]
+}
+
+export type OfficialInstrumentKind =
+  | 'authenticPerModumLegis'
+  | 'officialDeclaration'
+  | 'explanatoryNote'
+  | 'particularResponse'
+  | 'papalAllocution'
+
+export type OfficialCrossCheckKind =
+  | 'alignedWithExistingModule'
+  | 'refinesExistingModule'
+  | 'extendsNewCanonicalProvision'
+  | 'supersededByPapalLegislation'
+
+export interface OfficialInterpretationRecord {
+  id: string
+  year: number
+  month: number
+  day: number
+  dateIso: string
+  dateKey: number
+  plenaryOrSessionDate: string
+  approvalOrIssueDate: string
+  officialCitation: string
+  isAAS: boolean
+  instrumentKind: OfficialInstrumentKind | string
+  bookTag: string
+  bookNumber: number
+  bookNumeral: string
+  canons: string
+  dubiumSummary: string
+  responsum: string
+  rulingSummary: string
+  crossCheckKind: OfficialCrossCheckKind | string
+  crossCheckTarget: string
+  crossCheckNuance: string | null
+}
+
+export interface AuthenticInterpretationsCompleteData {
+  totals: {
+    totalInstruments: number
+    aasDubiaCount: number
+    curialClarificationsCount: number
+    publishedInAASCount: number
+    crossCheckCounts: Record<OfficialCrossCheckKind, number>
+  }
+  entries: OfficialInterpretationRecord[]
+}
+
+export interface CceoDeepFinding {
+  z3_status: string
+  canons: string[]
+  description?: string
+  property?: string
+  count?: number
+  impediments?: string[]
+  synthesized_band_min_usd?: number
+  synthesized_band_max_usd?: number
+}
+
+export interface CceoDeepReport {
+  z3_version: string
+  total_symbolic_variables: number
+  total_queries: number
+  sat_witness_queries: number
+  unsat_invariant_proofs: number
+  total_elapsed_ms: number
+  lean_kernel_module: string
+  modules: Record<
+    string,
+    {
+      name: string
+      symbolic_variable_count: number
+      elapsed_ms: number
+      findings: Record<string, CceoDeepFinding>
+    }
+  >
+}
+
+export interface BlindV2Finding {
+  query_class: string
+  z3_status: string
+  canons: string[]
+  description?: string
+  property?: string
+}
+
+export interface BlindV2Report {
+  z3_version: string
+  total_symbolic_variables: number
+  total_queries: number
+  sat_witnesses: number
+  unsat_invariants: number
+  lean_certificate_module: string
+  intersections: {
+    intersection_C: {
+      name: string
+      symbolic_variable_count: number
+      findings: Record<string, BlindV2Finding>
+    }
+    intersection_D: {
+      name: string
+      symbolic_variable_count: number
+      findings: Record<string, BlindV2Finding>
+    }
+  }
+}
+
+export interface DossierTheoremRef {
+  module: string
+  name: string
+}
+
+export interface DossierAffectedCrossref {
+  source: string
+  stale_target: string
+  restored_target: string
+  broken_structural_item: boolean
+  drift_effect: string
+}
+
+export interface DossierProposalEntry {
+  id: string
+  tier: 'tier1_mechanical_crossref' | 'tier2_vocare_harmonization' | 'tier3_dual_code_structural' | string
+  tier_label: string
+  code: string
+  canon_ref: string
+  primary_canon_num: number
+  secondary_canon_nums: number[]
+  title: string
+  defect_kind: string
+  origin_reform: string
+  affected_crossrefs: DossierAffectedCrossref[]
+  textus_vigens: string
+  textus_emendatus: string
+  jcd_rationale: string
+  witness_theorems: DossierTheoremRef[]
+  patch_theorems: DossierTheoremRef[]
+  zero_regression_note: string
+}
+
+export interface DossierPreservedEasternEntry {
+  id: string
+  cceo_canon_num: number
+  canon_ref: string
+  title: string
+  rationale: string
+  lean_theorem: string
+}
+
+export interface DossierWebSyncCheckpoint {
+  id: string
+  code: string
+  enactment_year: number
+  enactment: string
+  canon_scope: string
+  canon_count: number
+  maintenance_category: string
+  evidence_note: string
+}
+
+export interface AmendmentDossierData {
+  schema_version: string
+  title: string
+  prepared_for: string
+  lean_certificate_module: string
+  lean_certificate_path: string
+  markdown_dossier_path: string
+  summary: {
+    total_legislative_proposals: number
+    tier1_mechanical_crossref_count: number
+    tier1_cic_count: number
+    tier1_cceo_count: number
+    tier2_vocare_harmonization_count: number
+    tier3_dual_code_structural_count: number
+    preserved_eastern_traditions_excluded: number
+    vatican_web_edition_lag_checkpoints: number
+    vatican_web_edition_lag_total_canons: number
+    vatican_web_edition_lag_cic_canons: number
+    vatican_web_edition_lag_cceo_canons: number
+    verified_lean_theorem_refs: number
+  }
+  tiers: {
+    id: string
+    part: string
+    title: string
+    description: string
+  }[]
+  proposals: DossierProposalEntry[]
+  preserved_eastern_traditions: DossierPreservedEasternEntry[]
+  vatican_web_edition_sync_checklist: {
+    maintenance_notice: string
+    total_checkpoints: number
+    total_lagging_canons: number
+    cic_lagging_canons: number
+    cceo_lagging_canons: number
+    lean_verification_theorem: string
+    checkpoints: DossierWebSyncCheckpoint[]
+  }
+}
+
+export interface CanonDataset {
+  generatedAt: string
+  toolchain: string
+  rootModule: {
+    fileName: string
+    lineCount: number
+    imports: string[]
+  }
+  stats: {
+    moduleCount: number
+    bookCount: number
+    totalLines: number
+    moduleLines: number
+    totalDeclarations: number
+    totalTheorems: number
+    totalDefs: number
+    totalInductives: number
+    totalStructures: number
+    distinctCanonsReferenced: number
+    staticSafety: SafetyAudit
+  }
+  verification: VerificationReport | null
+  catalog: CatalogData | null
+  easternCatalog?: EasternCatalogData | null
+  authenticInterpretationsComplete?: AuthenticInterpretationsCompleteData | null
+  smtReport?: SmtReport | null
+  latinCorpus?: LatinCorpusData | null
+  crossrefAuditReport?: CrossrefAuditReport | null
+  vocareReport?: VocareReport | null
+  multibookReport?: MultibookReport | null
+  cceoDeepReport?: CceoDeepReport | null
+  blindV2Report?: BlindV2Report | null
+  amendmentDossier?: AmendmentDossierData | null
+  modules: CanonModule[]
+  declarations: CanonDeclaration[]
+  caseStudies: CaseStudy[]
+}
+
+export type MainTab = 'calculator' | 'canons' | 'analysis' | 'index' | 'cases' | 'audit'
+export type CalculatorDomain =
+  | 'matrimony'
+  | 'remedies'
+  | 'sacraments'
+  | 'penal'
+  | 'governance'
+  | 'alienation'
+  | 'processes'
+  | 'particularLaw'
+  | 'timeline'
+  | 'openTexture'
+  | 'conclaveEastern'

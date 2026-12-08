@@ -1,0 +1,303 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# One-command reproducible verification script for the Lean 4 Code of Canon Law
+# formalization and Z3 SMT / full-corpus empirical audit suite.
+#
+# Usage:
+#   ./scripts/reproduce_all.sh           # Full verification (incremental lake build)
+#   ./scripts/reproduce_all.sh --clean   # Full verification with `lake clean && lake build`
+
+export PATH="$HOME/.elan/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+cd "$REPO_ROOT"
+
+CLEAN_BUILD=0
+for arg in "$@"; do
+  case "$arg" in
+    --clean) CLEAN_BUILD=1 ;;
+    -h|--help)
+      echo "Usage: $0 [--clean]"
+      echo "  --clean   Run 'lake clean' before 'lake build'"
+      exit 0
+      ;;
+    *)
+      echo "Unknown option: $arg" >&2
+      exit 2
+      ;;
+  esac
+done
+
+sha256_file() {
+  if command -v shasum >/dev/null 2>&1; then
+    shasum -a 256 "$1" | awk '{print $1}'
+  elif command -v sha256sum >/dev/null 2>&1; then
+    sha256sum "$1" | awk '{print $1}'
+  else
+    echo "Neither shasum nor sha256sum found in PATH" >&2
+    exit 1
+  fi
+}
+
+find_z3_python() {
+  for cand in python3 /opt/homebrew/bin/python3 /usr/local/bin/python3; do
+    if command -v "$cand" >/dev/null 2>&1; then
+      if "$cand" -c "import z3" >/dev/null 2>&1; then
+        echo "$cand"
+        return 0
+      fi
+    fi
+  done
+  return 1
+}
+
+echo "========================================================================"
+echo "  Codex Iuris Canonici (1983) — Lean 4 & Z3 Reproducible Audit Suite"
+echo "========================================================================"
+echo "Repository : $REPO_ROOT"
+echo "Toolchain  : $(cat lean-toolchain)"
+echo "Lean       : $(lean --version)"
+echo
+
+# ------------------------------------------------------------------------------
+# Step 1: Re-run all 7 Python / Z3 empirical audit & certificate generators
+# ------------------------------------------------------------------------------
+echo "[1/4] Re-running Python / Z3 empirical audit & certificate scripts (7/7)..."
+PYTHON_BIN="$(find_z3_python || true)"
+if [[ -z "$PYTHON_BIN" ]]; then
+  echo "ERROR: Could not locate a Python 3 interpreter with z3-solver installed." >&2
+  exit 1
+fi
+Z3_VER="$("$PYTHON_BIN" -c 'import z3; print(z3.get_version_string())')"
+echo "      Using $PYTHON_BIN (Z3 $Z3_VER)"
+
+SMT_CERT_BEFORE="$(sha256_file CanonLaw/SMTCertificates.lean)"
+CORPUS_LEAN_BEFORE="$(sha256_file CanonLaw/FullCorpusAudit.lean)"
+BLIND_V2_BEFORE="$(sha256_file tools/blind_v2_report.json)"
+DOSSIER_JSON_BEFORE="$(sha256_file dossier/amendment_proposals.json)"
+DOSSIER_MD_BEFORE="$(sha256_file dossier/AMENDMENT_PROPOSALS.md)"
+DOSSIER_LEAN_BEFORE="$(sha256_file CanonLaw/AmendmentDossier.lean)"
+
+"$PYTHON_BIN" tools/smt_hunter.py >/dev/null
+"$PYTHON_BIN" tools/corpus_audit.py >/dev/null
+"$PYTHON_BIN" tools/vocare_peccatores_smt.py >/dev/null
+"$PYTHON_BIN" tools/blind_multibook_smt.py >/dev/null
+"$PYTHON_BIN" tools/cceo_deep_smt.py >/dev/null
+"$PYTHON_BIN" tools/blind_corpus_smt_v2.py >/dev/null
+"$PYTHON_BIN" tools/amendment_dossier.py >/dev/null
+
+SMT_CERT_AFTER="$(sha256_file CanonLaw/SMTCertificates.lean)"
+CORPUS_LEAN_AFTER="$(sha256_file CanonLaw/FullCorpusAudit.lean)"
+BLIND_V2_AFTER="$(sha256_file tools/blind_v2_report.json)"
+DOSSIER_JSON_AFTER="$(sha256_file dossier/amendment_proposals.json)"
+DOSSIER_MD_AFTER="$(sha256_file dossier/AMENDMENT_PROPOSALS.md)"
+DOSSIER_LEAN_AFTER="$(sha256_file CanonLaw/AmendmentDossier.lean)"
+
+check_hash() {
+  local label="$1" before="$2" after="$3"
+  if [[ "$before" != "$after" ]]; then
+    echo "ERROR: Non-deterministic regeneration in $label!" >&2
+    echo "  before: $before" >&2
+    echo "  after : $after" >&2
+    exit 1
+  fi
+}
+
+check_hash "CanonLaw/SMTCertificates.lean" "$SMT_CERT_BEFORE" "$SMT_CERT_AFTER"
+check_hash "CanonLaw/FullCorpusAudit.lean" "$CORPUS_LEAN_BEFORE" "$CORPUS_LEAN_AFTER"
+check_hash "tools/blind_v2_report.json" "$BLIND_V2_BEFORE" "$BLIND_V2_AFTER"
+check_hash "dossier/amendment_proposals.json" "$DOSSIER_JSON_BEFORE" "$DOSSIER_JSON_AFTER"
+check_hash "dossier/AMENDMENT_PROPOSALS.md" "$DOSSIER_MD_BEFORE" "$DOSSIER_MD_AFTER"
+check_hash "CanonLaw/AmendmentDossier.lean" "$DOSSIER_LEAN_BEFORE" "$DOSSIER_LEAN_AFTER"
+
+echo "      PASS: All 7 scripts succeeded; generated certificates & deterministic reports match bit-for-bit."
+echo "            SMTCertificates.lean     SHA-256 : ${SMT_CERT_AFTER:0:16}..."
+echo "            FullCorpusAudit.lean     SHA-256 : ${CORPUS_LEAN_AFTER:0:16}..."
+echo "            AmendmentDossier.lean    SHA-256 : ${DOSSIER_LEAN_AFTER:0:16}..."
+echo "            blind_v2_report.json     SHA-256 : ${BLIND_V2_AFTER:0:16}..."
+echo "            amendment_proposals.json SHA-256 : ${DOSSIER_JSON_AFTER:0:16}..."
+echo
+
+# ------------------------------------------------------------------------------
+# Step 2: Build the full 39-file Lean 4 library (0 errors, 0 warnings)
+# ------------------------------------------------------------------------------
+if [[ "$CLEAN_BUILD" -eq 1 ]]; then
+  echo "[2/4] Running clean Lean 4 build (lake clean && lake build)..."
+  lake clean
+else
+  echo "[2/4] Running Lean 4 build (lake build)..."
+fi
+
+BUILD_LOG="$(mktemp)"
+AXIOM_LOG="$(mktemp)"
+trap 'rm -f "$BUILD_LOG" "$AXIOM_LOG"' EXIT
+lake build 2>&1 | tee "$BUILD_LOG"
+
+WARN_COUNT="$(grep -cE '(^|: )warning:' "$BUILD_LOG" || true)"
+if [[ "$WARN_COUNT" -ne 0 ]]; then
+  echo "ERROR: lake build emitted $WARN_COUNT warning(s)." >&2
+  exit 1
+fi
+echo "      PASS: lake build succeeded with 0 errors and 0 warnings."
+echo
+
+# ------------------------------------------------------------------------------
+# Step 3: Static soundness scan across all 39 Lean files
+# ------------------------------------------------------------------------------
+echo "[3/4] Running static soundness scan across all Lean files..."
+STATIC_SUMMARY="$("$PYTHON_BIN" - <<'PYEOF'
+import glob, re, sys
+
+files = sorted(["CanonLaw.lean"] + glob.glob("CanonLaw/*.lean"))
+forbidden = [
+    "sorry", "admit", "axiom", "unsafe", "partial",
+    "implemented_by", "extern", "native_decide", "opaque",
+]
+
+total_lines = 0
+declared_thms = 0
+public_thms = 0
+hits = []
+
+def strip_comments_and_strings(src: str) -> str:
+    out = []
+    i = 0
+    n = len(src)
+    depth = 0
+    in_str = False
+    while i < n:
+        if depth > 0:
+            if src[i:i+2] == "/-":
+                depth += 1
+                i += 2
+            elif src[i:i+2] == "-/":
+                depth -= 1
+                i += 2
+            else:
+                if src[i] == "\n":
+                    out.append("\n")
+                i += 1
+        elif in_str:
+            if src[i] == "\\" and i + 1 < n:
+                i += 2
+            elif src[i] == '"':
+                in_str = False
+                i += 1
+            else:
+                if src[i] == "\n":
+                    out.append("\n")
+                i += 1
+        else:
+            if src[i:i+2] == "/-":
+                depth = 1
+                i += 2
+            elif src[i:i+2] == "--":
+                j = src.find("\n", i)
+                if j == -1:
+                    break
+                out.append("\n")
+                i = j + 1
+            elif src[i] == '"':
+                in_str = True
+                out.append('""')
+                i += 1
+            else:
+                out.append(src[i])
+                i += 1
+    return "".join(out)
+
+for path in files:
+    raw = open(path, encoding="utf-8").read()
+    total_lines += len(raw.splitlines())
+    cleaned = strip_comments_and_strings(raw)
+    declared_thms += len(re.findall(r"^(?:(?:private|protected|@\[[^\]]+\])\s+)*theorem\s+", cleaned, re.M))
+    public_thms += len(re.findall(r"^(?:(?:protected|@\[[^\]]+\])\s+)*theorem\s+", cleaned, re.M))
+    for tok in forbidden:
+        for m in re.finditer(r"\b" + tok + r"\b", cleaned):
+            line_no = cleaned[:m.start()].count("\n") + 1
+            hits.append(f"{path}:{line_no}: forbidden token '{tok}'")
+
+if hits:
+    for h in hits:
+        print("FAIL:", h, file=sys.stderr)
+    sys.exit(1)
+
+print(f"FILES={len(files)} LINES={total_lines} DECLARED_THMS={declared_thms} PUBLIC_THMS={public_thms} FORBIDDEN_HITS=0")
+PYEOF
+)"
+echo "      PASS: $STATIC_SUMMARY"
+echo
+
+# ------------------------------------------------------------------------------
+# Step 4: Exhaustive Lean.collectAxioms kernel audit across all 39 files
+# ------------------------------------------------------------------------------
+echo "[4/4] Running exhaustive Lean.collectAxioms audit across all compiled constants..."
+lake env lean --stdin >"$AXIOM_LOG" <<'LEANEOF'
+import Lean
+import CanonLaw
+
+open Lean
+
+def allowedAxioms : List Name := [`propext, `Classical.choice, `Quot.sound]
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  let modNames := env.header.moduleNames
+  let mut totalConsts : Nat := 0
+  let mut totalThms : Nat := 0
+  let mut badCount : Nat := 0
+  let mut usedAxioms : NameSet := {}
+  for (name, cinfo) in env.constants.map₁.toList do
+    let some modIdx := env.const2ModIdx.get? name | continue
+    let modName := modNames[modIdx.toNat]!
+    let isCanonMod := modName == `CanonLaw || modName.getRoot == `CanonLaw
+    if !isCanonMod then continue
+    totalConsts := totalConsts + 1
+    if cinfo matches .thmInfo _ then
+      totalThms := totalThms + 1
+    let axioms ← collectAxioms name
+    for ax in axioms do
+      usedAxioms := usedAxioms.insert ax
+      if !(allowedAxioms.contains ax) then
+        IO.println s!"BAD_AXIOM: {name} uses {ax}"
+        badCount := badCount + 1
+  let sortedAxioms := usedAxioms.toList.map (·.toString)
+  IO.println s!"AUDITED_CONSTANTS={totalConsts}"
+  IO.println s!"AUDITED_THMINFO={totalThms}"
+  IO.println s!"USED_AXIOMS={sortedAxioms}"
+  IO.println s!"BAD_AXIOM_COUNT={badCount}"
+  if badCount != 0 then
+    throwError s!"Disallowed axioms detected: {badCount}"
+LEANEOF
+
+AXIOM_OUT="$(cat "$AXIOM_LOG")"
+echo "$AXIOM_OUT" | sed 's/^/      /'
+
+BAD_AXIOMS="$(echo "$AXIOM_OUT" | awk -F= '/^BAD_AXIOM_COUNT=/{print $2}')"
+AUDITED_CONSTS="$(echo "$AXIOM_OUT" | awk -F= '/^AUDITED_CONSTANTS=/{print $2}')"
+AUDITED_THMINFO="$(echo "$AXIOM_OUT" | awk -F= '/^AUDITED_THMINFO=/{print $2}')"
+USED_AXIOMS="$(echo "$AXIOM_OUT" | awk -F= '/^USED_AXIOMS=/{print $2}')"
+
+if [[ "$BAD_AXIOMS" != "0" ]]; then
+  echo "ERROR: Exhaustive axiom audit reported BAD_AXIOM_COUNT=$BAD_AXIOMS" >&2
+  exit 1
+fi
+echo
+
+# ------------------------------------------------------------------------------
+# Final Summary Table
+# ------------------------------------------------------------------------------
+echo "========================================================================"
+echo "  REPRODUCIBILITY SUMMARY"
+echo "========================================================================"
+printf "  %-34s | %s\n" "Check" "Result"
+printf "  %-34s-+-%s\n" "----------------------------------" "------------------------------------"
+printf "  %-34s | %s\n" "Z3 SMT, Corpus & Dossier (7/7)" "PASS (Z3 $Z3_VER, deterministic)"
+printf "  %-34s | %s\n" "Lean 4 Build (v4.35.0)" "PASS (0 errors, 0 warnings)"
+printf "  %-34s | %s\n" "Static Soundness Scan" "PASS ($STATIC_SUMMARY)"
+printf "  %-34s | %s\n" "Exhaustive Lean.collectAxioms" "PASS ($AUDITED_CONSTS consts, $AUDITED_THMINFO thmInfo, 0 bad)"
+printf "  %-34s | %s\n" "Kernel Axioms Used" "$USED_AXIOMS"
+echo "========================================================================"
+echo "ALL CHECKS PASSED."

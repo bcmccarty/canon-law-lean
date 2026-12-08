@@ -1,0 +1,44 @@
+name: Verify Lean 4 & Z3 Audit Suite
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Lean 4.35.0 Build, Axiom Audit & 7/7 Z3 Scripts
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan (Lean 4 toolchain manager)
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Set up Python 3
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install z3-solver
+        run: python3 -m pip install --upgrade pip z3-solver
+
+      - name: Cache Lake build artifacts
+        uses: actions/cache@v4
+        with:
+          path: .lake/build
+          key: lake-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'CanonLaw.lean', 'CanonLaw/*.lean') }}
+          restore-keys: |
+            lake-${{ runner.os }}-
+
+      - name: Run full reproducible verification suite
+        run: ./scripts/reproduce_all.sh
