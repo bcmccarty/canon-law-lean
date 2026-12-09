@@ -697,6 +697,143 @@ export interface AmendmentDossierData {
   }
 }
 
+export interface ModalityDivisionRow {
+  division: string
+  start_canon: number
+  end_canon: number
+  total_canons: number
+  strict_invalidity_canons: number
+  strict_invalidity_pct: number
+  broad_invalidity_canons: number
+  by_stem?: Record<string, number>
+}
+
+export interface ModalityAsymmetryEntry {
+  id: string
+  title: string
+  category: string
+  cic_ref: string
+  cceo_ref: string
+  cic_latin_anchor: string
+  cceo_latin_anchor: string
+  z3_status: string
+  witnesses: Record<string, unknown>
+  summary: string
+}
+
+export interface ModalityConvergenceEntry {
+  id: string
+  title: string
+  cic_ref: string
+  cceo_ref: string
+  z3_status: string
+  shared_thresholds: Record<string, unknown>
+}
+
+export interface ModalityAuditReport {
+  schema_version: string
+  z3_version: string
+  corpus: {
+    cic_canons: number
+    cceo_canons: number
+    total_canons: number
+    cceo_overlay_applied: string
+    cic_books_count: number
+    cceo_divisions_count: number
+  }
+  modality_audit: {
+    combined_strict_invalidity_canons: number
+    combined_strict_invalidity_pct: number
+    combined_broad_invalidity_canons: number
+    cic: {
+      total_canons: number
+      strict_invalidity_count: number
+      strict_invalidity_pct: number
+      broad_invalidity_count: number
+      broad_invalidity_pct: number
+      by_stem: Record<string, number>
+      by_division: ModalityDivisionRow[]
+    }
+    cceo: {
+      total_canons: number
+      strict_invalidity_count: number
+      strict_invalidity_pct: number
+      broad_invalidity_count: number
+      broad_invalidity_pct: number
+      by_stem: Record<string, number>
+      by_division: ModalityDivisionRow[]
+    }
+  }
+  threshold_audit: {
+    combined_threshold_canons: number
+    combined_threshold_pct: number
+    cic: {
+      total_canons: number
+      any_threshold_count: number
+      any_threshold_pct: number
+      by_category: Record<string, number>
+    }
+    cceo: {
+      total_canons: number
+      any_threshold_count: number
+      any_threshold_pct: number
+      by_category: Record<string, number>
+    }
+  }
+  z3_comparative_audit: {
+    seed: number
+    asymmetries_synthesized: number
+    convergences_proved_unsat: number
+    asymmetries: ModalityAsymmetryEntry[]
+    convergences: ModalityConvergenceEntry[]
+  }
+}
+
+export interface ParticularLawJurisdictionEntry {
+  id: string
+  name: string
+  authority: string
+  weekday_holy_days_count?: number
+  weekday_holy_days_count_nationwide?: number
+  weekday_holy_days_count_regional_max?: number
+  friday_penance_lenten: string
+  friday_penance_non_lenten: string
+  c1083_liceity_age: string
+}
+
+export interface ParticularLawSatWitness {
+  id: string
+  domain: string
+  title: string
+  canons: string[]
+  model: Record<string, unknown>
+  lean_theorem: string
+}
+
+export interface ParticularLawUnsatInvariant {
+  id: string
+  status: string
+  statement: string
+  lean_theorem: string
+}
+
+export interface ParticularLawMatrixReport {
+  schema_version: string
+  solver: string
+  z3_version: string
+  lean_certificate_module: string
+  lean_certificate_path: string
+  jurisdictions: ParticularLawJurisdictionEntry[]
+  summary: {
+    total_jurisdictions: number
+    total_smt_checks: number
+    total_sat_witnesses: number
+    total_unsat_universal_invariants: number
+  }
+  sat_witnesses: ParticularLawSatWitness[]
+  unsat_universal_invariants: ParticularLawUnsatInvariant[]
+}
+
 export interface CanonDataset {
   generatedAt: string
   toolchain: string
@@ -730,6 +867,8 @@ export interface CanonDataset {
   cceoDeepReport?: CceoDeepReport | null
   blindV2Report?: BlindV2Report | null
   amendmentDossier?: AmendmentDossierData | null
+  modalityAuditReport?: ModalityAuditReport | null
+  particularLawReport?: ParticularLawMatrixReport | null
   modules: CanonModule[]
   declarations: CanonDeclaration[]
   caseStudies: CaseStudy[]

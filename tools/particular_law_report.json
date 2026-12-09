@@ -1,0 +1,354 @@
+{
+  "schema_version": "1.0.0",
+  "solver": "Z3",
+  "z3_version": "5.3.0",
+  "lean_certificate_module": "CanonLaw.ParticularLawMatrix",
+  "lean_certificate_path": "CanonLaw/ParticularLawMatrix.lean",
+  "jurisdictions": [
+    {
+      "id": "universalCIC",
+      "name": "Universal 1983 Code of Canon Law",
+      "authority": "CIC cc. 1083 §1, 1246 §1, 1251",
+      "weekday_holy_days_count": 10,
+      "friday_penance_lenten": "mandatoryMeatAbstinence",
+      "friday_penance_non_lenten": "mandatoryMeatAbstinence",
+      "c1083_liceity_age": "16M / 14F (universal baseline)"
+    },
+    {
+      "id": "usccb",
+      "name": "United States Conference of Catholic Bishops (USCCB)",
+      "authority": "USCCB 1991 c. 1246 §2 Norm + Jan 23, 2025 DDW Prot. n. 51/25 + 1966 Penance Statement",
+      "weekday_holy_days_count": 6,
+      "friday_penance_lenten": "mandatoryMeatAbstinence",
+      "friday_penance_non_lenten": "meatAbstinenceOrSubstitutePenance",
+      "c1083_liceity_age": "16M / 14F (no national c. 1083 §2 decree; state civil law via c. 1071 §1 n. 2°)"
+    },
+    {
+      "id": "cccbCanada",
+      "name": "Canadian Conference of Catholic Bishops (CCCB)",
+      "authority": "CCCB c. 1246 §2 Decree + Decree No. 8 (c. 1253) + Decree No. 12 (c. 1083 §2)",
+      "weekday_holy_days_count": 2,
+      "friday_penance_lenten": "meatAbstinenceOrSubstitutePenance",
+      "friday_penance_non_lenten": "meatAbstinenceOrSubstitutePenance",
+      "c1083_liceity_age": "18M / 18F (CCCB Decree No. 12)"
+    },
+    {
+      "id": "cbcewEnglandWales",
+      "name": "Catholic Bishops' Conference of England and Wales (CBCEW)",
+      "authority": "CBCEW 2017 Holy Days Restoration + Sept 16, 2011 Friday Abstinence + Post-Feb 2023 Civil Age 18 Alignment",
+      "weekday_holy_days_count": 6,
+      "friday_penance_lenten": "mandatoryMeatAbstinence",
+      "friday_penance_non_lenten": "mandatoryMeatAbstinence",
+      "c1083_liceity_age": "18M / 18F (post-Feb 27, 2023 statutory alignment)"
+    },
+    {
+      "id": "dbkGermany",
+      "name": "Deutsche Bischofskonferenz (DBK — Germany)",
+      "authority": "DBK Partikularnorm Nr. 15 (c. 1246 §2) & Nr. 16 (cc. 1251, 1253) + Sept 20, 2012 Allgemeines Dekret zum Kirchenaustritt (recognitio Aug 28, 2012)",
+      "weekday_holy_days_count_nationwide": 6,
+      "weekday_holy_days_count_regional_max": 10,
+      "friday_penance_lenten": "meatAbstinenceOrSubstitutePenance",
+      "friday_penance_non_lenten": "meatAbstinenceOrSubstitutePenance",
+      "c1083_liceity_age": "16M / 14F (no DBK c. 1083 §2 decree; §1303 BGB civil age 18 via c. 1071 §1 n. 2°)"
+    }
+  ],
+  "summary": {
+    "total_jurisdictions": 5,
+    "total_smt_checks": 15,
+    "total_sat_witnesses": 10,
+    "total_unsat_universal_invariants": 5
+  },
+  "sat_witnesses": [
+    {
+      "id": "P1a_non_lenten_friday_cbcew_vs_us_ca_de",
+      "domain": "fridayPenance",
+      "title": "Non-Lenten Friday Meat Abstinence Split (CBCEW 2011 Restoration vs. USCCB/CCCB/DBK)",
+      "canons": [
+        "CIC cc. 1251, 1253",
+        "CBCEW 2011 Resolution",
+        "USCCB 1966 Statement",
+        "CCCB Decree No. 8",
+        "DBK Partikularnorm Nr. 16"
+      ],
+      "model": {
+        "day": "nonLentenFridayNonSolemnity",
+        "universalCIC": "mandatoryMeatAbstinence",
+        "cbcewEnglandWales": "mandatoryMeatAbstinence",
+        "usccb": "meatAbstinenceOrSubstitutePenance",
+        "cccbCanada": "meatAbstinenceOrSubstitutePenance",
+        "dbkGermany": "meatAbstinenceOrSubstitutePenance"
+      },
+      "lean_theorem": "CanonLaw.ParticularLawMatrix.z3_P1a_non_lenten_friday_cross_border_split"
+    },
+    {
+      "id": "P1b_lenten_friday_us_uk_vs_ca_de",
+      "domain": "fridayPenance",
+      "title": "Lenten Friday Substitution Split (USCCB/CBCEW Mandatory Meat Abstinence vs. CCCB/DBK Permitted Substitute)",
+      "canons": [
+        "CIC cc. 1251, 1253",
+        "USCCB 1966 Statement",
+        "CCCB Decree No. 8",
+        "DBK Partikularnorm Nr. 16"
+      ],
+      "model": {
+        "day": "lentenFridayNonSolemnity",
+        "universalCIC": "mandatoryMeatAbstinence",
+        "usccb": "mandatoryMeatAbstinence",
+        "cbcewEnglandWales": "mandatoryMeatAbstinence",
+        "cccbCanada": "meatAbstinenceOrSubstitutePenance",
+        "dbkGermany": "meatAbstinenceOrSubstitutePenance"
+      },
+      "lean_theorem": "CanonLaw.ParticularLawMatrix.z3_P1b_lenten_friday_us_uk_vs_ca_de"
+    },
+    {
+      "id": "P2_aug15_tuesday_us_uk_vs_canada",
+      "domain": "holyDaysOfObligation",
+      "title": "Assumption (Aug 15 Tuesday): Obligatory in Universal, USCCB & CBCEW vs. Non-Obligatory in CCCB Canada",
+      "canons": [
+        "CIC c. 1246 §§1-2",
+        "DDW Prot. n. 51/25 (Jan 23, 2025)",
+        "USCCB 1991",
+        "CCCB",
+        "CBCEW 2017",
+        "DBK Partikularnorm Nr. 15"
+      ],
+      "model": {
+        "feast": "assumption",
+        "day_of_week": "tue",
+        "occasionally_transferred": false,
+        "usccb_ascension_on_sunday": true,
+        "dbk_regional_feasts_active": false,
+        "obligatory_by_jurisdiction": {
+          "universalCIC": true,
+          "usccb": true,
+          "cccbCanada": false,
+          "cbcewEnglandWales": true,
+          "dbkGermany": false
+        }
+      },
+      "lean_theorem": "CanonLaw.ParticularLawMatrix.z3_P2_aug15_tuesday_canada_divergence"
+    },
+    {
+      "id": "P3a_epiphany_jan6_wednesday_uk_vs_us_ca",
+      "domain": "holyDaysOfObligation",
+      "title": "Epiphany (Jan 6 Wednesday): Obligatory in CBCEW (2017 Restoration) & Universal vs. Transferred to Sunday in USCCB & CCCB",
+      "canons": [
+        "CIC c. 1246 §§1-2",
+        "DDW Prot. n. 51/25 (Jan 23, 2025)",
+        "USCCB 1991",
+        "CCCB",
+        "CBCEW 2017",
+        "DBK Partikularnorm Nr. 15"
+      ],
+      "model": {
+        "feast": "epiphany",
+        "day_of_week": "wed",
+        "occasionally_transferred": false,
+        "usccb_ascension_on_sunday": true,
+        "dbk_regional_feasts_active": true,
+        "obligatory_by_jurisdiction": {
+          "universalCIC": true,
+          "usccb": false,
+          "cccbCanada": false,
+          "cbcewEnglandWales": true,
+          "dbkGermany": true
+        }
+      },
+      "lean_theorem": "CanonLaw.ParticularLawMatrix.z3_P3a_epiphany_wednesday_cbcew_vs_us_ca"
+    },
+    {
+      "id": "P3b_jan1_tuesday_uk_abrogated_vs_us_ca_de",
+      "domain": "holyDaysOfObligation",
+      "title": "Mary, Mother of God (Jan 1 Tuesday): Obligatory in Universal, USCCB, CCCB & DBK vs. Non-Obligatory in CBCEW England & Wales",
+      "canons": [
+        "CIC c. 1246 §§1-2",
+        "DDW Prot. n. 51/25 (Jan 23, 2025)",
+        "USCCB 1991",
+        "CCCB",
+        "CBCEW 2017",
+        "DBK Partikularnorm Nr. 15"
+      ],
+      "model": {
+        "feast": "maryMotherOfGod",
+        "day_of_week": "tue",
+        "occasionally_transferred": false,
+        "usccb_ascension_on_sunday": true,
+        "dbk_regional_feasts_active": false,
+        "obligatory_by_jurisdiction": {
+          "universalCIC": true,
+          "usccb": true,
+          "cccbCanada": true,
+          "cbcewEnglandWales": false,
+          "dbkGermany": true
+        }
+      },
+      "lean_theorem": "CanonLaw.ParticularLawMatrix.z3_P3b_jan1_tuesday_cbcew_exclusion"
+    },
+    {
+      "id": "P3c_peter_paul_jun29_wednesday_uk_vs_us_ca_de",
+      "domain": "holyDaysOfObligation",
+      "title": "Sts. Peter & Paul (Jun 29 Wednesday): Obligatory in CBCEW & Universal vs. Non-Obligatory in USCCB, CCCB & DBK",
+      "canons": [
+        "CIC c. 1246 §§1-2",
+        "DDW Prot. n. 51/25 (Jan 23, 2025)",
+        "USCCB 1991",
+        "CCCB",
+        "CBCEW 2017",
+        "DBK Partikularnorm Nr. 15"
+      ],
+      "model": {
+        "feast": "saintsPeterAndPaul",
+        "day_of_week": "wed",
+        "occasionally_transferred": false,
+        "usccb_ascension_on_sunday": true,
+        "dbk_regional_feasts_active": true,
+        "obligatory_by_jurisdiction": {
+          "universalCIC": true,
+          "usccb": false,
+          "cccbCanada": false,
+          "cbcewEnglandWales": true,
+          "dbkGermany": false
+        }
+      },
+      "lean_theorem": "CanonLaw.ParticularLawMatrix.z3_P3c_peter_paul_wednesday_cbcew_only_conference"
+    },
+    {
+      "id": "P3d_easter_monday_dbk_particular_only",
+      "domain": "holyDaysOfObligation",
+      "title": "Easter Monday (Ostermontag): Obligatory Nationwide in DBK Germany (Partikularnorm Nr. 15) vs. Non-Obligatory Elsewhere",
+      "canons": [
+        "CIC c. 1246 §§1-2",
+        "DDW Prot. n. 51/25 (Jan 23, 2025)",
+        "USCCB 1991",
+        "CCCB",
+        "CBCEW 2017",
+        "DBK Partikularnorm Nr. 15"
+      ],
+      "model": {
+        "feast": "easterMonday",
+        "day_of_week": "mon",
+        "occasionally_transferred": false,
+        "usccb_ascension_on_sunday": true,
+        "dbk_regional_feasts_active": false,
+        "obligatory_by_jurisdiction": {
+          "universalCIC": false,
+          "usccb": false,
+          "cccbCanada": false,
+          "cbcewEnglandWales": false,
+          "dbkGermany": true
+        }
+      },
+      "lean_theorem": "CanonLaw.ParticularLawMatrix.z3_P3d_dbk_particular_feasts_germany_only"
+    },
+    {
+      "id": "P3e_aug15_monday_sat_mon_transfer_abrogation",
+      "domain": "holyDaysOfObligation",
+      "title": "Assumption (Aug 15 Monday): Obligatory in Universal vs. Abrogated in USCCB & Transferred to Sunday in CBCEW",
+      "canons": [
+        "CIC c. 1246 §§1-2",
+        "DDW Prot. n. 51/25 (Jan 23, 2025)",
+        "USCCB 1991",
+        "CCCB",
+        "CBCEW 2017",
+        "DBK Partikularnorm Nr. 15"
+      ],
+      "model": {
+        "feast": "assumption",
+        "day_of_week": "mon",
+        "occasionally_transferred": false,
+        "usccb_ascension_on_sunday": true,
+        "dbk_regional_feasts_active": false,
+        "obligatory_by_jurisdiction": {
+          "universalCIC": true,
+          "usccb": false,
+          "cccbCanada": false,
+          "cbcewEnglandWales": false,
+          "dbkGermany": false
+        }
+      },
+      "lean_theorem": "CanonLaw.ParticularLawMatrix.z3_P3e_aug15_monday_us_cbcew_non_obligatory"
+    },
+    {
+      "id": "P3f_marriage_age_17M_16F_valid_everywhere_licit_split",
+      "domain": "marriageMinimumAge",
+      "title": "Marriage Age 17M/16F Without Dispensation: Universally VALID (c. 1083 §1) Yet ILLICIT in CCCB (Decree No. 12) & Post-2023 CBCEW",
+      "canons": [
+        "CIC c. 1083 §§1-2",
+        "CIC c. 1071 §1 nn. 2°, 6°",
+        "CCCB Decree No. 12",
+        "UK Marriage Minimum Age Act 2022 (eff. Feb 27, 2023)"
+      ],
+      "model": {
+        "male_age": 17,
+        "female_age": 16,
+        "has_ordinary_dispensation": false,
+        "valid_in_all_five_jurisdictions": true,
+        "licit_under_c1083_universal_usccb_dbk": true,
+        "licit_under_c1083_cccb_cbcew": false
+      },
+      "lean_theorem": "CanonLaw.ParticularLawMatrix.z3_P3f_marriage_age_liceity_vs_validity_split"
+    },
+    {
+      "id": "P4_german_kirchenaustritt_dual_status_and_cross_border_paradox",
+      "domain": "kirchenaustritt2012",
+      "title": "2012 DBK Kirchenaustritt Decree x 2009 Omnium in Mentem Dual-Status & Cross-Border Relocation Paradox",
+      "canons": [
+        "DBK Allgemeines Dekret zum Kirchenaustritt (Sept 20, 2012; recognitio Aug 28, 2012)",
+        "Omnium in Mentem (Oct 26, 2009): CIC cc. 11, 1086 §1, 1117",
+        "CIC cc. 12 §3, 751, 921, 976, 1184 §1 n. 1°, 1364 §1"
+      ],
+      "model": {
+        "declared_civil_kirchenaustritt": true,
+        "internal_apostasy_heresy_schism_intent": false,
+        "in_dbk_germany_ordinary": {
+          "can_receive_ordinary_sacraments": false,
+          "can_act_as_sponsor_or_hold_office": false,
+          "entitled_to_catholic_funeral_without_repentance": false,
+          "requires_ordinary_permission_for_marriage": true,
+          "bound_by_c1117_canonical_form": true,
+          "automatic_c1364_excommunication": false
+        },
+        "in_dbk_germany_danger_of_death": {
+          "can_receive_absolution_and_viaticum": true
+        },
+        "after_relocation_to_usccb_cccb_cbcew": {
+          "dbk_territorial_decree_active": false,
+          "still_bound_by_c1117_canonical_form": true
+        }
+      },
+      "lean_theorem": "CanonLaw.ParticularLawMatrix.z3_P4_kirchenaustritt_dual_status_and_relocation_paradox"
+    }
+  ],
+  "unsat_universal_invariants": [
+    {
+      "id": "P5_UNSAT_1_sunday_and_christmas_universal_floor",
+      "status": "UNSAT",
+      "statement": "No Episcopal Conference particular law can ever abolish Sunday or proper-date Christmas Day (Dec 25) Mass obligation.",
+      "lean_theorem": "CanonLaw.ParticularLawMatrix.universal_floor_sunday_and_christmas_always_obligate"
+    },
+    {
+      "id": "P5_UNSAT_2_ash_wednesday_good_friday_universal_floor",
+      "status": "UNSAT",
+      "statement": "No Episcopal Conference particular law can ever lift Ash Wednesday or Good Friday mandatory fast and meat abstinence (c. 1251).",
+      "lean_theorem": "CanonLaw.ParticularLawMatrix.universal_floor_ash_wednesday_good_friday_inviolable"
+    },
+    {
+      "id": "P5_UNSAT_3_ddw_2025_occasional_transfer_non_obligation",
+      "status": "UNSAT",
+      "statement": "Under Jan 23, 2025 DDW Note Prot. n. 51/25, occasional liturgical transfer of any non-Sunday feast never transfers Mass obligation in any jurisdiction.",
+      "lean_theorem": "CanonLaw.ParticularLawMatrix.universal_floor_ddw2025_occasional_transfer_never_obligates"
+    },
+    {
+      "id": "P5_UNSAT_4_marriage_validity_floor_16M_14F_inviolable",
+      "status": "UNSAT",
+      "statement": "No Episcopal Conference c. 1083 §2 complementary norm can ever invalidate a marriage where maleAge >= 16 and femaleAge >= 14 (liceity only).",
+      "lean_theorem": "CanonLaw.ParticularLawMatrix.universal_floor_particular_law_never_invalidates_above_16M_14F"
+    },
+    {
+      "id": "P5_UNSAT_5_danger_of_death_and_c1117_inviolable",
+      "status": "UNSAT",
+      "statement": "Neither the 2012 DBK Kirchenaustritt Decree nor any particular norm can bar danger-of-death absolution/Viaticum (cc. 976, 921) or release a Catholic from c. 1117 canonical form post-2009 Omnium in Mentem.",
+      "lean_theorem": "CanonLaw.ParticularLawMatrix.universal_floor_danger_of_death_and_c1117_inviolable"
+    }
+  ]
+}

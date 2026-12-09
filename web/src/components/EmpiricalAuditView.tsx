@@ -89,6 +89,32 @@ function fmtUsd(amount: number): string {
   return `$${amount.toLocaleString('en-US')}`
 }
 
+const ASYM_THEOREMS: Record<string, string[]> = {
+  'ASYM-01': ['asym01_no_second_petition_witness', 'asym01_cceo_requires_second_petition'],
+  'ASYM-02': ['asym02_hierarchical_recourse_witnesses'],
+  'ASYM-03': ['asym03_postulation_witnesses'],
+  'ASYM-04': ['asym04_penal_age_divergence_iff'],
+  'ASYM-05': ['asym05_06_ordination_witnesses'],
+  'ASYM-06': ['asym05_06_ordination_witnesses'],
+  'ASYM-07': ['asym07_spouse_sponsor_witness', 'asym07_unconfirmed_sponsor_witness'],
+  'ASYM-08': ['asym08_minimal_voting_witness', 'asym08_celibacy_validity_witness'],
+  'ASYM-09': ['asym09_novitiate_durations_disjoint'],
+  'ASYM-10': ['asym10_consecrated_bishop_possession_witness'],
+  'ASYM-11': ['asym11_property_prescription_witnesses'],
+  'ASYM-12': ['asym12_marriage_impediment_witnesses'],
+  'ASYM-13': ['asym13_conditional_and_proxy_witnesses'],
+  'ASYM-14': ['asym14_form_and_abduction_witnesses'],
+}
+
+const CONV_THEOREMS: Record<string, string> = {
+  'CONV-01': 'conv01_criminal_prescription_converged',
+  'CONV-02': 'conv02_religious_dismissal_recourse_converged',
+  'CONV-03': 'conv03_episcopal_thresholds_converged',
+  'CONV-04': 'conv04_judicial_appeal_useful_days_converged',
+  'CONV-05': 'conv05_marriage_age_converged',
+  'CONV-06': 'conv06_custom_years_converged',
+}
+
 export const EmpiricalAuditView: React.FC<EmpiricalAuditViewProps> = ({
   data,
   onJumpToTheorem,
@@ -98,6 +124,8 @@ export const EmpiricalAuditView: React.FC<EmpiricalAuditViewProps> = ({
   const multibook = data.multibookReport ?? null
   const cceoDeep = data.cceoDeepReport ?? null
   const blindV2 = data.blindV2Report ?? null
+  const modality = data.modalityAuditReport ?? null
+  const particularMatrix = data.particularLawReport ?? null
 
   const [vocareFilter, setVocareFilter] = useState<VocareFilter>('all')
   const [copiedCheck, setCopiedCheck] = useState<boolean>(false)
@@ -134,6 +162,8 @@ import CanonLaw.AuthenticInterpretationsComplete
 import CanonLaw.EasternCatalog
 import CanonLaw.EasternCodeCore
 import CanonLaw.BlindDiscoveryV2
+import CanonLaw.CorpusModalityAudit
+import CanonLaw.ParticularLawMatrix
 
 #check CanonLaw.FullCorpusAudit.confirmed_unpatched_drifts_exact_count
 #check CanonLaw.FullCorpusAudit.cceo_1380_sole_broken_structural_item_pointer
@@ -148,7 +178,11 @@ import CanonLaw.BlindDiscoveryV2
 #check CanonLaw.EasternCodeCore.patriarchal_autonomous_band_universal_exact
 #check CanonLaw.BlindDiscoveryV2.z3_C1_invisible_eastern_catholic_trap
 #check CanonLaw.BlindDiscoveryV2.z3_D1_age_80_interregnum_boundary
-#check CanonLaw.BlindDiscoveryV2.z3_D3b_post2007_permanent_two_thirds_invariant`
+#check CanonLaw.BlindDiscoveryV2.z3_D3b_post2007_permanent_two_thirds_invariant
+#check CanonLaw.CorpusModalityAudit.cceo_higher_invalidity_density_than_cic
+#check CanonLaw.CorpusModalityAudit.asym09_novitiate_durations_disjoint
+#check CanonLaw.ParticularLawMatrix.z3_P4_kirchenaustritt_dual_status_and_relocation_paradox
+#check CanonLaw.ParticularLawMatrix.universal_floor_particular_law_never_invalidates_above_16M_14F`
 
   const multibookRows = useMemo(() => {
     if (!multibook) return []
@@ -1518,6 +1552,461 @@ import CanonLaw.BlindDiscoveryV2
           </>
         )}
       </section>
+
+      {/* ═══════════════════════════════════════════════════════════════════ */}
+      {/* SECTION 6: 3,298-CANON MODALITY & NUMERIC ASYMMETRY AUDIT          */}
+      {/* ═══════════════════════════════════════════════════════════════════ */}
+      {modality && (
+        <section className="space-y-5">
+          <div className="border-b pb-2" style={{ borderColor: 'var(--ink)' }}>
+            <h3 className="text-[18px] font-bold" style={{ color: 'var(--ink)' }}>
+              Full-Corpus Modality &amp; Numeric Threshold Asymmetry Audit
+            </h3>
+            <p className="text-[14px]" style={{ color: 'var(--ink-secondary)' }}>
+              Blind extraction across all {modality.corpus.total_canons.toLocaleString()} official Vatican Latin canons ({modality.corpus.cic_canons.toLocaleString()} CIC + {modality.corpus.cceo_canons.toLocaleString()} CCEO with {modality.corpus.cceo_overlay_applied} overlay), certifying{' '}
+              <strong>{modality.modality_audit.combined_strict_invalidity_canons}</strong> strict explicit-invalidity canons ({modality.modality_audit.combined_strict_invalidity_pct}% under CIC c. 10 / CCEO c. 1495),{' '}
+              <strong>{modality.threshold_audit.combined_threshold_canons}</strong> structured numeric/deadline canons ({modality.threshold_audit.combined_threshold_pct}%),{' '}
+              <strong>{modality.z3_comparative_audit.asymmetries_synthesized}</strong> Z3 {modality.z3_version} verbatim-verified CIC–CCEO statutory asymmetries, and{' '}
+              <strong>{modality.z3_comparative_audit.convergences_proved_unsat}</strong> converged cross-code equivalence proofs in{' '}
+              <code className="font-mono-code text-[12.5px]">CanonLaw/CorpusModalityAudit.lean</code>.
+            </p>
+          </div>
+
+          {/* Summary Metrics Booktabs Table */}
+          <div className="overflow-x-auto">
+            <table
+              className="w-full border-collapse text-left text-[13.5px]"
+              style={{
+                borderTop: '2px solid var(--ink)',
+                borderBottom: '2px solid var(--ink)',
+                backgroundColor: 'var(--bg)',
+              }}
+            >
+              <thead>
+                <tr style={{ borderBottom: '1px solid var(--ink)', color: 'var(--ink-secondary)' }}>
+                  <th className="py-2 pr-3 font-bold">Code</th>
+                  <th className="py-2 pr-3 text-right font-bold">Total Canons</th>
+                  <th className="py-2 pr-3 text-right font-bold">Strict Invalidity (c. 10 / c. 1495)</th>
+                  <th className="py-2 pr-3 text-right font-bold">Numeric / Deadline Canons</th>
+                  <th className="py-2 font-bold">Key Structural Finding &amp; Certificate</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style={{ borderBottom: '1px solid var(--rule-subtle)' }}>
+                  <td className="py-2 pr-3 font-bold">CIC 1983 (Latin)</td>
+                  <td className="py-2 pr-3 text-right font-mono-code">{modality.modality_audit.cic.total_canons.toLocaleString()}</td>
+                  <td className="py-2 pr-3 text-right font-mono-code font-bold">
+                    {modality.modality_audit.cic.strict_invalidity_count} ({modality.modality_audit.cic.strict_invalidity_pct}%)
+                  </td>
+                  <td className="py-2 pr-3 text-right font-mono-code">
+                    {modality.threshold_audit.cic.any_threshold_count} ({modality.threshold_audit.cic.any_threshold_pct}%)
+                  </td>
+                  <td className="py-2" style={{ color: 'var(--ink-secondary)' }}>
+                    Book III (Teaching Function) carries <strong>0 / 87 (0.00%)</strong> explicit invalidating clauses ·{' '}
+                    <button
+                      type="button"
+                      onClick={() => onJumpToTheorem('cic_strict_invalidity_sum_exact', 'CorpusModalityAudit')}
+                      className="cursor-pointer font-mono-code text-[12px] underline"
+                      style={{ color: 'var(--accent)' }}
+                    >
+                      cic_strict_invalidity_sum_exact{'\u00A0'}↗
+                    </button>
+                  </td>
+                </tr>
+                <tr style={{ borderBottom: '1px solid var(--rule-subtle)' }}>
+                  <td className="py-2 pr-3 font-bold">CCEO 1990 (Eastern)</td>
+                  <td className="py-2 pr-3 text-right font-mono-code">{modality.modality_audit.cceo.total_canons.toLocaleString()}</td>
+                  <td className="py-2 pr-3 text-right font-mono-code font-bold" style={{ color: 'var(--accent)' }}>
+                    {modality.modality_audit.cceo.strict_invalidity_count} ({modality.modality_audit.cceo.strict_invalidity_pct}%)
+                  </td>
+                  <td className="py-2 pr-3 text-right font-mono-code">
+                    {modality.threshold_audit.cceo.any_threshold_count} ({modality.threshold_audit.cceo.any_threshold_pct}%)
+                  </td>
+                  <td className="py-2" style={{ color: 'var(--ink-secondary)' }}>
+                    Strictly higher absolute count &amp; density of validity clauses than CIC ·{' '}
+                    <button
+                      type="button"
+                      onClick={() => onJumpToTheorem('cceo_higher_invalidity_density_than_cic', 'CorpusModalityAudit')}
+                      className="cursor-pointer font-mono-code text-[12px] underline"
+                      style={{ color: 'var(--accent)' }}
+                    >
+                      cceo_higher_invalidity_density_than_cic{'\u00A0'}↗
+                    </button>
+                  </td>
+                </tr>
+                <tr className="font-bold">
+                  <td className="py-2 pr-3">Combined Corpus</td>
+                  <td className="py-2 pr-3 text-right font-mono-code">{modality.corpus.total_canons.toLocaleString()}</td>
+                  <td className="py-2 pr-3 text-right font-mono-code">
+                    {modality.modality_audit.combined_strict_invalidity_canons} ({modality.modality_audit.combined_strict_invalidity_pct}%)
+                  </td>
+                  <td className="py-2 pr-3 text-right font-mono-code">
+                    {modality.threshold_audit.combined_threshold_canons} ({modality.threshold_audit.combined_threshold_pct}%)
+                  </td>
+                  <td className="py-2 font-normal" style={{ color: 'var(--ink-secondary)' }}>
+                    100% zero-gap partition verified across 7 CIC Books &amp; 31 CCEO Divisions ·{' '}
+                    <button
+                      type="button"
+                      onClick={() => onJumpToTheorem('corpus_total_exact', 'CorpusModalityAudit')}
+                      className="cursor-pointer font-mono-code text-[12px] underline"
+                      style={{ color: 'var(--accent)' }}
+                    >
+                      corpus_total_exact{'\u00A0'}↗
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          {/* 14 Z3-Synthesized CIC <-> CCEO Statutory Asymmetries */}
+          <div className="space-y-2.5">
+            <div className="text-[15px] font-bold" style={{ color: 'var(--ink)' }}>
+              Verbatim-Verified CIC ↔ CCEO Statutory Asymmetries
+            </div>
+            <div className="overflow-x-auto">
+              <table
+                className="w-full table-fixed border-collapse text-left text-[13.5px]"
+                style={{
+                  borderTop: '2px solid var(--ink)',
+                  borderBottom: '2px solid var(--ink)',
+                  backgroundColor: 'var(--bg)',
+                }}
+              >
+                <thead>
+                  <tr style={{ borderBottom: '1px solid var(--ink)', color: 'var(--ink-secondary)' }}>
+                    <th className="w-[14%] py-2 pr-3 font-bold">ID &amp; Status</th>
+                    <th className="w-[62%] py-2 pr-4 font-bold">Asymmetry &amp; Verbatim Latin Anchors</th>
+                    <th className="w-[24%] py-2 font-bold">Lean 4 Certificates</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {modality.z3_comparative_audit.asymmetries.map((a, idx, arr) => {
+                    const thms = ASYM_THEOREMS[a.id] ?? ['corpus_total_exact']
+                    return (
+                      <tr
+                        key={a.id}
+                        style={{
+                          borderBottom:
+                            idx === arr.length - 1 ? undefined : '1px solid var(--rule-subtle)',
+                        }}
+                      >
+                        <td className="py-2.5 pr-3 align-top">
+                          <div className="font-mono-code text-[12.5px] font-bold" style={{ color: 'var(--accent)' }}>
+                            {a.id}
+                          </div>
+                          <div className="mt-1">
+                            <span className="rect-tag rect-tag-warn">{a.z3_status}</span>
+                          </div>
+                        </td>
+                        <td className="py-2.5 pr-4 align-top">
+                          <div className="font-bold leading-snug" style={{ color: 'var(--ink)' }}>
+                            {a.title}
+                          </div>
+                          <div className="mt-0.5 font-mono-code text-[11.5px]" style={{ color: 'var(--ink-muted)' }}>
+                            {a.cic_ref} ↔ {a.cceo_ref}
+                          </div>
+                          <div className="mt-1 text-[13px] leading-snug" style={{ color: 'var(--ink-secondary)' }}>
+                            {a.summary}
+                          </div>
+                          <div
+                            className="mt-1.5 border-l-2 pl-2.5 text-[12.5px] italic leading-snug"
+                            style={{ borderColor: 'var(--rule)', color: 'var(--ink-secondary)' }}
+                          >
+                            CIC: “{a.cic_latin_anchor}” · CCEO: “{a.cceo_latin_anchor}”
+                          </div>
+                        </td>
+                        <td className="py-2.5 align-top">
+                          <div className="flex flex-col items-start gap-1.5">
+                            {thms.map((thm) => (
+                              <button
+                                key={`${a.id}-${thm}`}
+                                type="button"
+                                onClick={() => onJumpToTheorem(thm, 'CorpusModalityAudit')}
+                                className="cursor-pointer break-words text-left font-mono-code text-[11.5px] leading-snug underline [overflow-wrap:anywhere]"
+                                style={{ color: 'var(--accent)' }}
+                              >
+                                {renderBreakableIdent(thm)}{'\u00A0'}↗
+                              </button>
+                            ))}
+                          </div>
+                        </td>
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Collapsible Per-Book Invalidity Breakdown & 6 Convergences */}
+          <details className="details-90s">
+            <summary>
+              <span className="details-caret">
+                Per-Book CIC Explicit Invalidity Distribution &amp; Verified Cross-Code Convergences
+              </span>
+              <span className="rect-tag rect-tag-pass">6 UNSAT EQUIVALENCES</span>
+            </summary>
+            <div className="space-y-4 p-3.5">
+              <div className="overflow-x-auto">
+                <table
+                  className="w-full border-collapse text-left text-[13px]"
+                  style={{
+                    borderTop: '2px solid var(--ink)',
+                    borderBottom: '2px solid var(--ink)',
+                    backgroundColor: 'var(--bg)',
+                  }}
+                >
+                  <thead>
+                    <tr style={{ borderBottom: '1px solid var(--ink)', color: 'var(--ink-secondary)' }}>
+                      <th className="py-1.5 pr-3 font-bold">CIC Division</th>
+                      <th className="py-1.5 pr-3 font-bold">Canons</th>
+                      <th className="py-1.5 pr-3 text-right font-bold">Total</th>
+                      <th className="py-1.5 pr-3 text-right font-bold">Strict c. 10</th>
+                      <th className="py-1.5 text-right font-bold">Density</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {modality.modality_audit.cic.by_division.map((row, idx, arr) => (
+                      <tr
+                        key={row.division}
+                        style={{
+                          borderBottom:
+                            idx === arr.length - 1 ? undefined : '1px solid var(--rule-subtle)',
+                        }}
+                      >
+                        <td className="py-1.5 pr-3 font-bold">{row.division}</td>
+                        <td className="py-1.5 pr-3 font-mono-code text-[12px]">
+                          cc. {row.start_canon}–{row.end_canon}
+                        </td>
+                        <td className="py-1.5 pr-3 text-right font-mono-code">{row.total_canons}</td>
+                        <td className="py-1.5 pr-3 text-right font-mono-code font-bold">
+                          {row.strict_invalidity_canons}
+                        </td>
+                        <td className="py-1.5 text-right font-mono-code">
+                          {row.strict_invalidity_pct.toFixed(2)}%
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="overflow-x-auto">
+                <table
+                  className="w-full table-fixed border-collapse text-left text-[13px]"
+                  style={{
+                    borderTop: '2px solid var(--ink)',
+                    borderBottom: '2px solid var(--ink)',
+                    backgroundColor: 'var(--bg)',
+                  }}
+                >
+                  <thead>
+                    <tr style={{ borderBottom: '1px solid var(--ink)', color: 'var(--ink-secondary)' }}>
+                      <th className="w-[14%] py-1.5 pr-3 font-bold">ID</th>
+                      <th className="w-[58%] py-1.5 pr-3 font-bold">Converged Subsystem &amp; Canons</th>
+                      <th className="w-[28%] py-1.5 font-bold">Lean Proof</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {modality.z3_comparative_audit.convergences.map((cv, idx, arr) => {
+                      const thm = CONV_THEOREMS[cv.id] ?? 'corpus_total_exact'
+                      return (
+                        <tr
+                          key={cv.id}
+                          style={{
+                            borderBottom:
+                              idx === arr.length - 1 ? undefined : '1px solid var(--rule-subtle)',
+                          }}
+                        >
+                          <td className="py-1.5 pr-3 font-mono-code font-bold" style={{ color: 'var(--pass)' }}>
+                            {cv.id}
+                          </td>
+                          <td className="py-1.5 pr-3">
+                            <span className="font-bold">{cv.title}</span>{' '}
+                            <span className="font-mono-code text-[11.5px]" style={{ color: 'var(--ink-muted)' }}>
+                              ({cv.cic_ref} ≡ {cv.cceo_ref})
+                            </span>
+                          </td>
+                          <td className="py-1.5">
+                            <button
+                              type="button"
+                              onClick={() => onJumpToTheorem(thm, 'CorpusModalityAudit')}
+                              className="cursor-pointer break-words text-left font-mono-code text-[11.5px] underline [overflow-wrap:anywhere]"
+                              style={{ color: 'var(--pass)' }}
+                            >
+                              {renderBreakableIdent(thm)}{'\u00A0'}↗
+                            </button>
+                          </td>
+                        </tr>
+                      )
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+        </section>
+      )}
+
+      {/* ═══════════════════════════════════════════════════════════════════ */}
+      {/* SECTION 7: 5-JURISDICTION PARTICULAR LAW CROSS-BORDER MATRIX       */}
+      {/* ═══════════════════════════════════════════════════════════════════ */}
+      {particularMatrix && (
+        <section className="space-y-5">
+          <div className="border-b pb-2" style={{ borderColor: 'var(--ink)' }}>
+            <h3 className="text-[18px] font-bold" style={{ color: 'var(--ink)' }}>
+              Five-Jurisdiction Particular Law Cross-Border Matrix &amp; 2012 DBK Kirchenaustritt Decree
+            </h3>
+            <p className="text-[14px]" style={{ color: 'var(--ink-secondary)' }}>
+              Z3 {particularMatrix.z3_version} comparative verification across{' '}
+              <strong>{particularMatrix.summary.total_jurisdictions}</strong> real-world canonical jurisdictions ({particularMatrix.summary.total_smt_checks} SMT checks: {particularMatrix.summary.total_sat_witnesses} SAT cross-border witnesses + {particularMatrix.summary.total_unsat_universal_invariants} UNSAT universal-floor invariants) certified in{' '}
+              <code className="font-mono-code text-[12.5px]">{particularMatrix.lean_certificate_path}</code>.
+            </p>
+          </div>
+
+          {/* 5-Jurisdiction Comparative Reference Table */}
+          <div className="overflow-x-auto">
+            <table
+              className="w-full border-collapse text-left text-[13px]"
+              style={{
+                borderTop: '2px solid var(--ink)',
+                borderBottom: '2px solid var(--ink)',
+                backgroundColor: 'var(--bg)',
+              }}
+            >
+              <thead>
+                <tr style={{ borderBottom: '1px solid var(--ink)', color: 'var(--ink-secondary)' }}>
+                  <th className="py-2 pr-3 font-bold">Jurisdiction</th>
+                  <th className="py-2 pr-3 text-right font-bold">Weekday Holy Days</th>
+                  <th className="py-2 pr-3 font-bold">Friday Penance (Lent / Ordinary)</th>
+                  <th className="py-2 font-bold">c. 1083 Liceity Floor</th>
+                </tr>
+              </thead>
+              <tbody>
+                {particularMatrix.jurisdictions.map((j, idx, arr) => (
+                  <tr
+                    key={j.id}
+                    style={{
+                      borderBottom:
+                        idx === arr.length - 1 ? undefined : '1px solid var(--rule-subtle)',
+                    }}
+                  >
+                    <td className="py-2 pr-3 align-top">
+                      <div className="font-bold" style={{ color: 'var(--ink)' }}>{j.name}</div>
+                      <div className="mt-0.5 font-mono-code text-[11px]" style={{ color: 'var(--ink-muted)' }}>
+                        {j.authority}
+                      </div>
+                    </td>
+                    <td className="py-2 pr-3 text-right align-top font-mono-code font-bold whitespace-nowrap">
+                      {j.weekday_holy_days_count !== undefined
+                        ? `${j.weekday_holy_days_count}`
+                        : `${j.weekday_holy_days_count_nationwide}–${j.weekday_holy_days_count_regional_max}`}
+                    </td>
+                    <td className="py-2 pr-3 align-top" style={{ color: 'var(--ink-secondary)' }}>
+                      {j.friday_penance_lenten === 'mandatoryMeatAbstinence' ? 'Meat abstinence' : 'Substitute permitted'}{' '}
+                      /{' '}
+                      {j.friday_penance_non_lenten === 'mandatoryMeatAbstinence' ? 'Meat abstinence' : 'Substitute permitted'}
+                    </td>
+                    <td className="py-2 align-top" style={{ color: 'var(--ink-secondary)' }}>
+                      {j.c1083_liceity_age}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {/* 10 SAT Cross-Border Witnesses + 5 UNSAT Universal Floors */}
+          <div className="overflow-x-auto">
+            <table
+              className="w-full table-fixed border-collapse text-left text-[13.5px]"
+              style={{
+                borderTop: '2px solid var(--ink)',
+                borderBottom: '2px solid var(--ink)',
+                backgroundColor: 'var(--bg)',
+              }}
+            >
+              <thead>
+                <tr style={{ borderBottom: '1px solid var(--ink)', color: 'var(--ink-secondary)' }}>
+                  <th className="w-[15%] py-2 pr-3 font-bold">Witness / Floor</th>
+                  <th className="w-[59%] py-2 pr-4 font-bold">Cross-Border Divergence or Universal Floor</th>
+                  <th className="w-[26%] py-2 font-bold">Lean 4 Certificate</th>
+                </tr>
+              </thead>
+              <tbody>
+                {particularMatrix.sat_witnesses.map((w) => {
+                  const thm = w.lean_theorem.replace(/^CanonLaw\.ParticularLawMatrix\./, '')
+                  return (
+                    <tr key={w.id} style={{ borderBottom: '1px solid var(--rule-subtle)' }}>
+                      <td className="py-2 pr-3 align-top">
+                        <div className="font-mono-code text-[12px] font-bold" style={{ color: 'var(--accent)' }}>
+                          {w.id.split('_')[0]}
+                        </div>
+                        <div className="mt-1">
+                          <span className="rect-tag rect-tag-warn">SAT WITNESS</span>
+                        </div>
+                      </td>
+                      <td className="py-2 pr-4 align-top">
+                        <div className="font-bold leading-snug" style={{ color: 'var(--ink)' }}>
+                          {w.title}
+                        </div>
+                        <div className="mt-0.5 font-mono-code text-[11px]" style={{ color: 'var(--ink-muted)' }}>
+                          {w.canons.join(' · ')}
+                        </div>
+                      </td>
+                      <td className="py-2 align-top">
+                        <button
+                          type="button"
+                          onClick={() => onJumpToTheorem(thm, 'ParticularLawMatrix')}
+                          className="cursor-pointer break-words text-left font-mono-code text-[11.5px] leading-snug underline [overflow-wrap:anywhere]"
+                          style={{ color: 'var(--accent)' }}
+                        >
+                          {renderBreakableIdent(thm)}{'\u00A0'}↗
+                        </button>
+                      </td>
+                    </tr>
+                  )
+                })}
+                {particularMatrix.unsat_universal_invariants.map((u, idx, arr) => {
+                  const thm = u.lean_theorem.replace(/^CanonLaw\.ParticularLawMatrix\./, '')
+                  return (
+                    <tr
+                      key={u.id}
+                      style={{
+                        borderBottom:
+                          idx === arr.length - 1 ? undefined : '1px solid var(--rule-subtle)',
+                      }}
+                    >
+                      <td className="py-2 pr-3 align-top">
+                        <div className="font-mono-code text-[12px] font-bold" style={{ color: 'var(--pass)' }}>
+                          Floor {idx + 1}
+                        </div>
+                        <div className="mt-1">
+                          <span className="rect-tag rect-tag-pass">UNSAT FLOOR</span>
+                        </div>
+                      </td>
+                      <td className="py-2 pr-4 align-top text-[13px] leading-snug" style={{ color: 'var(--ink)' }}>
+                        {u.statement}
+                      </td>
+                      <td className="py-2 align-top">
+                        <button
+                          type="button"
+                          onClick={() => onJumpToTheorem(thm, 'ParticularLawMatrix')}
+                          className="cursor-pointer break-words text-left font-mono-code text-[11.5px] leading-snug underline [overflow-wrap:anywhere]"
+                          style={{ color: 'var(--pass)' }}
+                        >
+                          {renderBreakableIdent(thm)}{'\u00A0'}↗
+                        </button>
+                      </td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
     </div>
   )
 }

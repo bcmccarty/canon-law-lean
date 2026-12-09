@@ -409,6 +409,58 @@ open CanonLaw.AmendmentDossier
           <p className="text-[14.5px]" style={{ color: 'var(--ink-secondary)' }}>
             Formal legislative drafts for the 1983 Latin Code (CIC) and 1990 Eastern Code (CCEO) prepared for Dicastery for Legislative Texts review, strictly separated from non-legislative <code className="font-mono-code text-[13px]">vatican.va</code> web-edition synchronization lags and preserved Eastern Catholic traditions.
           </p>
+          <p className="mt-1.5 text-[13.5px]" style={{ color: 'var(--ink-secondary)' }}>
+            <strong style={{ color: 'var(--ink)' }}>Downloads: </strong>
+            <a
+              href="/downloads/AMENDMENT_PROPOSALS.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline"
+              style={{ color: 'var(--accent)' }}
+            >
+              Amendment Dossier (MD)
+            </a>
+            {' · '}
+            <a
+              href="/downloads/amendment_proposals.json"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline"
+              style={{ color: 'var(--accent)' }}
+            >
+              Machine-Readable Dossier (JSON)
+            </a>
+            {' · '}
+            <a
+              href="/downloads/REVIEW_BRIEF.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline"
+              style={{ color: 'var(--accent)' }}
+            >
+              Canonist Review Brief (MD)
+            </a>
+            {' · '}
+            <a
+              href="/downloads/paper.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline"
+              style={{ color: 'var(--accent)' }}
+            >
+              Paper (PDF)
+            </a>
+            {' · '}
+            <a
+              href="/downloads/paper.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline"
+              style={{ color: 'var(--accent)' }}
+            >
+              Paper (HTML)
+            </a>
+          </p>
         </div>
 
         <div className="overflow-x-auto">

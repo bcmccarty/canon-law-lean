@@ -22,6 +22,8 @@ const MULTIBOOK_REPORT_PATH = path.join(REPO_DIR, 'tools', 'multibook_report.jso
 const CCEO_DEEP_REPORT_PATH = path.join(REPO_DIR, 'tools', 'cceo_deep_report.json')
 const BLIND_V2_REPORT_PATH = path.join(REPO_DIR, 'tools', 'blind_v2_report.json')
 const AMENDMENT_DOSSIER_PATH = path.join(REPO_DIR, 'dossier', 'amendment_proposals.json')
+const MODALITY_AUDIT_REPORT_PATH = path.join(REPO_DIR, 'tools', 'modality_audit_report.json')
+const PARTICULAR_LAW_REPORT_PATH = path.join(REPO_DIR, 'tools', 'particular_law_report.json')
 
 const MODULE_META = {
   Basic: {
@@ -468,17 +470,41 @@ const MODULE_META = {
       'Peer-review-ready JCD Canonist Amendment Proposal Dossier certifying 17 verbatim Latin Textus Vigens → Textus Emendatus drafts (8 mechanical 2015 pointer restorations, 5 Vocare Peccatores harmonizations, 4 dual-code structural proposals), 38 non-legislative vatican.va web sync entries, and 12 preserved Eastern traditions with zero overlap.',
     highlights: ['17 Verbatim Latin Drafts', 'Zero Overlap w/ Eastern Law', '81/81 Theorem Links Verified', '38 Web-Sync Checklist'],
   },
-  Examples: {
+  CorpusModalityAudit: {
     order: 37,
+    bookKey: 'empirical_audits',
+    bookNumeral: 'Modality',
+    bookLabel: 'Empirical Audits',
+    latinTitle: 'Auditio Modalitatis et Numerorum',
+    englishTitle: '3,298-Canon Modality & Numeric Audit',
+    canonRange: 'CIC c. 10 & CCEO c. 1495 · 14 Asymmetries · 6 Convergences',
+    summary:
+      'Blind full-corpus scan across all 3,298 official Vatican Latin canons (1,752 CIC + 1,546 CCEO) certifying 382 strict explicit-invalidity canons (183 CIC [10.45%] vs. 199 CCEO [12.87%]; Book III 0/87), 638 numeric/deadline threshold canons, 14 Z3-synthesized CIC-CCEO statutory asymmetries, and 6 converged cross-code invariants.',
+    highlights: ['382 Explicit-Invalidity Canons', 'CIC Book III 0/87 Pure Liceity', '14 Z3 CIC-CCEO Asymmetries', '6 Converged Equivalences'],
+  },
+  ParticularLawMatrix: {
+    order: 38,
+    bookKey: 'special_laws',
+    bookNumeral: 'Part. Law',
+    bookLabel: 'Particular Law Matrix',
+    latinTitle: 'Matrix Iuris Particularis',
+    englishTitle: '5-Conference Particular Law Matrix',
+    canonRange: 'Universal · USCCB · CCCB · CBCEW · DBK · 2012 Kirchenaustritt',
+    summary:
+      'Five-jurisdiction comparative formalization (Universal CIC, USCCB, CCCB Canada, CBCEW England & Wales, DBK Germany) with 10 Z3 SAT cross-border witnesses and 5 Z3 UNSAT universal-floor invariants spanning Holy Days, Friday penance, c. 1083 marriage age liceity vs. validity, and the 2012 DBK Kirchenaustritt General Decree.',
+    highlights: ['5 Canonical Jurisdictions', '2012 DBK Kirchenaustritt Decree', 'CCCB 2-Day & CBCEW 2017 Norms', '5 Universal-Floor Invariants'],
+  },
+  Examples: {
+    order: 39,
     bookKey: 'examples',
     bookNumeral: 'Ex.',
     bookLabel: 'Case Studies',
     latinTitle: 'Quaestiones Disputatae',
     englishTitle: 'Cross-Book Case Studies',
-    canonRange: 'Books I–VII, CCEO, UDG, Rota & Legislative Dossier',
+    canonRange: 'Books I–VII, CCEO, UDG, Rota, Modality & Particular Law',
     summary:
-      'Machine-checked canonical scenarios bridging all seven Books of the 1983 Code, authentic interpretations, special laws, temporal traces, defeasible logic, open texture, Dignitas Connubii & Rota jurisprudence, SMT certificates, deep Eastern Code institutions, interregnum constitutional boundaries, and the canonist amendment dossier.',
-    highlights: ['41 Cross-Book Scenarios', 'CIC & CCEO Dual-Code', 'Rota K3 & AI Refinements', 'Legislative Dossier'],
+      'Machine-checked canonical scenarios bridging all seven Books of the 1983 Code, authentic interpretations, special laws, temporal traces, defeasible logic, open texture, Dignitas Connubii & Rota jurisprudence, SMT certificates, deep Eastern Code institutions, interregnum constitutional boundaries, legislative dossier, 3,298-canon modality asymmetries, and 5-conference particular law.',
+    highlights: ['43 Cross-Book Scenarios', 'CIC & CCEO Dual-Code', 'Rota K3 & Modality Audit', '5-Conference Matrix'],
   },
 }
 
@@ -1479,6 +1505,16 @@ function main() {
     amendmentDossier = JSON.parse(fs.readFileSync(AMENDMENT_DOSSIER_PATH, 'utf8'))
   }
 
+  let modalityAuditReport = null
+  if (fs.existsSync(MODALITY_AUDIT_REPORT_PATH)) {
+    modalityAuditReport = JSON.parse(fs.readFileSync(MODALITY_AUDIT_REPORT_PATH, 'utf8'))
+  }
+
+  let particularLawReport = null
+  if (fs.existsSync(PARTICULAR_LAW_REPORT_PATH)) {
+    particularLawReport = JSON.parse(fs.readFileSync(PARTICULAR_LAW_REPORT_PATH, 'utf8'))
+  }
+
   const examplesModule = modules.find((m) => m.module === 'Examples')
   const caseStudies = buildCaseStudies(examplesModule)
   const catalog = parseCatalogFile(path.join(CANON_DIR, 'Catalog.lean'))
@@ -1521,6 +1557,8 @@ function main() {
     cceoDeepReport,
     blindV2Report,
     amendmentDossier,
+    modalityAuditReport,
+    particularLawReport,
     modules: modules.map(({ declarations, ...rest }) => ({
       ...rest,
       declarationCount: declarations.length,

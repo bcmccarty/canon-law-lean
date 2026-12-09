@@ -7,7 +7,7 @@
   "total_smt_checks": 26,
   "total_sat_witnesses": 13,
   "total_unsat_proofs": 13,
-  "total_elapsed_ms": 105.98,
+  "total_elapsed_ms": 84.71,
   "queries": [
     {
       "id": "Q1",
@@ -23,7 +23,7 @@
       "checks": 6,
       "sat_count": 4,
       "unsat_count": 2,
-      "elapsed_ms": 55.25,
+      "elapsed_ms": 36.97,
       "witnesses": [
         {
           "family": "conditioned_past_present_true",
@@ -152,7 +152,7 @@
       "checks": 3,
       "sat_count": 1,
       "unsat_count": 2,
-      "elapsed_ms": 3.88,
+      "elapsed_ms": 2.84,
       "witnesses": [
         {
           "ordained_grade": "priest",
@@ -199,7 +199,7 @@
       "checks": 4,
       "sat_count": 2,
       "unsat_count": 2,
-      "elapsed_ms": 24.18,
+      "elapsed_ms": 23.21,
       "witnesses": [
         {
           "scenario": "global_minimal_mid_trial_collapse",
@@ -258,7 +258,7 @@
       "checks": 4,
       "sat_count": 2,
       "unsat_count": 2,
-      "elapsed_ms": 4.35,
+      "elapsed_ms": 4.49,
       "witnesses": [
         {
           "part": "4A_latin_vs_eastern_latae_sententiae",
@@ -316,7 +316,7 @@
       "checks": 4,
       "sat_count": 2,
       "unsat_count": 2,
-      "elapsed_ms": 6.8,
+      "elapsed_ms": 7.53,
       "witnesses": [
         {
           "dispensable_in_omnia_parata": "crimeConjugicide_c1090",
@@ -369,7 +369,7 @@
       "checks": 5,
       "sat_count": 2,
       "unsat_count": 3,
-      "elapsed_ms": 9.01,
+      "elapsed_ms": 7.64,
       "witnesses": [
         {
           "part": "6A_holy_day_universal_vs_usccb_divergence",

@@ -75,6 +75,65 @@ export const AuditManifest: React.FC<AuditManifestProps> = ({ data, onOpenModule
                 </td>
               </tr>
             ))}
+            <tr className="border-b" style={{ borderColor: 'var(--rule)' }}>
+              <th
+                className="w-48 py-2 pr-4 text-left text-[14px] font-bold"
+                style={{ color: 'var(--ink-secondary)' }}
+              >
+                Publications &amp; Artifacts
+              </th>
+              <td className="py-2 text-[14px]" style={{ color: 'var(--ink)' }}>
+                <a
+                  href="/downloads/paper.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline"
+                  style={{ color: 'var(--accent)' }}
+                >
+                  Paper (PDF)
+                </a>
+                {' · '}
+                <a
+                  href="/downloads/paper.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline"
+                  style={{ color: 'var(--accent)' }}
+                >
+                  Paper (HTML)
+                </a>
+                {' · '}
+                <a
+                  href="/downloads/REVIEW_BRIEF.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline"
+                  style={{ color: 'var(--accent)' }}
+                >
+                  Canonist Review Brief (MD)
+                </a>
+                {' · '}
+                <a
+                  href="/downloads/AMENDMENT_PROPOSALS.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline"
+                  style={{ color: 'var(--accent)' }}
+                >
+                  Amendment Dossier (MD)
+                </a>
+                {' / '}
+                <a
+                  href="/downloads/amendment_proposals.json"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline"
+                  style={{ color: 'var(--accent)' }}
+                >
+                  JSON
+                </a>
+              </td>
+            </tr>
           </tbody>
         </table>
       </section>

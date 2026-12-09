@@ -65,6 +65,10 @@ import {
   type TriVal,
   type OpenTextureDomainKey,
   type OpenTextureSimInput,
+  type CertitudeDegreeKey,
+  type PsychicImpairmentKindKey,
+  type ExcludedEssentialElementKey,
+  type RotaEvidenceInput,
 } from '../evaluators/frontierLogic'
 import {
   CURIAL_OFFICE_META,
@@ -349,6 +353,37 @@ const INIT_PARTICULAR_LAW: ParticularLawSimInput = {
   accusedRank: 'layOrSimpleCleric',
   hasPapalMandateForJudge: false,
   curialMatter: 'gravioraDelictaOrDoctrine',
+  marriageMaleAge: 17,
+  marriageFemaleAge: 16,
+  marriageHasOrdinaryDispensation: false,
+  declaredCivilKirchenaustritt: false,
+  internalApostasyHeresySchismIntent: false,
+  kirchenaustrittDangerOfDeath: false,
+  kirchenaustrittRepentanceBeforeDeath: false,
+}
+
+const INIT_ROTA_EVIDENCE: RotaEvidenceInput = {
+  enabled: false,
+  certitudeDegree: 'moralCertitude',
+  derivedFromActsAndProofs: true,
+  excludesPrudentPositiveDoubt: true,
+  abstractPossibilityOfContraryRemains: true,
+  antecedentToWedding: true,
+  gravePsychicAnomaly: true,
+  impairmentKind: 'trueIncapacity',
+  affectsCriticalDiscretion: true,
+  preventsAssumingEssentialObligations: false,
+  courtExpertEmployed: true,
+  adheresToChristianAnthropology: true,
+  answeredArt209Questions: true,
+  evidentlyUselessFromCircumstances: false,
+  positiveActOfWill: false,
+  excludedEssentialElement: 'bonumSacramenti',
+  hasCausaSimulandi: true,
+  hasExtrajudicialConfession: true,
+  hasCorroboratingCircumstances: true,
+  extrinsicAndGraveFear: false,
+  compelledToChooseMarriage: false,
 }
 
 const INIT_TIMELINE: CanonicalEventTSM[] = [
@@ -368,6 +403,7 @@ const INIT_OPEN_TEXTURE: OpenTextureSimInput = {
     psychicIncapacity: 'knownFalse',
     graveFear: 'knownFalse',
     simulation: 'knownFalse',
+    rota: INIT_ROTA_EVIDENCE,
   },
   penal: {
     isCatholic: true,
@@ -820,10 +856,56 @@ const PARTICULAR_LAW_EXAMPLES: {
   label: string
   build: () => ParticularLawSimInput
 }[] = [
-  { id: 'assumption_sat', label: 'Assumption on Saturday (USCCB)', build: () => ({ ...INIT_PARTICULAR_LAW }) },
+  { id: 'assumption_sat', label: 'Assumption Sat (USCCB)', build: () => ({ ...INIT_PARTICULAR_LAW }) },
+  {
+    id: 'cccb_aug15_tue',
+    label: 'Aug 15 Tue & 17M/16F (CCCB)',
+    build: () => ({
+      ...INIT_PARTICULAR_LAW,
+      profile: 'cccbCanada',
+      feast: 'assumption',
+      dayOfWeek: 'tue',
+      occasionallyTransferred: false,
+      penitentialDay: 'lentenFriday',
+      marriageMaleAge: 17,
+      marriageFemaleAge: 16,
+      marriageHasOrdinaryDispensation: false,
+    }),
+  },
+  {
+    id: 'cbcew_epiphany_fri',
+    label: 'Epiphany & Fri (CBCEW)',
+    build: () => ({
+      ...INIT_PARTICULAR_LAW,
+      profile: 'cbcewEnglandWales',
+      feast: 'epiphany',
+      dayOfWeek: 'wed',
+      occasionallyTransferred: false,
+      penitentialDay: 'nonLentenFriday',
+      isSolemnity: false,
+      marriageMaleAge: 17,
+      marriageFemaleAge: 16,
+    }),
+  },
+  {
+    id: 'dbk_kirchenaustritt',
+    label: '2012 DBK Kirchenaustritt',
+    build: () => ({
+      ...INIT_PARTICULAR_LAW,
+      profile: 'dbkGermany',
+      feast: 'easterMonday',
+      dayOfWeek: 'mon',
+      occasionallyTransferred: false,
+      penitentialDay: 'lentenFriday',
+      declaredCivilKirchenaustritt: true,
+      internalApostasyHeresySchismIntent: false,
+      kirchenaustrittDangerOfDeath: false,
+      kirchenaustrittRepentanceBeforeDeath: false,
+    }),
+  },
   {
     id: 'dec8_transfer',
-    label: 'Dec 8 transferred (DDW 51/25)',
+    label: 'Dec 8 transfer (DDW 51/25)',
     build: () => ({
       ...INIT_PARTICULAR_LAW,
       feast: 'immaculateConception',
@@ -832,38 +914,8 @@ const PARTICULAR_LAW_EXAMPLES: {
     }),
   },
   {
-    id: 'dec8_proper_mon',
-    label: 'Dec 8 proper Monday (USCCB)',
-    build: () => ({
-      ...INIT_PARTICULAR_LAW,
-      feast: 'immaculateConception',
-      dayOfWeek: 'mon',
-      occasionallyTransferred: false,
-    }),
-  },
-  {
-    id: 'ascension_thu',
-    label: 'Ascension Thursday (5 provinces)',
-    build: () => ({
-      ...INIT_PARTICULAR_LAW,
-      profile: 'usccbThursdayAscension',
-      feast: 'ascension',
-      dayOfWeek: 'thu',
-      occasionallyTransferred: false,
-    }),
-  },
-  {
-    id: 'large_diocese_5m',
-    label: '$5M sale in ≥500k diocese',
-    build: () => ({
-      ...INIT_PARTICULAR_LAW,
-      alienationProfile: 'usccbLargeDiocese',
-      assetValueUSD: 5_000_000,
-    }),
-  },
-  {
     id: 'sst_derog_signatura',
-    label: 'SST DDF derogation & Signatura',
+    label: 'SST derogation & Signatura',
     build: () => ({
       ...INIT_PARTICULAR_LAW,
       offenseEndYear: 1985,
@@ -995,6 +1047,66 @@ const OPEN_TEXTURE_EXAMPLES: { id: string; label: string; build: () => OpenTextu
     build: () => ({
       ...INIT_OPEN_TEXTURE,
       subDomain: 'alienation',
+    }),
+  },
+  {
+    id: 'ot_rota_c1095',
+    label: 'Rota: c. 1095 incapacity',
+    build: () => ({
+      ...INIT_OPEN_TEXTURE,
+      subDomain: 'marriage',
+      marriage: {
+        ...INIT_OPEN_TEXTURE.marriage,
+        lackOfDiscretion: 'openPrudential',
+        rota: {
+          ...INIT_ROTA_EVIDENCE,
+          enabled: true,
+          certitudeDegree: 'moralCertitude',
+          impairmentKind: 'trueIncapacity',
+          affectsCriticalDiscretion: true,
+        },
+      },
+    }),
+  },
+  {
+    id: 'ot_rota_difficulty',
+    label: 'Rota: JPII mere difficulty',
+    build: () => ({
+      ...INIT_OPEN_TEXTURE,
+      subDomain: 'marriage',
+      marriage: {
+        ...INIT_OPEN_TEXTURE.marriage,
+        lackOfDiscretion: 'openPrudential',
+        rota: {
+          ...INIT_ROTA_EVIDENCE,
+          enabled: true,
+          certitudeDegree: 'moralCertitude',
+          impairmentKind: 'mereDifficulty',
+          affectsCriticalDiscretion: true,
+        },
+      },
+    }),
+  },
+  {
+    id: 'ot_rota_preponderance',
+    label: 'Rota: c. 1101 preponderance',
+    build: () => ({
+      ...INIT_OPEN_TEXTURE,
+      subDomain: 'marriage',
+      marriage: {
+        ...INIT_OPEN_TEXTURE.marriage,
+        lackOfDiscretion: 'knownFalse',
+        simulation: 'openPrudential',
+        rota: {
+          ...INIT_ROTA_EVIDENCE,
+          enabled: true,
+          certitudeDegree: 'preponderanceOfEvidence',
+          positiveActOfWill: true,
+          excludedEssentialElement: 'bonumSacramenti',
+          hasCausaSimulandi: true,
+          hasExtrajudicialConfession: true,
+        },
+      },
     }),
   },
 ]
@@ -1712,13 +1824,35 @@ export const CalculatorWorkbench: React.FC<CalculatorWorkbenchProps> = ({
         label: 'Friday Penance',
         value: particularLawRes.penanceLabel,
         detail: particularLawRes.penanceDetail,
-        canon: 'cc. 1251, 1253',
+        canon: 'cc. 1250–1253',
         tone:
           particularLawRes.penanceObligation === 'liftedBySolemnity'
             ? 'neutral'
             : particularLawRes.penanceObligation === 'meatAbstinenceOrSubstitutePenance'
               ? 'warn'
               : 'pass',
+      },
+      {
+        label: 'Marriage Age (c. 1083)',
+        value: particularLawRes.marriageAgeLabel,
+        detail: particularLawRes.marriageAgeDetail,
+        canon: 'CIC c. 1083 §§1–2',
+        tone: !particularLawRes.marriageAgeValid
+          ? 'fail'
+          : particularLawRes.marriageAgeLicit
+            ? 'pass'
+            : 'warn',
+      },
+      {
+        label: '2012 DBK Kirchenaustritt',
+        value: particularLawRes.kirchenaustrittLabel,
+        detail: particularLawRes.kirchenaustrittDetail,
+        canon: 'DBK 2012; c. 1117',
+        tone: !particularLaw.declaredCivilKirchenaustritt
+          ? 'neutral'
+          : particularLawRes.kirchenaustrittDecreeActive && !particularLaw.kirchenaustrittDangerOfDeath
+            ? 'warn'
+            : 'pass',
       },
       {
         label: 'Alienation Tier',
@@ -1752,7 +1886,7 @@ export const CalculatorWorkbench: React.FC<CalculatorWorkbenchProps> = ({
         tone: 'neutral',
       },
     ]
-    plainSummary = `Holy Day: ${particularLawRes.holyDayLabel}${particularLawRes.holyDayDetail ? ` (${particularLawRes.holyDayDetail})` : ''}. Alienation: ${particularLawRes.alienationLabel} (${particularLawRes.alienationDetail}). SST: ${particularLawRes.sstLabel} (${particularLawRes.sstDetail}). Curia: ${particularLawRes.curialDicasteryLabel} (${particularLawRes.curialArticle}).`
+    plainSummary = `Holy Day: ${particularLawRes.holyDayLabel}${particularLawRes.holyDayDetail ? ` (${particularLawRes.holyDayDetail})` : ''}. Penance: ${particularLawRes.penanceLabel}. Marriage Age: ${particularLawRes.marriageAgeLabel}. Kirchenaustritt: ${particularLawRes.kirchenaustrittLabel}. SST: ${particularLawRes.sstLabel}.`
     derivation = particularLawRes.derivation
     leanSnippet = particularLawRes.leanSnippet
   } else {
@@ -1914,7 +2048,15 @@ export const CalculatorWorkbench: React.FC<CalculatorWorkbenchProps> = ({
             label: `${p.label}${p.isCompleteHinge ? ' · HINGE' : ''}`,
             tone: 'warn' as const,
           }))
-        : [{ label: 'NONE — BLACK-LETTER LAW DECIDES', tone: 'neutral' as const }]
+        : [
+            {
+              label:
+                openTextureRes.rotaApplied && openTextureRes.baseVerdict === 'openPrudential'
+                  ? 'NONE — ROTA DOSSIER DECIDES'
+                  : 'NONE — BLACK-LETTER LAW DECIDES',
+              tone: 'neutral' as const,
+            },
+          ]
 
     if (openTexture.subDomain === 'marriage') {
       verdicts = [
@@ -1945,6 +2087,28 @@ export const CalculatorWorkbench: React.FC<CalculatorWorkbenchProps> = ({
           canon: 'cc. 1060, 1608 §4',
           tone: openTextureRes.primaryVerdict === 'openPrudential' ? 'warn' : 'pass',
         },
+        ...(openTextureRes.rotaApplied
+          ? [
+              {
+                label: 'Rota K₃ Refinement',
+                value:
+                  openTextureRes.baseVerdict === 'openPrudential' &&
+                  openTextureRes.primaryVerdict === 'knownFalse'
+                    ? 'Constat de Nullitate'
+                    : openTextureRes.primaryVerdict === 'openPrudential'
+                      ? 'Non Constat'
+                      : 'Black-Letter Preserved',
+                detail: `certitude: ${openTextureRes.rotaMoralCertitude ? 'moral certitude attained' : 'insufficient (DC Art. 247)'} · base: ${openTextureRes.baseVerdict} → ${openTextureRes.primaryVerdict}`,
+                canon: 'DC Arts. 203–247; Rota',
+                tone: (openTextureRes.baseVerdict === 'openPrudential' &&
+                openTextureRes.primaryVerdict === 'knownFalse'
+                  ? 'fail'
+                  : openTextureRes.primaryVerdict === 'openPrudential'
+                    ? 'warn'
+                    : 'pass') as 'pass' | 'fail' | 'warn',
+              },
+            ]
+          : []),
       ]
     } else if (openTexture.subDomain === 'penal') {
       verdicts = [
@@ -3895,9 +4059,13 @@ export const CalculatorWorkbench: React.FC<CalculatorWorkbenchProps> = ({
                         }
                         className="acad-select max-w-[250px]"
                       >
-                        <option value="usccbSundayAscension">USCCB (Ascension on Sunday)</option>
-                        <option value="usccbThursdayAscension">USCCB (5 Ascension Thursday provinces)</option>
                         <option value="universalBaseline">Universal 1983 CIC baseline (c. 1246 §1)</option>
+                        <option value="usccbSundayAscension">USCCB (United States — Sunday Ascension)</option>
+                        <option value="usccbThursdayAscension">USCCB (United States — 5 Ascension Thu provinces)</option>
+                        <option value="cccbCanada">CCCB (Canada — Jan 1 &amp; Dec 25 weekday only)</option>
+                        <option value="cbcewEnglandWales">CBCEW (England &amp; Wales — 2017/2011 norms)</option>
+                        <option value="dbkGermany">DBK (Germany — Nationwide Partikularnorm Nr. 15/16)</option>
+                        <option value="dbkGermanyRegional">DBK (Germany — Regional Länder feasts active)</option>
                       </select>
                     </InputRow>
                     <InputRow label="Holy Day feast (c. 1246 §1)">
@@ -4009,6 +4177,93 @@ export const CalculatorWorkbench: React.FC<CalculatorWorkbenchProps> = ({
                       onChange={(v) => setParticularLaw((p) => ({ ...p, isExVotoOrPrecious: v }))}
                       label="Ex-voto gift or precious artistic/historical item (c. 1292 §2 floor)"
                     />
+                  </div>
+                </fieldset>
+
+                <fieldset className="fieldset-90s">
+                  <legend className="legend-90s">
+                    Marriage Age (c. 1083 §§1–2) &amp; 2012 DBK Kirchenaustritt Decree
+                  </legend>
+                  <div className="space-y-1.5">
+                    <InputRow label="Couple ages (Male / Female — universal validity 16M/14F)">
+                      <div className="flex items-center gap-1.5">
+                        <input
+                          type="number"
+                          min={12}
+                          max={90}
+                          value={particularLaw.marriageMaleAge}
+                          onChange={(e) =>
+                            setParticularLaw((p) => ({
+                              ...p,
+                              marriageMaleAge: Math.max(0, Number(e.target.value) || 0),
+                            }))
+                          }
+                          className="acad-input font-mono-code w-16"
+                          aria-label="Marriage male age"
+                        />
+                        <span>/</span>
+                        <input
+                          type="number"
+                          min={12}
+                          max={90}
+                          value={particularLaw.marriageFemaleAge}
+                          onChange={(e) =>
+                            setParticularLaw((p) => ({
+                              ...p,
+                              marriageFemaleAge: Math.max(0, Number(e.target.value) || 0),
+                            }))
+                          }
+                          className="acad-input font-mono-code w-16"
+                          aria-label="Marriage female age"
+                        />
+                      </div>
+                    </InputRow>
+                    <CheckRow
+                      checked={particularLaw.marriageHasOrdinaryDispensation}
+                      onChange={(v) =>
+                        setParticularLaw((p) => ({ ...p, marriageHasOrdinaryDispensation: v }))
+                      }
+                      label="Local Ordinary dispensation from higher conference liceity age (c. 1083 §2)"
+                    />
+                    <div className="my-1 border-t" style={{ borderColor: 'var(--rule)' }} />
+                    <CheckRow
+                      checked={particularLaw.declaredCivilKirchenaustritt}
+                      onChange={(v) =>
+                        setParticularLaw((p) => ({ ...p, declaredCivilKirchenaustritt: v }))
+                      }
+                      label="Declared civil Kirchenaustritt (2012 DBK General Decree)"
+                    />
+                    {particularLaw.declaredCivilKirchenaustritt && (
+                      <>
+                        <CheckRow
+                          checked={particularLaw.internalApostasyHeresySchismIntent}
+                          onChange={(v) =>
+                            setParticularLaw((p) => ({
+                              ...p,
+                              internalApostasyHeresySchismIntent: v,
+                            }))
+                          }
+                          label="Internal intent of apostasy, heresy, or schism (cc. 751, 1364 §1)"
+                        />
+                        <CheckRow
+                          checked={particularLaw.kirchenaustrittDangerOfDeath}
+                          onChange={(v) =>
+                            setParticularLaw((p) => ({ ...p, kirchenaustrittDangerOfDeath: v }))
+                          }
+                          label="In danger of death — emergency absolution & Viaticum (cc. 976, 921)"
+                        />
+                        <CheckRow
+                          checked={particularLaw.kirchenaustrittRepentanceBeforeDeath}
+                          onChange={(v) =>
+                            setParticularLaw((p) => ({
+                              ...p,
+                              kirchenaustrittRepentanceBeforeDeath: v,
+                            }))
+                          }
+                          label="Showed sign of repentance before death (restores funeral, c. 1184)"
+                        />
+                      </>
+                    )}
                   </div>
                 </fieldset>
 
@@ -4393,6 +4648,248 @@ export const CalculatorWorkbench: React.FC<CalculatorWorkbenchProps> = ({
                             </select>
                           </InputRow>
                         ))}
+                      </div>
+                    </fieldset>
+
+                    <fieldset className="fieldset-90s">
+                      <legend className="legend-90s">
+                        Roman Rota Evidentiary Dossier — Dignitas Connubii
+                      </legend>
+                      <div className="space-y-1.5">
+                        <CheckRow
+                          checked={!!openTexture.marriage.rota?.enabled}
+                          onChange={(v) =>
+                            setOpenTexture((p) => ({
+                              ...p,
+                              marriage: {
+                                ...p.marriage,
+                                rota: { ...(p.marriage.rota ?? INIT_ROTA_EVIDENCE), enabled: v },
+                              },
+                            }))
+                          }
+                          label="Apply Roman Rota dossier (resolveOpenMarriageByRotaEvidence)"
+                        />
+                        {openTexture.marriage.rota?.enabled && (
+                          <>
+                            <InputRow label="Judicial certitude degree (DC Art. 247; Pius XII 1942)">
+                              <select
+                                value={openTexture.marriage.rota.certitudeDegree}
+                                onChange={(e) =>
+                                  setOpenTexture((p) => ({
+                                    ...p,
+                                    marriage: {
+                                      ...p.marriage,
+                                      rota: {
+                                        ...(p.marriage.rota ?? INIT_ROTA_EVIDENCE),
+                                        certitudeDegree: e.target.value as CertitudeDegreeKey,
+                                      },
+                                    },
+                                  }))
+                                }
+                                className="acad-select"
+                              >
+                                <option value="mereProbability">Mere probability</option>
+                                <option value="preponderanceOfEvidence">Preponderance of evidence</option>
+                                <option value="moralCertitude">Moral certitude (required)</option>
+                                <option value="absoluteCertitude">Absolute certitude</option>
+                              </select>
+                            </InputRow>
+                            <CheckRow
+                              checked={openTexture.marriage.rota.derivedFromActsAndProofs}
+                              onChange={(v) =>
+                                setOpenTexture((p) => ({
+                                  ...p,
+                                  marriage: {
+                                    ...p.marriage,
+                                    rota: {
+                                      ...(p.marriage.rota ?? INIT_ROTA_EVIDENCE),
+                                      derivedFromActsAndProofs: v,
+                                    },
+                                  },
+                                }))
+                              }
+                              label="Derived ex actis et probatis (DC Art. 247 §3; c. 1608 §2)"
+                            />
+                            <CheckRow
+                              checked={openTexture.marriage.rota.excludesPrudentPositiveDoubt}
+                              onChange={(v) =>
+                                setOpenTexture((p) => ({
+                                  ...p,
+                                  marriage: {
+                                    ...p.marriage,
+                                    rota: {
+                                      ...(p.marriage.rota ?? INIT_ROTA_EVIDENCE),
+                                      excludesPrudentPositiveDoubt: v,
+                                    },
+                                  },
+                                }))
+                              }
+                              label="Excludes every prudent positive doubt of error (DC Art. 247 §2)"
+                            />
+                            <div className="my-1 border-t" style={{ borderColor: 'var(--rule)' }} />
+                            <InputRow label="c. 1095 clinical threshold (JPII 1987/1988 Rota)">
+                              <select
+                                value={openTexture.marriage.rota.impairmentKind}
+                                onChange={(e) =>
+                                  setOpenTexture((p) => ({
+                                    ...p,
+                                    marriage: {
+                                      ...p.marriage,
+                                      rota: {
+                                        ...(p.marriage.rota ?? INIT_ROTA_EVIDENCE),
+                                        impairmentKind: e.target.value as PsychicImpairmentKindKey,
+                                      },
+                                    },
+                                  }))
+                                }
+                                className="acad-select"
+                              >
+                                <option value="trueIncapacity">True canonical incapacity (incapacitas)</option>
+                                <option value="mereDifficulty">Mere psychological difficulty (difficultas)</option>
+                                <option value="noAnomaly">No psychic anomaly</option>
+                              </select>
+                            </InputRow>
+                            <CheckRow
+                              checked={
+                                openTexture.marriage.rota.antecedentToWedding &&
+                                openTexture.marriage.rota.gravePsychicAnomaly
+                              }
+                              onChange={(v) =>
+                                setOpenTexture((p) => ({
+                                  ...p,
+                                  marriage: {
+                                    ...p.marriage,
+                                    rota: {
+                                      ...(p.marriage.rota ?? INIT_ROTA_EVIDENCE),
+                                      antecedentToWedding: v,
+                                      gravePsychicAnomaly: v,
+                                    },
+                                  },
+                                }))
+                              }
+                              label="Antecedent grave psychic anomaly at consent (DC Art. 209 §1)"
+                            />
+                            <CheckRow
+                              checked={openTexture.marriage.rota.affectsCriticalDiscretion}
+                              onChange={(v) =>
+                                setOpenTexture((p) => ({
+                                  ...p,
+                                  marriage: {
+                                    ...p.marriage,
+                                    rota: {
+                                      ...(p.marriage.rota ?? INIT_ROTA_EVIDENCE),
+                                      affectsCriticalDiscretion: v,
+                                    },
+                                  },
+                                }))
+                              }
+                              label="Gravely impairs critical discretion of judgment (c. 1095 n. 2°)"
+                            />
+                            <CheckRow
+                              checked={openTexture.marriage.rota.preventsAssumingEssentialObligations}
+                              onChange={(v) =>
+                                setOpenTexture((p) => ({
+                                  ...p,
+                                  marriage: {
+                                    ...p.marriage,
+                                    rota: {
+                                      ...(p.marriage.rota ?? INIT_ROTA_EVIDENCE),
+                                      preventsAssumingEssentialObligations: v,
+                                    },
+                                  },
+                                }))
+                              }
+                              label="Prevents assuming essential obligations (c. 1095 n. 3°)"
+                            />
+                            <CheckRow
+                              checked={
+                                openTexture.marriage.rota.courtExpertEmployed &&
+                                openTexture.marriage.rota.adheresToChristianAnthropology &&
+                                openTexture.marriage.rota.answeredArt209Questions
+                              }
+                              onChange={(v) =>
+                                setOpenTexture((p) => ({
+                                  ...p,
+                                  marriage: {
+                                    ...p.marriage,
+                                    rota: {
+                                      ...(p.marriage.rota ?? INIT_ROTA_EVIDENCE),
+                                      courtExpertEmployed: v,
+                                      adheresToChristianAnthropology: v,
+                                      answeredArt209Questions: v,
+                                    },
+                                  },
+                                }))
+                              }
+                              label="Court-appointed expert compliant (DC Arts. 203–209; c. 1678 §3)"
+                            />
+                            <div className="my-1 border-t" style={{ borderColor: 'var(--rule)' }} />
+                            <CheckRow
+                              checked={openTexture.marriage.rota.positiveActOfWill}
+                              onChange={(v) =>
+                                setOpenTexture((p) => ({
+                                  ...p,
+                                  marriage: {
+                                    ...p.marriage,
+                                    rota: {
+                                      ...(p.marriage.rota ?? INIT_ROTA_EVIDENCE),
+                                      positiveActOfWill: v,
+                                    },
+                                  },
+                                }))
+                              }
+                              label="Positive act of will excluding marriage/element (c. 1101 §2)"
+                            />
+                            {openTexture.marriage.rota.positiveActOfWill && (
+                              <InputRow label="Excluded essential element (c. 1101 §2)">
+                                <select
+                                  value={openTexture.marriage.rota.excludedEssentialElement}
+                                  onChange={(e) =>
+                                    setOpenTexture((p) => ({
+                                      ...p,
+                                      marriage: {
+                                        ...p.marriage,
+                                        rota: {
+                                          ...(p.marriage.rota ?? INIT_ROTA_EVIDENCE),
+                                          excludedEssentialElement: e.target
+                                            .value as ExcludedEssentialElementKey,
+                                        },
+                                      },
+                                    }))
+                                  }
+                                  className="acad-select"
+                                >
+                                  <option value="totalMarriage">Total simulation (matrimonium ipsum)</option>
+                                  <option value="bonumProlis">Bonum prolis (offspring)</option>
+                                  <option value="bonumFidei">Bonum fidei (fidelity / unity)</option>
+                                  <option value="bonumSacramenti">Bonum sacramenti (indissolubility)</option>
+                                  <option value="bonumConiugum">Bonum coniugum (good of spouses)</option>
+                                  <option value="none">None specified</option>
+                                </select>
+                              </InputRow>
+                            )}
+                            <CheckRow
+                              checked={
+                                openTexture.marriage.rota.extrinsicAndGraveFear &&
+                                openTexture.marriage.rota.compelledToChooseMarriage
+                              }
+                              onChange={(v) =>
+                                setOpenTexture((p) => ({
+                                  ...p,
+                                  marriage: {
+                                    ...p.marriage,
+                                    rota: {
+                                      ...(p.marriage.rota ?? INIT_ROTA_EVIDENCE),
+                                      extrinsicAndGraveFear: v,
+                                      compelledToChooseMarriage: v,
+                                    },
+                                  },
+                                }))
+                              }
+                              label="Extrinsic grave fear compelling marriage (c. 1103)"
+                            />
+                          </>
+                        )}
                       </div>
                     </fieldset>
                   </>

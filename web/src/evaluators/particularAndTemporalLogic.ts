@@ -16,6 +16,10 @@ export type ParticularLawProfileKey =
   | 'universalBaseline'
   | 'usccbSundayAscension'
   | 'usccbThursdayAscension'
+  | 'cccbCanada'
+  | 'cbcewEnglandWales'
+  | 'dbkGermany'
+  | 'dbkGermanyRegional'
 
 export type HolyDayFeastKey =
   | 'nativity'
@@ -28,6 +32,9 @@ export type HolyDayFeastKey =
   | 'saintJoseph'
   | 'saintsPeterAndPaul'
   | 'allSaints'
+  | 'easterMonday'
+  | 'whitMonday'
+  | 'saintStephenDec26'
 
 export type DayOfWeekKey = 'sun' | 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat'
 
@@ -105,6 +112,15 @@ export interface ParticularLawSimInput {
   accusedRank: AccusedRankKey
   hasPapalMandateForJudge: boolean
   curialMatter: CurialMatterKey
+  // 5-Jurisdiction Marriage Minimum Age (c. 1083 §§1–2)
+  marriageMaleAge: number
+  marriageFemaleAge: number
+  marriageHasOrdinaryDispensation: boolean
+  // 2012 DBK Kirchenaustritt General Decree × 2009 Omnium in Mentem
+  declaredCivilKirchenaustritt: boolean
+  internalApostasyHeresySchismIntent: boolean
+  kirchenaustrittDangerOfDeath: boolean
+  kirchenaustrittRepentanceBeforeDeath: boolean
 }
 
 export interface ParticularLawSimResult {
@@ -116,6 +132,17 @@ export interface ParticularLawSimResult {
   penanceObligation: PenanceObligationKey
   penanceLabel: string
   penanceDetail?: string
+  marriageAgeValid: boolean
+  marriageAgeLicit: boolean
+  marriageAgeLabel: string
+  marriageAgeDetail: string
+  kirchenaustrittDecreeActive: boolean
+  kirchenaustrittOrdinarySacraments: boolean
+  kirchenaustrittBoundC1117: boolean
+  kirchenaustrittAutoExcomm: boolean
+  kirchenaustrittFuneral: boolean
+  kirchenaustrittLabel: string
+  kirchenaustrittDetail: string
   alienationTier: AlienationTierKey
   alienationLabel: string
   alienationDetail: string
@@ -138,13 +165,16 @@ export const HOLY_DAY_OPTIONS: { key: HolyDayFeastKey; label: string; dateHint: 
   { key: 'maryMotherOfGod', label: 'Mary, Mother of God', dateHint: 'Jan 1' },
   { key: 'epiphany', label: 'Epiphany of the Lord', dateHint: 'Jan 6' },
   { key: 'saintJoseph', label: 'St. Joseph', dateHint: 'Mar 19' },
+  { key: 'easterMonday', label: 'Easter Monday (Ostermontag)', dateHint: 'DBK Nr. 15' },
   { key: 'ascension', label: 'Ascension of the Lord', dateHint: '40th day of Easter' },
+  { key: 'whitMonday', label: 'Whit Monday (Pfingstmontag)', dateHint: 'DBK Nr. 15' },
   { key: 'corpusChristi', label: 'Corpus Christi', dateHint: 'Body & Blood of Christ' },
   { key: 'saintsPeterAndPaul', label: 'Ss. Peter and Paul', dateHint: 'Jun 29' },
   { key: 'assumption', label: 'Assumption of the BVM', dateHint: 'Aug 15' },
   { key: 'allSaints', label: 'All Saints', dateHint: 'Nov 1' },
   { key: 'immaculateConception', label: 'Immaculate Conception', dateHint: 'Dec 8' },
   { key: 'nativity', label: 'Nativity of the Lord', dateHint: 'Dec 25' },
+  { key: 'saintStephenDec26', label: 'St. Stephen (2. Weihnachtstag)', dateHint: 'Dec 26 · DBK Nr. 15' },
 ]
 
 export const DAY_OF_WEEK_OPTIONS: { key: DayOfWeekKey; label: string }[] = [
@@ -322,6 +352,14 @@ export const CURIAL_MATTER_META: Record<
   },
 }
 
+function toMatrixJurisdiction(profile: ParticularLawProfileKey): string {
+  if (profile === 'universalBaseline') return 'universalCIC'
+  if (profile === 'usccbSundayAscension' || profile === 'usccbThursdayAscension') return 'usccb'
+  if (profile === 'cccbCanada') return 'cccbCanada'
+  if (profile === 'cbcewEnglandWales') return 'cbcewEnglandWales'
+  return 'dbkGermany'
+}
+
 function evalHolyDayForProfile(
   profile: ParticularLawProfileKey,
   feast: HolyDayFeastKey,
@@ -329,32 +367,78 @@ function evalHolyDayForProfile(
   occasionallyTransferred: boolean
 ): boolean {
   if (occasionallyTransferred) return false
-  if (profile === 'universalBaseline') return true
-  const ascToSun = profile === 'usccbSundayAscension'
   const isSatOrMon = day === 'sat' || day === 'mon'
+  if (profile === 'universalBaseline') {
+    return feast !== 'easterMonday' && feast !== 'whitMonday' && feast !== 'saintStephenDec26'
+  }
+  if (profile === 'usccbSundayAscension' || profile === 'usccbThursdayAscension') {
+    const ascToSun = profile === 'usccbSundayAscension'
+    switch (feast) {
+      case 'nativity':
+      case 'immaculateConception':
+        return true
+      case 'epiphany':
+      case 'corpusChristi':
+        return day === 'sun'
+      case 'ascension':
+        return ascToSun ? day === 'sun' : day === 'thu'
+      case 'maryMotherOfGod':
+      case 'assumption':
+      case 'allSaints':
+        return !isSatOrMon
+      default:
+        return false
+    }
+  }
+  if (profile === 'cccbCanada') {
+    switch (feast) {
+      case 'nativity':
+      case 'maryMotherOfGod':
+        return true
+      case 'epiphany':
+      case 'ascension':
+      case 'corpusChristi':
+        return day === 'sun'
+      default:
+        return false
+    }
+  }
+  if (profile === 'cbcewEnglandWales') {
+    switch (feast) {
+      case 'nativity':
+        return true
+      case 'ascension':
+        return day === 'thu'
+      case 'corpusChristi':
+        return day === 'sun'
+      case 'epiphany':
+      case 'saintsPeterAndPaul':
+      case 'assumption':
+      case 'allSaints':
+        return !isSatOrMon
+      default:
+        return false
+    }
+  }
+  // dbkGermany | dbkGermanyRegional (Partikularnorm Nr. 15)
+  const regional = profile === 'dbkGermanyRegional'
   switch (feast) {
+    case 'nativity':
+    case 'maryMotherOfGod':
+    case 'easterMonday':
+    case 'whitMonday':
+    case 'saintStephenDec26':
+      return true
+    case 'ascension':
+      return day === 'thu'
     case 'epiphany':
     case 'corpusChristi':
-      return day === 'sun'
-    case 'saintJoseph':
-    case 'saintsPeterAndPaul':
-      return false
-    case 'ascension':
-      return ascToSun ? day === 'sun' : day === 'thu'
-    case 'maryMotherOfGod':
     case 'assumption':
     case 'allSaints':
-      return !isSatOrMon
-    case 'immaculateConception':
-    case 'nativity':
-      return true
+      return regional
+    default:
+      return false
   }
-}
-
-function leanProfileExpr(profile: ParticularLawProfileKey): string {
-  if (profile === 'universalBaseline') return '.universalBaseline'
-  if (profile === 'usccbSundayAscension') return '(.usccb true)'
-  return '(.usccb false)'
 }
 
 function formatUSD(n: number): string {
@@ -365,8 +449,11 @@ export function evaluateParticularLawSim(input: ParticularLawSimInput): Particul
   const derivation: DerivationStep[] = []
   const feastMeta = HOLY_DAY_OPTIONS.find((f) => f.key === input.feast)!
   const dayMeta = DAY_OF_WEEK_OPTIONS.find((d) => d.key === input.dayOfWeek)!
+  const matrixJur = toMatrixJurisdiction(input.profile)
+  const usccbAscSun = input.profile !== 'usccbThursdayAscension'
+  const dbkRegional = input.profile === 'dbkGermanyRegional'
 
-  // 1. Holy Days of Obligation
+  // 1. Holy Days of Obligation (5 Jurisdictions — ParticularLawMatrix)
   const holyDayObligatory = evalHolyDayForProfile(
     input.profile,
     input.feast,
@@ -388,20 +475,90 @@ export function evaluateParticularLawSim(input: ParticularLawSimInput): Particul
     derivation.push({
       status: 'EXEMPT',
       canon: 'DDW Prot. n. 51/25',
-      rule: 'isHolyDayObligatory (occasional liturgical transfer)',
-      detail: `Per the Jan 23, 2025 Dicastery for Divine Worship Note (Prot. n. 51/25, superseding the Sept 4, 2024 DLT letter), when ${feastMeta.label} is occasionally transferred liturgically, the Mass obligation does NOT transfer to the day ad quem.`,
-      theorem: 'occasional_transfer_does_not_transfer_obligation',
-      module: 'SpecialLawsAndParticular',
+      rule: 'ParticularLawMatrix.isHolyDayObligatory (occasional transfer)',
+      detail: `Per the Jan 23, 2025 Dicastery for Divine Worship Note (Prot. n. 51/25), when ${feastMeta.label} is occasionally transferred liturgically, Mass obligation NEVER transfers to the day ad quem in any of the 5 jurisdictions.`,
+      theorem: 'universal_floor_ddw2025_occasional_transfer_never_obligates',
+      module: 'ParticularLawMatrix',
     })
   } else if (input.profile === 'universalBaseline') {
-    holyDayDetail = 'universal c. 1246 §1'
+    holyDayDetail = holyDayObligatory ? 'universal c. 1246 §1' : 'DBK particular feast only'
     derivation.push({
-      status: 'PASS',
+      status: holyDayObligatory ? 'PASS' : 'EXEMPT',
       canon: 'c. 1246 §1',
-      rule: 'isHolyDayObligatory .universalBaseline',
-      detail: `${feastMeta.label} (${feastMeta.dateHint}) on ${dayMeta.label} is one of the 10 universal Holy Days of Obligation and binds on every day of the week.`,
-      theorem: 'universal_all_ten_holy_days_always_obligate',
-      module: 'SpecialLawsAndParticular',
+      rule: 'isHolyDayObligatory .universalCIC',
+      detail: holyDayObligatory
+        ? `${feastMeta.label} (${feastMeta.dateHint}) on ${dayMeta.label} is one of the 10 universal Holy Days of Obligation and binds on every day of the week.`
+        : `${feastMeta.label} is a German particular feast (DBK Partikularnorm Nr. 15) and is non-obligatory under universal c. 1246 §1.`,
+      theorem: holyDayObligatory
+        ? 'universal_floor_sunday_and_christmas_always_obligate'
+        : 'z3_P3d_dbk_particular_feasts_germany_only',
+      module: 'ParticularLawMatrix',
+    })
+  } else if (input.profile === 'cccbCanada') {
+    holyDayCanon = 'c. 1246 §2 (CCCB)'
+    holyDayDetail = holyDayObligatory
+      ? input.feast === 'nativity' || input.feast === 'maryMotherOfGod'
+        ? 'sole 2 CCCB weekday obligations'
+        : 'celebrated on Sunday'
+      : 'abrogated / moved to Sunday in Canada'
+    derivation.push({
+      status: holyDayObligatory ? 'PASS' : 'EXEMPT',
+      canon: 'c. 1246 §2 (CCCB)',
+      rule: 'isHolyDayObligatory .cccbCanada',
+      detail: holyDayObligatory
+        ? `${feastMeta.label} on ${dayMeta.label} obligates in CCCB Canada (Canada retains only Jan 1 & Dec 25 as weekday Holy Days, moving Epiphany, Ascension, and Corpus Christi to Sunday).`
+        : `${feastMeta.label} on ${dayMeta.label} is NOT obligatory in CCCB Canada (only Jan 1 Mary Mother of God & Dec 25 Nativity obligate on weekdays).`,
+      theorem:
+        input.feast === 'assumption'
+          ? 'z3_P2_aug15_tuesday_canada_divergence'
+          : 'cccb_canada_only_two_weekday_holy_days',
+      module: 'ParticularLawMatrix',
+    })
+  } else if (input.profile === 'cbcewEnglandWales') {
+    holyDayCanon = 'c. 1246 §2 (CBCEW 2017)'
+    const cbcewTransferable =
+      input.feast === 'epiphany' ||
+      input.feast === 'saintsPeterAndPaul' ||
+      input.feast === 'assumption' ||
+      input.feast === 'allSaints'
+    holyDayDetail = holyDayObligatory
+      ? 'CBCEW 2017 restored obligation'
+      : cbcewTransferable && (input.dayOfWeek === 'sat' || input.dayOfWeek === 'mon')
+        ? 'transferred to Sunday on Sat/Mon'
+        : 'non-obligatory in England & Wales'
+    derivation.push({
+      status: holyDayObligatory ? 'PASS' : 'EXEMPT',
+      canon: 'c. 1246 §2 (CBCEW 2017)',
+      rule: 'isHolyDayObligatory .cbcewEnglandWales',
+      detail: holyDayObligatory
+        ? `${feastMeta.label} on ${dayMeta.label} is obligatory in England & Wales (including the 2017 restoration of Epiphany Jan 6 and Ascension Thursday, plus Sts. Peter & Paul Jun 29, Assumption, All Saints, and Christmas).`
+        : `${feastMeta.label} on ${dayMeta.label} is not obligatory on this day in CBCEW (Jan 1 & Dec 8 are non-obligatory; Jan 6, Jun 29, Aug 15, and Nov 1 transfer to Sunday when falling on Sat/Mon).`,
+      theorem:
+        input.feast === 'epiphany'
+          ? 'z3_P3a_epiphany_wednesday_cbcew_vs_us_ca'
+          : input.feast === 'maryMotherOfGod'
+            ? 'z3_P3b_jan1_tuesday_cbcew_exclusion'
+            : input.feast === 'saintsPeterAndPaul'
+              ? 'z3_P3c_peter_paul_wednesday_cbcew_only_conference'
+              : 'z3_P3e_aug15_monday_us_cbcew_non_obligatory',
+      module: 'ParticularLawMatrix',
+    })
+  } else if (input.profile === 'dbkGermany' || input.profile === 'dbkGermanyRegional') {
+    holyDayCanon = 'DBK Partikularnorm Nr. 15'
+    holyDayDetail = holyDayObligatory
+      ? dbkRegional
+        ? 'DBK nationwide / regional Land feast'
+        : 'DBK nationwide feast'
+      : 'non-obligatory in this German Land'
+    derivation.push({
+      status: holyDayObligatory ? 'PASS' : 'EXEMPT',
+      canon: 'DBK Partikularnorm Nr. 15',
+      rule: 'isHolyDayObligatory .dbkGermany',
+      detail: holyDayObligatory
+        ? `${feastMeta.label} on ${dayMeta.label} obligates under DBK Partikularnorm Nr. 15 (nationwide: Dec 25, Dec 26 St. Stephen, Jan 1, Easter Monday, Ascension Thu, Whit Monday; plus regional Länder feasts when active).`
+        : `${feastMeta.label} on ${dayMeta.label} is not obligatory under this DBK regional configuration.`,
+      theorem: 'z3_P3d_dbk_particular_feasts_germany_only',
+      module: 'ParticularLawMatrix',
     })
   } else {
     const isSatMonAbrogated =
@@ -415,7 +572,7 @@ export function evaluateParticularLawSim(input: ParticularLawSimInput): Particul
       derivation.push({
         status: 'PASS',
         canon: 'c. 1246 §2 (USCCB)',
-        rule: 'isHolyDayObligatory (.usccb _) proper date',
+        rule: 'isHolyDayObligatory .usccb proper date',
         detail: `${feastMeta.label} (${feastMeta.dateHint}) celebrated on its proper ${dayMeta.label} NEVER loses Mass obligation under the 1991 USCCB norm, even on Saturday or Monday.`,
         theorem: 'usccb_immaculate_conception_and_nativity_never_abrogated',
         module: 'SpecialLawsAndParticular',
@@ -427,8 +584,8 @@ export function evaluateParticularLawSim(input: ParticularLawSimInput): Particul
         canon: 'c. 1246 §2 (USCCB)',
         rule: 'USCCB 1991 Sat/Mon precept abrogation',
         detail: `Under the 1991 USCCB Complementary Norm, ${feastMeta.label} (${feastMeta.dateHint}) falling on ${dayMeta.label} has its Mass precept abrogated (whereas universal c. 1246 §1 obligates).`,
-        theorem: 'usccb_abrogates_jan1_aug15_nov1_on_sat_mon',
-        module: 'SpecialLawsAndParticular',
+        theorem: 'z3_P3e_aug15_monday_us_cbcew_non_obligatory',
+        module: 'ParticularLawMatrix',
       })
     } else if (input.feast === 'ascension') {
       holyDayDetail =
@@ -441,20 +598,20 @@ export function evaluateParticularLawSim(input: ParticularLawSimInput): Particul
         rule: 'USCCB province Ascension norm',
         detail:
           input.profile === 'usccbThursdayAscension'
-            ? `In the 5 U.S. ecclesiastical provinces retaining Ascension Thursday (Boston, Hartford, New York, Omaha, Philadelphia; Newark moved to Sunday in 2022), Ascension obligates on Thursday (on ${dayMeta.label}: ${holyDayObligatory ? 'obligatory' : 'not obligatory'}).`
+            ? `In the 5 U.S. provinces retaining Ascension Thursday (Boston, Hartford, New York, Omaha, Philadelphia), Ascension obligates on Thursday (on ${dayMeta.label}: ${holyDayObligatory ? 'obligatory' : 'not obligatory'}).`
             : `In U.S. provinces transferring Ascension to the 7th Sunday of Easter, Ascension obligates on Sunday (on ${dayMeta.label}: ${holyDayObligatory ? 'obligatory' : 'not obligatory'}).`,
         theorem: 'usccb_ascension_province_divergence',
         module: 'SpecialLawsAndParticular',
       })
     } else if (!holyDayObligatory) {
-      holyDayDetail = 'suppressed/transferred in USCCB (Universal: obligatory)'
+      holyDayDetail = 'suppressed/transferred in USCCB'
       derivation.push({
         status: 'EXEMPT',
         canon: 'c. 1246 §2 (USCCB)',
         rule: 'Universal vs. USCCB holy day divergence',
-        detail: `${feastMeta.label} on ${dayMeta.label} is suppressed or transferred to Sunday under USCCB particular law, contrasting with universal c. 1246 §1.`,
-        theorem: 'universal_vs_usccb_holy_day_divergence',
-        module: 'SpecialLawsAndParticular',
+        detail: `${feastMeta.label} on ${dayMeta.label} is suppressed or transferred to Sunday under USCCB particular law.`,
+        theorem: 'z3_P3a_epiphany_wednesday_cbcew_vs_us_ca',
+        module: 'ParticularLawMatrix',
       })
     } else {
       holyDayDetail = 'obligatory in both USCCB & universal law'
@@ -463,29 +620,35 @@ export function evaluateParticularLawSim(input: ParticularLawSimInput): Particul
         canon: 'c. 1246 §§1–2',
         rule: 'isHolyDayObligatory',
         detail: `${feastMeta.label} (${feastMeta.dateHint}) falling on ${dayMeta.label} is obligatory under both USCCB complementary norms and universal law.`,
-        theorem: 'usccb_abrogates_jan1_aug15_nov1_on_sat_mon',
-        module: 'SpecialLawsAndParticular',
+        theorem: 'z3_P2_aug15_tuesday_canada_divergence',
+        module: 'ParticularLawMatrix',
       })
     }
   }
 
-  // 2. Friday Penance (cc. 1250–1253)
+  // 2. Friday Penance across all 5 Jurisdictions (ParticularLawMatrix.evaluateFridayPenance)
   let penanceObligation: PenanceObligationKey
-  let leanPenDay: string
+  let leanMatrixPenDay: string
   if (input.penitentialDay === 'ashWednesday') {
     penanceObligation = 'mandatoryFastAndMeatAbstinence'
-    leanPenDay = '.ashWednesday'
+    leanMatrixPenDay = '.ashWednesday'
   } else if (input.penitentialDay === 'goodFriday') {
     penanceObligation = 'mandatoryFastAndMeatAbstinence'
-    leanPenDay = '.goodFriday'
+    leanMatrixPenDay = '.goodFriday'
   } else if (input.penitentialDay === 'lentenFriday') {
-    penanceObligation = input.isSolemnity ? 'liftedBySolemnity' : 'mandatoryMeatAbstinence'
-    leanPenDay = `(.lentenFriday ${input.isSolemnity})`
-  } else {
-    leanPenDay = `(.nonLentenFriday ${input.isSolemnity})`
+    leanMatrixPenDay = input.isSolemnity ? '.lentenFridaySolemnity' : '.lentenFridayNonSolemnity'
     if (input.isSolemnity) {
       penanceObligation = 'liftedBySolemnity'
-    } else if (input.profile === 'universalBaseline') {
+    } else if (matrixJur === 'cccbCanada' || matrixJur === 'dbkGermany') {
+      penanceObligation = 'meatAbstinenceOrSubstitutePenance'
+    } else {
+      penanceObligation = 'mandatoryMeatAbstinence'
+    }
+  } else {
+    leanMatrixPenDay = input.isSolemnity ? '.nonLentenFridaySolemnity' : '.nonLentenFridayNonSolemnity'
+    if (input.isSolemnity) {
+      penanceObligation = 'liftedBySolemnity'
+    } else if (matrixJur === 'universalCIC' || matrixJur === 'cbcewEnglandWales') {
       penanceObligation = 'mandatoryMeatAbstinence'
     } else {
       penanceObligation = 'meatAbstinenceOrSubstitutePenance'
@@ -502,12 +665,18 @@ export function evaluateParticularLawSim(input: ParticularLawSimInput): Particul
           : 'Lifted by solemnity'
   const penanceDetail =
     penanceObligation === 'meatAbstinenceOrSubstitutePenance'
-      ? 'meat abstinence recommended (Universal: mandatory)'
+      ? matrixJur === 'cccbCanada'
+        ? 'CCCB Decree No. 8 (charity/piety substitute)'
+        : matrixJur === 'dbkGermany'
+          ? 'DBK Partikularnorm Nr. 16 (Freitagsopfer)'
+          : 'USCCB 1966 norm (Universal & CBCEW: meat abstinence)'
       : penanceObligation === 'mandatoryMeatAbstinence'
-        ? 'meat abstinence (no substitution)'
+        ? matrixJur === 'cbcewEnglandWales'
+          ? 'CBCEW 2011 year-round meat abstinence restoration'
+          : 'mandatory meat abstinence (no substitution)'
         : penanceObligation === 'mandatoryFastAndMeatAbstinence'
-          ? 'ages 18–59 fast; 14+ abstain'
-          : 'Friday solemnity exemption'
+          ? 'universal floor: ages 18–59 fast; 14+ abstain'
+          : 'Friday solemnity exemption (c. 1251)'
 
   derivation.push({
     status:
@@ -516,22 +685,94 @@ export function evaluateParticularLawSim(input: ParticularLawSimInput): Particul
         : penanceObligation === 'meatAbstinenceOrSubstitutePenance'
           ? 'NOTE'
           : 'PASS',
-    canon: 'cc. 1251, 1253',
-    rule: 'evaluateFridayPenance',
+    canon: 'cc. 1250–1253',
+    rule: 'ParticularLawMatrix.evaluateFridayPenance',
     detail:
-      penanceObligation === 'meatAbstinenceOrSubstitutePenance'
-        ? 'On a non-Lenten Friday (not a solemnity), USCCB particular law permits substituting another form of penance or charity, while universal c. 1251 mandates meat abstinence.'
-        : penanceObligation === 'liftedBySolemnity'
-          ? 'A liturgical solemnity falling on a Friday lifts the obligation of abstinence in both universal and USCCB law (c. 1251).'
-          : 'Strict canonical abstinence/fasting floor holds uniformly under both universal and USCCB norms (cc. 1251–1252).',
+      penanceObligation === 'mandatoryFastAndMeatAbstinence' || penanceObligation === 'liftedBySolemnity'
+        ? 'Universal inviolable floor across all 5 jurisdictions: Ash Wednesday & Good Friday mandate fast + abstinence; Friday solemnities lift abstinence (c. 1251).'
+        : input.penitentialDay === 'lentenFriday'
+          ? `Lenten Friday cross-border rule: Universal CIC, USCCB, and CBCEW mandate meat abstinence; CCCB (Decree No. 8) and DBK (Partikularnorm Nr. 16) permit substitute acts of charity/piety.`
+          : `Non-Lenten Friday cross-border rule: Universal CIC and CBCEW (Sept 16, 2011 restoration) mandate year-round meat abstinence, while USCCB, CCCB, and DBK permit substitute penance.`,
     theorem:
-      penanceObligation === 'liftedBySolemnity'
-        ? 'solemnity_lifts_friday_abstinence_in_all_profiles'
-        : penanceObligation === 'meatAbstinenceOrSubstitutePenance'
-          ? 'universal_vs_usccb_non_lenten_friday_divergence'
-          : 'lenten_fridays_mandatory_meat_abstinence_in_all_profiles',
-    module: 'SpecialLawsAndParticular',
+      penanceObligation === 'mandatoryFastAndMeatAbstinence' || penanceObligation === 'liftedBySolemnity'
+        ? 'universal_floor_ash_wednesday_good_friday_inviolable'
+        : input.penitentialDay === 'lentenFriday'
+          ? 'z3_P1b_lenten_friday_us_uk_vs_ca_de'
+          : 'z3_P1a_non_lenten_friday_cross_border_split',
+    module: 'ParticularLawMatrix',
   })
+
+  // 3. Marriage Minimum Age: Universal Validity Floor (16M/14F) vs. Conference Liceity (c. 1083 §§1–2)
+  const mAge = Math.max(0, Math.floor(input.marriageMaleAge))
+  const fAge = Math.max(0, Math.floor(input.marriageFemaleAge))
+  const marriageAgeValid = mAge >= 16 && fAge >= 14
+  const minLiceityM = matrixJur === 'cccbCanada' || matrixJur === 'cbcewEnglandWales' ? 18 : 16
+  const minLiceityF = matrixJur === 'cccbCanada' || matrixJur === 'cbcewEnglandWales' ? 18 : 14
+  const marriageAgeLicit =
+    marriageAgeValid &&
+    (input.marriageHasOrdinaryDispensation || (mAge >= minLiceityM && fAge >= minLiceityF))
+  const marriageAgeLabel = !marriageAgeValid
+    ? 'Invalid (< 16M/14F)'
+    : marriageAgeLicit
+      ? 'Valid & Licit'
+      : 'Valid, Illicit'
+  const marriageAgeDetail = !marriageAgeValid
+    ? 'diriment universal age impediment (c. 1083 §1)'
+    : marriageAgeLicit
+      ? `meets ${minLiceityM}M/${minLiceityF}F c. 1083 threshold${input.marriageHasOrdinaryDispensation ? ' (or dispensed)' : ''}`
+      : `universal validity holds (≥16M/14F); below ${minLiceityM}M/${minLiceityF}F conference liceity floor`
+
+  derivation.push({
+    status: !marriageAgeValid ? 'FAIL' : marriageAgeLicit ? 'PASS' : 'ILLICIT',
+    canon: 'CIC c. 1083 §§1–2',
+    rule: 'isAgeValidForMarriage / isAgeLicitUnderC1083',
+    detail: `Ages ${mAge}M / ${fAge}F in ${matrixJur}: validity is universally fixed at 16M/14F (c. 1083 §1 — ${marriageAgeValid ? 'VALID' : 'INVALID'}); CCCB Decree No. 12 and post-2023 CBCEW set 18M/18F strictly for liceity (c. 1083 §2 — ${marriageAgeLicit ? 'LICIT' : 'ILLICIT without Ordinary dispensation'}).`,
+    theorem:
+      marriageAgeValid && !marriageAgeLicit
+        ? 'z3_P3f_marriage_age_liceity_vs_validity_split'
+        : 'universal_floor_particular_law_never_invalidates_above_16M_14F',
+    module: 'ParticularLawMatrix',
+  })
+
+  // 4. 2012 DBK Kirchenaustritt General Decree × 2009 Omnium in Mentem
+  const kirchenaustrittDecreeActive = matrixJur === 'dbkGermany' && input.declaredCivilKirchenaustritt
+  const kirchenaustrittOrdinarySacraments = input.kirchenaustrittDangerOfDeath || !kirchenaustrittDecreeActive
+  const kirchenaustrittSponsorOffice = !kirchenaustrittDecreeActive
+  const kirchenaustrittFuneral = !kirchenaustrittDecreeActive || input.kirchenaustrittRepentanceBeforeDeath
+  const kirchenaustrittBoundC1117 = true
+  const kirchenaustrittAutoExcomm = input.internalApostasyHeresySchismIntent
+
+  const kirchenaustrittLabel = !input.declaredCivilKirchenaustritt
+    ? 'No declaration'
+    : kirchenaustrittDecreeActive
+      ? input.kirchenaustrittDangerOfDeath
+        ? 'Danger of death override'
+        : 'DBK restrictions active'
+      : 'Decree territorial only'
+  const kirchenaustrittDetail = !input.declaredCivilKirchenaustritt
+    ? 'c. 1117 binds universally'
+    : kirchenaustrittDecreeActive
+      ? `${kirchenaustrittOrdinarySacraments ? 'emergency absolution/Viaticum allowed' : 'ordinary sacraments/sponsors barred'} · c. 1117 binds · ${kirchenaustrittAutoExcomm ? 'c. 1364 excomm.' : 'no auto c. 1364 excomm.'}`
+      : `relocated outside DBK (c. 12 §3) · c. 1117 form still binds`
+
+  if (input.declaredCivilKirchenaustritt || matrixJur === 'dbkGermany') {
+    derivation.push({
+      status: kirchenaustrittDecreeActive && !input.kirchenaustrittDangerOfDeath ? 'SHIELDED' : 'PASS',
+      canon: 'DBK 2012 Decree; 2009 Omnium in Mentem; cc. 12 §3, 1117',
+      rule: 'ParticularLawMatrix.evaluateKirchenaustritt',
+      detail: input.declaredCivilKirchenaustritt
+        ? kirchenaustrittDecreeActive
+          ? `Civil Kirchenaustritt inside DBK Germany (Sept 20, 2012 Decree, recognitio Aug 28, 2012): ordinary Penance/Eucharist/Confirmation/Anointing ${kirchenaustrittOrdinarySacraments ? 'permitted (danger of death, cc. 976/921)' : 'barred'}, sponsorship/office ${kirchenaustrittSponsorOffice ? 'allowed' : 'barred'}, Catholic funeral ${kirchenaustrittFuneral ? 'entitled (repentance shown)' : 'barred (c. 1184 §1 n. 1°)'}, yet c. 1117 canonical marriage form STILL binds universally and c. 1364 automatic excommunication is ${kirchenaustrittAutoExcomm ? 'incurred (internal intent)' : 'NOT incurred absent internal apostasy/heresy/schism'}.`
+          : `Relocated outside DBK territory (${matrixJur}): the 2012 DBK territorial decree does NOT apply ipso facto (c. 12 §3), yet post-2009 Omnium in Mentem the person remains 100% bound by c. 1117 canonical form.`
+        : 'No civil Kirchenaustritt declared; ordinary sacramental access and universal c. 1117 obligations apply.',
+      theorem: input.kirchenaustrittDangerOfDeath
+        ? 'universal_floor_danger_of_death_and_c1117_inviolable'
+        : input.kirchenaustrittRepentanceBeforeDeath && kirchenaustrittDecreeActive
+          ? 'kirchenaustritt_repentance_restores_catholic_funeral'
+          : 'z3_P4_kirchenaustritt_dual_status_and_relocation_paradox',
+      module: 'ParticularLawMatrix',
+    })
+  }
 
   // 3. Alienation Thresholds (c. 1292 §§1–2 + 2010 USCCB Norms)
   const income = Math.max(0, Math.floor(input.priorYearIncomeUSD))
@@ -671,19 +912,30 @@ export function evaluateParticularLawSim(input: ParticularLawSimInput): Particul
       ? `some ${input.minorVictimBirthYear}`
       : 'none'
 
-  const leanSnippet = `import CanonLaw.SpecialLawsAndParticular
-open CanonLaw.SpecialLawsAndParticular
+  const leanSnippet = `import CanonLaw.ParticularLawMatrix
+import CanonLaw.SpecialLawsAndParticular
 
-#eval isHolyDayObligatory ${leanProfileExpr(input.profile)} .${input.feast} .${input.dayOfWeek} ${input.occasionallyTransferred}
--- ⇒ ${holyDayObligatory}
-#eval evaluateFridayPenance ${leanProfileExpr(input.profile)} ${leanPenDay}
--- ⇒ CanonLaw.SpecialLawsAndParticular.PenanceObligation.${penanceObligation}
-#eval requiredAlienationApproval ${leanAlienProfile} ${assetVal} ${input.isExVotoOrPrecious}
--- ⇒ CanonLaw.SpecialLawsAndParticular.AlienationApprovalTier.${alienationTier}
-#eval evaluateSSTPrescription { delict := .${input.sstDelict}, offenseEndYear := ${input.offenseEndYear}, minorVictimBirthYear := ${minorBirthExpr}, currentYear := ${input.currentYear}, ddfDerogatedPrescription := ${input.ddfDerogatedPrescription} }
--- ⇒ CanonLaw.SpecialLawsAndParticular.SSTPrescriptionStatus.${sstStatus}
-#eval routeCurialCase .${input.curialMatter}
--- ⇒ CanonLaw.SpecialLawsAndParticular.CuriaDicastery.${curiaMeta.dicasteryLean}`
+#eval
+  let cfg : CanonLaw.ParticularLawMatrix.RegionalCalendarConfig :=
+    { usccbAscensionOnSunday := ${usccbAscSun}, dbkRegionalFeastsActive := ${dbkRegional} }
+  let kp : CanonLaw.ParticularLawMatrix.KirchenaustrittProfile :=
+    { jurisdiction := .${matrixJur}
+      declaredCivilKirchenaustritt := ${input.declaredCivilKirchenaustritt}
+      internalApostasyHeresySchismIntent := ${input.internalApostasyHeresySchismIntent}
+      inDangerOfDeath := ${input.kirchenaustrittDangerOfDeath}
+      showedRepentanceBeforeDeath := ${input.kirchenaustrittRepentanceBeforeDeath} }
+  let kRes := CanonLaw.ParticularLawMatrix.evaluateKirchenaustritt kp
+  ( CanonLaw.ParticularLawMatrix.isHolyDayObligatory .${matrixJur} .${input.feast} .${input.dayOfWeek} ${input.occasionallyTransferred} cfg,
+    CanonLaw.ParticularLawMatrix.evaluateFridayPenance .${matrixJur} ${leanMatrixPenDay},
+    CanonLaw.ParticularLawMatrix.isAgeValidForMarriage .${matrixJur} ${mAge} ${fAge},
+    CanonLaw.ParticularLawMatrix.isAgeLicitUnderC1083 .${matrixJur} ${mAge} ${fAge} ${input.marriageHasOrdinaryDispensation},
+    kRes.dbkTerritorialDecreeActive,
+    kRes.canReceiveOrdinarySacraments,
+    kRes.boundByCanonicalFormC1117,
+    CanonLaw.SpecialLawsAndParticular.requiredAlienationApproval ${leanAlienProfile} ${assetVal} ${input.isExVotoOrPrecious},
+    CanonLaw.SpecialLawsAndParticular.evaluateSSTPrescription { delict := .${input.sstDelict}, offenseEndYear := ${input.offenseEndYear}, minorVictimBirthYear := ${minorBirthExpr}, currentYear := ${input.currentYear}, ddfDerogatedPrescription := ${input.ddfDerogatedPrescription} },
+    CanonLaw.SpecialLawsAndParticular.routeCurialCase .${input.curialMatter} )
+-- ⇒ (${holyDayObligatory}, .${penanceObligation}, ${marriageAgeValid}, ${marriageAgeLicit}, ${kirchenaustrittDecreeActive}, ${kirchenaustrittOrdinarySacraments}, ${kirchenaustrittBoundC1117}, .${alienationTier}, .${sstStatus}, .${curiaMeta.dicasteryLean})`
 
   return {
     holyDayObligatory,
@@ -694,6 +946,17 @@ open CanonLaw.SpecialLawsAndParticular
     penanceObligation,
     penanceLabel,
     penanceDetail,
+    marriageAgeValid,
+    marriageAgeLicit,
+    marriageAgeLabel,
+    marriageAgeDetail,
+    kirchenaustrittDecreeActive,
+    kirchenaustrittOrdinarySacraments,
+    kirchenaustrittBoundC1117,
+    kirchenaustrittAutoExcomm,
+    kirchenaustrittFuneral,
+    kirchenaustrittLabel,
+    kirchenaustrittDetail,
     alienationTier,
     alienationLabel,
     alienationDetail,

@@ -1,0 +1,2618 @@
+{
+  "schema_version": "1.0",
+  "z3_version": "5.3.0",
+  "corpus": {
+    "cic_canons": 1752,
+    "cceo_canons": 1546,
+    "total_canons": 3298,
+    "cceo_overlay_applied": "2015 Mitis et Misericors Iesus (CCEO cc. 1357-1377)",
+    "cic_books_count": 7,
+    "cceo_divisions_count": 31
+  },
+  "modality_audit": {
+    "combined_strict_invalidity_canons": 382,
+    "combined_strict_invalidity_pct": 11.58,
+    "combined_broad_invalidity_canons": 466,
+    "cic": {
+      "total_canons": 1752,
+      "strict_invalidity_count": 183,
+      "strict_invalidity_pct": 10.45,
+      "broad_invalidity_count": 237,
+      "broad_invalidity_pct": 13.53,
+      "liceity_marker_counts": {
+        "oportet": 34,
+        "licite_illicite": 26
+      },
+      "liceity_without_strict_invalidity_count": 47,
+      "by_stem": {
+        "invalide_invalid": 29,
+        "irrite_irrit": 24,
+        "ad_validitatem": 51,
+        "sub_poena_nullitatis": 2,
+        "nullitat": 34,
+        "nullus_legal": 24,
+        "inhabil": 10,
+        "incapac": 3,
+        "valide_restricted": 33,
+        "dirimit": 7,
+        "nullus_broad_stem": 85
+      },
+      "by_division": [
+        {
+          "division": "Book I: General Norms",
+          "start_canon": 1,
+          "end_canon": 203,
+          "total_canons": 203,
+          "strict_invalidity_canons": 36,
+          "strict_invalidity_pct": 17.73,
+          "broad_invalidity_canons": 45,
+          "by_stem": {
+            "invalide_invalid": 7,
+            "irrite_irrit": 10,
+            "ad_validitatem": 10,
+            "sub_poena_nullitatis": 0,
+            "nullitat": 0,
+            "nullus_legal": 11,
+            "inhabil": 4,
+            "incapac": 0,
+            "valide_restricted": 6,
+            "dirimit": 0
+          }
+        },
+        {
+          "division": "Book II: People of God",
+          "start_canon": 204,
+          "end_canon": 746,
+          "total_canons": 543,
+          "strict_invalidity_canons": 32,
+          "strict_invalidity_pct": 5.89,
+          "broad_invalidity_canons": 48,
+          "by_stem": {
+            "invalide_invalid": 6,
+            "irrite_irrit": 2,
+            "ad_validitatem": 21,
+            "sub_poena_nullitatis": 0,
+            "nullitat": 0,
+            "nullus_legal": 0,
+            "inhabil": 3,
+            "incapac": 0,
+            "valide_restricted": 3,
+            "dirimit": 0
+          }
+        },
+        {
+          "division": "Book III: Teaching Function",
+          "start_canon": 747,
+          "end_canon": 833,
+          "total_canons": 87,
+          "strict_invalidity_canons": 0,
+          "strict_invalidity_pct": 0.0,
+          "broad_invalidity_canons": 4,
+          "by_stem": {
+            "invalide_invalid": 0,
+            "irrite_irrit": 0,
+            "ad_validitatem": 0,
+            "sub_poena_nullitatis": 0,
+            "nullitat": 0,
+            "nullus_legal": 0,
+            "inhabil": 0,
+            "incapac": 0,
+            "valide_restricted": 0,
+            "dirimit": 0
+          }
+        },
+        {
+          "division": "Book IV: Sanctifying Function",
+          "start_canon": 834,
+          "end_canon": 1253,
+          "total_canons": 420,
+          "strict_invalidity_canons": 56,
+          "strict_invalidity_pct": 13.33,
+          "broad_invalidity_canons": 71,
+          "by_stem": {
+            "invalide_invalid": 14,
+            "irrite_irrit": 8,
+            "ad_validitatem": 10,
+            "sub_poena_nullitatis": 0,
+            "nullitat": 4,
+            "nullus_legal": 7,
+            "inhabil": 2,
+            "incapac": 1,
+            "valide_restricted": 16,
+            "dirimit": 6
+          }
+        },
+        {
+          "division": "Book V: Temporal Goods",
+          "start_canon": 1254,
+          "end_canon": 1310,
+          "total_canons": 57,
+          "strict_invalidity_canons": 4,
+          "strict_invalidity_pct": 7.02,
+          "broad_invalidity_canons": 5,
+          "by_stem": {
+            "invalide_invalid": 1,
+            "irrite_irrit": 1,
+            "ad_validitatem": 3,
+            "sub_poena_nullitatis": 0,
+            "nullitat": 0,
+            "nullus_legal": 0,
+            "inhabil": 0,
+            "incapac": 0,
+            "valide_restricted": 0,
+            "dirimit": 0
+          }
+        },
+        {
+          "division": "Book VI: Penal Sanctions",
+          "start_canon": 1311,
+          "end_canon": 1399,
+          "total_canons": 89,
+          "strict_invalidity_canons": 7,
+          "strict_invalidity_pct": 7.87,
+          "broad_invalidity_canons": 9,
+          "by_stem": {
+            "invalide_invalid": 1,
+            "irrite_irrit": 1,
+            "ad_validitatem": 1,
+            "sub_poena_nullitatis": 1,
+            "nullitat": 1,
+            "nullus_legal": 1,
+            "inhabil": 1,
+            "incapac": 1,
+            "valide_restricted": 1,
+            "dirimit": 0
+          }
+        },
+        {
+          "division": "Book VII: Processes",
+          "start_canon": 1400,
+          "end_canon": 1752,
+          "total_canons": 353,
+          "strict_invalidity_canons": 48,
+          "strict_invalidity_pct": 13.6,
+          "broad_invalidity_canons": 55,
+          "by_stem": {
+            "invalide_invalid": 0,
+            "irrite_irrit": 2,
+            "ad_validitatem": 6,
+            "sub_poena_nullitatis": 1,
+            "nullitat": 29,
+            "nullus_legal": 5,
+            "inhabil": 0,
+            "incapac": 1,
+            "valide_restricted": 7,
+            "dirimit": 1
+          }
+        }
+      ]
+    },
+    "cceo": {
+      "total_canons": 1546,
+      "strict_invalidity_count": 199,
+      "strict_invalidity_pct": 12.87,
+      "broad_invalidity_count": 229,
+      "broad_invalidity_pct": 14.81,
+      "liceity_marker_counts": {
+        "oportet": 16,
+        "licite_illicite": 25
+      },
+      "liceity_without_strict_invalidity_count": 31,
+      "by_stem": {
+        "invalide_invalid": 30,
+        "irrite_irrit": 5,
+        "ad_validitatem": 52,
+        "sub_poena_nullitatis": 1,
+        "nullitat": 30,
+        "nullus_legal": 35,
+        "inhabil": 8,
+        "incapac": 3,
+        "valide_restricted": 50,
+        "dirimit": 11,
+        "nullus_broad_stem": 76
+      },
+      "by_division": [
+        {
+          "division": "Canones Praeliminares",
+          "start_canon": 1,
+          "end_canon": 6,
+          "total_canons": 6,
+          "strict_invalidity_canons": 0,
+          "strict_invalidity_pct": 0.0,
+          "broad_invalidity_canons": 0,
+          "by_stem": {
+            "invalide_invalid": 0,
+            "irrite_irrit": 0,
+            "ad_validitatem": 0,
+            "sub_poena_nullitatis": 0,
+            "nullitat": 0,
+            "nullus_legal": 0,
+            "inhabil": 0,
+            "incapac": 0,
+            "valide_restricted": 0,
+            "dirimit": 0
+          }
+        },
+        {
+          "division": "Title I: Christian Faithful",
+          "start_canon": 7,
+          "end_canon": 26,
+          "total_canons": 20,
+          "strict_invalidity_canons": 0,
+          "strict_invalidity_pct": 0.0,
+          "broad_invalidity_canons": 1,
+          "by_stem": {
+            "invalide_invalid": 0,
+            "irrite_irrit": 0,
+            "ad_validitatem": 0,
+            "sub_poena_nullitatis": 0,
+            "nullitat": 0,
+            "nullus_legal": 0,
+            "inhabil": 0,
+            "incapac": 0,
+            "valide_restricted": 0,
+            "dirimit": 0
+          }
+        },
+        {
+          "division": "Title II: Churches sui iuris & Rites",
+          "start_canon": 27,
+          "end_canon": 41,
+          "total_canons": 15,
+          "strict_invalidity_canons": 0,
+          "strict_invalidity_pct": 0.0,
+          "broad_invalidity_canons": 0,
+          "by_stem": {
+            "invalide_invalid": 0,
+            "irrite_irrit": 0,
+            "ad_validitatem": 0,
+            "sub_poena_nullitatis": 0,
+            "nullitat": 0,
+            "nullus_legal": 0,
+            "inhabil": 0,
+            "incapac": 0,
+            "valide_restricted": 0,
+            "dirimit": 0
+          }
+        },
+        {
+          "division": "Title III: Supreme Authority",
+          "start_canon": 42,
+          "end_canon": 54,
+          "total_canons": 13,
+          "strict_invalidity_canons": 1,
+          "strict_invalidity_pct": 7.69,
+          "broad_invalidity_canons": 1,
+          "by_stem": {
+            "invalide_invalid": 0,
+            "irrite_irrit": 0,
+            "ad_validitatem": 1,
+            "sub_poena_nullitatis": 0,
+            "nullitat": 0,
+            "nullus_legal": 0,
+            "inhabil": 0,
+            "incapac": 0,
+            "valide_restricted": 0,
+            "dirimit": 0
+          }
+        },
+        {
+          "division": "Title IV: Patriarchal Churches",
+          "start_canon": 55,
+          "end_canon": 150,
+          "total_canons": 96,
+          "strict_invalidity_canons": 4,
+          "strict_invalidity_pct": 4.17,
+          "broad_invalidity_canons": 4,
+          "by_stem": {
+            "invalide_invalid": 0,
+            "irrite_irrit": 0,
+            "ad_validitatem": 1,
+            "sub_poena_nullitatis": 0,
+            "nullitat": 0,
+            "nullus_legal": 0,
+            "inhabil": 0,
+            "incapac": 0,
+            "valide_restricted": 3,
+            "dirimit": 0
+          }
+        },
+        {
+          "division": "Title V: Major Archiepiscopal Churches",
+          "start_canon": 151,
+          "end_canon": 154,
+          "total_canons": 4,
+          "strict_invalidity_canons": 1,
+          "strict_invalidity_pct": 25.0,
+          "broad_invalidity_canons": 1,
+          "by_stem": {
+            "invalide_invalid": 0,
+            "irrite_irrit": 0,
+            "ad_validitatem": 0,
+            "sub_poena_nullitatis": 0,
+            "nullitat": 0,
+            "nullus_legal": 0,
+            "inhabil": 0,
+            "incapac": 0,
+            "valide_restricted": 1,
+            "dirimit": 0
+          }
+        },
+        {
+          "division": "Title VI: Metropolitan & Other Churches",
+          "start_canon": 155,
+          "end_canon": 176,
+          "total_canons": 22,
+          "strict_invalidity_canons": 1,
+          "strict_invalidity_pct": 4.55,
+          "broad_invalidity_canons": 1,
+          "by_stem": {
+            "invalide_invalid": 0,
+            "irrite_irrit": 0,
+            "ad_validitatem": 0,
+            "sub_poena_nullitatis": 0,
+            "nullitat": 0,
+            "nullus_legal": 0,
+            "inhabil": 0,
+            "incapac": 0,
+            "valide_restricted": 1,
+            "dirimit": 0
+          }
+        },
+        {
+          "division": "Title VII: Eparchies & Bishops",
+          "start_canon": 177,
+          "end_canon": 310,
+          "total_canons": 134,
+          "strict_invalidity_canons": 7,
+          "strict_invalidity_pct": 5.22,
+          "broad_invalidity_canons": 9,
+          "by_stem": {
+            "invalide_invalid": 0,
+            "irrite_irrit": 0,
+            "ad_validitatem": 3,
+            "sub_poena_nullitatis": 0,
+            "nullitat": 0,
+            "nullus_legal": 1,
+            "inhabil": 1,
+            "incapac": 0,
+            "valide_restricted": 3,
+            "dirimit": 0
+          }
+        },
+        {
+          "division": "Title VIII: Exarchies & Exarchs",
+          "start_canon": 311,
+          "end_canon": 321,
+          "total_canons": 11,
+          "strict_invalidity_canons": 0,
+          "strict_invalidity_pct": 0.0,
+          "broad_invalidity_canons": 0,
+          "by_stem": {
+            "invalide_invalid": 0,
+            "irrite_irrit": 0,
+            "ad_validitatem": 0,
+            "sub_poena_nullitatis": 0,
+            "nullitat": 0,
+            "nullus_legal": 0,
+            "inhabil": 0,
+            "incapac": 0,
+            "valide_restricted": 0,
+            "dirimit": 0
+          }
+        },
+        {
+          "division": "Title IX: Assemblies of Hierarchs",
+          "start_canon": 322,
+          "end_canon": 322,
+          "total_canons": 1,
+          "strict_invalidity_canons": 1,
+          "strict_invalidity_pct": 100.0,
+          "broad_invalidity_canons": 1,
+          "by_stem": {
+            "invalide_invalid": 0,
+            "irrite_irrit": 0,
+            "ad_validitatem": 1,
+            "sub_poena_nullitatis": 0,
+            "nullitat": 0,
+            "nullus_legal": 0,
+            "inhabil": 0,
+            "incapac": 0,
+            "valide_restricted": 0,
+            "dirimit": 0
+          }
+        },
+        {
+          "division": "Title X: Clerics",
+          "start_canon": 323,
+          "end_canon": 398,
+          "total_canons": 76,
+          "strict_invalidity_canons": 5,
+          "strict_invalidity_pct": 6.58,
+          "broad_invalidity_canons": 5,
+          "by_stem": {
+            "invalide_invalid": 2,
+            "irrite_irrit": 1,
+            "ad_validitatem": 1,
+            "sub_poena_nullitatis": 0,
+            "nullitat": 0,
+            "nullus_legal": 0,
+            "inhabil": 0,
+            "incapac": 0,
+            "valide_restricted": 2,
+            "dirimit": 0
+          }
+        },
+        {
+          "division": "Title XI: Laity",
+          "start_canon": 399,
+          "end_canon": 409,
+          "total_canons": 11,
+          "strict_invalidity_canons": 0,
+          "strict_invalidity_pct": 0.0,
+          "broad_invalidity_canons": 0,
+          "by_stem": {
+            "invalide_invalid": 0,
+            "irrite_irrit": 0,
+            "ad_validitatem": 0,
+            "sub_poena_nullitatis": 0,
+            "nullitat": 0,
+            "nullus_legal": 0,
+            "inhabil": 0,
+            "incapac": 0,
+            "valide_restricted": 0,
+            "dirimit": 0
+          }
+        },
+        {
+          "division": "Title XII: Monks & Religious",
+          "start_canon": 410,
+          "end_canon": 572,
+          "total_canons": 163,
+          "strict_invalidity_canons": 23,
+          "strict_invalidity_pct": 14.11,
+          "broad_invalidity_canons": 24,
+          "by_stem": {
+            "invalide_invalid": 2,
+            "irrite_irrit": 1,
+            "ad_validitatem": 15,
+            "sub_poena_nullitatis": 0,
+            "nullitat": 0,
+            "nullus_legal": 1,
+            "inhabil": 0,
+            "incapac": 0,
+            "valide_restricted": 6,
+            "dirimit": 0
+          }
+        },
+        {
+          "division": "Title XIII: Associations of Faithful",
+          "start_canon": 573,
+          "end_canon": 583,
+          "total_canons": 11,
+          "strict_invalidity_canons": 1,
+          "strict_invalidity_pct": 9.09,
+          "broad_invalidity_canons": 2,
+          "by_stem": {
+            "invalide_invalid": 0,
+            "irrite_irrit": 0,
+            "ad_validitatem": 0,
+            "sub_poena_nullitatis": 0,
+            "nullitat": 0,
+            "nullus_legal": 0,
+            "inhabil": 0,
+            "incapac": 0,
+            "valide_restricted": 1,
+            "dirimit": 0
+          }
+        },
+        {
+          "division": "Title XIV: Evangelization of Nations",
+          "start_canon": 584,
+          "end_canon": 594,
+          "total_canons": 11,
+          "strict_invalidity_canons": 0,
+          "strict_invalidity_pct": 0.0,
+          "broad_invalidity_canons": 0,
+          "by_stem": {
+            "invalide_invalid": 0,
+            "irrite_irrit": 0,
+            "ad_validitatem": 0,
+            "sub_poena_nullitatis": 0,
+            "nullitat": 0,
+            "nullus_legal": 0,
+            "inhabil": 0,
+            "incapac": 0,
+            "valide_restricted": 0,
+            "dirimit": 0
+          }
+        },
+        {
+          "division": "Title XV: Ecclesiastical Magisterium",
+          "start_canon": 595,
+          "end_canon": 666,
+          "total_canons": 72,
+          "strict_invalidity_canons": 0,
+          "strict_invalidity_pct": 0.0,
+          "broad_invalidity_canons": 2,
+          "by_stem": {
+            "invalide_invalid": 0,
+            "irrite_irrit": 0,
+            "ad_validitatem": 0,
+            "sub_poena_nullitatis": 0,
+            "nullitat": 0,
+            "nullus_legal": 0,
+            "inhabil": 0,
+            "incapac": 0,
+            "valide_restricted": 0,
+            "dirimit": 0
+          }
+        },
+        {
+          "division": "Title XVI: Divine Worship & Sacraments",
+          "start_canon": 667,
+          "end_canon": 895,
+          "total_canons": 229,
+          "strict_invalidity_canons": 52,
+          "strict_invalidity_pct": 22.71,
+          "broad_invalidity_canons": 59,
+          "by_stem": {
+            "invalide_invalid": 20,
+            "irrite_irrit": 0,
+            "ad_validitatem": 9,
+            "sub_poena_nullitatis": 0,
+            "nullitat": 1,
+            "nullus_legal": 4,
+            "inhabil": 2,
+            "incapac": 1,
+            "valide_restricted": 13,
+            "dirimit": 10
+          }
+        },
+        {
+          "division": "Title XVII: Baptized Non-Catholics",
+          "start_canon": 896,
+          "end_canon": 901,
+          "total_canons": 6,
+          "strict_invalidity_canons": 1,
+          "strict_invalidity_pct": 16.67,
+          "broad_invalidity_canons": 1,
+          "by_stem": {
+            "invalide_invalid": 0,
+            "irrite_irrit": 0,
+            "ad_validitatem": 0,
+            "sub_poena_nullitatis": 0,
+            "nullitat": 0,
+            "nullus_legal": 0,
+            "inhabil": 0,
+            "incapac": 0,
+            "valide_restricted": 1,
+            "dirimit": 0
+          }
+        },
+        {
+          "division": "Title XVIII: Ecumenism",
+          "start_canon": 902,
+          "end_canon": 908,
+          "total_canons": 7,
+          "strict_invalidity_canons": 0,
+          "strict_invalidity_pct": 0.0,
+          "broad_invalidity_canons": 0,
+          "by_stem": {
+            "invalide_invalid": 0,
+            "irrite_irrit": 0,
+            "ad_validitatem": 0,
+            "sub_poena_nullitatis": 0,
+            "nullitat": 0,
+            "nullus_legal": 0,
+            "inhabil": 0,
+            "incapac": 0,
+            "valide_restricted": 0,
+            "dirimit": 0
+          }
+        },
+        {
+          "division": "Title XIX: Persons & Juridic Acts",
+          "start_canon": 909,
+          "end_canon": 935,
+          "total_canons": 27,
+          "strict_invalidity_canons": 6,
+          "strict_invalidity_pct": 22.22,
+          "broad_invalidity_canons": 7,
+          "by_stem": {
+            "invalide_invalid": 1,
+            "irrite_irrit": 0,
+            "ad_validitatem": 2,
+            "sub_poena_nullitatis": 0,
+            "nullitat": 0,
+            "nullus_legal": 1,
+            "inhabil": 0,
+            "incapac": 1,
+            "valide_restricted": 2,
+            "dirimit": 0
+          }
+        },
+        {
+          "division": "Title XX: Offices",
+          "start_canon": 936,
+          "end_canon": 978,
+          "total_canons": 43,
+          "strict_invalidity_canons": 15,
+          "strict_invalidity_pct": 34.88,
+          "broad_invalidity_canons": 15,
+          "by_stem": {
+            "invalide_invalid": 0,
+            "irrite_irrit": 0,
+            "ad_validitatem": 1,
+            "sub_poena_nullitatis": 0,
+            "nullitat": 0,
+            "nullus_legal": 12,
+            "inhabil": 1,
+            "incapac": 0,
+            "valide_restricted": 2,
+            "dirimit": 0
+          }
+        },
+        {
+          "division": "Title XXI: Power of Governance",
+          "start_canon": 979,
+          "end_canon": 995,
+          "total_canons": 17,
+          "strict_invalidity_canons": 4,
+          "strict_invalidity_pct": 23.53,
+          "broad_invalidity_canons": 4,
+          "by_stem": {
+            "invalide_invalid": 0,
+            "irrite_irrit": 0,
+            "ad_validitatem": 2,
+            "sub_poena_nullitatis": 0,
+            "nullitat": 0,
+            "nullus_legal": 0,
+            "inhabil": 0,
+            "incapac": 0,
+            "valide_restricted": 2,
+            "dirimit": 0
+          }
+        },
+        {
+          "division": "Title XXII: Recourse Against Decrees",
+          "start_canon": 996,
+          "end_canon": 1006,
+          "total_canons": 11,
+          "strict_invalidity_canons": 2,
+          "strict_invalidity_pct": 18.18,
+          "broad_invalidity_canons": 3,
+          "by_stem": {
+            "invalide_invalid": 0,
+            "irrite_irrit": 0,
+            "ad_validitatem": 0,
+            "sub_poena_nullitatis": 0,
+            "nullitat": 0,
+            "nullus_legal": 2,
+            "inhabil": 0,
+            "incapac": 0,
+            "valide_restricted": 0,
+            "dirimit": 0
+          }
+        },
+        {
+          "division": "Title XXIII: Temporal Goods",
+          "start_canon": 1007,
+          "end_canon": 1054,
+          "total_canons": 48,
+          "strict_invalidity_canons": 3,
+          "strict_invalidity_pct": 6.25,
+          "broad_invalidity_canons": 5,
+          "by_stem": {
+            "invalide_invalid": 2,
+            "irrite_irrit": 0,
+            "ad_validitatem": 1,
+            "sub_poena_nullitatis": 0,
+            "nullitat": 0,
+            "nullus_legal": 0,
+            "inhabil": 0,
+            "incapac": 0,
+            "valide_restricted": 1,
+            "dirimit": 0
+          }
+        },
+        {
+          "division": "Title XXIV: Trials in General",
+          "start_canon": 1055,
+          "end_canon": 1184,
+          "total_canons": 130,
+          "strict_invalidity_canons": 19,
+          "strict_invalidity_pct": 14.62,
+          "broad_invalidity_canons": 23,
+          "by_stem": {
+            "invalide_invalid": 1,
+            "irrite_irrit": 0,
+            "ad_validitatem": 4,
+            "sub_poena_nullitatis": 0,
+            "nullitat": 4,
+            "nullus_legal": 3,
+            "inhabil": 0,
+            "incapac": 0,
+            "valide_restricted": 8,
+            "dirimit": 0
+          }
+        },
+        {
+          "division": "Title XXV: Contentious Trial",
+          "start_canon": 1185,
+          "end_canon": 1356,
+          "total_canons": 172,
+          "strict_invalidity_canons": 20,
+          "strict_invalidity_pct": 11.63,
+          "broad_invalidity_canons": 21,
+          "by_stem": {
+            "invalide_invalid": 0,
+            "irrite_irrit": 0,
+            "ad_validitatem": 2,
+            "sub_poena_nullitatis": 1,
+            "nullitat": 13,
+            "nullus_legal": 3,
+            "inhabil": 0,
+            "incapac": 1,
+            "valide_restricted": 1,
+            "dirimit": 0
+          }
+        },
+        {
+          "division": "Title XXVI: Special Processes",
+          "start_canon": 1357,
+          "end_canon": 1400,
+          "total_canons": 44,
+          "strict_invalidity_canons": 14,
+          "strict_invalidity_pct": 31.82,
+          "broad_invalidity_canons": 15,
+          "by_stem": {
+            "invalide_invalid": 0,
+            "irrite_irrit": 0,
+            "ad_validitatem": 3,
+            "sub_poena_nullitatis": 0,
+            "nullitat": 12,
+            "nullus_legal": 1,
+            "inhabil": 0,
+            "incapac": 0,
+            "valide_restricted": 0,
+            "dirimit": 1
+          }
+        },
+        {
+          "division": "Title XXVII: Penal Sanctions",
+          "start_canon": 1401,
+          "end_canon": 1467,
+          "total_canons": 67,
+          "strict_invalidity_canons": 4,
+          "strict_invalidity_pct": 5.97,
+          "broad_invalidity_canons": 7,
+          "by_stem": {
+            "invalide_invalid": 0,
+            "irrite_irrit": 0,
+            "ad_validitatem": 1,
+            "sub_poena_nullitatis": 0,
+            "nullitat": 0,
+            "nullus_legal": 2,
+            "inhabil": 1,
+            "incapac": 0,
+            "valide_restricted": 1,
+            "dirimit": 0
+          }
+        },
+        {
+          "division": "Title XXVIII: Penal Procedure",
+          "start_canon": 1468,
+          "end_canon": 1487,
+          "total_canons": 20,
+          "strict_invalidity_canons": 2,
+          "strict_invalidity_pct": 10.0,
+          "broad_invalidity_canons": 3,
+          "by_stem": {
+            "invalide_invalid": 0,
+            "irrite_irrit": 0,
+            "ad_validitatem": 2,
+            "sub_poena_nullitatis": 0,
+            "nullitat": 0,
+            "nullus_legal": 0,
+            "inhabil": 0,
+            "incapac": 0,
+            "valide_restricted": 0,
+            "dirimit": 0
+          }
+        },
+        {
+          "division": "Title XXIX: Law, Custom & Admin Acts",
+          "start_canon": 1488,
+          "end_canon": 1539,
+          "total_canons": 52,
+          "strict_invalidity_canons": 12,
+          "strict_invalidity_pct": 23.08,
+          "broad_invalidity_canons": 13,
+          "by_stem": {
+            "invalide_invalid": 2,
+            "irrite_irrit": 3,
+            "ad_validitatem": 3,
+            "sub_poena_nullitatis": 0,
+            "nullitat": 0,
+            "nullus_legal": 4,
+            "inhabil": 3,
+            "incapac": 0,
+            "valide_restricted": 2,
+            "dirimit": 0
+          }
+        },
+        {
+          "division": "Title XXX: Prescription & Time",
+          "start_canon": 1540,
+          "end_canon": 1546,
+          "total_canons": 7,
+          "strict_invalidity_canons": 1,
+          "strict_invalidity_pct": 14.29,
+          "broad_invalidity_canons": 2,
+          "by_stem": {
+            "invalide_invalid": 0,
+            "irrite_irrit": 0,
+            "ad_validitatem": 0,
+            "sub_poena_nullitatis": 0,
+            "nullitat": 0,
+            "nullus_legal": 1,
+            "inhabil": 0,
+            "incapac": 0,
+            "valide_restricted": 0,
+            "dirimit": 0
+          }
+        }
+      ]
+    }
+  },
+  "threshold_audit": {
+    "combined_threshold_canons": 638,
+    "combined_threshold_pct": 19.35,
+    "cic": {
+      "total_canons": 1752,
+      "any_threshold_count": 315,
+      "any_threshold_pct": 17.98,
+      "by_category": {
+        "days": 88,
+        "useful_time": 13,
+        "months": 46,
+        "years": 87,
+        "age": 55,
+        "two_thirds": 2,
+        "majority": 4,
+        "degree_all": 44,
+        "degree_kinship": 11,
+        "witnesses": 59,
+        "hours": 14
+      },
+      "explicit_quantities": {
+        "8_days": {
+          "count": 5,
+          "canons": [
+            159,
+            177,
+            179,
+            182,
+            421
+          ]
+        },
+        "10_days": {
+          "count": 6,
+          "canons": [
+            1451,
+            1505,
+            1506,
+            1513,
+            1734,
+            1736
+          ]
+        },
+        "15_days": {
+          "count": 13,
+          "canons": [
+            649,
+            697,
+            1460,
+            1630,
+            1637,
+            1649,
+            1655,
+            1659,
+            1668,
+            1676,
+            1686,
+            1737,
+            1742
+          ]
+        },
+        "30_days": {
+          "count": 7,
+          "canons": [
+            700,
+            1463,
+            1644,
+            1661,
+            1681,
+            1685,
+            1735
+          ]
+        },
+        "60_days": {
+          "count": 0,
+          "canons": []
+        },
+        "1_month": {
+          "count": 7,
+          "canons": [
+            161,
+            177,
+            1116,
+            1357,
+            1506,
+            1633,
+            1644
+          ]
+        },
+        "2_months": {
+          "count": 0,
+          "canons": []
+        },
+        "3_months": {
+          "count": 2,
+          "canons": [
+            165,
+            657
+          ]
+        },
+        "4_months": {
+          "count": 0,
+          "canons": []
+        },
+        "6_months": {
+          "count": 1,
+          "canons": [
+            696
+          ]
+        },
+        "12_months_or_1_year": {
+          "count": 8,
+          "canons": [
+            501,
+            665,
+            903,
+            920,
+            953,
+            956,
+            1031,
+            1453
+          ]
+        },
+        "2_years": {
+          "count": 4,
+          "canons": [
+            250,
+            399,
+            648,
+            722
+          ]
+        },
+        "3_years": {
+          "count": 8,
+          "canons": [
+            377,
+            413,
+            655,
+            658,
+            686,
+            745,
+            1279,
+            1362
+          ]
+        },
+        "5_years": {
+          "count": 11,
+          "canons": [
+            102,
+            268,
+            378,
+            396,
+            399,
+            492,
+            494,
+            501,
+            502,
+            693,
+            723
+          ]
+        },
+        "6_years": {
+          "count": 2,
+          "canons": [
+            250,
+            655
+          ]
+        },
+        "7_years": {
+          "count": 2,
+          "canons": [
+            97,
+            1362
+          ]
+        },
+        "10_years": {
+          "count": 2,
+          "canons": [
+            350,
+            489
+          ]
+        },
+        "20_years": {
+          "count": 0,
+          "canons": []
+        },
+        "30_years": {
+          "count": 1,
+          "canons": [
+            26
+          ]
+        },
+        "100_years": {
+          "count": 4,
+          "canons": [
+            5,
+            26,
+            28,
+            76
+          ]
+        },
+        "age_14": {
+          "count": 6,
+          "canons": [
+            112,
+            863,
+            1083,
+            1252,
+            1478,
+            1550
+          ]
+        },
+        "age_16": {
+          "count": 4,
+          "canons": [
+            874,
+            1083,
+            1323,
+            1324
+          ]
+        },
+        "age_17": {
+          "count": 1,
+          "canons": [
+            643
+          ]
+        },
+        "age_18": {
+          "count": 2,
+          "canons": [
+            97,
+            656
+          ]
+        },
+        "age_21": {
+          "count": 1,
+          "canons": [
+            658
+          ]
+        },
+        "age_23": {
+          "count": 1,
+          "canons": [
+            1031
+          ]
+        },
+        "age_24": {
+          "count": 0,
+          "canons": []
+        },
+        "age_25": {
+          "count": 1,
+          "canons": [
+            1031
+          ]
+        },
+        "age_30": {
+          "count": 2,
+          "canons": [
+            478,
+            1420
+          ]
+        },
+        "age_35": {
+          "count": 3,
+          "canons": [
+            378,
+            425,
+            1031
+          ]
+        },
+        "age_60": {
+          "count": 1,
+          "canons": [
+            1252
+          ]
+        },
+        "age_75": {
+          "count": 2,
+          "canons": [
+            354,
+            401
+          ]
+        }
+      },
+      "by_division": [
+        {
+          "division": "Book I: General Norms",
+          "start_canon": 1,
+          "end_canon": 203,
+          "total_canons": 203,
+          "any_threshold_canons": 39,
+          "any_threshold_pct": 19.21,
+          "by_category": {
+            "days": 10,
+            "useful_time": 6,
+            "months": 12,
+            "years": 14,
+            "age": 10,
+            "two_thirds": 1,
+            "majority": 2,
+            "degree_all": 2,
+            "degree_kinship": 2,
+            "witnesses": 3,
+            "hours": 1
+          }
+        },
+        {
+          "division": "Book II: People of God",
+          "start_canon": 204,
+          "end_canon": 746,
+          "total_canons": 543,
+          "any_threshold_canons": 77,
+          "any_threshold_pct": 14.18,
+          "by_category": {
+            "days": 15,
+            "useful_time": 0,
+            "months": 16,
+            "years": 43,
+            "age": 17,
+            "two_thirds": 1,
+            "majority": 2,
+            "degree_all": 3,
+            "degree_kinship": 2,
+            "witnesses": 2,
+            "hours": 3
+          }
+        },
+        {
+          "division": "Book III: Teaching Function",
+          "start_canon": 747,
+          "end_canon": 833,
+          "total_canons": 87,
+          "any_threshold_canons": 7,
+          "any_threshold_pct": 8.05,
+          "by_category": {
+            "days": 2,
+            "useful_time": 0,
+            "months": 0,
+            "years": 1,
+            "age": 1,
+            "two_thirds": 0,
+            "majority": 0,
+            "degree_all": 3,
+            "degree_kinship": 0,
+            "witnesses": 1,
+            "hours": 0
+          }
+        },
+        {
+          "division": "Book IV: Sanctifying Function",
+          "start_canon": 834,
+          "end_canon": 1253,
+          "total_canons": 420,
+          "any_threshold_canons": 73,
+          "any_threshold_pct": 17.38,
+          "by_category": {
+            "days": 25,
+            "useful_time": 0,
+            "months": 5,
+            "years": 14,
+            "age": 20,
+            "two_thirds": 0,
+            "majority": 0,
+            "degree_all": 8,
+            "degree_kinship": 5,
+            "witnesses": 13,
+            "hours": 7
+          }
+        },
+        {
+          "division": "Book V: Temporal Goods",
+          "start_canon": 1254,
+          "end_canon": 1310,
+          "total_canons": 57,
+          "any_threshold_canons": 6,
+          "any_threshold_pct": 10.53,
+          "by_category": {
+            "days": 1,
+            "useful_time": 0,
+            "months": 0,
+            "years": 4,
+            "age": 0,
+            "two_thirds": 0,
+            "majority": 0,
+            "degree_all": 1,
+            "degree_kinship": 1,
+            "witnesses": 0,
+            "hours": 0
+          }
+        },
+        {
+          "division": "Book VI: Penal Sanctions",
+          "start_canon": 1311,
+          "end_canon": 1399,
+          "total_canons": 89,
+          "any_threshold_canons": 8,
+          "any_threshold_pct": 8.99,
+          "by_category": {
+            "days": 2,
+            "useful_time": 0,
+            "months": 2,
+            "years": 4,
+            "age": 2,
+            "two_thirds": 0,
+            "majority": 0,
+            "degree_all": 1,
+            "degree_kinship": 0,
+            "witnesses": 0,
+            "hours": 0
+          }
+        },
+        {
+          "division": "Book VII: Processes",
+          "start_canon": 1400,
+          "end_canon": 1752,
+          "total_canons": 353,
+          "any_threshold_canons": 105,
+          "any_threshold_pct": 29.75,
+          "by_category": {
+            "days": 33,
+            "useful_time": 7,
+            "months": 11,
+            "years": 7,
+            "age": 5,
+            "two_thirds": 0,
+            "majority": 0,
+            "degree_all": 26,
+            "degree_kinship": 1,
+            "witnesses": 40,
+            "hours": 3
+          }
+        }
+      ]
+    },
+    "cceo": {
+      "total_canons": 1546,
+      "any_threshold_count": 323,
+      "any_threshold_pct": 20.89,
+      "by_category": {
+        "days": 97,
+        "useful_time": 11,
+        "months": 43,
+        "years": 84,
+        "age": 43,
+        "two_thirds": 5,
+        "majority": 10,
+        "degree_all": 69,
+        "degree_kinship": 12,
+        "witnesses": 58,
+        "hours": 5
+      },
+      "explicit_quantities": {
+        "8_days": {
+          "count": 4,
+          "canons": [
+            221,
+            957,
+            959,
+            963
+          ]
+        },
+        "10_days": {
+          "count": 10,
+          "canons": [
+            86,
+            999,
+            1000,
+            1109,
+            1163,
+            1182,
+            1188,
+            1189,
+            1195,
+            1487
+          ]
+        },
+        "15_days": {
+          "count": 15,
+          "canons": [
+            72,
+            457,
+            523,
+            1001,
+            1119,
+            1181,
+            1311,
+            1318,
+            1336,
+            1342,
+            1345,
+            1354,
+            1362,
+            1372,
+            1391
+          ]
+        },
+        "30_days": {
+          "count": 10,
+          "canons": [
+            501,
+            1001,
+            1002,
+            1122,
+            1325,
+            1347,
+            1367,
+            1371,
+            1518,
+            1545
+          ]
+        },
+        "60_days": {
+          "count": 3,
+          "canons": [
+            467,
+            1002,
+            1518
+          ]
+        },
+        "1_month": {
+          "count": 9,
+          "canons": [
+            65,
+            220,
+            832,
+            957,
+            1182,
+            1189,
+            1279,
+            1314,
+            1325
+          ]
+        },
+        "2_months": {
+          "count": 1,
+          "canons": [
+            65
+          ]
+        },
+        "3_months": {
+          "count": 1,
+          "canons": [
+            947
+          ]
+        },
+        "4_months": {
+          "count": 0,
+          "canons": []
+        },
+        "6_months": {
+          "count": 0,
+          "canons": []
+        },
+        "12_months_or_1_year": {
+          "count": 7,
+          "canons": [
+            92,
+            270,
+            461,
+            488,
+            759,
+            1111,
+            1402
+          ]
+        },
+        "2_years": {
+          "count": 1,
+          "canons": [
+            348
+          ]
+        },
+        "3_years": {
+          "count": 6,
+          "canons": [
+            354,
+            457,
+            489,
+            526,
+            545,
+            1152
+          ]
+        },
+        "5_years": {
+          "count": 14,
+          "canons": [
+            115,
+            163,
+            180,
+            205,
+            206,
+            208,
+            270,
+            271,
+            318,
+            360,
+            494,
+            912,
+            1062,
+            1151
+          ]
+        },
+        "6_years": {
+          "count": 2,
+          "canons": [
+            348,
+            526
+          ]
+        },
+        "7_years": {
+          "count": 2,
+          "canons": [
+            909,
+            1152
+          ]
+        },
+        "10_years": {
+          "count": 2,
+          "canons": [
+            259,
+            513
+          ]
+        },
+        "20_years": {
+          "count": 0,
+          "canons": []
+        },
+        "30_years": {
+          "count": 2,
+          "canons": [
+            513,
+            1507
+          ]
+        },
+        "100_years": {
+          "count": 4,
+          "canons": [
+            6,
+            1507,
+            1509,
+            1531
+          ]
+        },
+        "age_14": {
+          "count": 8,
+          "canons": [
+            29,
+            30,
+            34,
+            800,
+            900,
+            1136,
+            1231,
+            1413
+          ]
+        },
+        "age_16": {
+          "count": 1,
+          "canons": [
+            800
+          ]
+        },
+        "age_17": {
+          "count": 2,
+          "canons": [
+            450,
+            517
+          ]
+        },
+        "age_18": {
+          "count": 3,
+          "canons": [
+            450,
+            909,
+            1413
+          ]
+        },
+        "age_21": {
+          "count": 0,
+          "canons": []
+        },
+        "age_23": {
+          "count": 1,
+          "canons": [
+            759
+          ]
+        },
+        "age_24": {
+          "count": 1,
+          "canons": [
+            759
+          ]
+        },
+        "age_25": {
+          "count": 0,
+          "canons": []
+        },
+        "age_30": {
+          "count": 2,
+          "canons": [
+            247,
+            1086
+          ]
+        },
+        "age_35": {
+          "count": 3,
+          "canons": [
+            180,
+            227,
+            513
+          ]
+        },
+        "age_60": {
+          "count": 0,
+          "canons": []
+        },
+        "age_75": {
+          "count": 2,
+          "canons": [
+            210,
+            444
+          ]
+        }
+      },
+      "by_division": [
+        {
+          "division": "Canones Praeliminares",
+          "start_canon": 1,
+          "end_canon": 6,
+          "total_canons": 6,
+          "any_threshold_canons": 1,
+          "any_threshold_pct": 16.67,
+          "by_category": {
+            "days": 0,
+            "useful_time": 0,
+            "months": 0,
+            "years": 1,
+            "age": 0,
+            "two_thirds": 0,
+            "majority": 0,
+            "degree_all": 0,
+            "degree_kinship": 0,
+            "witnesses": 0,
+            "hours": 0
+          }
+        },
+        {
+          "division": "Title I: Christian Faithful",
+          "start_canon": 7,
+          "end_canon": 26,
+          "total_canons": 20,
+          "any_threshold_canons": 0,
+          "any_threshold_pct": 0.0,
+          "by_category": {
+            "days": 0,
+            "useful_time": 0,
+            "months": 0,
+            "years": 0,
+            "age": 0,
+            "two_thirds": 0,
+            "majority": 0,
+            "degree_all": 0,
+            "degree_kinship": 0,
+            "witnesses": 0,
+            "hours": 0
+          }
+        },
+        {
+          "division": "Title II: Churches sui iuris & Rites",
+          "start_canon": 27,
+          "end_canon": 41,
+          "total_canons": 15,
+          "any_threshold_canons": 5,
+          "any_threshold_pct": 33.33,
+          "by_category": {
+            "days": 1,
+            "useful_time": 0,
+            "months": 0,
+            "years": 3,
+            "age": 3,
+            "two_thirds": 0,
+            "majority": 0,
+            "degree_all": 0,
+            "degree_kinship": 0,
+            "witnesses": 1,
+            "hours": 0
+          }
+        },
+        {
+          "division": "Title III: Supreme Authority",
+          "start_canon": 42,
+          "end_canon": 54,
+          "total_canons": 13,
+          "any_threshold_canons": 0,
+          "any_threshold_pct": 0.0,
+          "by_category": {
+            "days": 0,
+            "useful_time": 0,
+            "months": 0,
+            "years": 0,
+            "age": 0,
+            "two_thirds": 0,
+            "majority": 0,
+            "degree_all": 0,
+            "degree_kinship": 0,
+            "witnesses": 0,
+            "hours": 0
+          }
+        },
+        {
+          "division": "Title IV: Patriarchal Churches",
+          "start_canon": 55,
+          "end_canon": 150,
+          "total_canons": 96,
+          "any_threshold_canons": 16,
+          "any_threshold_pct": 16.67,
+          "by_category": {
+            "days": 4,
+            "useful_time": 0,
+            "months": 1,
+            "years": 6,
+            "age": 2,
+            "two_thirds": 2,
+            "majority": 2,
+            "degree_all": 3,
+            "degree_kinship": 1,
+            "witnesses": 0,
+            "hours": 0
+          }
+        },
+        {
+          "division": "Title V: Major Archiepiscopal Churches",
+          "start_canon": 151,
+          "end_canon": 154,
+          "total_canons": 4,
+          "any_threshold_canons": 0,
+          "any_threshold_pct": 0.0,
+          "by_category": {
+            "days": 0,
+            "useful_time": 0,
+            "months": 0,
+            "years": 0,
+            "age": 0,
+            "two_thirds": 0,
+            "majority": 0,
+            "degree_all": 0,
+            "degree_kinship": 0,
+            "witnesses": 0,
+            "hours": 0
+          }
+        },
+        {
+          "division": "Title VI: Metropolitan & Other Churches",
+          "start_canon": 155,
+          "end_canon": 176,
+          "total_canons": 22,
+          "any_threshold_canons": 6,
+          "any_threshold_pct": 27.27,
+          "by_category": {
+            "days": 0,
+            "useful_time": 0,
+            "months": 1,
+            "years": 3,
+            "age": 0,
+            "two_thirds": 0,
+            "majority": 2,
+            "degree_all": 0,
+            "degree_kinship": 0,
+            "witnesses": 0,
+            "hours": 0
+          }
+        },
+        {
+          "division": "Title VII: Eparchies & Bishops",
+          "start_canon": 177,
+          "end_canon": 310,
+          "total_canons": 134,
+          "any_threshold_canons": 30,
+          "any_threshold_pct": 22.39,
+          "by_category": {
+            "days": 8,
+            "useful_time": 0,
+            "months": 7,
+            "years": 15,
+            "age": 8,
+            "two_thirds": 1,
+            "majority": 3,
+            "degree_all": 2,
+            "degree_kinship": 2,
+            "witnesses": 1,
+            "hours": 0
+          }
+        },
+        {
+          "division": "Title VIII: Exarchies & Exarchs",
+          "start_canon": 311,
+          "end_canon": 321,
+          "total_canons": 11,
+          "any_threshold_canons": 1,
+          "any_threshold_pct": 9.09,
+          "by_category": {
+            "days": 0,
+            "useful_time": 0,
+            "months": 0,
+            "years": 1,
+            "age": 0,
+            "two_thirds": 0,
+            "majority": 0,
+            "degree_all": 0,
+            "degree_kinship": 0,
+            "witnesses": 0,
+            "hours": 0
+          }
+        },
+        {
+          "division": "Title IX: Assemblies of Hierarchs",
+          "start_canon": 322,
+          "end_canon": 322,
+          "total_canons": 1,
+          "any_threshold_canons": 1,
+          "any_threshold_pct": 100.0,
+          "by_category": {
+            "days": 0,
+            "useful_time": 0,
+            "months": 0,
+            "years": 0,
+            "age": 0,
+            "two_thirds": 1,
+            "majority": 0,
+            "degree_all": 0,
+            "degree_kinship": 0,
+            "witnesses": 0,
+            "hours": 0
+          }
+        },
+        {
+          "division": "Title X: Clerics",
+          "start_canon": 323,
+          "end_canon": 398,
+          "total_canons": 76,
+          "any_threshold_canons": 15,
+          "any_threshold_pct": 19.74,
+          "by_category": {
+            "days": 4,
+            "useful_time": 0,
+            "months": 1,
+            "years": 5,
+            "age": 3,
+            "two_thirds": 0,
+            "majority": 0,
+            "degree_all": 3,
+            "degree_kinship": 0,
+            "witnesses": 1,
+            "hours": 0
+          }
+        },
+        {
+          "division": "Title XI: Laity",
+          "start_canon": 399,
+          "end_canon": 409,
+          "total_canons": 11,
+          "any_threshold_canons": 3,
+          "any_threshold_pct": 27.27,
+          "by_category": {
+            "days": 1,
+            "useful_time": 0,
+            "months": 0,
+            "years": 0,
+            "age": 1,
+            "two_thirds": 0,
+            "majority": 0,
+            "degree_all": 1,
+            "degree_kinship": 0,
+            "witnesses": 1,
+            "hours": 0
+          }
+        },
+        {
+          "division": "Title XII: Monks & Religious",
+          "start_canon": 410,
+          "end_canon": 572,
+          "total_canons": 163,
+          "any_threshold_canons": 23,
+          "any_threshold_pct": 14.11,
+          "by_category": {
+            "days": 7,
+            "useful_time": 1,
+            "months": 3,
+            "years": 19,
+            "age": 2,
+            "two_thirds": 0,
+            "majority": 0,
+            "degree_all": 1,
+            "degree_kinship": 0,
+            "witnesses": 0,
+            "hours": 0
+          }
+        },
+        {
+          "division": "Title XIII: Associations of Faithful",
+          "start_canon": 573,
+          "end_canon": 583,
+          "total_canons": 11,
+          "any_threshold_canons": 0,
+          "any_threshold_pct": 0.0,
+          "by_category": {
+            "days": 0,
+            "useful_time": 0,
+            "months": 0,
+            "years": 0,
+            "age": 0,
+            "two_thirds": 0,
+            "majority": 0,
+            "degree_all": 0,
+            "degree_kinship": 0,
+            "witnesses": 0,
+            "hours": 0
+          }
+        },
+        {
+          "division": "Title XIV: Evangelization of Nations",
+          "start_canon": 584,
+          "end_canon": 594,
+          "total_canons": 11,
+          "any_threshold_canons": 0,
+          "any_threshold_pct": 0.0,
+          "by_category": {
+            "days": 0,
+            "useful_time": 0,
+            "months": 0,
+            "years": 0,
+            "age": 0,
+            "two_thirds": 0,
+            "majority": 0,
+            "degree_all": 0,
+            "degree_kinship": 0,
+            "witnesses": 0,
+            "hours": 0
+          }
+        },
+        {
+          "division": "Title XV: Ecclesiastical Magisterium",
+          "start_canon": 595,
+          "end_canon": 666,
+          "total_canons": 72,
+          "any_threshold_canons": 10,
+          "any_threshold_pct": 13.89,
+          "by_category": {
+            "days": 3,
+            "useful_time": 0,
+            "months": 0,
+            "years": 1,
+            "age": 3,
+            "two_thirds": 0,
+            "majority": 0,
+            "degree_all": 5,
+            "degree_kinship": 0,
+            "witnesses": 1,
+            "hours": 0
+          }
+        },
+        {
+          "division": "Title XVI: Divine Worship & Sacraments",
+          "start_canon": 667,
+          "end_canon": 895,
+          "total_canons": 229,
+          "any_threshold_canons": 37,
+          "any_threshold_pct": 16.16,
+          "by_category": {
+            "days": 12,
+            "useful_time": 1,
+            "months": 3,
+            "years": 3,
+            "age": 9,
+            "two_thirds": 0,
+            "majority": 0,
+            "degree_all": 8,
+            "degree_kinship": 5,
+            "witnesses": 9,
+            "hours": 1
+          }
+        },
+        {
+          "division": "Title XVII: Baptized Non-Catholics",
+          "start_canon": 896,
+          "end_canon": 901,
+          "total_canons": 6,
+          "any_threshold_canons": 1,
+          "any_threshold_pct": 16.67,
+          "by_category": {
+            "days": 0,
+            "useful_time": 0,
+            "months": 0,
+            "years": 1,
+            "age": 1,
+            "two_thirds": 0,
+            "majority": 0,
+            "degree_all": 0,
+            "degree_kinship": 0,
+            "witnesses": 0,
+            "hours": 0
+          }
+        },
+        {
+          "division": "Title XVIII: Ecumenism",
+          "start_canon": 902,
+          "end_canon": 908,
+          "total_canons": 7,
+          "any_threshold_canons": 1,
+          "any_threshold_pct": 14.29,
+          "by_category": {
+            "days": 1,
+            "useful_time": 0,
+            "months": 0,
+            "years": 0,
+            "age": 0,
+            "two_thirds": 0,
+            "majority": 0,
+            "degree_all": 0,
+            "degree_kinship": 0,
+            "witnesses": 0,
+            "hours": 0
+          }
+        },
+        {
+          "division": "Title XIX: Persons & Juridic Acts",
+          "start_canon": 909,
+          "end_canon": 935,
+          "total_canons": 27,
+          "any_threshold_canons": 9,
+          "any_threshold_pct": 33.33,
+          "by_category": {
+            "days": 0,
+            "useful_time": 0,
+            "months": 2,
+            "years": 3,
+            "age": 2,
+            "two_thirds": 0,
+            "majority": 2,
+            "degree_all": 2,
+            "degree_kinship": 2,
+            "witnesses": 0,
+            "hours": 0
+          }
+        },
+        {
+          "division": "Title XX: Offices",
+          "start_canon": 936,
+          "end_canon": 978,
+          "total_canons": 43,
+          "any_threshold_canons": 13,
+          "any_threshold_pct": 30.23,
+          "by_category": {
+            "days": 6,
+            "useful_time": 2,
+            "months": 5,
+            "years": 0,
+            "age": 2,
+            "two_thirds": 1,
+            "majority": 1,
+            "degree_all": 0,
+            "degree_kinship": 0,
+            "witnesses": 1,
+            "hours": 0
+          }
+        },
+        {
+          "division": "Title XXI: Power of Governance",
+          "start_canon": 979,
+          "end_canon": 995,
+          "total_canons": 17,
+          "any_threshold_canons": 0,
+          "any_threshold_pct": 0.0,
+          "by_category": {
+            "days": 0,
+            "useful_time": 0,
+            "months": 0,
+            "years": 0,
+            "age": 0,
+            "two_thirds": 0,
+            "majority": 0,
+            "degree_all": 0,
+            "degree_kinship": 0,
+            "witnesses": 0,
+            "hours": 0
+          }
+        },
+        {
+          "division": "Title XXII: Recourse Against Decrees",
+          "start_canon": 996,
+          "end_canon": 1006,
+          "total_canons": 11,
+          "any_threshold_canons": 4,
+          "any_threshold_pct": 36.36,
+          "by_category": {
+            "days": 4,
+            "useful_time": 0,
+            "months": 0,
+            "years": 0,
+            "age": 0,
+            "two_thirds": 0,
+            "majority": 0,
+            "degree_all": 0,
+            "degree_kinship": 0,
+            "witnesses": 0,
+            "hours": 0
+          }
+        },
+        {
+          "division": "Title XXIII: Temporal Goods",
+          "start_canon": 1007,
+          "end_canon": 1054,
+          "total_canons": 48,
+          "any_threshold_canons": 5,
+          "any_threshold_pct": 10.42,
+          "by_category": {
+            "days": 1,
+            "useful_time": 0,
+            "months": 0,
+            "years": 3,
+            "age": 0,
+            "two_thirds": 0,
+            "majority": 0,
+            "degree_all": 1,
+            "degree_kinship": 1,
+            "witnesses": 0,
+            "hours": 0
+          }
+        },
+        {
+          "division": "Title XXIV: Trials in General",
+          "start_canon": 1055,
+          "end_canon": 1184,
+          "total_canons": 130,
+          "any_threshold_canons": 38,
+          "any_threshold_pct": 29.23,
+          "by_category": {
+            "days": 12,
+            "useful_time": 1,
+            "months": 4,
+            "years": 6,
+            "age": 3,
+            "two_thirds": 0,
+            "majority": 0,
+            "degree_all": 21,
+            "degree_kinship": 1,
+            "witnesses": 3,
+            "hours": 1
+          }
+        },
+        {
+          "division": "Title XXV: Contentious Trial",
+          "start_canon": 1185,
+          "end_canon": 1356,
+          "total_canons": 172,
+          "any_threshold_canons": 65,
+          "any_threshold_pct": 37.79,
+          "by_category": {
+            "days": 19,
+            "useful_time": 3,
+            "months": 10,
+            "years": 4,
+            "age": 2,
+            "two_thirds": 0,
+            "majority": 0,
+            "degree_all": 8,
+            "degree_kinship": 0,
+            "witnesses": 34,
+            "hours": 2
+          }
+        },
+        {
+          "division": "Title XXVI: Special Processes",
+          "start_canon": 1357,
+          "end_canon": 1400,
+          "total_canons": 44,
+          "any_threshold_canons": 17,
+          "any_threshold_pct": 38.64,
+          "by_category": {
+            "days": 8,
+            "useful_time": 1,
+            "months": 1,
+            "years": 1,
+            "age": 0,
+            "two_thirds": 0,
+            "majority": 0,
+            "degree_all": 7,
+            "degree_kinship": 0,
+            "witnesses": 3,
+            "hours": 0
+          }
+        },
+        {
+          "division": "Title XXVII: Penal Sanctions",
+          "start_canon": 1401,
+          "end_canon": 1467,
+          "total_canons": 67,
+          "any_threshold_canons": 6,
+          "any_threshold_pct": 8.96,
+          "by_category": {
+            "days": 0,
+            "useful_time": 0,
+            "months": 1,
+            "years": 2,
+            "age": 1,
+            "two_thirds": 0,
+            "majority": 0,
+            "degree_all": 3,
+            "degree_kinship": 0,
+            "witnesses": 1,
+            "hours": 0
+          }
+        },
+        {
+          "division": "Title XXVIII: Penal Procedure",
+          "start_canon": 1468,
+          "end_canon": 1487,
+          "total_canons": 20,
+          "any_threshold_canons": 6,
+          "any_threshold_pct": 30.0,
+          "by_category": {
+            "days": 2,
+            "useful_time": 1,
+            "months": 1,
+            "years": 0,
+            "age": 0,
+            "two_thirds": 0,
+            "majority": 0,
+            "degree_all": 4,
+            "degree_kinship": 0,
+            "witnesses": 1,
+            "hours": 0
+          }
+        },
+        {
+          "division": "Title XXIX: Law, Custom & Admin Acts",
+          "start_canon": 1488,
+          "end_canon": 1539,
+          "total_canons": 52,
+          "any_threshold_canons": 8,
+          "any_threshold_pct": 15.38,
+          "by_category": {
+            "days": 2,
+            "useful_time": 0,
+            "months": 1,
+            "years": 5,
+            "age": 1,
+            "two_thirds": 0,
+            "majority": 0,
+            "degree_all": 0,
+            "degree_kinship": 0,
+            "witnesses": 1,
+            "hours": 0
+          }
+        },
+        {
+          "division": "Title XXX: Prescription & Time",
+          "start_canon": 1540,
+          "end_canon": 1546,
+          "total_canons": 7,
+          "any_threshold_canons": 2,
+          "any_threshold_pct": 28.57,
+          "by_category": {
+            "days": 2,
+            "useful_time": 1,
+            "months": 2,
+            "years": 2,
+            "age": 0,
+            "two_thirds": 0,
+            "majority": 0,
+            "degree_all": 0,
+            "degree_kinship": 0,
+            "witnesses": 0,
+            "hours": 1
+          }
+        }
+      ]
+    }
+  },
+  "z3_comparative_audit": {
+    "seed": 42,
+    "asymmetries_synthesized": 14,
+    "convergences_proved_unsat": 6,
+    "asymmetries": [
+      {
+        "id": "ASYM-01",
+        "title": "Administrative Silence Deadline & Two-Stage Re-Petition",
+        "category": "deadline_mechanism",
+        "cic_ref": "CIC c. 57 §§1-2",
+        "cceo_ref": "CCEO c. 1518",
+        "cic_latin_anchor": "intra tres menses ... responsum praesumitur negativum",
+        "cceo_latin_anchor": "intra sexaginta dies ... iterum scripto petit, tricesimo die ... pro reiecta habetur",
+        "z3_status": "SAT",
+        "witnesses": {
+          "no_second_petition": {
+            "elapsed_days": 90,
+            "three_month_days": 90,
+            "second_written_petition": false
+          },
+          "calendar_quarter_92d": {
+            "elapsed_days": 90,
+            "three_month_days": 92,
+            "second_petition_day": 60
+          }
+        },
+        "summary": "CIC c. 57 presumes rejection automatically after 3 calendar months (89-92 days); CCEO c. 1518 requires a 60-day initial window plus a mandatory second written petition and a further 30-day wait, diverging both when no second petition is sent (day 90+) and on days 90-91 of a 92-day quarter when re-petitioned on day 60."
+      },
+      {
+        "id": "ASYM-02",
+        "title": "Hierarchical Recourse: Useful Days vs. Continuous Calendar Days",
+        "category": "deadline_time_computation",
+        "cic_ref": "CIC cc. 1734 §2, 1737 §2, 201 §2",
+        "cceo_ref": "CCEO cc. 999 §1, 1001 §1, 1544 §1",
+        "cic_latin_anchor": "decem dierum utilium / quindecim dierum utilium",
+        "cceo_latin_anchor": "decem dierum / quindecim dierum (non utilium)",
+        "z3_status": "SAT",
+        "witnesses": {
+          "revocation_petition": {
+            "calendar_days": 11,
+            "impeded_days": 1
+          },
+          "hierarchical_recourse": {
+            "calendar_days": 16,
+            "impeded_days": 1
+          }
+        },
+        "summary": "CIC pauses the 10-day revocation and 15-day recourse clocks during days of ignorance or inability to act (tempus utile), whereas CCEO cc. 999 §1 and 1001 §1 omit 'utilium', making both peremptory deadlines continuous."
+      },
+      {
+        "id": "ASYM-03",
+        "title": "Postulation Transmission Deadline (8 Useful vs. 8 Continuous Days) & Revocation",
+        "category": "deadline_and_modality",
+        "cic_ref": "CIC c. 182 §§1, 4",
+        "cceo_ref": "CCEO c. 963 §§1, 4",
+        "cic_latin_anchor": "intra octiduum utile ... nisi auctoritate consentiente",
+        "cceo_latin_anchor": "nec ultra octo dies ... electores revocare non possunt",
+        "z3_status": "SAT",
+        "witnesses": {
+          "transmission_window": {
+            "calendar_days": 9,
+            "impeded_days": 1
+          },
+          "revocation_with_consent": {
+            "authority_consents": true
+          }
+        },
+        "summary": "CIC grants 8 useful days to transmit a postulation and allows revocation with authority consent; CCEO imposes 8 continuous days (ipso iure nullity absent proved just impediment) and bars revocation unconditionally."
+      },
+      {
+        "id": "ASYM-04",
+        "title": "Penal Imputability Minimum Age (16 in CIC vs. 14 in CCEO)",
+        "category": "age_threshold",
+        "cic_ref": "CIC cc. 1323 n. 1°, 1324 §1 n. 4°",
+        "cceo_ref": "CCEO c. 1413 §§1-2",
+        "cic_latin_anchor": "sextum decimum aetatis annum nondum explevit",
+        "cceo_latin_anchor": "decimum quartum aetatis annum non explevit",
+        "z3_status": "SAT",
+        "witnesses": {
+          "min_divergent_age": 14,
+          "max_divergent_age": 15
+        },
+        "summary": "Unchanged by 2023 Vocare Peccatores: offenders aged 14 or 15 are completely exempt from all canonical penalties in CIC c. 1323 n. 1°, yet canonically punishable under CCEO c. 1413 §§1-2."
+      },
+      {
+        "id": "ASYM-05",
+        "title": "Presbyteral Ordination Age (25 vs. 24), 6-Month Interval & Dispensation Authority",
+        "category": "age_and_interval_threshold",
+        "cic_ref": "CIC c. 1031 §§1, 4",
+        "cceo_ref": "CCEO c. 759 §§1-2",
+        "cic_latin_anchor": "vigesimum quintum ... intervallo sex saltem mensium ... Apostolicae Sedi reservatur",
+        "cceo_latin_anchor": "ad presbyteratum vicesimus quartus expletus ... reservatur Patriarchae",
+        "z3_status": "SAT",
+        "witnesses": {
+          "age_divergence": {
+            "age": 24,
+            "diaconate_interval_months": 6
+          },
+          "interval_divergence": {
+            "age": 25,
+            "diaconate_interval_months": 5
+          }
+        },
+        "summary": "CIC sets presbyteral ordination at age 25 with a mandatory 6-month diaconate interval and reserves >1-year age dispensations to the Apostolic See; CCEO common law sets age 24 with no universal 6-month interval and reserves >1-year dispensations within patriarchal territory to the Patriarch."
+      },
+      {
+        "id": "ASYM-06",
+        "title": "Permanent Diaconate Age (CIC 25 Unmarried / 35 Married vs. CCEO 23 Common Law)",
+        "category": "age_threshold",
+        "cic_ref": "CIC c. 1031 §2",
+        "cceo_ref": "CCEO c. 759 §1",
+        "cic_latin_anchor": "non sit uxoratus ... vigesimum quintum; matrimonio coniunctus ... trigesimum quintum",
+        "cceo_latin_anchor": "ad diaconatum est vicesimus tertius annus expletus firmo iure particulari",
+        "z3_status": "SAT",
+        "witnesses": {
+          "unmarried_min_divergent_age": 23,
+          "married_min_divergent_age": 23
+        },
+        "summary": "CIC sets universal permanent-deacon age floors at 25 (unmarried) and 35 (married), whereas CCEO sets a single universal diaconate floor at 23, delegating higher ages to the particular law of each Church sui iuris."
+      },
+      {
+        "id": "ASYM-07",
+        "title": "Baptismal Sponsor: c. 10 Liceity vs. c. 1495 Explicit Validity & Spouse Exclusion",
+        "category": "validity_vs_liceity_modality",
+        "cic_ref": "CIC cc. 874 §§1-2, 10",
+        "cceo_ref": "CCEO cc. 685 §§1-3, 1495",
+        "cic_latin_anchor": "ad munus patrini suscipiendum admittatur, oportet ... non sit pater aut mater",
+        "cceo_latin_anchor": "Ut quis patrini munere valide fungatur, requiritur ... non sit pater aut mater aut coniux",
+        "z3_status": "SAT",
+        "witnesses": {
+          "spouse_sponsor": {
+            "is_spouse": true,
+            "cic_valid": true,
+            "cceo_valid": false
+          },
+          "unconfirmed_catholic_sponsor": {
+            "has_all_3_initiation_sacraments": false,
+            "cic_valid_under_c10": true,
+            "cic_licit": false,
+            "cceo_valid_under_c1495": false
+          }
+        },
+        "summary": "CIC c. 874 §1 uses 'oportet' (liceity only under c. 10) and omits spouse exclusion, whereas CCEO c. 685 §1 expressly mandates validity ('valide fungatur') under c. 1495, invalidating both a baptizand's spouse and a sponsor lacking Chrismation/Eucharist."
+      },
+      {
+        "id": "ASYM-08",
+        "title": "Vacant See Administrator: All-Members Majority & Celibacy for Validity",
+        "category": "quorum_and_validity_modality",
+        "cic_ref": "CIC cc. 421 §1, 119 n. 1°, 425 §1",
+        "cceo_ref": "CCEO cc. 221 n. 3°, 227 §2",
+        "cic_latin_anchor": "praesente quidem maiore parte ... parti absolute maiori eorum qui sunt praesentes",
+        "cceo_latin_anchor": "ad validitatem electionis ... pars absolute maior suffragiorum membrorum eiusdem collegii / vinculo matrimonii non est ligatus",
+        "z3_status": "SAT",
+        "witnesses": {
+          "minimal_voting_divergence": {
+            "college_total": 4,
+            "college_present": 3,
+            "candidate_votes": 2
+          },
+          "married_presbyter_age35": {
+            "age": 35,
+            "is_married": true,
+            "cic_c425_explicit_marital_bar": false,
+            "cceo_c227_valid": false
+          }
+        },
+        "summary": "Under CIC cc. 421/119, an absolute majority of consultors present suffices (minimal witness: 4-member college, 3 present, 2 votes), whereas CCEO c. 221 n. 3° demands an absolute majority of ALL college members for validity (requiring 3/4 votes). CCEO c. 227 §2 also adds explicit celibacy as a validity condition."
+      },
+      {
+        "id": "ASYM-09",
+        "title": "Monastic Novitiate Age (17 vs. 18) & Disjoint Valid Durations (12-24 vs. 36 Months)",
+        "category": "age_and_duration_validity",
+        "cic_ref": "CIC cc. 643 §1 n. 1°, 648 §§1, 3",
+        "cceo_ref": "CCEO cc. 450 n. 4°, 457 §§1, 3",
+        "cic_latin_anchor": "decimum septimum ... duodecim menses ... ultra biennium ne extendatur",
+        "cceo_latin_anchor": "duodevicesimum ... per triennium integrum et continuum ... ultra triennium ne extendatur",
+        "z3_status": "SAT (age/duration divergence) + UNSAT (empty duration intersection)",
+        "witnesses": {
+          "admission_age": 17,
+          "valid_in_cic_invalid_in_cceo_monastery_months": 12,
+          "required_in_cceo_monastery_exceeds_cic_cap_months": 36,
+          "duration_overlap_unsat": true
+        },
+        "summary": "For a direct-perpetual Eastern monastery, CCEO requires age 18 (vs. CIC 17) and a 3-year (36-month) novitiate for validity, which is completely disjoint from CIC's 12-to-24-month valid window."
+      },
+      {
+        "id": "ASYM-10",
+        "title": "Canonical Possession Deadline for Already-Consecrated Bishop (2 vs. 4 Months)",
+        "category": "deadline_threshold",
+        "cic_ref": "CIC c. 382 §2",
+        "cceo_ref": "CCEO c. 188 §2",
+        "cic_latin_anchor": "si iam sit consecratus, intra duos menses",
+        "cceo_latin_anchor": "intra quattuor menses ... possessionem canonicam eparchiae capere",
+        "z3_status": "SAT",
+        "witnesses": {
+          "already_consecrated": true,
+          "min_divergent_months": 3
+        },
+        "summary": "CIC halves the canonical-possession deadline to 2 months if the promoted bishop is already consecrated, whereas CCEO maintains a uniform 4-month deadline."
+      },
+      {
+        "id": "ASYM-11",
+        "title": "Ecclesiastical Property Prescription (CIC 100/30-Year Override vs. CCEO Civil Law)",
+        "category": "temporal_threshold",
+        "cic_ref": "CIC c. 1270",
+        "cceo_ref": "CCEO cc. 1017, 1540-1541",
+        "cic_latin_anchor": "spatio centum annorum ... spatio triginta annorum",
+        "cceo_latin_anchor": "prout est in iure civili, Ecclesia recipit ... bona fide",
+        "z3_status": "SAT",
+        "witnesses": {
+          "public_juridic_person": {
+            "civil_prescription_years": 10,
+            "elapsed_years": 10
+          },
+          "apostolic_see": {
+            "civil_prescription_years": 30,
+            "elapsed_years": 30
+          }
+        },
+        "summary": "CIC c. 1270 overrides shorter civil prescription periods with fixed 100-year (Apostolic See) and 30-year (other public juridic persons) floors, whereas CCEO canonizes civil-law periods directly (subject to continuous good faith)."
+      },
+      {
+        "id": "ASYM-12",
+        "title": "Marriage Impediments: 2nd-Degree Collateral Affinity & Spiritual Relationship",
+        "category": "degree_and_validity_impediment",
+        "cic_ref": "CIC c. 1092 (and silence on spiritual relationship)",
+        "cceo_ref": "CCEO cc. 809 §1, 811 §1",
+        "cic_latin_anchor": "Affinitas in linea recta dirimit matrimonium in quolibet gradu",
+        "cceo_latin_anchor": "et in secundo gradu lineae collateralis / cognatio spiritualis, quae matrimonium dirimit",
+        "z3_status": "SAT",
+        "witnesses": {
+          "collateral_affinity_degree": 2,
+          "spiritual_relationship_sponsor_to_parent": true
+        },
+        "summary": "CCEO preserves two diriment marriage impediments absent from the 1983 CIC: 2nd-degree collateral affinity (deceased spouse's sibling) and spiritual relationship between baptismal sponsor and baptizand or baptizand's parents."
+      },
+      {
+        "id": "ASYM-13",
+        "title": "Conditional Marriage (Past/Present) & Proxy Marriage Validity",
+        "category": "validity_modality",
+        "cic_ref": "CIC cc. 1102 §2, 1105 §1",
+        "cceo_ref": "CCEO cc. 826, 837 §2",
+        "cic_latin_anchor": "sub condicione de praeterito vel de praesenti ... validum / per procuratorem valide",
+        "cceo_latin_anchor": "sub condicione valide celebrari non potest / per procuratorem valide celebrari non potest, nisi iure particulari",
+        "z3_status": "SAT",
+        "witnesses": {
+          "past_or_present_verified_condition": {
+            "condition_is_future": false,
+            "condition_fact_exists": true,
+            "cic_valid": true,
+            "cceo_valid": false
+          },
+          "proxy_marriage_no_particular_law": {
+            "special_signed_mandate": true,
+            "particular_law_enables_proxy": false,
+            "cic_valid": true,
+            "cceo_valid": false
+          }
+        },
+        "summary": "CIC validates marriage under a verified past/present condition and universal proxy marriage with a special signed mandate; CCEO invalidates all conditional marriages and bars proxy marriage in common law absent enabling particular law."
+      },
+      {
+        "id": "ASYM-14",
+        "title": "Marriage Form (Deacon Assistance vs. Sacred Priestly Blessing) & Abduction Symmetry",
+        "category": "validity_modality",
+        "cic_ref": "CIC cc. 1108 §1 (with §3 post-2016), 1089",
+        "cceo_ref": "CCEO cc. 828 §§1-2, 806",
+        "cic_latin_anchor": "sacerdote vel diacono ab alterutro delegato / inter virum et mulierem abductam",
+        "cceo_latin_anchor": "ritu sacro ... sacerdotis assistentis et benedicentis / Cum persona abducta",
+        "z3_status": "SAT",
+        "witnesses": {
+          "delegated_deacon_latin_vs_eastern": {
+            "assistant_is_delegated_deacon": true,
+            "has_priest_blessing": false,
+            "cic_latin_pair_valid": true,
+            "cceo_valid": false
+          },
+          "abducted_man": {
+            "abducted_party_is_male": true,
+            "cic_c1089_invalid": false,
+            "cceo_c806_invalid": true
+          }
+        },
+        "summary": "A delegated deacon validly assists at a Latin-Latin marriage under CIC c. 1108 §1 (while post-2016 c. 1108 §3 aligns inter-ritual marriages with Eastern priestly form), whereas CCEO c. 828 requires a priest's sacred blessing for validity. Separately, CCEO c. 806 protects any abducted person, whereas CIC c. 1089 names only an abducted woman."
+      }
+    ],
+    "convergences": [
+      {
+        "id": "CONV-01",
+        "title": "Criminal Action Prescription (Post-2021 Pascite / 2023 Vocare Peccatores)",
+        "cic_ref": "CIC c. 1362 §§1, 3",
+        "cceo_ref": "CCEO c. 1152 §§2-3",
+        "z3_status": "UNSAT",
+        "shared_thresholds": {
+          "ordinary_years": 3,
+          "grave_years": 7,
+          "minor_abuse_years": 20,
+          "citation_suspension_years": 3
+        }
+      },
+      {
+        "id": "CONV-02",
+        "title": "Religious Dismissal Recourse Window (Post-2023 Expedit ut iura)",
+        "cic_ref": "CIC c. 700",
+        "cceo_ref": "CCEO c. 501 §2",
+        "z3_status": "UNSAT",
+        "shared_thresholds": {
+          "recourse_days": 30,
+          "suspensive_effect": true
+        }
+      },
+      {
+        "id": "CONV-03",
+        "title": "Episcopal Candidate Minimum Age, Presbyterate Tenure & Retirement Age",
+        "cic_ref": "CIC cc. 378 §1, 401 §1",
+        "cceo_ref": "CCEO cc. 180, 210 §1",
+        "z3_status": "UNSAT",
+        "shared_thresholds": {
+          "min_age": 35,
+          "min_presbyter_years": 5,
+          "retirement_age": 75
+        }
+      },
+      {
+        "id": "CONV-04",
+        "title": "Judicial Appeal (15 Useful Days), Prosecution (1 Mo), Nullity (10 Yr / 3 Mo) & Restitutio (3 Mo)",
+        "cic_ref": "CIC cc. 1621, 1623, 1630 §1, 1633, 1646",
+        "cceo_ref": "CCEO cc. 1303 §2, 1304 §2, 1311 §1, 1314, 1327",
+        "z3_status": "UNSAT",
+        "shared_thresholds": {
+          "appeal_useful_days": 15,
+          "prosecution_months": 1,
+          "irremediable_nullity_years": 10,
+          "remediable_nullity_months": 3,
+          "restitutio_months": 3
+        }
+      },
+      {
+        "id": "CONV-05",
+        "title": "Infancy (<7), Witness (>=14), Marriage (16M/14F) & Majority (>=18) Ages",
+        "cic_ref": "CIC cc. 97, 1083 §1, 1550 §1",
+        "cceo_ref": "CCEO cc. 909, 800 §1, 1231 §1",
+        "z3_status": "UNSAT",
+        "shared_thresholds": {
+          "infancy_end": 7,
+          "witness_min": 14,
+          "marriage_male": 16,
+          "marriage_female": 14,
+          "majority": 18
+        }
+      },
+      {
+        "id": "CONV-06",
+        "title": "Custom Acquisitive Period (30/100 Yr) & Ipso Iure Incardination/Ascription (5 Yr + 4 Mo)",
+        "cic_ref": "CIC cc. 26, 268 §1",
+        "cceo_ref": "CCEO cc. 1507 §3, 360 §2",
+        "z3_status": "UNSAT",
+        "shared_thresholds": {
+          "custom_ordinary_years": 30,
+          "custom_prohibiting_years": 100,
+          "transmigration_years": 5,
+          "objection_months": 4
+        }
+      }
+    ]
+  },
+  "lean_certificate": {
+    "path": "CanonLaw/CorpusModalityAudit.lean",
+    "sha256": "7a70ce4eb75b431da3abce0f802c7164e15ff033b2c4586629625d11e9451bc5",
+    "line_count": 539
+  }
+}

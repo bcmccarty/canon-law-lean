@@ -62,9 +62,9 @@ echo "Lean       : $(lean --version)"
 echo
 
 # ------------------------------------------------------------------------------
-# Step 1: Re-run all 7 Python / Z3 empirical audit & certificate generators
+# Step 1: Re-run all 9 Python / Z3 empirical audit & certificate generators
 # ------------------------------------------------------------------------------
-echo "[1/4] Re-running Python / Z3 empirical audit & certificate scripts (7/7)..."
+echo "[1/4] Re-running Python / Z3 empirical audit & certificate scripts (9/9)..."
 PYTHON_BIN="$(find_z3_python || true)"
 if [[ -z "$PYTHON_BIN" ]]; then
   echo "ERROR: Could not locate a Python 3 interpreter with z3-solver installed." >&2
@@ -79,6 +79,9 @@ BLIND_V2_BEFORE="$(sha256_file tools/blind_v2_report.json)"
 DOSSIER_JSON_BEFORE="$(sha256_file dossier/amendment_proposals.json)"
 DOSSIER_MD_BEFORE="$(sha256_file dossier/AMENDMENT_PROPOSALS.md)"
 DOSSIER_LEAN_BEFORE="$(sha256_file CanonLaw/AmendmentDossier.lean)"
+MODALITY_LEAN_BEFORE="$(sha256_file CanonLaw/CorpusModalityAudit.lean)"
+MODALITY_JSON_BEFORE="$(sha256_file tools/modality_audit_report.json)"
+PARTLAW_JSON_BEFORE="$(sha256_file tools/particular_law_report.json)"
 
 "$PYTHON_BIN" tools/smt_hunter.py >/dev/null
 "$PYTHON_BIN" tools/corpus_audit.py >/dev/null
@@ -87,6 +90,8 @@ DOSSIER_LEAN_BEFORE="$(sha256_file CanonLaw/AmendmentDossier.lean)"
 "$PYTHON_BIN" tools/cceo_deep_smt.py >/dev/null
 "$PYTHON_BIN" tools/blind_corpus_smt_v2.py >/dev/null
 "$PYTHON_BIN" tools/amendment_dossier.py >/dev/null
+"$PYTHON_BIN" tools/corpus_modality_audit.py >/dev/null
+"$PYTHON_BIN" tools/particular_law_smt.py >/dev/null
 
 SMT_CERT_AFTER="$(sha256_file CanonLaw/SMTCertificates.lean)"
 CORPUS_LEAN_AFTER="$(sha256_file CanonLaw/FullCorpusAudit.lean)"
@@ -94,6 +99,9 @@ BLIND_V2_AFTER="$(sha256_file tools/blind_v2_report.json)"
 DOSSIER_JSON_AFTER="$(sha256_file dossier/amendment_proposals.json)"
 DOSSIER_MD_AFTER="$(sha256_file dossier/AMENDMENT_PROPOSALS.md)"
 DOSSIER_LEAN_AFTER="$(sha256_file CanonLaw/AmendmentDossier.lean)"
+MODALITY_LEAN_AFTER="$(sha256_file CanonLaw/CorpusModalityAudit.lean)"
+MODALITY_JSON_AFTER="$(sha256_file tools/modality_audit_report.json)"
+PARTLAW_JSON_AFTER="$(sha256_file tools/particular_law_report.json)"
 
 check_hash() {
   local label="$1" before="$2" after="$3"
@@ -111,17 +119,23 @@ check_hash "tools/blind_v2_report.json" "$BLIND_V2_BEFORE" "$BLIND_V2_AFTER"
 check_hash "dossier/amendment_proposals.json" "$DOSSIER_JSON_BEFORE" "$DOSSIER_JSON_AFTER"
 check_hash "dossier/AMENDMENT_PROPOSALS.md" "$DOSSIER_MD_BEFORE" "$DOSSIER_MD_AFTER"
 check_hash "CanonLaw/AmendmentDossier.lean" "$DOSSIER_LEAN_BEFORE" "$DOSSIER_LEAN_AFTER"
+check_hash "CanonLaw/CorpusModalityAudit.lean" "$MODALITY_LEAN_BEFORE" "$MODALITY_LEAN_AFTER"
+check_hash "tools/modality_audit_report.json" "$MODALITY_JSON_BEFORE" "$MODALITY_JSON_AFTER"
+check_hash "tools/particular_law_report.json" "$PARTLAW_JSON_BEFORE" "$PARTLAW_JSON_AFTER"
 
-echo "      PASS: All 7 scripts succeeded; generated certificates & deterministic reports match bit-for-bit."
-echo "            SMTCertificates.lean     SHA-256 : ${SMT_CERT_AFTER:0:16}..."
-echo "            FullCorpusAudit.lean     SHA-256 : ${CORPUS_LEAN_AFTER:0:16}..."
-echo "            AmendmentDossier.lean    SHA-256 : ${DOSSIER_LEAN_AFTER:0:16}..."
-echo "            blind_v2_report.json     SHA-256 : ${BLIND_V2_AFTER:0:16}..."
-echo "            amendment_proposals.json SHA-256 : ${DOSSIER_JSON_AFTER:0:16}..."
+echo "      PASS: All 9 scripts succeeded; generated certificates & deterministic reports match bit-for-bit."
+echo "            SMTCertificates.lean      SHA-256 : ${SMT_CERT_AFTER:0:16}..."
+echo "            FullCorpusAudit.lean      SHA-256 : ${CORPUS_LEAN_AFTER:0:16}..."
+echo "            AmendmentDossier.lean     SHA-256 : ${DOSSIER_LEAN_AFTER:0:16}..."
+echo "            CorpusModalityAudit.lean  SHA-256 : ${MODALITY_LEAN_AFTER:0:16}..."
+echo "            blind_v2_report.json      SHA-256 : ${BLIND_V2_AFTER:0:16}..."
+echo "            amendment_proposals.json  SHA-256 : ${DOSSIER_JSON_AFTER:0:16}..."
+echo "            modality_audit_report.json SHA-256: ${MODALITY_JSON_AFTER:0:16}..."
+echo "            particular_law_report.json SHA-256: ${PARTLAW_JSON_AFTER:0:16}..."
 echo
 
 # ------------------------------------------------------------------------------
-# Step 2: Build the full 39-file Lean 4 library (0 errors, 0 warnings)
+# Step 2: Build the full 41-file Lean 4 library (0 errors, 0 warnings)
 # ------------------------------------------------------------------------------
 if [[ "$CLEAN_BUILD" -eq 1 ]]; then
   echo "[2/4] Running clean Lean 4 build (lake clean && lake build)..."
@@ -144,7 +158,7 @@ echo "      PASS: lake build succeeded with 0 errors and 0 warnings."
 echo
 
 # ------------------------------------------------------------------------------
-# Step 3: Static soundness scan across all 39 Lean files
+# Step 3: Static soundness scan across all 41 Lean files
 # ------------------------------------------------------------------------------
 echo "[3/4] Running static soundness scan across all Lean files..."
 STATIC_SUMMARY="$("$PYTHON_BIN" - <<'PYEOF'
@@ -231,7 +245,7 @@ echo "      PASS: $STATIC_SUMMARY"
 echo
 
 # ------------------------------------------------------------------------------
-# Step 4: Exhaustive Lean.collectAxioms kernel audit across all 39 files
+# Step 4: Exhaustive Lean.collectAxioms kernel audit across all 41 files
 # ------------------------------------------------------------------------------
 echo "[4/4] Running exhaustive Lean.collectAxioms audit across all compiled constants..."
 lake env lean --stdin >"$AXIOM_LOG" <<'LEANEOF'
@@ -294,7 +308,7 @@ echo "  REPRODUCIBILITY SUMMARY"
 echo "========================================================================"
 printf "  %-34s | %s\n" "Check" "Result"
 printf "  %-34s-+-%s\n" "----------------------------------" "------------------------------------"
-printf "  %-34s | %s\n" "Z3 SMT, Corpus & Dossier (7/7)" "PASS (Z3 $Z3_VER, deterministic)"
+printf "  %-34s | %s\n" "Z3 SMT, Corpus & Dossier (9/9)" "PASS (Z3 $Z3_VER, deterministic)"
 printf "  %-34s | %s\n" "Lean 4 Build (v4.35.0)" "PASS (0 errors, 0 warnings)"
 printf "  %-34s | %s\n" "Static Soundness Scan" "PASS ($STATIC_SUMMARY)"
 printf "  %-34s | %s\n" "Exhaustive Lean.collectAxioms" "PASS ($AUDITED_CONSTS consts, $AUDITED_THMINFO thmInfo, 0 bad)"

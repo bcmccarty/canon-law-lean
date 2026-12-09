@@ -39,6 +39,49 @@ export function resolveRequiringMoralCertitude(v: TriVal): boolean {
   return v === 'knownTrue'
 }
 
+export type CertitudeDegreeKey =
+  | 'mereProbability'
+  | 'preponderanceOfEvidence'
+  | 'moralCertitude'
+  | 'absoluteCertitude'
+
+export type PsychicImpairmentKindKey =
+  | 'noAnomaly'
+  | 'mereDifficulty'
+  | 'trueIncapacity'
+
+export type ExcludedEssentialElementKey =
+  | 'none'
+  | 'totalMarriage'
+  | 'bonumProlis'
+  | 'bonumFidei'
+  | 'bonumSacramenti'
+  | 'bonumConiugum'
+
+export interface RotaEvidenceInput {
+  enabled: boolean
+  certitudeDegree: CertitudeDegreeKey
+  derivedFromActsAndProofs: boolean
+  excludesPrudentPositiveDoubt: boolean
+  abstractPossibilityOfContraryRemains: boolean
+  antecedentToWedding: boolean
+  gravePsychicAnomaly: boolean
+  impairmentKind: PsychicImpairmentKindKey
+  affectsCriticalDiscretion: boolean
+  preventsAssumingEssentialObligations: boolean
+  courtExpertEmployed: boolean
+  adheresToChristianAnthropology: boolean
+  answeredArt209Questions: boolean
+  evidentlyUselessFromCircumstances: boolean
+  positiveActOfWill: boolean
+  excludedEssentialElement: ExcludedEssentialElementKey
+  hasCausaSimulandi: boolean
+  hasExtrajudicialConfession: boolean
+  hasCorroboratingCircumstances: boolean
+  extrinsicAndGraveFear: boolean
+  compelledToChooseMarriage: boolean
+}
+
 export interface OpenMarriageInput {
   hasPriorBond: boolean
   hasPerpetualImpotence: boolean
@@ -48,6 +91,7 @@ export interface OpenMarriageInput {
   psychicIncapacity: TriVal
   graveFear: TriVal
   simulation: TriVal
+  rota?: RotaEvidenceInput
 }
 
 export interface OpenPenalInput {
@@ -91,6 +135,11 @@ export interface PivotItem {
 export interface OpenTextureSimResult {
   primaryVerdict: TriVal
   secondaryVerdict?: TriVal // For Alienation: primary = Validity, secondary = Liceity
+  baseVerdict?: TriVal // Pre-Rota K3 verdict when Dignitas Connubii dossier is enabled
+  basePivots?: PivotItem[]
+  rotaApplied?: boolean
+  rotaMoralCertitude?: boolean
+  rotaExpertNormsOk?: boolean
   pivots: PivotItem[]
   validityPivots?: PivotItem[] // Always [] for Alienation (Theorem C1)
   favorIurisOutcome: boolean
@@ -98,6 +147,56 @@ export interface OpenTextureSimResult {
   plainSummary: string
   derivation: DerivationStep[]
   leanSnippet: string
+}
+
+function refineTri(current: TriVal, evidence: TriVal): TriVal {
+  return current === 'openPrudential' ? evidence : current
+}
+
+function evalRotaDossier(r: RotaEvidenceInput) {
+  const moralCert =
+    r.derivedFromActsAndProofs &&
+    r.excludesPrudentPositiveDoubt &&
+    (r.certitudeDegree === 'moralCertitude' || r.certitudeDegree === 'absoluteCertitude')
+  const expertNormsOk =
+    r.evidentlyUselessFromCircumstances ||
+    (r.courtExpertEmployed && r.adheresToChristianAnthropology && r.answeredArt209Questions)
+  const sat1095_2 =
+    r.antecedentToWedding &&
+    r.gravePsychicAnomaly &&
+    r.impairmentKind === 'trueIncapacity' &&
+    r.affectsCriticalDiscretion
+  const sat1095_3 =
+    r.antecedentToWedding &&
+    r.gravePsychicAnomaly &&
+    r.impairmentKind === 'trueIncapacity' &&
+    r.preventsAssumingEssentialObligations
+  const c1095_2Tri: TriVal =
+    expertNormsOk && moralCert && sat1095_2 ? 'knownTrue' : 'openPrudential'
+  const c1095_3Tri: TriVal =
+    expertNormsOk && moralCert && sat1095_3 ? 'knownTrue' : 'openPrudential'
+  const fearTri: TriVal =
+    r.extrinsicAndGraveFear && r.compelledToChooseMarriage && moralCert
+      ? 'knownTrue'
+      : 'openPrudential'
+  const provesSim =
+    r.positiveActOfWill &&
+    r.excludedEssentialElement !== 'none' &&
+    r.hasCausaSimulandi &&
+    (r.hasExtrajudicialConfession || r.hasCorroboratingCircumstances) &&
+    moralCert
+  const simTri: TriVal = provesSim ? 'knownTrue' : 'openPrudential'
+  return {
+    moralCert,
+    expertNormsOk,
+    sat1095_2,
+    sat1095_3,
+    provesSim,
+    c1095_2Tri,
+    c1095_3Tri,
+    fearTri,
+    simTri,
+  }
 }
 
 function evalMarriageTri(c: OpenMarriageInput): TriVal {
@@ -148,7 +247,23 @@ export function evaluateOpenTextureSim(input: OpenTextureSimInput): OpenTextureS
   const derivation: DerivationStep[] = []
 
   if (input.subDomain === 'marriage') {
-    const c = input.marriage
+    const baseCase = input.marriage
+    const rota = baseCase.rota
+    const rotaActive = !!rota?.enabled
+    const rotaEval = rotaActive && rota ? evalRotaDossier(rota) : null
+
+    const c: OpenMarriageInput =
+      rotaActive && rotaEval
+        ? {
+            ...baseCase,
+            lackOfDiscretion: refineTri(baseCase.lackOfDiscretion, rotaEval.c1095_2Tri),
+            psychicIncapacity: refineTri(baseCase.psychicIncapacity, rotaEval.c1095_3Tri),
+            graveFear: refineTri(baseCase.graveFear, rotaEval.fearTri),
+            simulation: refineTri(baseCase.simulation, rotaEval.simTri),
+          }
+        : baseCase
+
+    const baseRes = evalMarriageTri(baseCase)
     const res = evalMarriageTri(c)
     const factors: {
       key: keyof Pick<OpenMarriageInput, 'lackOfDiscretion' | 'psychicIncapacity' | 'graveFear' | 'simulation'>
@@ -162,23 +277,29 @@ export function evaluateOpenTextureSim(input: OpenTextureSimInput): OpenTextureS
       { key: 'simulation', leanCtor: 'simulation_c1101_2', label: 'Simulation (c. 1101 §2)', canon: 'c. 1101 §2' },
     ]
 
-    const pivots: PivotItem[] = []
-    if (res === 'openPrudential') {
-      for (const f of factors) {
-        if (c[f.key] === 'openPrudential') {
-          const vTrue = evalMarriageTri({ ...c, [f.key]: 'knownTrue' })
-          const vFalse = evalMarriageTri({ ...c, [f.key]: 'knownFalse' })
-          if (vTrue !== vFalse) {
-            pivots.push({
-              leanCtor: f.leanCtor,
-              label: f.label,
-              canon: f.canon,
-              isCompleteHinge: vTrue !== 'openPrudential' && vFalse !== 'openPrudential',
-            })
+    const computePivots = (mc: OpenMarriageInput, v: TriVal): PivotItem[] => {
+      const out: PivotItem[] = []
+      if (v === 'openPrudential') {
+        for (const f of factors) {
+          if (mc[f.key] === 'openPrudential') {
+            const vTrue = evalMarriageTri({ ...mc, [f.key]: 'knownTrue' })
+            const vFalse = evalMarriageTri({ ...mc, [f.key]: 'knownFalse' })
+            if (vTrue !== vFalse) {
+              out.push({
+                leanCtor: f.leanCtor,
+                label: f.label,
+                canon: f.canon,
+                isCompleteHinge: vTrue !== 'openPrudential' && vFalse !== 'openPrudential',
+              })
+            }
           }
         }
       }
+      return out
     }
+
+    const basePivots = computePivots(baseCase, baseRes)
+    const pivots = computePivots(c, res)
 
     const blackLetterFailed =
       c.hasPriorBond || c.hasPerpetualImpotence || c.hasUndispensedConsanguinity || !c.formSatisfied
@@ -187,11 +308,61 @@ export function evaluateOpenTextureSim(input: OpenTextureSimInput): OpenTextureS
       canon: 'cc. 1084–1117',
       rule: 'Black-letter objective validity floor',
       detail: blackLetterFailed
-        ? 'An objective black-letter ground fails (prior bond, impotence, consanguinity, or missing canonical form): K₃ absorption strictly fixes validity to Known False with ZERO judicial pivots regardless of all open-textured facts.'
+        ? 'An objective black-letter ground fails (prior bond, impotence, consanguinity, or missing canonical form): K₃ absorption strictly fixes validity to Known False with ZERO judicial pivots regardless of all open-textured facts or Rota dossiers.'
         : 'All black-letter objective impediments and canonical form hold; validity now depends strictly on K₃ consent evaluation.',
-      theorem: 'black_letter_impediment_overrides_all_open_texture',
-      module: 'OpenTexture',
+      theorem: rotaActive
+        ? 'rota_evidence_preserves_black_letter_determinations'
+        : 'black_letter_impediment_overrides_all_open_texture',
+      module: rotaActive ? 'DignitasAndRota' : 'OpenTexture',
     })
+
+    if (rotaActive && rota && rotaEval) {
+      const refinedFromOpen = baseRes === 'openPrudential' && res !== 'openPrudential'
+      derivation.push({
+        status: rotaEval.moralCert ? 'PASS' : 'SHIELDED',
+        canon: 'DC Art. 247 §§1–5; Pius XII (1942)',
+        rule: 'attainsCanonicalMoralCertitude',
+        detail: rotaEval.moralCert
+          ? `Canonical moral certitude attained (${rota.certitudeDegree}, derived ex actis et probatis, excluding prudent positive doubt; abstract possibility of contrary does not defeat certitude per Pius XII Oct 1, 1942 AAS 34, 338–343).`
+          : `Moral certitude NOT attained (${rota.certitudeDegree}${!rota.derivedFromActsAndProofs ? '; not from acts/proofs' : ''}${!rota.excludesPrudentPositiveDoubt ? '; prudent doubt remains' : ''}): mere preponderance of evidence or private knowledge must yield non constat de nullitate (DC Art. 247 §§2–3, 5).`,
+        theorem: rotaEval.moralCert
+          ? 'absolute_certitude_not_required_for_nullity'
+          : !rota.derivedFromActsAndProofs
+            ? 'private_knowledge_cannot_ground_affirmative_sentence'
+            : 'preponderance_of_evidence_must_yield_non_constat',
+        module: 'DignitasAndRota',
+      })
+
+      const isDifficulty = rota.impairmentKind === 'mereDifficulty'
+      derivation.push({
+        status: refinedFromOpen ? 'FAIL' : isDifficulty ? 'SHIELDED' : 'NOTE',
+        canon: 'DC Arts. 203–209; JPII (1987/1988); c. 1101 §2',
+        rule: 'resolveOpenMarriageByRotaEvidence',
+        detail: refinedFromOpen
+          ? `Rotal evidentiary dossier cleanly refined K₃ validity from openPrudential (${basePivots.length} pivot${basePivots.length === 1 ? '' : 's'}) to ${res} (0 remaining pivots) via monotone Strong Kleene information refinement.`
+          : baseRes !== 'openPrudential'
+            ? `Base case was already determined (${baseRes}); by rota_evidence_preserves_black_letter_determinations, the Rotal dossier preserves the verdict unchanged with 0 pivots.`
+            : isDifficulty
+              ? 'JPII 1987/1988 Rota rule: mere psychological difficulty (difficultas) NEVER invalidates under c. 1095; pivot remains openPrudential and c. 1060 favor matrimonii upholds the bond.'
+              : !rotaEval.expertNormsOk && (baseCase.lackOfDiscretion === 'openPrudential' || baseCase.psychicIncapacity === 'openPrudential')
+                ? 'Mandatory c. 1095 court-appointed expert norms (DC Arts. 203–209, Christian anthropology, Art. 209 questions, 2015 c. 1678 §3) not satisfied; c. 1095 pivot remains openPrudential.'
+                : !rota.positiveActOfWill && baseCase.simulation === 'openPrudential'
+                  ? 'c. 1101 §2 requires a positive act of the will (actus positivus voluntatis); mere attitude or preponderance without moral certitude leaves simulation openPrudential.'
+                  : 'Dossier did not establish a ground with canonical moral certitude; open pivot(s) remain openPrudential and c. 1060 favor matrimonii upholds the bond.',
+        theorem: refinedFromOpen
+          ? baseCase.simulation === 'openPrudential' && rotaEval.simTri === 'knownTrue'
+            ? 'rota_simulation_preponderance_vs_moral_certitude_bridge'
+            : 'rota_moral_certitude_resolves_c1095_pivot'
+          : isDifficulty
+            ? 'rota_difficulty_leaves_c1095_open_and_favor_upholds_bond'
+            : !rotaEval.expertNormsOk
+              ? 'c1095_expert_requires_christian_anthropology_and_art209'
+              : !rota.positiveActOfWill && baseCase.simulation === 'openPrudential'
+                ? 'mere_attitude_without_positive_act_never_invalidates_c1101'
+                : 'rota_evidence_eval_refines',
+        module: 'DignitasAndRota',
+      })
+    }
 
     for (const f of factors) {
       const val = c[f.key]
@@ -202,7 +373,9 @@ export function evaluateOpenTextureSim(input: OpenTextureSimInput): OpenTextureS
         rule: f.leanCtor,
         detail:
           val === 'knownTrue'
-            ? 'Confirmed defect (knownTrue): unilaterally determines matrimonial invalidity and moots all remaining open-textured inquiries.'
+            ? rotaActive && baseCase[f.key] === 'openPrudential'
+              ? 'Resolved to knownTrue by verified Dignitas Connubii / Roman Rota evidentiary dossier: unilaterally determines matrimonial invalidity (knownFalse) and moots all remaining open pivots.'
+              : 'Confirmed defect (knownTrue): unilaterally determines matrimonial invalidity and moots all remaining open-textured inquiries.'
             : val === 'knownFalse'
               ? 'Ruled out (knownFalse): poses no obstacle to validity.'
               : isPiv
@@ -236,7 +409,58 @@ export function evaluateOpenTextureSim(input: OpenTextureSimInput): OpenTextureS
       module: 'OpenTexture',
     })
 
-    const leanSnippet = `import CanonLaw.OpenTexture
+    const leanSnippet =
+      rotaActive && rota
+        ? `import CanonLaw.DignitasAndRota
+open CanonLaw.OpenTexture
+open CanonLaw.DignitasAndRota
+
+#eval
+  let openCase : OpenMarriageCase :=
+    { hasPriorBond := ${baseCase.hasPriorBond}
+      hasPerpetualImpotence := ${baseCase.hasPerpetualImpotence}
+      hasUndispensedConsanguinity := ${baseCase.hasUndispensedConsanguinity}
+      formSatisfied := ${baseCase.formSatisfied}
+      lackOfDiscretion := .${baseCase.lackOfDiscretion}
+      psychicIncapacity := .${baseCase.psychicIncapacity}
+      graveFear := .${baseCase.graveFear}
+      simulation := .${baseCase.simulation} }
+  let cert : EvidentiaryBasis :=
+    { degree := .${rota.certitudeDegree}
+      derivedFromActsAndProofs := ${rota.derivedFromActsAndProofs}
+      excludesPrudentPositiveDoubt := ${rota.excludesPrudentPositiveDoubt}
+      abstractPossibilityOfContraryRemains := ${rota.abstractPossibilityOfContraryRemains} }
+  let dossier : RotaEvidentiaryDossier :=
+    { psychicDossier := some
+        { profile :=
+            { antecedentToWedding := ${rota.antecedentToWedding}
+              gravePsychicAnomaly := ${rota.gravePsychicAnomaly}
+              impairmentKind := .${rota.impairmentKind}
+              affectsCriticalDiscretion := ${rota.affectsCriticalDiscretion}
+              preventsAssumingEssentialObligations := ${rota.preventsAssumingEssentialObligations} }
+          expertInquiry :=
+            { ground := .psychicIncapacity_c1095
+              evidentlyUselessFromCircumstances := ${rota.evidentlyUselessFromCircumstances}
+              courtExpertEmployed := ${rota.courtExpertEmployed}
+              adheresToChristianAnthropology := ${rota.adheresToChristianAnthropology}
+              answeredArt209Questions := ${rota.answeredArt209Questions}
+              privateExpertAdmittedByJudge := false }
+          certitude := cert }
+      fearDossier := some
+        { extrinsicAndGrave := ${rota.extrinsicAndGraveFear}
+          compelledToChooseMarriage := ${rota.compelledToChooseMarriage}
+          certitude := cert }
+      simulationDossier := some
+        { positiveActOfWill := ${rota.positiveActOfWill}
+          hasCausaSimulandi := ${rota.hasCausaSimulandi}
+          hasExtrajudicialConfession := ${rota.hasExtrajudicialConfession}
+          hasCorroboratingCircumstances := ${rota.hasCorroboratingCircumstances}
+          excludedEssentialElement := ${rota.excludedEssentialElement === 'none' ? 'none' : `some .${rota.excludedEssentialElement}`}
+          certitude := cert } }
+  let resolved := resolveOpenMarriageByRotaEvidence openCase dossier
+  (evalMarriageTri openCase, evalMarriageTri resolved, marriagePivots resolved)
+-- ⇒ (CanonLaw.OpenTexture.TriVal.${baseRes}, CanonLaw.OpenTexture.TriVal.${res}, [${pivots.map((p) => `CanonLaw.OpenTexture.MarriageOpenFactor.${p.leanCtor}`).join(', ')}])`
+        : `import CanonLaw.OpenTexture
 open CanonLaw.OpenTexture
 
 def openCase : OpenMarriageCase := {
@@ -253,8 +477,13 @@ def openCase : OpenMarriageCase := {
 #eval (evalMarriageTri openCase, marriagePivots openCase)
 -- ⇒ (CanonLaw.OpenTexture.TriVal.${res}, [${pivots.map((p) => `CanonLaw.OpenTexture.MarriageOpenFactor.${p.leanCtor}`).join(', ')}])`
 
-    const plainSummary =
-      res === 'knownFalse'
+    const plainSummary = rotaActive
+      ? res === 'knownFalse' && baseRes === 'openPrudential'
+        ? `Rotal evidentiary dossier under Dignitas Connubii resolved K₃ validity from openPrudential (${basePivots.length} pivot${basePivots.length === 1 ? '' : 's'}) to Determined Invalid (knownFalse) with 0 remaining pivots.`
+        : res === 'openPrudential'
+          ? `Rotal evidentiary dossier did not attain canonical nullity proof (certitude: ${rota?.certitudeDegree}, c. 1095 kind: ${rota?.impairmentKind}); K₃ remains openPrudential with ${pivots.length} ${pivots.length === 1 ? 'pivot' : 'pivots'} and c. 1060 favor matrimonii upholds the bond (non constat de nullitate).`
+          : `Black-letter determination (${res}) is strictly preserved under Dignitas Connubii / Roman Rota K₃ refinement with zero pivots.`
+      : res === 'knownFalse'
         ? 'Strictly determined INVALID under Strong Kleene K₃ with zero remaining judicial pivots: every classical completion of any remaining open-textured facts yields invalidity.'
         : res === 'knownTrue'
           ? 'Strictly determined VALID under Strong Kleene K₃: all black-letter grounds hold and every open-textured consent defect is ruled out.'
@@ -262,6 +491,11 @@ def openCase : OpenMarriageCase := {
 
     return {
       primaryVerdict: res,
+      baseVerdict: rotaActive ? baseRes : undefined,
+      basePivots: rotaActive ? basePivots : undefined,
+      rotaApplied: rotaActive,
+      rotaMoralCertitude: rotaEval?.moralCert,
+      rotaExpertNormsOk: rotaEval?.expertNormsOk,
       pivots,
       favorIurisOutcome: favor,
       moralCertitudeOutcome: cert,
