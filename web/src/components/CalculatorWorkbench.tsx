@@ -2138,8 +2138,8 @@ export const CalculatorWorkbench: React.FC<CalculatorWorkbenchProps> = ({
           label: 'Prescription & Sanctions',
           value: velmRes.prescriptionLabel,
           detail: `${velmRes.prescriptionDetail} Clerical dismissal eligible: ${velmRes.canDismissFromClericalState ? 'Yes' : 'No (lay/non-clerical role)'}.`,
-          canon: 'SST Art. 8 §2; c. 1398 §2',
-          tone: velmRes.preMajorityTrapTriggered ? 'fail' : velmRes.isClerical ? 'pass' : 'warn',
+          canon: velmRes.coveredSST2021 ? 'SST Art. 8 §2' : velmRes.isClerical ? 'CIC c. 1362 §1' : 'CIC c. 1398 §2; c. 1453 §7',
+          tone: velmRes.prescriptionTone,
         },
         {
           label: 'Investigation Timeline',

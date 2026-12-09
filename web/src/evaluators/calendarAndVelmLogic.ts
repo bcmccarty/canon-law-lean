@@ -1007,6 +1007,7 @@ export interface VelmSimResult {
   layModeratorPrescribed: boolean
   clericSSTActiveAtReportAge: boolean
   preMajorityTrapTriggered: boolean
+  prescriptionTone: 'pass' | 'warn' | 'fail'
   prescriptionLabel: string
   prescriptionDetail: string
   derivation: DerivationStep[]
@@ -1230,7 +1231,6 @@ export function evaluateVelmSim(input: VelmSimInput): VelmSimResult {
   }`
 
   const layModeratorPrescribed = input.victimAgeAtReport >= input.victimAgeAtDelict + 7
-  const clericSSTActiveAtReportAge = input.victimAgeAtReport < 38
   const preMajorityTrapTriggered =
     !isClerical &&
     v === 'minorUnder18' &&
@@ -1238,21 +1238,55 @@ export function evaluateVelmSim(input: VelmSimInput): VelmSimResult {
     layModeratorPrescribed &&
     input.victimAgeAtReport < 18
 
-  const prescriptionLabel = isClerical
-    ? clericSSTActiveAtReportAge
+  let clericSSTActiveAtReportAge = false
+  let prescriptionTone: 'pass' | 'warn' | 'fail' = 'warn'
+  let prescriptionLabel = ''
+  let prescriptionDetail = ''
+
+  if (coveredSST2021 && v === 'minorUnder18') {
+    clericSSTActiveAtReportAge = input.victimAgeAtReport < 38
+    prescriptionTone = clericSSTActiveAtReportAge ? 'pass' : 'fail'
+    prescriptionLabel = clericSSTActiveAtReportAge
       ? 'Clerical SST Window Active (to Age 38)'
       : 'Clerical SST Window Prescribed (≥ Age 38)'
-    : preMajorityTrapTriggered
+    prescriptionDetail =
+      '2021 SST Art. 8 §2 grants clerics a 20-year DDF prescription window commencing at victim age 18 (expires at age 38; DDF may derogate under Art. 8 §3).'
+  } else if (coveredSST2021 && v !== 'minorUnder18') {
+    const sstAdultExpiryAge = input.victimAgeAtDelict + 20
+    clericSSTActiveAtReportAge = input.victimAgeAtReport < sstAdultExpiryAge
+    prescriptionTone = clericSSTActiveAtReportAge ? 'pass' : 'fail'
+    prescriptionLabel = clericSSTActiveAtReportAge
+      ? `Clerical SST 20-Year Clock Active (to Age ${sstAdultExpiryAge})`
+      : `Clerical SST 20-Year Clock Prescribed (≥ Age ${sstAdultExpiryAge})`
+    prescriptionDetail = `2021 SST Art. 8 §2 applies a 20-year DDF prescription window from the delict date for adult victims with habitual imperfect/total lack of reason (expires at victim age ${sstAdultExpiryAge}; DDF may derogate under Art. 8 §3).`
+  } else if (isClerical && !coveredSST2021) {
+    clericSSTActiveAtReportAge = false
+    if (coveredCIC2021) {
+      const localExpiryAge = input.victimAgeAtDelict + 20
+      const localActive = input.victimAgeAtReport < localExpiryAge
+      prescriptionTone = localActive ? 'warn' : 'fail'
+      prescriptionLabel = localActive
+        ? `Not DDF-Reserved (Local c. 1362 20-Yr Clock Active to Age ${localExpiryAge})`
+        : `Not DDF-Reserved (Local c. 1362 20-Yr Clock Prescribed ≥ Age ${localExpiryAge})`
+      prescriptionDetail = `Excluded from DDF reservation under 2021 SST Art. 6 §1 n. 2° (minors < 18 only); handled by local Ordinary under 2021 CIC c. 1398 §1 n. 3° with a 20-year delict-date clock under CIC c. 1362 §1 n. 2° (expires at victim age ${localExpiryAge}).`
+    } else {
+      prescriptionTone = 'warn'
+      prescriptionLabel = 'Not DDF-Reserved (Ordinary Book VI / VELM Administrative Scope)'
+      prescriptionDetail =
+        'Not reserved to DDF under 2021 SST Art. 6 and outside literal CIC c. 1398 §1 / CCEO c. 1453 §5 mental-capacity prongs; handled via 2023 VELM Title II administrative investigation or ordinary Book VI norms (general 3-year or 7-year prescription under CIC c. 1362 §1 as applicable).'
+    }
+  } else {
+    clericSSTActiveAtReportAge = input.victimAgeAtReport < 38
+    prescriptionTone = preMajorityTrapTriggered ? 'fail' : 'warn'
+    prescriptionLabel = preMajorityTrapTriggered
       ? 'Prescribed Before Victim Adulthood (< 18)'
       : layModeratorPrescribed
         ? '7-Year Delict Clock Prescribed'
         : '7-Year Delict Clock Active'
-
-  const prescriptionDetail = isClerical
-    ? '2021 SST Art. 8 §2 grants clerics a 20-year prescription window commencing at victim age 18 (expires at age 38).'
-    : `Non-cleric (e.g., 2023 Art. 6 f) lay moderator) falls outside SST Art. 6/8 and cannot receive clerical dismissal; CIC c. 1398 §2 / CCEO c. 1453 §7 impose a 7-year delict-date clock (expires at victim age ${
-        input.victimAgeAtDelict + 7
-      }).`
+    prescriptionDetail = `Non-cleric (e.g., 2023 Art. 6 f) lay moderator) falls outside SST Art. 6/8 and cannot receive clerical dismissal; CIC c. 1398 §2 / CCEO c. 1453 §7 impose a 7-year delict-date clock (expires at victim age ${
+      input.victimAgeAtDelict + 7
+    }).`
+  }
 
   const derivation: DerivationStep[] = [
     {
@@ -1314,7 +1348,60 @@ export function evaluateVelmSim(input: VelmSimInput): VelmSimResult {
     },
   ]
 
-  const leanSnippet = `import CanonLaw.VosEstisLuxMundi
+  const stressVictimMap: Record<VictimVulnerabilityKey, string> = {
+    minorUnder18: 'minorUnder18',
+    habitualTotalLackOfReason: 'habitualTotalLackOfReason',
+    habitualImperfectUseOfReason: 'habitualImperfectReason',
+    situationalOrPhysicalVulnerableAdult: 'vulnerableAdultSituationalOrPhysical',
+    unimpairedAdult: 'unimpairedAdult',
+  }
+  const stressPerp =
+    input.subjectRole === 'layModeratorInternationalAssoc'
+      ? 'layModeratorInternationalAssoc'
+      : input.subjectRole === 'supremeModeratorConsecrated'
+        ? 'consecratedReligiousNonCleric'
+        : 'cleric'
+  const yearsElapsed = Math.max(0, input.victimAgeAtReport - input.victimAgeAtDelict)
+
+  const leanSnippet = isCSAM
+    ? `import CanonLaw.VosEstisLuxMundi
+import CanonLaw.NoveltyStressTests
+open CanonLaw.VosEstisLuxMundi
+
+def ctx : VelmRoutingContext :=
+  { subjectRole := .${input.subjectRole}
+  , isEasternChurch := ${input.isEasternChurch}
+  , isPatriarchalOrMajorArchiepiscopal := ${input.isPatriarchalOrMajorArchiepiscopal}
+  , insideOwnChurchTerritory := ${input.insideOwnChurchTerritory}
+  , metropolitanSeeVacant := ${input.metropolitanSeeVacant}
+  , immediatelySubjectToHolySee := ${input.immediatelySubjectToHolySee}
+  , inRomeOrSuburbicarianDiocese := ${input.inRomeOrSuburbicarianDiocese}
+  , inMissionTerritory := ${input.inMissionTerritory}
+  , isDDFReservedDelict := ${input.isDDFReservedDelict}
+  , metropolitanHasConflictOfInterest := ${input.metropolitanHasConflictOfInterest} }
+
+def fc : CanonLaw.NoveltyStressTests.FourInstrumentCase :=
+  { offense := .csam
+  , victim := .${stressVictimMap[input.vulnerability]}
+  , perpetrator := .${stressPerp}
+  , victimAgeAtDelict := ${input.victimAgeAtDelict}
+  , yearsElapsed := ${yearsElapsed}
+  , equalProtectionClauseApplied := false
+  , forceOrAbuseOfAuthority := false
+  , duranteMunere := true
+  , evadesInvestigation := false
+  , learnedInSacramentalSeal := false }
+
+#eval (isTitleIISubject .${input.edition} .${input.subjectRole},
+       evaluateVelmReportingDuty .${input.reporterRole} .${input.knowledgeSource} ${input.hasWellFoundedMotive} ${input.stateLawRequiresReporting},
+       routeVelmInvestigator ctx,
+       routeVelmDicastery ctx,
+       investigationTimely .${input.edition} ${input.elapsedDays} ${input.instructedLimitDays} ${input.extensionGrantedByDicastery},
+       CanonLaw.NoveltyStressTests.velm2023Covered fc,
+       CanonLaw.NoveltyStressTests.sst2021Reserved fc,
+       CanonLaw.NoveltyStressTests.cic2021C1398Covered fc,
+       CanonLaw.NoveltyStressTests.cceo2023C1453Covered fc)`
+    : `import CanonLaw.VosEstisLuxMundi
 open CanonLaw.VosEstisLuxMundi
 
 def ctx : VelmRoutingContext :=
@@ -1365,6 +1452,7 @@ def ctx : VelmRoutingContext :=
     layModeratorPrescribed,
     clericSSTActiveAtReportAge,
     preMajorityTrapTriggered,
+    prescriptionTone,
     prescriptionLabel,
     prescriptionDetail,
     derivation,
