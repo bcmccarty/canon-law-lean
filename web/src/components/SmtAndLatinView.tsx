@@ -13,19 +13,31 @@ const ENACTMENT_KIND_META: Record<string, { tag: string; tone: 'pass' | 'warn' |
   dicasterialNote: { tag: 'DICASTERIAL NOTE', tone: 'neutral' },
 }
 
-const LEAN_SMT_THEOREM_BY_ID: Record<string, string> = {
-  'Q1-SAT': 'q1_sat_witness_verified',
-  'Q1-UNSAT': 'q1_unsat_universal',
-  'Q2-SAT': 'q2_sat_witness_verified',
-  'Q2-UNSAT': 'q2_unsat_universal',
-  'Q3-SAT': 'q3_sat_witness_verified',
-  'Q3-UNSAT': 'q3_unsat_universal',
-  'Q4-SAT': 'q4_sat_witness_verified',
-  'Q4-UNSAT': 'q4_unsat_universal',
-  'Q5-SAT': 'q5_sat_witness_verified',
-  'Q5-UNSAT': 'q5_unsat_universal',
-  'Q6-SAT': 'q6_sat_witness_verified',
-  'Q6-UNSAT': 'q6_unsat_universal',
+const LEAN_SMT_THEOREM_BY_ID: Record<string, { theorem: string; module: 'SMTExport' | 'SMTExportV2' }> = {
+  'Q1-SAT': { theorem: 'q1_sat_witness_verified', module: 'SMTExport' },
+  'Q1-UNSAT': { theorem: 'q1_unsat_universal', module: 'SMTExport' },
+  'Q2-SAT': { theorem: 'q2_sat_witness_verified', module: 'SMTExport' },
+  'Q2-UNSAT': { theorem: 'q2_unsat_universal', module: 'SMTExport' },
+  'Q3-SAT': { theorem: 'q3_sat_witness_verified', module: 'SMTExport' },
+  'Q3-UNSAT': { theorem: 'q3_unsat_universal', module: 'SMTExport' },
+  'Q4-SAT': { theorem: 'q4_sat_witness_verified', module: 'SMTExport' },
+  'Q4-UNSAT': { theorem: 'q4_unsat_universal', module: 'SMTExport' },
+  'Q5-SAT': { theorem: 'q5_sat_witness_verified', module: 'SMTExport' },
+  'Q5-UNSAT': { theorem: 'q5_unsat_universal', module: 'SMTExport' },
+  'Q6-SAT': { theorem: 'q6_sat_witness_verified', module: 'SMTExport' },
+  'Q6-UNSAT': { theorem: 'q6_unsat_universal', module: 'SMTExport' },
+  'Q7-SAT': { theorem: 'q7_sat_witnesses_verified', module: 'SMTExportV2' },
+  'Q7-UNSAT': { theorem: 'q7_unsat_universal', module: 'SMTExportV2' },
+  'Q8-SAT': { theorem: 'q8_sat_witness_verified', module: 'SMTExportV2' },
+  'Q8-UNSAT': { theorem: 'q8_unsat_universal', module: 'SMTExportV2' },
+  'Q9-SAT': { theorem: 'q9_sat_witness_verified', module: 'SMTExportV2' },
+  'Q9-UNSAT': { theorem: 'q9_unsat_universal', module: 'SMTExportV2' },
+  'Q10-SAT': { theorem: 'q10_sat_witnesses_verified', module: 'SMTExportV2' },
+  'Q10-UNSAT': { theorem: 'q10_unsat_universal', module: 'SMTExportV2' },
+  'Q11-SAT': { theorem: 'q11_sat_witness_verified', module: 'SMTExportV2' },
+  'Q11-UNSAT': { theorem: 'q11_unsat_universal', module: 'SMTExportV2' },
+  'Q12-SAT': { theorem: 'q12_sat_witness_verified', module: 'SMTExportV2' },
+  'Q12-UNSAT': { theorem: 'q12_unsat_universal', module: 'SMTExportV2' },
 }
 
 function renderBreakableIdent(ident: string) {
@@ -49,8 +61,15 @@ export const SmtAndLatinView: React.FC<SmtAndLatinViewProps> = ({ data, onJumpTo
 
   const [anchorQuery, setAnchorQuery] = useState<string>('')
   const [bookFilter, setBookFilter] = useState<string>('ALL')
+  const [smtSuiteFilter, setSmtSuiteFilter] = useState<'all' | 'v1_qf_lia' | 'v2_declare_datatype'>('all')
   const [copiedSmt, setCopiedSmt] = useState<boolean>(false)
   const [copiedDirectSmt, setCopiedDirectSmt] = useState<boolean>(false)
+
+  const filteredLeanSmtResults = useMemo(() => {
+    const rows = leanSmt?.results ?? []
+    if (smtSuiteFilter === 'all') return rows
+    return rows.filter((r) => (r.suite ?? 'v1_qf_lia') === smtSuiteFilter)
+  }, [leanSmt, smtSuiteFilter])
 
   const enactmentTitleMap = useMemo(() => {
     const map = new Map<string, string>()
@@ -79,15 +98,18 @@ export const SmtAndLatinView: React.FC<SmtAndLatinViewProps> = ({ data, onJumpTo
     })
   }, [latin, anchorQuery, bookFilter])
 
-  const directSmtLeanCheckSnippet = `-- Terminal verification (emits QF_LIA directly from Lean 4 AST and pipes to Z3 5.3.0):
+  const directSmtLeanCheckSnippet = `-- Terminal verification (emits QF_LIA + declare-datatype directly from Lean 4 AST,
+-- runs Z3 5.3.0 across all 24 checks, and verifies all 12 SAT models inside Lean):
 --   lake exe canon-smt
 
 import CanonLaw.SMTExport
-open CanonLaw.SMTExport
+import CanonLaw.SMTExportV2
 
-#check allQueries_counts
-#check allQueries_emit_valid_directives
-#check all_twelve_queries_kernel_certified`
+#check CanonLaw.SMTExport.all_twelve_queries_kernel_certified
+#check CanonLaw.SMTExportV2.allQueriesCombined_counts
+#check CanonLaw.SMTExportV2.allQueriesV2_declare_datatypes_and_check_sat
+#check CanonLaw.SMTExportV2.all_v2_queries_kernel_certified
+#check CanonLaw.SMTExportV2.parseSmtModelV2_roundtrip_q7_witness`
 
   const smtLeanCheckSnippet = `import CanonLaw.SMTCertificates
 open CanonLaw.SMTCertificates
@@ -108,17 +130,56 @@ open CanonLaw.SMTCertificates
         <section className="space-y-4">
           <div className="border-b pb-2" style={{ borderColor: 'var(--ink)' }}>
             <h3 className="text-[18px] font-bold" style={{ color: 'var(--ink)' }}>
-              Direct Lean 4 → SMT-LIB2 Export &amp; Native Z3 Verification
+              Direct Lean 4 → SMT-LIB2 Export &amp; Live Runtime Model Verification
             </h3>
             <p className="text-[14px]" style={{ color: 'var(--ink-secondary)' }}>
-              Single-source deeply embedded <code className="font-mono-code text-[12.5px]">{leanSmt.logic}</code> AST
-              in <code className="font-mono-code text-[12.5px]">CanonLaw/SMTExport.lean</code> compiled directly to
-              SMT-LIB2 and verified by <code className="font-mono-code text-[12.5px]">lake exe canon-smt</code> against{' '}
+              Single-source deeply embedded{' '}
+              <code className="font-mono-code text-[12.5px]">
+                {(leanSmt.logics ?? [leanSmt.logic ?? 'QF_LIA']).join(' + ')}
+              </code>{' '}
+              ASTs in <code className="font-mono-code text-[12.5px]">CanonLaw/SMTExport.lean</code> and{' '}
+              <code className="font-mono-code text-[12.5px]">CanonLaw/SMTExportV2.lean</code> (with SMT-LIB2 2.6{' '}
+              <code className="font-mono-code text-[12.5px]">declare-datatype</code> finite enums) compiled directly
+              and verified by <code className="font-mono-code text-[12.5px]">lake exe canon-smt</code> against{' '}
               {leanSmt.z3_version} ({leanSmt.passed_queries}/{leanSmt.total_queries} PASS:{' '}
-              {leanSmt.sat_queries} SAT witnesses and {leanSmt.unsat_queries} UNSAT invariants;{' '}
-              <code className="font-mono-code text-[12px]">smt.random_seed={leanSmt.smt_random_seed}</code>), closing the
-              Python/Lean dual-encoding gap.
+              {leanSmt.sat_queries} SAT witnesses
+              {leanSmt.sat_models_verified_in_lean !== undefined
+                ? ` with ${leanSmt.sat_models_verified_in_lean}/${leanSmt.sat_queries} live Z3 models parsed and verified true inside Lean`
+                : ''}
+              , plus {leanSmt.unsat_queries} universal UNSAT invariants;{' '}
+              <code className="font-mono-code text-[12px]">smt.random_seed={leanSmt.smt_random_seed}</code>).
             </p>
+          </div>
+
+          <div
+            className="flex flex-wrap items-center justify-between gap-2 border p-2.5"
+            style={{ borderColor: 'var(--rule)', backgroundColor: 'var(--bg-subtle)' }}
+          >
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="mr-1 text-[13.5px] font-bold" style={{ color: 'var(--ink-secondary)' }}>
+                Suite:
+              </span>
+              {(
+                [
+                  ['all', 'All Native Checks'],
+                  ['v1_qf_lia', 'QF_LIA Core'],
+                  ['v2_declare_datatype', 'Declare-Datatype'],
+                ] as const
+              ).map(([key, label]) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => setSmtSuiteFilter(key)}
+                  className={`btn-90s ${smtSuiteFilter === key ? 'btn-90s-active' : ''}`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <span className="font-mono-code text-[12px]" style={{ color: 'var(--ink-muted)' }}>
+              {filteredLeanSmtResults.length} of {leanSmt.results.length} ·{' '}
+              {leanSmt.sat_models_verified_in_lean ?? leanSmt.sat_queries}/{leanSmt.sat_queries} SAT models verified in Lean
+            </span>
           </div>
 
           <div className="overflow-x-auto">
@@ -134,27 +195,36 @@ open CanonLaw.SMTCertificates
                 <tr style={{ borderBottom: '1px solid var(--ink)', color: 'var(--ink-secondary)' }}>
                   <th className="w-[10%] py-2 pr-3 font-bold">Query</th>
                   <th className="w-[41%] py-2 pr-3 font-bold">Canonical Encoding &amp; Emitted SMT-LIB2</th>
-                  <th className="w-[27%] py-2 pr-3 font-bold">Native Z3 Output</th>
+                  <th className="w-[27%] py-2 pr-3 font-bold">Native Z3 &amp; Lean Runtime Check</th>
                   <th className="w-[22%] py-2 font-bold">Lean 4 Kernel Proof</th>
                 </tr>
               </thead>
               <tbody>
-                {leanSmt.results.map((r, idx) => {
-                  const thm = LEAN_SMT_THEOREM_BY_ID[r.id]
+                {filteredLeanSmtResults.map((r, idx) => {
+                  const thmRef = LEAN_SMT_THEOREM_BY_ID[r.id]
                   const isSat = r.actual.toLowerCase() === 'sat'
+                  const enumCount = r.enum_vars?.length ?? 0
+                  const enumDeclLabel =
+                    r.enum_decls && r.enum_decls.length > 0
+                      ? ` · datatype ${r.enum_decls.join(', ')}`
+                      : ''
                   return (
                     <tr
                       key={r.id}
                       style={{
                         borderBottom:
-                          idx === leanSmt.results.length - 1 ? undefined : '1px solid var(--rule-subtle)',
+                          idx === filteredLeanSmtResults.length - 1 ? undefined : '1px solid var(--rule-subtle)',
                       }}
                     >
-                      <td
-                        className="whitespace-nowrap py-2.5 pr-3 align-top font-mono-code font-bold"
-                        style={{ color: 'var(--accent)' }}
-                      >
-                        {r.id}
+                      <td className="whitespace-nowrap py-2.5 pr-3 align-top">
+                        <div className="font-mono-code font-bold" style={{ color: 'var(--accent)' }}>
+                          {r.id}
+                        </div>
+                        <div className="mt-1">
+                          <span className="rect-tag rect-tag-neutral">
+                            {r.logic ?? 'QF_LIA'}
+                          </span>
+                        </div>
                       </td>
                       <td className="py-2.5 pr-3 align-top">
                         <div className="font-bold" style={{ color: 'var(--ink)' }}>
@@ -162,10 +232,14 @@ open CanonLaw.SMTCertificates
                         </div>
                         <div className="mt-0.5 font-mono-code text-[11.5px]" style={{ color: 'var(--ink-muted)' }}>
                           {r.canons} · {r.int_vars.length} Int / {r.bool_vars.length} Bool
+                          {enumCount > 0 ? ` / ${enumCount} Enum` : ''}
+                          {enumDeclLabel}
                         </div>
                         <details className="details-90s mt-1.5">
                           <summary className="text-[12px]">
-                            <span className="details-caret font-mono-code">Emitted QF_LIA SMT-LIB2</span>
+                            <span className="details-caret font-mono-code">
+                              Emitted {r.logic ?? 'QF_LIA'} SMT-LIB2
+                            </span>
                           </summary>
                           <pre
                             className="overflow-x-auto p-2 font-mono-code text-[11.5px] leading-snug"
@@ -183,6 +257,9 @@ open CanonLaw.SMTCertificates
                           <span className={`rect-tag ${r.passed ? 'rect-tag-pass' : 'rect-tag-fail'}`}>
                             {r.passed ? 'PASS' : 'FAIL'}
                           </span>
+                          {r.model_verified_in_lean === true && (
+                            <span className="rect-tag rect-tag-pass">MODEL VERIFIED IN LEAN</span>
+                          )}
                         </div>
                         <div
                           className="mt-1 break-words font-mono-code text-[11.5px] leading-snug [overflow-wrap:anywhere]"
@@ -190,18 +267,18 @@ open CanonLaw.SMTCertificates
                         >
                           {r.model_summary
                             ? r.model_summary
-                            : 'Universal invariant proved across all integer & boolean environments.'}
+                            : 'Universal invariant proved across all integer, boolean, and finite-enum environments.'}
                         </div>
                       </td>
                       <td className="py-2.5 align-top">
-                        {thm ? (
+                        {thmRef ? (
                           <button
                             type="button"
-                            onClick={() => onJumpToTheorem(thm, 'SMTExport')}
+                            onClick={() => onJumpToTheorem(thmRef.theorem, thmRef.module)}
                             className="cursor-pointer break-words text-left font-mono-code text-[11.5px] leading-snug underline [overflow-wrap:anywhere]"
                             style={{ color: 'var(--accent)' }}
                           >
-                            {renderBreakableIdent(thm)}{'\u00A0'}↗
+                            {renderBreakableIdent(thmRef.theorem)}{'\u00A0'}↗
                           </button>
                         ) : (
                           <span className="font-mono-code text-[11.5px]" style={{ color: 'var(--ink-muted)' }}>
@@ -218,17 +295,21 @@ open CanonLaw.SMTCertificates
 
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px]">
             <span className="font-bold" style={{ color: 'var(--ink-secondary)' }}>
-              Verified exporter theorems:
+              Verified exporter &amp; parser theorems:
             </span>
-            {[
-              'all_twelve_queries_kernel_certified',
-              'allQueries_counts',
-              'allQueries_emit_valid_directives',
-            ].map((thm) => (
+            {(
+              [
+                ['all_twelve_queries_kernel_certified', 'SMTExport'],
+                ['allQueriesCombined_counts', 'SMTExportV2'],
+                ['allQueriesV2_declare_datatypes_and_check_sat', 'SMTExportV2'],
+                ['all_v2_queries_kernel_certified', 'SMTExportV2'],
+                ['parseSmtModelV2_roundtrip_q7_witness', 'SMTExportV2'],
+              ] as const
+            ).map(([thm, mod]) => (
               <button
                 key={thm}
                 type="button"
-                onClick={() => onJumpToTheorem(thm, 'SMTExport')}
+                onClick={() => onJumpToTheorem(thm, mod)}
                 className="cursor-pointer font-mono-code text-[12px] underline"
                 style={{ color: 'var(--accent)' }}
               >

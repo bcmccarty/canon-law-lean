@@ -40,17 +40,22 @@ import CanonLaw.ParticularLawMatrix
 import CanonLaw.SMTExport
 import CanonLaw.DeonticCTD
 import CanonLaw.CLI
+import CanonLaw.VosEstisLuxMundi
+import CanonLaw.LiturgicalCalendar
+import CanonLaw.SMTExportV2
+import CanonLaw.NoveltyStressTests
 
 /-!
 # Cross-Book Canonical Case Studies & Integration Suite (`CanonLaw.Examples`)
 
 End-to-end machine-checked canonical case studies exercising the interactions
-across ALL FORTY-TWO domain, catalog, formal-analysis, temporal, curial,
-particular-law, comparative, defeasible-logic, open-texture, SMT-certificate,
-direct SMT-LIB2-export, dyadic-deontic-logic, native-CLI, verbatim Latin-anchor,
-complete authentic-interpretation, dual-code catalog, deep Eastern-code, Rotal
+across ALL FORTY-SIX domain, catalog, formal-analysis, temporal, curial,
+safeguarding, liturgical-calendar, particular-law, comparative, defeasible-logic,
+open-texture, SMT-certificate, direct SMT-LIB2-export (v1 & v2 datatypes),
+dyadic-deontic-logic, native-CLI, verbatim Latin-anchor, complete
+authentic-interpretation, dual-code catalog, deep Eastern-code, Rotal
 jurisprudence, amendment-dossier, full-corpus modality, multi-jurisdictional
-conference-law, & empirical discovery modules covering
+conference-law, & empirical blind stress-test modules covering
 **all seven Books** (Canons 1–1752) of the 1983 Code of Canon Law (*Codex Iuris
 Canonici*, CIC), its complete 1,546-canon counterpart the 1990 *Codex Canonum
 Ecclesiarum Orientalium* (CCEO, Preliminary Canons + Titles I–XXX = 3,298
@@ -161,6 +166,14 @@ and the Jan 23, 2025 Dicastery for Divine Worship Note (`Prot. n. 51/25`):
     (`SMTExport` × `CLI`: 12 Certified `QF_LIA` Queries, Compiler Guarantees & Pure CLI Dispatch)**
 45. **Dyadic Deontic Logic, Chisholm's Paradox & Five Canonical Contrary-to-Duty Chains
     (`DeonticCTD`: Monadic SDL Collapse, Carmo–Jones/Hansson Laws & 5 Verified Canonical CTDs)**
+46. **2023 Permanent *Vos Estis Lux Mundi* (20 Articles) Bridged to 2021 SST & Revised Penal Codes
+    (`VosEstisLuxMundi`: Art. 10 Shift, Seal/Internal-Forum Immunity, Recusal & Lay-Moderator Gap)**
+47. **Verified Gregorian Easter *Computus*, UNLY 1969 Precedence & 5-Conference Calendar Engine
+    (`LiturgicalCalendar`: 101-Year *Computus*, 140-Year Good Friday Drought & DDW `Prot. n. 51/25`)**
+48. **Single-Source Lean 4 → SMT-LIB2 v2 (`declare-datatype` Enums & Total `(get-model)` Parser)
+    (`SMTExportV2`: 24 Combined Queries, Lift Preservation & Kernel-Verified Model Round-Trip)**
+49. **Blind Novelty & Edge-Case Stress-Test Suite (`NoveltyStressTests`: CSAM Inclusion Inversion,
+    `CCEO c. 1440` Sole Facultative Delict, 3,298-Canon Zero-Orphan / 5-SCC Audit & `36,524`-Day Sweep)**
 -/
 
 namespace CanonLaw.Examples
@@ -3843,5 +3856,238 @@ theorem dyadic_deontic_chisholm_and_canonical_ctd_suite :
     fun {_} m a b c hoc hpb => DeonticCTD.dyadicO_rational_monotony m a b c hoc hpb,
     fun {_} m a b c hob hoc => DeonticCTD.dyadicO_cautious_monotony m a b c hob hoc⟩,
    ⟨DeonticCTD.canonical_ctd_benchmark_count, DeonticCTD.all_five_canonical_ctd_chains_consistent⟩⟩
+
+/-! ## Case Study 46: 2023 Permanent *Vos Estis Lux Mundi* Bridged to 2021 SST & Penal Codes (`VosEstisLuxMundi`) -/
+
+/-- **Cross-Book Theorem 46 (2023 Permanent *Vos Estis Lux Mundi* × 2021 SST × Revised Book VI / CCEO)**:
+Exercises `CanonLaw.VosEstisLuxMundi` end-to-end:
+1. **20-Article Permanent Structure & Subjective Expansion:** Insertion of 2023 Art. 10 shifts
+   2019 Arts. 10–19 to 2023 Arts. 11–20; Art. 6 d) and f) add public clerical associations with
+   incardination faculty and lay moderators of international associations; Art. 6 a) prelates
+   still require a prior papal mandate under `SpecialLawsAndParticular.ddfCanJudgeAccused`;
+2. **Absolute Sacramental Seal & Clerical Internal-Forum Immunity (`Arts. 3 §1, 4 §1, 20`) +
+   Deterministic Routing (`Arts. 7–10, 13 §6`):** The sacramental seal (`CIC c. 983 §1` /
+   `CCEO c. 733 §1`) and clerical internal-forum ministry are unconditionally immune from
+   mandatory reporting regardless of state statutes; accused Metropolitans route to the senior
+   suffragan Bishop by promotion (`Art. 8 §2`); Eastern diaspora Bishops and Patriarchs route to
+   the Dicastery for the Eastern Churches (`Art. 9 §§4–5`);
+3. **4-Instrument Cross-Statute Collisions:** Strict monotonic hierarchy
+   `2023 CCEO c. 1453 §5 n. 3° ⊆ 2021 SST Art. 6 = 2021 CIC c. 1398 §1 n. 3° ⊆ 2023 VELM Art. 1 §2 b)`,
+   3-way vulnerable-adult coverage split, and the universal pre-adulthood prescription gap for
+   2023 Art. 6 f) lay moderators (`victimAge ≤ 10` expires at `victimAge + 7 < 18` while an
+   identical clerical delict stays `.activeWithinWindow` under `evaluateSSTPrescription`). -/
+theorem vos_estis_lux_mundi_2023_and_four_instrument_bridge_suite :
+    (VosEstisLuxMundi.velmArticleCount .adExperimentum2019 = 19 ∧
+     VosEstisLuxMundi.velmArticleCount .permanent2023 = 20 ∧
+     VosEstisLuxMundi.isTitleIISubject .adExperimentum2019 .layModeratorInternationalAssoc = false ∧
+     VosEstisLuxMundi.isTitleIISubject .permanent2023 .layModeratorInternationalAssoc = true ∧
+     (∀ (rep : VosEstisLuxMundi.ReporterRole) (motive stateLaw : Bool),
+        VosEstisLuxMundi.evaluateVelmReportingDuty rep .sacramentalConfessionSeal motive stateLaw =
+          .strictlyBarredByInternalForumOrSeal) ∧
+     VosEstisLuxMundi.routeVelmInvestigator { subjectRole := .metropolitanArchbishop } =
+       .seniorSuffraganByPromotion ∧
+     VosEstisLuxMundi.routeVelmDicastery { subjectRole := .layModeratorInternationalAssoc } =
+       .laityFamilyLife) ∧
+    ((VosEstisLuxMundi.coveredByVelm2023Abuse .situationalOrPhysicalVulnerableAdult = true ∧
+      VosEstisLuxMundi.coveredBySST2021Art6 true .situationalOrPhysicalVulnerableAdult = false ∧
+      VosEstisLuxMundi.coveredByCIC2021c1398s1n3 .situationalOrPhysicalVulnerableAdult = false ∧
+      VosEstisLuxMundi.coveredByCCEO2023c1453s5n3 .situationalOrPhysicalVulnerableAdult = false) ∧
+     (∀ v : VosEstisLuxMundi.VictimVulnerabilityClass,
+        (VosEstisLuxMundi.coveredByCCEO2023c1453s5n3 v = true →
+          VosEstisLuxMundi.coveredByCIC2021c1398s1n3 v = true) ∧
+        (VosEstisLuxMundi.coveredByCIC2021c1398s1n3 v = true ↔
+          VosEstisLuxMundi.coveredBySST2021Art6 true v = true) ∧
+        (VosEstisLuxMundi.coveredBySST2021Art6 true v = true →
+          VosEstisLuxMundi.coveredByVelm2023Abuse v = true))) ∧
+    (∀ (birthYear victimAgeAtDelict : Nat), victimAgeAtDelict ≤ 10 →
+       let reportAge := victimAgeAtDelict + 7
+       let clericCtx : SpecialLawsAndParticular.SSTPrescriptionContext :=
+         { delict := .sixthCmdOffenseWithMinorOrVulnerable
+           offenseEndYear := birthYear + victimAgeAtDelict
+           minorVictimBirthYear := some birthYear
+           currentYear := birthYear + reportAge }
+       reportAge < 18 ∧
+       VosEstisLuxMundi.layModeratorMinorAbusePrescribed victimAgeAtDelict reportAge = true ∧
+       SpecialLawsAndParticular.evaluateSSTPrescription clericCtx = .activeWithinWindow) := by
+  have hShift := VosEstisLuxMundi.velm_2023_inserted_art10_shifts_articles
+  have hExp := VosEstisLuxMundi.velm_2023_art6_expands_to_lay_moderators_and_clerical_associations
+  have hMet := VosEstisLuxMundi.velm_art8_metropolitan_accused_routes_to_senior_suffragan
+  have hLay := VosEstisLuxMundi.velm_2023_lay_moderator_and_conflict_recusal
+  have hDiv := VosEstisLuxMundi.three_way_vulnerable_adult_coverage_divergence
+  exact ⟨⟨hShift.1, hShift.2.1, hExp.1, hExp.2.1,
+          VosEstisLuxMundi.velm_art4_never_overrides_sacramental_seal,
+          hMet.1, hLay.1⟩,
+         ⟨hDiv.1, VosEstisLuxMundi.four_instrument_strict_inclusion_hierarchy⟩,
+         VosEstisLuxMundi.lay_moderator_minor_abuse_expires_before_adulthood_while_cleric_active⟩
+
+/-! ## Case Study 47: Verified Gregorian Easter *Computus*, UNLY 1969 & 5-Conference Calendar (`LiturgicalCalendar`) -/
+
+/-- **Cross-Book Theorem 47 (Gregorian Easter *Computus*, UNLY Precedence & 5-Conference Calendar Engine)**:
+Exercises `CanonLaw.LiturgicalCalendar` end-to-end across century-scale invariants and concrete dates:
+1. **UNLY 1969 & Century-Scale *Computus* (`2000`–`2100`):** Exact 13 strictly ordered UNLY ranks,
+   Gregorian secular leap-year rules (`1900`/`2100` non-leap, `2000` leap), universal validity /
+   Sunday / `[Mar 22, Apr 25]` bounds across all 101 years (`2000`–`2100`), and zero secondary
+   shadowing across all 101 years of the transfer engine;
+2. **Collision & *Computus* Precision:** `Dec 8` Sunday → `Dec 9` non-obligatory transfers (`2024`,
+   `2030`) under Jan 23, 2025 DDW `Prot. n. 51/25`; exact Good Friday = `Mar 25` collisions in
+   `2005`, `2016`, `2157` with machine-checked 140-year drought (`2017`–`2156`); and exact
+   `2039`/`2050` clarification (`Easter = Apr 10`, `Good Friday = Apr 8`, `Mar 25` Lenten Friday
+   lifting meat abstinence);
+3. **Universal Floors & Concrete 5-Conference Witnesses:** Universal Sunday Mass floor, Friday
+   solemnity abstinence lift (except Good Friday), `2026-08-15` Saturday Assumption across all 5
+   jurisdictions, and `2027-01-01` Friday Mary Mother of God (CBCEW non-obligatory Mass yet
+   solemnity abstinence lift). -/
+theorem gregorian_easter_computus_unly_and_five_conference_suite :
+    (LiturgicalCalendar.LiturgicalRank.allRanks.length = 13 ∧
+     LiturgicalCalendar.isLeapYear 2000 = true ∧
+     LiturgicalCalendar.isLeapYear 2100 = false ∧
+     (∀ y : Nat, 2000 ≤ y → y ≤ 2100 →
+        LiturgicalCalendar.isValidDate (LiturgicalCalendar.gregorianEaster y) = true ∧
+        LiturgicalCalendar.dayOfWeek (LiturgicalCalendar.gregorianEaster y) = .sun ∧
+        LiturgicalCalendar.inEasterBounds (LiturgicalCalendar.gregorianEaster y) = true)) ∧
+    ((∀ (j : ParticularLawMatrix.Jurisdiction) (asc dbk : Bool),
+        (LiturgicalCalendar.evaluateDateObligation j { year := 2030, month := 12, day := 9 } asc dbk).celebration =
+          .immaculateConception ∧
+        (LiturgicalCalendar.evaluateDateObligation j { year := 2030, month := 12, day := 9 } asc dbk).massObligatory =
+          false) ∧
+     (∀ y : Nat, 2017 ≤ y → y ≤ 2156 →
+        LiturgicalCalendar.goodFriday y ≠ { year := y, month := 3, day := 25 }) ∧
+     LiturgicalCalendar.gregorianEaster 2039 = { year := 2039, month := 4, day := 10 } ∧
+     LiturgicalCalendar.gregorianEaster 2050 = { year := 2050, month := 4, day := 10 } ∧
+     LiturgicalCalendar.goodFriday 2157 = { year := 2157, month := 3, day := 25 }) ∧
+    ((∀ (j : ParticularLawMatrix.Jurisdiction) (d : LiturgicalCalendar.CalendarDate) (asc dbk : Bool),
+        LiturgicalCalendar.dayOfWeek d = .sun →
+        (LiturgicalCalendar.evaluateDateObligation j d asc dbk).massObligatory = true) ∧
+     (LiturgicalCalendar.evaluateDateObligation .universalCIC { year := 2026, month := 8, day := 15 }).massObligatory = true ∧
+     (LiturgicalCalendar.evaluateDateObligation .usccb { year := 2026, month := 8, day := 15 }).massObligatory = false ∧
+     (LiturgicalCalendar.evaluateDateObligation .cbcewEnglandWales { year := 2027, month := 1, day := 1 }).massObligatory = false ∧
+     (LiturgicalCalendar.evaluateDateObligation .cbcewEnglandWales { year := 2027, month := 1, day := 1 }).penanceObligation =
+       some .liftedBySolemnity) := by
+  have hUnly := LiturgicalCalendar.unly_table_has_thirteen_strictly_ordered_ranks
+  have hLeap := LiturgicalCalendar.gregorian_leap_year_and_jdn_roundtrip
+  have hEaster := LiturgicalCalendar.exact_gregorian_easter_dates
+  have hGF := LiturgicalCalendar.good_friday_annunciation_2005_2016_2157_collision .universalCIC false false
+  have hAug := LiturgicalCalendar.aug15_2026_saturday_five_jurisdictions
+  have hJan1 := LiturgicalCalendar.jan1_2027_friday_five_jurisdictions_and_abstinence_lift
+  exact ⟨⟨hUnly.1, hLeap.2.1, hLeap.2.2.2.1, LiturgicalCalendar.easter_always_sunday_and_in_bounds_2000_2100⟩,
+         ⟨fun j asc dbk =>
+            let h := LiturgicalCalendar.dec8_2024_and_2030_transfer_to_dec9_without_obligation j asc dbk
+            ⟨h.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2⟩,
+          LiturgicalCalendar.no_good_friday_annunciation_between_2017_and_2156,
+          hEaster.2.2.2.2.2.2.2.1, hEaster.2.2.2.2.2.2.2.2.1, hGF.2.2.1⟩,
+         ⟨LiturgicalCalendar.sunday_always_obligates_all_jurisdictions,
+          hAug.2.1, hAug.2.2.1, hJan1.2.2.2.2.2.1, hJan1.2.2.2.2.2.2⟩⟩
+
+/-! ## Case Study 48: Single-Source Lean 4 → SMT-LIB2 v2 (`declare-datatype` & Model Round-Trip) (`SMTExportV2`) -/
+
+/-- **Cross-Book Theorem 48 (SMT-LIB2 v2 Finite Datatypes, Lift Soundness & Model Parser Round-Trip)**:
+Exercises `CanonLaw.SMTExportV2` end-to-end:
+1. **Exact Semantic Preservation (`evalFormulaV2_liftFormula`):** Lifting any v1 `QF_LIA` formula
+   into `SmtFormulaV2` preserves denotational truth identically across all `SmtEnv`;
+2. **Unified 24-Query Suite & `declare-datatype` Compiler Guarantees:** Exact cardinality
+   (`12` v2 + `12` v1 = `24` combined: `12 SAT + 12 UNSAT`), with every v2 query emitting non-empty
+   `declare-datatype` declarations, `(set-logic ALL)`, and `(check-sat)`;
+3. **Pure Total `(get-model)` S-Expression Parser & Master Kernel Certificate:** Negative-integer,
+   boolean, and finite-enum decoding plus live round-trip onto `Q7-SAT`, together with
+   `all_v2_queries_kernel_certified` (all 8 concrete SAT witnesses + all 6 universal UNSAT proofs
+   across `Q7`–`Q12`). -/
+theorem smt_export_v2_datatypes_and_model_roundtrip_suite :
+    ((∀ (env : SMTExport.SmtEnv) (f : SMTExport.SmtFormula),
+        SMTExportV2.evalFormulaV2 (SMTExportV2.liftEnv env) (SMTExportV2.liftFormula f) =
+          SMTExport.evalFormula env f) ∧
+     SMTExportV2.allQueriesV2.length = 12 ∧
+     SMTExportV2.allQueriesCombined.length = 24 ∧
+     (∀ q ∈ SMTExportV2.allQueriesV2,
+        q.enumDecls ≠ [] ∧
+        "(set-logic ALL)" ∈ SMTExportV2.emitSmtLib2LinesV2 q ∧
+        "(check-sat)" ∈ SMTExportV2.emitSmtLib2LinesV2 q)) ∧
+    (SMTExportV2.tokenizeSmt "(- 4)" = ["(", "-", "4", ")"] ∧
+     SMTExportV2.evalFormulaV2
+       (SMTExportV2.parseSmtModelFromTokens
+         [ "sat", "(", "(", "define-fun", "vk", "(", ")", "VulnerabilityKind", "habitualImperfectReason", ")", ")" ])
+       SMTExportV2.q7_vulnerable_adult_fragmentation_sat.formula = true) ∧
+    ((SMTExportV2.evalFormulaV2 SMTExportV2.q7WitnessSituational SMTExportV2.q7_vulnerable_adult_fragmentation_sat.formula = true ∧
+      SMTExportV2.evalFormulaV2 SMTExportV2.q7WitnessImperfectReason SMTExportV2.q7_vulnerable_adult_fragmentation_sat.formula = true ∧
+      SMTExportV2.evalFormulaV2 SMTExportV2.q8Witness SMTExportV2.q8_vocare_peccatores_split_sat.formula = true ∧
+      SMTExportV2.evalFormulaV2 SMTExportV2.q9Witness SMTExportV2.q9_religious_usccb_alienation_sat.formula = true ∧
+      SMTExportV2.evalFormulaV2 SMTExportV2.q10WitnessVow SMTExportV2.q10_sanatio_patriarch_advantage_sat.formula = true ∧
+      SMTExportV2.evalFormulaV2 SMTExportV2.q10WitnessCrime SMTExportV2.q10_sanatio_patriarch_advantage_sat.formula = true ∧
+      SMTExportV2.evalFormulaV2 SMTExportV2.q11Witness SMTExportV2.q11_modality_and_silence_sat.formula = true ∧
+      SMTExportV2.evalFormulaV2 SMTExportV2.q12Witness SMTExportV2.q12_dec8_sunday_ddw2025_sat.formula = true) ∧
+     (∀ env : SMTExportV2.SmtEnvV2,
+       SMTExportV2.evalFormulaV2 env SMTExportV2.q7_vulnerable_adult_fragmentation_unsat.formula = false ∧
+       SMTExportV2.evalFormulaV2 env SMTExportV2.q8_vocare_peccatores_split_unsat.formula = false ∧
+       SMTExportV2.evalFormulaV2 env SMTExportV2.q9_religious_usccb_alienation_unsat.formula = false ∧
+       SMTExportV2.evalFormulaV2 env SMTExportV2.q10_sanatio_papal_only_safety_unsat.formula = false ∧
+       SMTExportV2.evalFormulaV2 env SMTExportV2.q11_modality_and_silence_unsat.formula = false ∧
+       SMTExportV2.evalFormulaV2 env SMTExportV2.q12_ddw2025_non_transfer_floor_unsat.formula = false)) := by
+  have hCnt := SMTExportV2.allQueriesCombined_counts
+  exact ⟨⟨SMTExportV2.evalFormulaV2_liftFormula, hCnt.1, hCnt.2.1,
+          SMTExportV2.allQueriesV2_declare_datatypes_and_check_sat⟩,
+         ⟨SMTExportV2.tokenizeSmt_neg_int_verified, SMTExportV2.parseSmtModelV2_roundtrip_q7_witness⟩,
+         SMTExportV2.all_v2_queries_kernel_certified⟩
+
+/-! ## Case Study 49: Blind Novelty & Edge-Case Stress-Test Suite (`NoveltyStressTests`) -/
+
+/-- **Cross-Book Theorem 49 (Four-Track Blind Novelty & Edge-Case Stress-Test Synthesis)**:
+Exercises `CanonLaw.NoveltyStressTests` end-to-end across all four empirical and Z3 stress tests:
+1. **Stress Test 1 (Non-Linear 4-Instrument CSAM Inclusion Inversion):** Certifies `37/60`
+   fragmented literal profiles (`6/15` clerical), proves `2021 SST` vs. `2023 CCEO` inclusion
+   inverts across sexual delicts vs. CSAM (`SST Art. 6 §1 n. 2°` never covers any adult for CSAM),
+   confirms sacramental-seal immunity (`Art. 3 §1`), and proves every non-cleric minor-abuse action
+   for `victimAge ≤ 10` expires at `7` years before adulthood (`< 18`);
+2. **Stress Test 2 (Blind 68-Canon Penal Discretion Audit):** Certifies `35/35` (100%) specific
+   delicts in 2021 CIC Book VI carry a mandatory primary sanction (`0` purely facultative), while
+   `CCEO c. 1440` (*communicatio in sacris*, untouched by all 23 articles of *Vocare Peccatores*)
+   is the **sole** surviving purely facultative specific delict (`1/32`) splitting against
+   mandatory `2021 CIC c. 1381`, alongside the reversed secondary clerical add-on split on
+   Eucharistic profanation (`CIC c. 1382 §1` `puniri potest` vs. `2023 CCEO c. 1442 §1` `puniatur`);
+3. **Stress Test 3 (3,298-Canon Zero-Orphan & 5-SCC Audit):** Certifies `0` true orphan
+   paragraphs/items, `0` cycles of size `≥ 3`, exact `5` size-2 Tarjan SCCs (`4` CIC + `1` CCEO),
+   and validity-vs-liceity resolution of the 2021 *Pascite* `[1358, 1361]` bidirectional coupling;
+4. **Stress Test 4 (`36,524`-Day `2025–2124` Calendar Collision Sweep):** Exact `36,524` days
+   (`2100` non-leap), `0` Good Friday = `Mar 25` occurrences (`2039`/`2050` → Easter `Apr 10`),
+   exact `13` `Dec 8` Sunday → `Dec 9` DDW `Prot. n. 51/25` transfers, and strict 5-Conference
+   century ordering (`CCCB < USCCB < CBCEW < DBK < Universal CIC`, `5,849` split days). -/
+theorem blind_novelty_stress_tests_four_track_suite :
+    (NoveltyStressTests.fragmentedProfiles.length = 37 ∧
+     ((∃ c, NoveltyStressTests.sst2021Reserved c = true ∧ NoveltyStressTests.cceo2023C1453Covered c = false) ∧
+      (∃ c, NoveltyStressTests.cceo2023C1453Covered c = true ∧ NoveltyStressTests.sst2021Reserved c = false)) ∧
+     (∀ c, c.offense = .csam → c.victim ≠ .minorUnder18 → NoveltyStressTests.sst2021Reserved c = false) ∧
+     (∀ c, c.learnedInSacramentalSeal = true → NoveltyStressTests.velm2023Covered c = false)) ∧
+    ((NoveltyStressTests.cicPartIICanons.length + NoveltyStressTests.cceoTitleXXVIICanons.length = 68 ∧
+      NoveltyStressTests.cic2021PenalModality 1381 = some .mandatoryOnly ∧
+      NoveltyStressTests.cceoPost2023PenalModality 1440 = some .purelyFacultative ∧
+      !(NoveltyStressTests.vocarePeccatores2023Canons.contains 1440) ∧
+      NoveltyStressTests.cic2021PenalModality 1382 = some .mandatoryWithOptionalAddon ∧
+      NoveltyStressTests.cceoPost2023PenalModality 1442 = some .mandatoryOnly)) ∧
+    (NoveltyStressTests.verifiedStructuralAudit.trueOrphanParagraphs = 0 ∧
+     NoveltyStressTests.verifiedStructuralAudit.cyclesOfSizeGe3 = 0 ∧
+     NoveltyStressTests.allCorpusSCCs.length = 5 ∧
+     (∀ w r, (NoveltyStressTests.evalC1358C1361Remission w r).validity = .valid ↔ w = true)) ∧
+    (NoveltyStressTests.centuryTotalDays = 36524 ∧
+     NoveltyStressTests.goodFridayOnMar25Years = [] ∧
+     NoveltyStressTests.dec8SundayYears.length = 13 ∧
+     NoveltyStressTests.certifiedCenturyDivergence.massDaysCccbCanada <
+       NoveltyStressTests.certifiedCenturyDivergence.massDaysUsccb ∧
+     NoveltyStressTests.certifiedCenturyDivergence.massDaysDbkGermany <
+       NoveltyStressTests.certifiedCenturyDivergence.massDaysUniversalCIC) := by
+  have h1 := NoveltyStressTests.st1_exhaustive_fragmentation_counts
+  have h2 := NoveltyStressTests.st2_penal_discretion_exact_counts_68_canons
+  have h2a := NoveltyStressTests.st2_communicatio_in_sacris_mandatory_vs_facultative_split
+  have h2b := NoveltyStressTests.st2_eucharistic_profanation_reversed_clerical_addon_split
+  rcases NoveltyStressTests.st3_structural_3298_audit_zero_orphans_and_five_sccs with
+    ⟨_, hOrph, _, _, _, _, _, hCyc, hScc, _⟩
+  have h4a := NoveltyStressTests.st4_century_2025_2124_exact_36524_days
+  have h4b := NoveltyStressTests.st4_good_friday_never_march_25_in_2025_2124
+  have h4c := NoveltyStressTests.st4_dec8_sunday_ddw2025_years_exact
+  have h4d := NoveltyStressTests.st4_five_conference_century_ordering_and_overlap
+  exact ⟨⟨h1.2.1, NoveltyStressTests.st1_sst_and_cceo_inclusion_inverts_across_offenses,
+          NoveltyStressTests.st1_sst_2021_csam_never_covers_any_adult,
+          NoveltyStressTests.st1_sacramental_seal_never_triggers_velm⟩,
+         ⟨h2.1, h2a.1, h2a.2, h2.2.2.2.2.2.2.2.2.2, h2b.1, h2b.2.1⟩,
+         ⟨hOrph, hCyc, hScc,
+          NoveltyStressTests.st3_c1358_c1361_scc_validity_vs_liceity_resolution⟩,
+         ⟨h4a.1, h4b.1, h4c.2, h4d.1, h4d.2.2.2.1⟩⟩
 
 end CanonLaw.Examples

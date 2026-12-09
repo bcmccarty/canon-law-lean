@@ -33,6 +33,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --bg: #121211;
   --bg-inputs: #181816;
   --bg-subtle: #1a1a18;

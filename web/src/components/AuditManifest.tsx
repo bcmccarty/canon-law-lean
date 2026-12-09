@@ -17,6 +17,8 @@ export const AuditManifest: React.FC<AuditManifestProps> = ({ data, onOpenModule
   const libraryFileCount = stats.moduleCount + 1
   const totalLeanFiles = libraryFileCount + execFileCount
   const totalLeanLines = stats.totalLines + execTotalLines
+  const compiledThmInfo = verification?.collectAxioms.compiledThmInfo
+  const publicTheorems = verification?.publicTheorems
 
   return (
     <div className="mx-auto max-w-[1160px] space-y-8 px-4 py-6">
@@ -48,13 +50,13 @@ export const AuditManifest: React.FC<AuditManifestProps> = ({ data, onOpenModule
               ],
               [
                 'Lean.collectAxioms',
-                `${(verification?.collectAxioms.constantsAudited ?? stats.totalDeclarations).toLocaleString()} compiled constants (11,376 compiled thmInfo) → [${(verification?.collectAxioms.standardAxioms ?? []).join(', ')}] (0 sorryAx, 0 custom axioms)`,
+                `${(verification?.collectAxioms.constantsAudited ?? stats.totalDeclarations).toLocaleString()} compiled constants${compiledThmInfo ? ` (${compiledThmInfo.toLocaleString()} compiled thmInfo)` : ''} → [${(verification?.collectAxioms.standardAxioms ?? []).join(', ')}] (0 sorryAx, 0 custom axioms)`,
                 'pass',
               ],
               [
                 'Corpus Totals',
                 execFileCount > 0
-                  ? `${libraryFileCount} library files (${stats.totalLines.toLocaleString()} lines) + ${execFileCount} native executables (${execTotalLines} lines) = ${totalLeanFiles} total .lean files (${totalLeanLines.toLocaleString()} lines) · ${stats.totalTheorems.toLocaleString()} declared theorems (1,883 public) · ${stats.distinctCanonsReferenced} canons cited`
+                  ? `${libraryFileCount} library files (${stats.totalLines.toLocaleString()} lines) + ${execFileCount} native executables (${execTotalLines} lines) = ${totalLeanFiles} total .lean files (${totalLeanLines.toLocaleString()} lines) · ${stats.totalTheorems.toLocaleString()} declared theorems${publicTheorems ? ` (${publicTheorems.toLocaleString()} public)` : ''} · ${stats.distinctCanonsReferenced} canons cited`
                   : `${libraryFileCount} Lean files · ${stats.totalLines.toLocaleString()} lines · ${stats.totalTheorems.toLocaleString()} theorems · ${stats.distinctCanonsReferenced} canons cited`,
                 'neutral',
               ],

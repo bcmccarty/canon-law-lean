@@ -25,6 +25,7 @@ const AMENDMENT_DOSSIER_PATH = path.join(REPO_DIR, 'dossier', 'amendment_proposa
 const MODALITY_AUDIT_REPORT_PATH = path.join(REPO_DIR, 'tools', 'modality_audit_report.json')
 const PARTICULAR_LAW_REPORT_PATH = path.join(REPO_DIR, 'tools', 'particular_law_report.json')
 const LEAN_SMT_EXPORT_REPORT_PATH = path.join(REPO_DIR, 'tools', 'lean_smt_export_report.json')
+const NOVELTY_STRESS_REPORT_PATH = path.join(REPO_DIR, 'tools', 'novelty_stress_report.json')
 const CORPUS_DATA_DIR = path.join(REPO_DIR, 'tools', 'corpus_data')
 const LATIN_CORPUS_OUT_PATH = path.join(WEB_DIR, 'public', 'data', 'latin-corpus.json')
 
@@ -533,17 +534,65 @@ const MODULE_META = {
       'Pure, total argument parser and terminal report dispatcher powering lake exe canon-cli across 7 commands (help, lookup over all 3,298 CIC/CCEO canons, 5-jurisdiction particular law, conclave, Rota K3 open-texture, amendment dossier, and corpus stats).',
     highlights: ['lake exe canon-cli', '3,298-Canon Terminal Lookup', '7 Pure Verified Subcommands', 'Zero External Dependencies'],
   },
-  Examples: {
+  VosEstisLuxMundi: {
     order: 42,
+    bookKey: 'special_laws',
+    bookNumeral: 'Vos Estis',
+    bookLabel: '2023 Vos Estis Lux Mundi',
+    latinTitle: 'Vos Estis Lux Mundi (2023)',
+    englishTitle: '2023 Vos Estis Lux Mundi',
+    canonRange: '2023 VELM Arts. 1–20 × 2021 SST × CIC c. 1398 × CCEO c. 1453',
+    summary:
+      'March 25, 2023 permanent Motu Proprio Vos Estis Lux Mundi (20 articles, Art. 10 insertion shifting Arts. 11–20): adultus vulnerabilis scope, Art. 6 f) lay moderators, absolute Art. 3/4 internal-forum and sacramental seal immunity, Metropolitan recusal routing, and 4-instrument coverage collisions.',
+    highlights: ['2023 20-Article Structure', 'Absolute Seal Immunity (Art. 4)', 'Art. 6 f) Lay Moderator Gap', '4-Instrument Vulnerability Matrix'],
+  },
+  LiturgicalCalendar: {
+    order: 43,
+    bookKey: 'special_laws',
+    bookNumeral: 'Calendar',
+    bookLabel: 'Gregorian Liturgical Calendar',
+    latinTitle: 'Calendarium Liturgicum Gregorianum',
+    englishTitle: 'Gregorian Liturgical Calendar',
+    canonRange: 'Computus · UNLY I.1–III.13 · DDW Prot. n. 51/25 · 5 Conferences',
+    summary:
+      'Pure Lean 4 Gregorian date arithmetic, Meeus/Jones/Butcher Easter computus (verified 2000–2100), UNLY 1969 Table of Liturgical Days (13 ranks), automatic solemnity transfer engine (Dec 8, Mar 19, Mar 25, June Lord solemnities), and calendar-exact 5-Conference Mass and penance evaluator.',
+    highlights: ['Meeus/Jones/Butcher Computus', 'UNLY 13-Rank Transfer Engine', 'Jan 23, 2025 DDW Prot. n. 51/25', '5-Conference Date Evaluator'],
+  },
+  SMTExportV2: {
+    order: 44,
+    bookKey: 'formal_theory',
+    bookNumeral: 'SMT v2',
+    bookLabel: 'SMT-LIB2 v2 (Datatypes)',
+    latinTitle: 'Compilatio SMT-LIB2 cum Typis',
+    englishTitle: 'SMT-LIB2 v2 (Datatypes & Parser)',
+    canonRange: 'declare-datatype AST · 24 Native Checks · Live Z3 Model Verification',
+    summary:
+      'Extends CanonLaw.SMTExport with SMT-LIB2 2.6 finite algebraic datatypes (declare-datatype), 6 new dual-code/multi-book SAT/UNSAT pairs (Q7–Q12 -> 24 total native checks), and a pure total Lean 4 S-expression parser verifying all 12 live Z3 5.3.0 (get-model) outputs in evalFormula.',
+    highlights: ['declare-datatype SMT-LIB2 2.6', '24/24 Native Z3 Checks', '12/12 Live Model Verification', 'Pure Lean S-Expr Parser'],
+  },
+  NoveltyStressTests: {
+    order: 45,
+    bookKey: 'empirical_audit',
+    bookNumeral: 'Stress',
+    bookLabel: 'Blind Novelty Stress Tests',
+    latinTitle: 'Probationes Criticae Corporis',
+    englishTitle: 'Blind Novelty Stress Tests',
+    canonRange: 'CSAM Inversion · 68-Delict Modality · 3,298 SCCs · 36,524-Day Sweep',
+    summary:
+      'Four blind empirical and Z3 stress tests kernel-certified in Lean 4: 4-instrument CSAM inclusion inversion (SST ⊂ CCEO ⊂ CIC = VELM), sole surviving facultative CCEO c. 1440 vs. mandatory CIC c. 1381 (and reversed c. 1382/1442), 3,298-canon zero-orphan / 5-SCC audit, and 2025–2124 36,524-day century sweep.',
+    highlights: ['CSAM Inclusion Inversion', 'Sole Facultative CCEO c. 1440', '0 Orphans & 5 Corpus SCCs', '36,524-Day Century Sweep'],
+  },
+  Examples: {
+    order: 46,
     bookKey: 'examples',
     bookNumeral: 'Ex.',
     bookLabel: 'Case Studies',
     latinTitle: 'Quaestiones Disputatae',
     englishTitle: 'Cross-Book Case Studies',
-    canonRange: 'Books I–VII, CCEO, UDG, Rota, Modality, SMTExport & DeonticCTD',
+    canonRange: 'Books I–VII, CCEO, VELM, Calendar, SMTExportV2 & Stress Tests',
     summary:
-      'Machine-checked canonical scenarios bridging all seven Books of the 1983 Code, authentic interpretations, special laws, temporal traces, defeasible logic, open texture, Dignitas Connubii & Rota jurisprudence, SMT certificates, deep Eastern Code institutions, interregnum boundaries, legislative dossier, modality audit, particular law matrix, direct SMT-LIB2 export, and Dyadic Deontic CTD chains.',
-    highlights: ['45 Cross-Book Scenarios', 'CIC & CCEO Dual-Code', 'Direct SMT & Dyadic CTD', 'Native CLI & Dossier'],
+      'Machine-checked canonical scenarios bridging all seven Books of the 1983 Code, authentic interpretations, special laws, temporal traces, defeasible logic, open texture, Dignitas Connubii & Rota jurisprudence, SMT certificates, deep Eastern Code institutions, interregnum boundaries, legislative dossier, modality audit, particular law matrix, direct SMT-LIB2 v1/v2 export, Dyadic Deontic CTD chains, 2023 Vos Estis Lux Mundi, Gregorian Calendar computus, and blind novelty stress tests.',
+    highlights: ['49 Cross-Book Scenarios', '2023 VELM & Calendar Computus', 'SMT v2 24/24 & Dyadic CTD', 'Blind Stress Tests & Dossier'],
   },
 }
 
@@ -819,14 +868,22 @@ function parseLeanModule(moduleName, filePath) {
   let i = 0
   let moduleDoc = ''
   let foundModuleDoc = false
+  let inMutual = false
 
   while (i < lines.length) {
     const line = lines[i]
     const trimmed = line.trim()
 
-    // Block doc comment /-! ... -/ or /-- ... -/ at column 0 ONLY (ignore indented field/constructor docs)
-    if (line.startsWith('/-!') || line.startsWith('/--')) {
-      const kind = line.startsWith('/-!') ? 'moddoc' : 'doc'
+    if (line.match(/^mutual\s*$/)) {
+      inMutual = true
+      i++
+      continue
+    }
+
+    // Block doc comment /-! ... -/ or /-- ... -/ at column 0 (or indented inside mutual block)
+    const docCandidate = inMutual ? trimmed : line
+    if (docCandidate.startsWith('/-!') || docCandidate.startsWith('/--')) {
+      const kind = docCandidate.startsWith('/-!') ? 'moddoc' : 'doc'
       const startLine = i + 1
       let buf = [line]
       let closed = trimmed.includes('-/') && trimmed.indexOf('-/') > 2
@@ -861,19 +918,24 @@ function parseLeanModule(moduleName, filePath) {
     }
     const endMatch = line.match(/^end(?:\s+([A-Za-z0-9_.]+))?\s*$/)
     if (endMatch) {
-      events.push({ type: 'end', line: i + 1, name: endMatch[1] || null })
+      if (inMutual && !endMatch[1]) {
+        inMutual = false
+        events.push({ type: 'mutual_end', line: i + 1 })
+      } else {
+        events.push({ type: 'end', line: i + 1, name: endMatch[1] || null })
+      }
       i++
       continue
     }
 
-    const attrOnlyMatch = line.match(/^@\[[^\]]+\]\s*$/)
+    const attrOnlyMatch = (inMutual ? trimmed : line).match(/^@\[[^\]]+\]\s*$/)
     if (attrOnlyMatch) {
       events.push({ type: 'attr', line: i + 1, text: trimmed })
       i++
       continue
     }
 
-    const declMatch = line.match(
+    const declMatch = (inMutual ? trimmed : line).match(
       /^(?:(@\[[^\]]+\])\s+)?(?:(private|protected|noncomputable)\s+)*(theorem|lemma|def|structure|inductive|abbrev)\s+([A-Za-z0-9_.'`]+)/
     )
     if (declMatch) {
@@ -1559,6 +1621,11 @@ function main() {
     leanSmtExportReport = JSON.parse(fs.readFileSync(LEAN_SMT_EXPORT_REPORT_PATH, 'utf8'))
   }
 
+  let noveltyStressReport = null
+  if (fs.existsSync(NOVELTY_STRESS_REPORT_PATH)) {
+    noveltyStressReport = JSON.parse(fs.readFileSync(NOVELTY_STRESS_REPORT_PATH, 'utf8'))
+  }
+
   const latinCorpusSummary = buildFullLatinCorpusAsset()
 
   const examplesModule = modules.find((m) => m.module === 'Examples')
@@ -1606,6 +1673,7 @@ function main() {
     modalityAuditReport,
     particularLawReport,
     leanSmtExportReport,
+    noveltyStressReport,
     modules: modules.map(({ declarations, ...rest }) => ({
       ...rest,
       declarationCount: declarations.length,

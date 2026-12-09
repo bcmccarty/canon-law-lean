@@ -126,6 +126,7 @@ export const EmpiricalAuditView: React.FC<EmpiricalAuditViewProps> = ({
   const blindV2 = data.blindV2Report ?? null
   const modality = data.modalityAuditReport ?? null
   const particularMatrix = data.particularLawReport ?? null
+  const stress = data.noveltyStressReport ?? null
 
   const [vocareFilter, setVocareFilter] = useState<VocareFilter>('all')
   const [copiedCheck, setCopiedCheck] = useState<boolean>(false)
@@ -2004,6 +2005,464 @@ import CanonLaw.ParticularLawMatrix
                 })}
               </tbody>
             </table>
+          </div>
+        </section>
+      )}
+
+      {/* ═══════════════════════════════════════════════════════════════════ */}
+      {/* SECTION 8: BLIND STRESS TESTS (CSAM INVERSION, 68-DELICT MODALITY, */}
+      {/*            3,298-CANON STRUCTURAL GRAPH & 100-YEAR CALENDAR SWEEP) */}
+      {/* ═══════════════════════════════════════════════════════════════════ */}
+      {stress && (
+        <section className="space-y-6">
+          <div className="border-b pb-2" style={{ borderColor: 'var(--ink)' }}>
+            <h3 className="text-[18px] font-bold" style={{ color: 'var(--ink)' }}>
+              Blind Novelty &amp; Edge-Case Stress Tests
+            </h3>
+            <p className="text-[14px]" style={{ color: 'var(--ink-secondary)' }}>
+              Four independent blind empirical and Z3 {stress.z3_version} stress tests across 4-instrument safeguarding
+              law, all {stress.summary.stress_test_2_delict_canons_audited} CIC/CCEO delict canons, all{' '}
+              {stress.summary.stress_test_3_canons_scanned.toLocaleString()} official Vatican Latin canons, and all{' '}
+              {stress.summary.stress_test_4_calendar_days_swept.toLocaleString()} Gregorian calendar days of 2025–2124,
+              independently certified in{' '}
+              <code className="font-mono-code text-[12.5px]">{stress.lean_kernel_module}</code>.
+            </p>
+          </div>
+
+          {/* 8A: 4-Instrument Vulnerable-Adult & CSAM Inclusion Inversion */}
+          <div className="space-y-2.5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h4 className="text-[15.5px] font-bold" style={{ color: 'var(--ink)' }}>
+                1. Four-Instrument Vulnerable-Adult &amp; CSAM Inclusion Inversion (2023 VELM × 2021 SST × 2021 CIC × 2023 CCEO)
+              </h4>
+              <span className="font-mono-code text-[12px]" style={{ color: 'var(--ink-muted)' }}>
+                {stress.summary.stress_test_1_fragmented_profiles_of_60}/60 profiles fragmented ·{' '}
+                {stress.summary.stress_test_1_cleric_fragmented_profiles}/15 clerical
+              </span>
+            </div>
+            <p className="text-[13.5px] leading-snug" style={{ color: 'var(--ink-secondary)' }}>
+              While sexual delicts nest linearly (<code className="font-mono-code text-[12px]">CCEO ⊂ SST = CIC ⊂ VELM</code>),{' '}
+              <strong>CSAM inverts the partial order</strong> (<code className="font-mono-code text-[12px]">SST ⊂ CCEO ⊂ CIC = VELM</code>)
+              because 2021 SST Art. 6 §1 n. 2° restricts DDF reservation strictly to minors under 18 (
+              <em>minorum infra aetatem duodeviginti annorum</em>), omitting even adults with habitual total lack of reason.
+              Separately, 2023 VELM Art. 6 f) lay moderators abusing minors aged ≤ 10 fall under a 7-year delict-date clock expiring
+              before victim age 18 while clerical offenses stay active until age 38.
+            </p>
+            <div className="overflow-x-auto">
+              <table
+                className="w-full border-collapse text-left text-[13px]"
+                style={{
+                  borderTop: '2px solid var(--ink)',
+                  borderBottom: '2px solid var(--ink)',
+                  backgroundColor: 'var(--bg)',
+                }}
+              >
+                <thead>
+                  <tr style={{ borderBottom: '1px solid var(--ink)', color: 'var(--ink-secondary)' }}>
+                    <th className="py-1.5 pr-3 font-bold">Offense (Clerical Actor)</th>
+                    <th className="py-1.5 pr-3 font-bold">Victim Category</th>
+                    <th className="py-1.5 pr-3 text-center font-bold">2023 VELM</th>
+                    <th className="py-1.5 pr-3 text-center font-bold">2021 SST (DDF)</th>
+                    <th className="py-1.5 pr-3 text-center font-bold">2021 CIC c. 1398</th>
+                    <th className="py-1.5 text-center font-bold">2023 CCEO c. 1453</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {stress.stress_tests.stress_test_1_vulnerable_adult_cube.cleric_only_fragmented_profiles.map(
+                    (row, idx, arr) => (
+                      <tr
+                        key={`${row.offense_kind}-${row.victim_kind}`}
+                        style={{
+                          borderBottom:
+                            idx === arr.length - 1 ? undefined : '1px solid var(--rule-subtle)',
+                        }}
+                      >
+                        <td className="py-1.5 pr-3 font-mono-code text-[12px] font-bold" style={{ color: 'var(--ink)' }}>
+                          {row.offense_kind}
+                        </td>
+                        <td className="py-1.5 pr-3 font-mono-code text-[12px]" style={{ color: 'var(--ink-secondary)' }}>
+                          {row.victim_kind}
+                        </td>
+                        {([row.velm_2023, row.sst_2021, row.cic_2021, row.cceo_2023] as const).map(
+                          (flag, cIdx) => (
+                            <td key={cIdx} className="py-1.5 pr-3 text-center">
+                              <span className={`rect-tag ${flag ? 'rect-tag-pass' : 'rect-tag-fail'}`}>
+                                {flag ? 'COVERED' : 'OMITTED'}
+                              </span>
+                            </td>
+                          )
+                        )}
+                      </tr>
+                    )
+                  )}
+                </tbody>
+              </table>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12.5px]">
+              <span className="font-bold" style={{ color: 'var(--ink-secondary)' }}>
+                Lean 4 proofs:
+              </span>
+              {[
+                'st1_sst_and_cceo_inclusion_inverts_across_offenses',
+                'st1_witness_csam_habitual_imperfect_four_way_inversion',
+                'st1_witness_csam_total_lack_sst_exclusion',
+                'st1_witness_lay_moderator_pre_majority_prescription_trap',
+                'st1_exhaustive_fragmentation_counts',
+                'st1_sacramental_seal_never_triggers_velm',
+              ].map((thm) => (
+                <button
+                  key={thm}
+                  type="button"
+                  onClick={() => onJumpToTheorem(thm, 'NoveltyStressTests')}
+                  className="cursor-pointer font-mono-code text-[12px] underline"
+                  style={{ color: 'var(--accent)' }}
+                >
+                  {thm}{'\u00A0'}↗
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* 8B: Mandatory vs Facultative Penal Discretion Across 68 Delict Canons */}
+          <div className="space-y-2.5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h4 className="text-[15.5px] font-bold" style={{ color: 'var(--ink)' }}>
+                2. Mandatory vs. Facultative Penal Discretion Audit (68 Delict Canons: CIC Book VI × Post-2023 CCEO Title XXVII)
+              </h4>
+              <span className="font-mono-code text-[12px]" style={{ color: 'var(--ink-muted)' }}>
+                CIC: 35/35 specific mandatory · CCEO: 31/32 mandatory · 1 sole facultative (c. 1440)
+              </span>
+            </div>
+            <div className="overflow-x-auto">
+              <table
+                className="w-full table-fixed border-collapse text-left text-[13px]"
+                style={{
+                  borderTop: '2px solid var(--ink)',
+                  borderBottom: '2px solid var(--ink)',
+                  backgroundColor: 'var(--bg)',
+                }}
+              >
+                <thead>
+                  <tr style={{ borderBottom: '1px solid var(--ink)', color: 'var(--ink-secondary)' }}>
+                    <th className="w-[16%] py-1.5 pr-3 font-bold">Finding</th>
+                    <th className="w-[31%] py-1.5 pr-3 font-bold">2021 CIC Book VI Verbatim</th>
+                    <th className="w-[31%] py-1.5 pr-3 font-bold">Post-2023 CCEO Title XXVII Verbatim</th>
+                    <th className="w-[22%] py-1.5 font-bold">Lean 4 Proof</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {(() => {
+                    const f = stress.stress_tests.stress_test_2_penal_discretion_audit.novel_findings
+                    const rows = [
+                      {
+                        label: 'Sole Surviving Facultative Specific Delict',
+                        tag: 'CCEO c. 1440',
+                        cicHead: `${f.T2_1_sole_surviving_facultative_specific_delict_cceo_c1440.cic_canon} (${f.T2_1_sole_surviving_facultative_specific_delict_cceo_c1440.cic_modality})`,
+                        cicLat: f.T2_1_sole_surviving_facultative_specific_delict_cceo_c1440.cic_verbatim,
+                        cceoHead: `${f.T2_1_sole_surviving_facultative_specific_delict_cceo_c1440.cceo_canon} (${f.T2_1_sole_surviving_facultative_specific_delict_cceo_c1440.cceo_modality})`,
+                        cceoLat: f.T2_1_sole_surviving_facultative_specific_delict_cceo_c1440.cceo_verbatim,
+                        thm: 'st2_communicatio_in_sacris_mandatory_vs_facultative_split',
+                      },
+                      {
+                        label: 'Reversed Eucharistic Profanation Clerical Add-On',
+                        tag: 'REVERSED SPLIT',
+                        cicHead: `${f.T2_2_reversed_clerical_addon_discretion_eucharistic_profanation.cic_canon} (${f.T2_2_reversed_clerical_addon_discretion_eucharistic_profanation.cic_secondary_modality})`,
+                        cicLat: f.T2_2_reversed_clerical_addon_discretion_eucharistic_profanation.cic_verbatim,
+                        cceoHead: `${f.T2_2_reversed_clerical_addon_discretion_eucharistic_profanation.cceo_canon} (${f.T2_2_reversed_clerical_addon_discretion_eucharistic_profanation.cceo_secondary_modality})`,
+                        cceoLat: f.T2_2_reversed_clerical_addon_discretion_eucharistic_profanation.cceo_verbatim,
+                        thm: 'st2_eucharistic_profanation_reversed_clerical_addon_split',
+                      },
+                    ]
+                    return rows.map((r, idx) => (
+                      <tr
+                        key={r.tag}
+                        style={{
+                          borderBottom: idx === rows.length - 1 ? undefined : '1px solid var(--rule-subtle)',
+                        }}
+                      >
+                        <td className="py-2 pr-3 align-top">
+                          <div className="font-bold" style={{ color: 'var(--ink)' }}>{r.label}</div>
+                          <div className="mt-1">
+                            <span className="rect-tag rect-tag-warn">{r.tag}</span>
+                          </div>
+                        </td>
+                        <td className="py-2 pr-3 align-top">
+                          <div className="font-mono-code text-[11.5px] font-bold" style={{ color: 'var(--ink)' }}>
+                            {r.cicHead}
+                          </div>
+                          <div className="mt-1 italic leading-snug" style={{ color: 'var(--ink-secondary)' }}>
+                            “{r.cicLat}”
+                          </div>
+                        </td>
+                        <td className="py-2 pr-3 align-top">
+                          <div className="font-mono-code text-[11.5px] font-bold" style={{ color: 'var(--ink)' }}>
+                            {r.cceoHead}
+                          </div>
+                          <div className="mt-1 italic leading-snug" style={{ color: 'var(--ink-secondary)' }}>
+                            “{r.cceoLat}”
+                          </div>
+                        </td>
+                        <td className="py-2 align-top">
+                          <button
+                            type="button"
+                            onClick={() => onJumpToTheorem(r.thm, 'NoveltyStressTests')}
+                            className="cursor-pointer break-words text-left font-mono-code text-[11.5px] leading-snug underline [overflow-wrap:anywhere]"
+                            style={{ color: 'var(--accent)' }}
+                          >
+                            {renderBreakableIdent(r.thm)}{'\u00A0'}↗
+                          </button>
+                        </td>
+                      </tr>
+                    ))
+                  })()}
+                </tbody>
+              </table>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12.5px]">
+              <span className="font-bold" style={{ color: 'var(--ink-secondary)' }}>
+                Census theorem:
+              </span>
+              <button
+                type="button"
+                onClick={() => onJumpToTheorem('st2_penal_discretion_exact_counts_68_canons', 'NoveltyStressTests')}
+                className="cursor-pointer font-mono-code text-[12px] underline"
+                style={{ color: 'var(--accent)' }}
+              >
+                st2_penal_discretion_exact_counts_68_canons{'\u00A0'}↗
+              </button>
+            </div>
+          </div>
+
+          {/* 8C: 3,298-Canon Structural Integrity & 5-SCC Census */}
+          <div className="space-y-2.5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h4 className="text-[15.5px] font-bold" style={{ color: 'var(--ink)' }}>
+                3. Full 3,298-Canon Structural Graph, Orphan-Paragraph &amp; Tarjan SCC Audit
+              </h4>
+              <span className="rect-tag rect-tag-pass">ZERO TRUE ORPHANS · ZERO NEW DRIFTS · 5 SIZE-2 SCCS</span>
+            </div>
+            <p className="text-[13.5px] leading-snug" style={{ color: 'var(--ink-secondary)' }}>
+              {stress.stress_tests.stress_test_3_structural_corpus_stress.zero_defect_verdict}
+            </p>
+            <div className="overflow-x-auto">
+              <table
+                className="w-full border-collapse text-left text-[13px]"
+                style={{
+                  borderTop: '2px solid var(--ink)',
+                  borderBottom: '2px solid var(--ink)',
+                  backgroundColor: 'var(--bg)',
+                }}
+              >
+                <thead>
+                  <tr style={{ borderBottom: '1px solid var(--ink)', color: 'var(--ink-secondary)' }}>
+                    <th className="py-1.5 pr-3 font-bold">SCC Pair</th>
+                    <th className="py-1.5 pr-3 font-bold">Coupling Type</th>
+                    <th className="py-1.5 font-bold">Canonical Mechanism</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {stress.stress_tests.stress_test_3_structural_corpus_stress.complete_scc_taxonomy.map(
+                    (scc, idx, arr) => (
+                      <tr
+                        key={`${scc.code}-${scc.canons.join('-')}`}
+                        style={{
+                          borderBottom: idx === arr.length - 1 ? undefined : '1px solid var(--rule-subtle)',
+                        }}
+                      >
+                        <td className="whitespace-nowrap py-1.5 pr-3 font-mono-code font-bold" style={{ color: 'var(--accent)' }}>
+                          {scc.code} [{scc.canons.join(', ')}]
+                        </td>
+                        <td className="py-1.5 pr-3 font-mono-code text-[12px]" style={{ color: 'var(--ink-secondary)' }}>
+                          {scc.edge_type}
+                        </td>
+                        <td className="py-1.5" style={{ color: 'var(--ink)' }}>
+                          {scc.theme}
+                        </td>
+                      </tr>
+                    )
+                  )}
+                </tbody>
+              </table>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12.5px]">
+              <span className="font-bold" style={{ color: 'var(--ink-secondary)' }}>
+                Lean 4 proofs:
+              </span>
+              {[
+                'st3_structural_3298_audit_zero_orphans_and_five_sccs',
+                'st3_c1358_c1361_scc_validity_vs_liceity_resolution',
+              ].map((thm) => (
+                <button
+                  key={thm}
+                  type="button"
+                  onClick={() => onJumpToTheorem(thm, 'NoveltyStressTests')}
+                  className="cursor-pointer font-mono-code text-[12px] underline"
+                  style={{ color: 'var(--accent)' }}
+                >
+                  {thm}{'\u00A0'}↗
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* 8D: 100-Year Gregorian Liturgical-Canonical Sweep (2025-2124, 36,524 Days) */}
+          <div className="space-y-2.5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h4 className="text-[15.5px] font-bold" style={{ color: 'var(--ink)' }}>
+                4. Century-Scale Gregorian Liturgical-Canonical Collision Sweep (2025–2124)
+              </h4>
+              <span className="font-mono-code text-[12px]" style={{ color: 'var(--ink-muted)' }}>
+                {stress.stress_tests.stress_test_4_century_calendar_sweep.total_calendar_days.toLocaleString()} days (24 leap years; 2100 non-leap) ·{' '}
+                {stress.summary.stress_test_4_any_split_days.toLocaleString()} divergence days (16.01%)
+              </span>
+            </div>
+            <p className="text-[13.5px] leading-snug" style={{ color: 'var(--ink-secondary)' }}>
+              {stress.stress_tests.stress_test_4_century_calendar_sweep.rare_collisions.good_friday_on_march_25_in_2025_2124.novel_computus_note}
+            </p>
+            <div className="grid gap-6 lg:grid-cols-2">
+              <div className="min-w-0 overflow-x-auto">
+                <table
+                  className="w-full border-collapse text-left text-[13px]"
+                  style={{
+                    borderTop: '2px solid var(--ink)',
+                    borderBottom: '2px solid var(--ink)',
+                    backgroundColor: 'var(--bg)',
+                  }}
+                >
+                  <thead>
+                    <tr style={{ borderBottom: '1px solid var(--ink)', color: 'var(--ink-secondary)' }}>
+                      <th className="py-1.5 pr-3 font-bold">Collision Event (2025–2124)</th>
+                      <th className="py-1.5 pr-3 text-right font-bold">Count</th>
+                      <th className="py-1.5 font-bold">Exact Years</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {(() => {
+                      const rc = stress.stress_tests.stress_test_4_century_calendar_sweep.rare_collisions
+                      const rows = [
+                        {
+                          label: 'Dec 8 Sun → Mon Dec 9 (DDW Prot. n. 51/25)',
+                          count: rc.dec8_sunday_to_dec9_ddw2025_non_obligatory.count,
+                          years: rc.dec8_sunday_to_dec9_ddw2025_non_obligatory.years.join(', '),
+                        },
+                        {
+                          label: 'Good Friday = March 25 (141-yr drought 2016→2157)',
+                          count: rc.good_friday_on_march_25_in_2025_2124.count,
+                          years: 'None in 2025–2124 (2005, 2016, 2157, 2168)',
+                        },
+                        {
+                          label: 'Annunciation Holy Week/Octave → Easter + 8',
+                          count: rc.annunciation_holy_week_or_octave_to_easter_plus_8.total_count,
+                          years: `Easter Mar 25: ${rc.annunciation_holy_week_or_octave_to_easter_plus_8.easter_sunday_on_mar25_years.join(', ')} · Palm Sun 15d max leap: ${rc.annunciation_holy_week_or_octave_to_easter_plus_8.palm_sunday_on_mar25_15day_max_leap_years.join(', ')}`,
+                        },
+                        {
+                          label: 'St. Joseph (Mar 19) Holy Week → Sat pre-Palm',
+                          count: rc.saint_joseph_mar19_holy_week_to_sat_before_palm.count,
+                          years: rc.saint_joseph_mar19_holy_week_to_sat_before_palm.years.join(', '),
+                        },
+                        {
+                          label: 'Easter Apr 25 (Corpus Christi = St. John Baptist)',
+                          count: rc.easter_april_25_corpus_christi_john_baptist_collision.count,
+                          years: rc.easter_april_25_corpus_christi_john_baptist_collision.years.join(', '),
+                        },
+                        {
+                          label: 'Sacred Heart on Jun 24 / Jun 29',
+                          count: rc.sacred_heart_on_jun24_john_baptist.count + rc.sacred_heart_on_jun29_peter_paul.count,
+                          years: `Jun 24: ${rc.sacred_heart_on_jun24_john_baptist.years.join(', ')} · Jun 29: ${rc.sacred_heart_on_jun29_peter_paul.years.join(', ')}`,
+                        },
+                      ]
+                      return rows.map((r, idx) => (
+                        <tr
+                          key={r.label}
+                          style={{
+                            borderBottom: idx === rows.length - 1 ? undefined : '1px solid var(--rule-subtle)',
+                          }}
+                        >
+                          <td className="py-1.5 pr-3 font-bold" style={{ color: 'var(--ink)' }}>{r.label}</td>
+                          <td className="py-1.5 pr-3 text-right font-mono-code font-bold">{r.count}</td>
+                          <td className="py-1.5 font-mono-code text-[11.5px]" style={{ color: 'var(--ink-secondary)' }}>
+                            {r.years}
+                          </td>
+                        </tr>
+                      ))
+                    })()}
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="min-w-0 overflow-x-auto">
+                <table
+                  className="w-full border-collapse text-left text-[13px]"
+                  style={{
+                    borderTop: '2px solid var(--ink)',
+                    borderBottom: '2px solid var(--ink)',
+                    backgroundColor: 'var(--bg)',
+                  }}
+                >
+                  <thead>
+                    <tr style={{ borderBottom: '1px solid var(--ink)', color: 'var(--ink-secondary)' }}>
+                      <th className="py-1.5 pr-3 font-bold">Conference (2025–2124)</th>
+                      <th className="py-1.5 text-right font-bold">Obligatory Mass Days</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {(() => {
+                      const div = stress.stress_tests.stress_test_4_century_calendar_sweep.five_conference_century_divergence
+                      const m = div.mass_obligation_days_per_jurisdiction
+                      const rows = [
+                        ['CCCB Canada', m.cccbCanada],
+                        ['USCCB (United States)', m.usccb],
+                        ['CBCEW (England & Wales)', m.cbcewEnglandWales],
+                        ['DBK (Germany, nationwide)', m.dbkGermany],
+                        ['Universal 1983 CIC Baseline', m.universalCIC],
+                      ] as const
+                      return (
+                        <>
+                          {rows.map(([name, val]) => (
+                            <tr key={name} style={{ borderBottom: '1px solid var(--rule-subtle)' }}>
+                              <td className="py-1.5 pr-3 font-bold" style={{ color: 'var(--ink)' }}>{name}</td>
+                              <td className="py-1.5 text-right font-mono-code font-bold">{val.toLocaleString()}</td>
+                            </tr>
+                          ))}
+                          <tr style={{ backgroundColor: 'var(--bg-subtle)' }}>
+                            <td className="py-1.5 pr-3 font-bold" style={{ color: 'var(--ink-secondary)' }}>
+                              Cross-Border Split Days (Mass / Abstinence / Combined)
+                            </td>
+                            <td className="py-1.5 text-right font-mono-code font-bold" style={{ color: 'var(--accent)' }}>
+                              {div.days_with_mass_obligation_split.toLocaleString()} / {div.days_with_friday_abstinence_split.toLocaleString()} / {div.days_with_any_mass_or_abstinence_split.toLocaleString()}
+                            </td>
+                          </tr>
+                        </>
+                      )
+                    })()}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12.5px]">
+              <span className="font-bold" style={{ color: 'var(--ink-secondary)' }}>
+                Century &amp; master theorems:
+              </span>
+              {[
+                'st4_century_2025_2124_exact_36524_days',
+                'st4_good_friday_never_march_25_in_2025_2124',
+                'st4_dec8_sunday_ddw2025_years_exact',
+                'st4_annunciation_holy_week_octave_leaps_exact',
+                'st4_five_conference_century_ordering_and_overlap',
+                'novelty_stress_tests_master_certificate',
+              ].map((thm) => (
+                <button
+                  key={thm}
+                  type="button"
+                  onClick={() => onJumpToTheorem(thm, 'NoveltyStressTests')}
+                  className="cursor-pointer font-mono-code text-[12px] underline"
+                  style={{ color: 'var(--accent)' }}
+                >
+                  {thm}{'\u00A0'}↗
+                </button>
+              ))}
+            </div>
           </div>
         </section>
       )}

@@ -42,7 +42,7 @@
     "sharedPost2023Defect": 2,
     "intentionalEasternTradition": 8
   },
-  "total_elapsed_ms": 37.93,
+  "total_elapsed_ms": 35.85,
   "dimensions": [
     {
       "id": "DIFF1",
@@ -62,7 +62,7 @@
       "checks": 7,
       "sat_count": 5,
       "unsat_count": 2,
-      "elapsed_ms": 12.97,
+      "elapsed_ms": 11.89,
       "witnesses": [
         {
           "id": "diff1_lay_public_sexual_1398s2_vs_1453s7",
@@ -165,7 +165,7 @@
       "checks": 8,
       "sat_count": 6,
       "unsat_count": 2,
-      "elapsed_ms": 6.87,
+      "elapsed_ms": 6.06,
       "witnesses": [
         {
           "id": "diff2_age_exemption_gap_14_15",
@@ -264,7 +264,7 @@
       "checks": 20,
       "sat_count": 18,
       "unsat_count": 2,
-      "elapsed_ms": 7.27,
+      "elapsed_ms": 7.33,
       "witnesses": [
         {
           "id": "diff3_zero_latae_sententiae_1314_vs_1408",
@@ -367,7 +367,7 @@
       "checks": 10,
       "sat_count": 8,
       "unsat_count": 2,
-      "elapsed_ms": 4.02,
+      "elapsed_ms": 4.37,
       "witnesses": [
         {
           "id": "diff4_minor_excomm_vs_interdict_1332_vs_1431",
@@ -451,7 +451,7 @@
       "checks": 9,
       "sat_count": 8,
       "unsat_count": 1,
-      "elapsed_ms": 4.82,
+      "elapsed_ms": 4.48,
       "witnesses": [
         {
           "id": "diff5_confession_divulgation_non_media_1386s3_vs_1456s3",

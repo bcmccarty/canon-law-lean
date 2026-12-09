@@ -62,9 +62,9 @@ echo "Lean       : $(lean --version)"
 echo
 
 # ------------------------------------------------------------------------------
-# Step 1: Re-run all 9 Python / Z3 empirical audit & certificate generators
+# Step 1: Re-run all 10 Python / Z3 empirical audit & certificate generators
 # ------------------------------------------------------------------------------
-echo "[1/5] Re-running Python / Z3 empirical audit & certificate scripts (9/9)..."
+echo "[1/5] Re-running Python / Z3 empirical audit & certificate scripts (10/10)..."
 PYTHON_BIN="$(find_z3_python || true)"
 if [[ -z "$PYTHON_BIN" ]]; then
   echo "ERROR: Could not locate a Python 3 interpreter with z3-solver installed." >&2
@@ -82,6 +82,7 @@ DOSSIER_LEAN_BEFORE="$(sha256_file CanonLaw/AmendmentDossier.lean)"
 MODALITY_LEAN_BEFORE="$(sha256_file CanonLaw/CorpusModalityAudit.lean)"
 MODALITY_JSON_BEFORE="$(sha256_file tools/modality_audit_report.json)"
 PARTLAW_JSON_BEFORE="$(sha256_file tools/particular_law_report.json)"
+STRESS_JSON_BEFORE="$(sha256_file tools/novelty_stress_report.json)"
 
 "$PYTHON_BIN" tools/smt_hunter.py >/dev/null
 "$PYTHON_BIN" tools/corpus_audit.py >/dev/null
@@ -92,6 +93,7 @@ PARTLAW_JSON_BEFORE="$(sha256_file tools/particular_law_report.json)"
 "$PYTHON_BIN" tools/amendment_dossier.py >/dev/null
 "$PYTHON_BIN" tools/corpus_modality_audit.py >/dev/null
 "$PYTHON_BIN" tools/particular_law_smt.py >/dev/null
+"$PYTHON_BIN" tools/novelty_stress_hunter.py >/dev/null
 
 SMT_CERT_AFTER="$(sha256_file CanonLaw/SMTCertificates.lean)"
 CORPUS_LEAN_AFTER="$(sha256_file CanonLaw/FullCorpusAudit.lean)"
@@ -102,6 +104,7 @@ DOSSIER_LEAN_AFTER="$(sha256_file CanonLaw/AmendmentDossier.lean)"
 MODALITY_LEAN_AFTER="$(sha256_file CanonLaw/CorpusModalityAudit.lean)"
 MODALITY_JSON_AFTER="$(sha256_file tools/modality_audit_report.json)"
 PARTLAW_JSON_AFTER="$(sha256_file tools/particular_law_report.json)"
+STRESS_JSON_AFTER="$(sha256_file tools/novelty_stress_report.json)"
 
 check_hash() {
   local label="$1" before="$2" after="$3"
@@ -122,20 +125,22 @@ check_hash "CanonLaw/AmendmentDossier.lean" "$DOSSIER_LEAN_BEFORE" "$DOSSIER_LEA
 check_hash "CanonLaw/CorpusModalityAudit.lean" "$MODALITY_LEAN_BEFORE" "$MODALITY_LEAN_AFTER"
 check_hash "tools/modality_audit_report.json" "$MODALITY_JSON_BEFORE" "$MODALITY_JSON_AFTER"
 check_hash "tools/particular_law_report.json" "$PARTLAW_JSON_BEFORE" "$PARTLAW_JSON_AFTER"
+check_hash "tools/novelty_stress_report.json" "$STRESS_JSON_BEFORE" "$STRESS_JSON_AFTER"
 
-echo "      PASS: All 9 scripts succeeded; generated certificates & deterministic reports match bit-for-bit."
-echo "            SMTCertificates.lean      SHA-256 : ${SMT_CERT_AFTER:0:16}..."
-echo "            FullCorpusAudit.lean      SHA-256 : ${CORPUS_LEAN_AFTER:0:16}..."
-echo "            AmendmentDossier.lean     SHA-256 : ${DOSSIER_LEAN_AFTER:0:16}..."
-echo "            CorpusModalityAudit.lean  SHA-256 : ${MODALITY_LEAN_AFTER:0:16}..."
-echo "            blind_v2_report.json      SHA-256 : ${BLIND_V2_AFTER:0:16}..."
-echo "            amendment_proposals.json  SHA-256 : ${DOSSIER_JSON_AFTER:0:16}..."
-echo "            modality_audit_report.json SHA-256: ${MODALITY_JSON_AFTER:0:16}..."
-echo "            particular_law_report.json SHA-256: ${PARTLAW_JSON_AFTER:0:16}..."
+echo "      PASS: All 10 scripts succeeded; generated certificates & deterministic reports match bit-for-bit."
+echo "            SMTCertificates.lean       SHA-256 : ${SMT_CERT_AFTER:0:16}..."
+echo "            FullCorpusAudit.lean       SHA-256 : ${CORPUS_LEAN_AFTER:0:16}..."
+echo "            AmendmentDossier.lean      SHA-256 : ${DOSSIER_LEAN_AFTER:0:16}..."
+echo "            CorpusModalityAudit.lean   SHA-256 : ${MODALITY_LEAN_AFTER:0:16}..."
+echo "            blind_v2_report.json       SHA-256 : ${BLIND_V2_AFTER:0:16}..."
+echo "            amendment_proposals.json   SHA-256 : ${DOSSIER_JSON_AFTER:0:16}..."
+echo "            modality_audit_report.json SHA-256 : ${MODALITY_JSON_AFTER:0:16}..."
+echo "            particular_law_report.json SHA-256 : ${PARTLAW_JSON_AFTER:0:16}..."
+echo "            novelty_stress_report.json SHA-256 : ${STRESS_JSON_AFTER:0:16}..."
 echo
 
 # ------------------------------------------------------------------------------
-# Step 2: Build the full 44-file Lean 4 library & native executables (0 warnings)
+# Step 2: Build the full 48-file Lean 4 library & native executables (0 warnings)
 # ------------------------------------------------------------------------------
 if [[ "$CLEAN_BUILD" -eq 1 ]]; then
   echo "[2/5] Running clean Lean 4 build (lake clean && lake build && lake build canon-smt canon-cli)..."
@@ -162,7 +167,7 @@ echo "      PASS: lake build and native executables (canon-smt, canon-cli) succe
 echo
 
 # ------------------------------------------------------------------------------
-# Step 3: Run native Lean 4 executables (canon-smt 12/12 Z3 + canon-cli checks)
+# Step 3: Run native Lean 4 executables (canon-smt 24/24 Z3 + canon-cli checks)
 # ------------------------------------------------------------------------------
 echo "[3/5] Running native Lean 4 executables (lake exe canon-smt & lake exe canon-cli)..."
 if ! command -v z3 >/dev/null 2>&1; then
@@ -180,14 +185,22 @@ if [[ "$Z3_CLI_VER" == *"5.3.0"* ]]; then
 else
   lake exe canon-smt --out "$SMT_TMP_JSON" >/dev/null
   SMT_REPORT_USED="$SMT_TMP_JSON"
-  SMT_HASH_MSG="12/12 verified ($Z3_CLI_VER)"
+  SMT_HASH_MSG="24/24 verified ($Z3_CLI_VER)"
 fi
 "$PYTHON_BIN" - "$SMT_REPORT_USED" <<'PYEOF'
 import json, sys
 rep = json.load(open(sys.argv[1], encoding="utf-8"))
-assert rep["total_queries"] == 12, rep["total_queries"]
-assert rep["passed_queries"] == 12, rep["passed_queries"]
+assert rep["total_queries"] == 24, rep["total_queries"]
+assert rep["passed_queries"] == 24, rep["passed_queries"]
+assert rep["sat_queries"] == 12, rep["sat_queries"]
+assert rep["sat_models_verified_in_lean"] == 12, rep["sat_models_verified_in_lean"]
+assert rep["all_sat_models_verified_in_lean"] is True, rep["all_sat_models_verified_in_lean"]
+assert rep["unsat_queries"] == 12, rep["unsat_queries"]
 assert rep["all_passed"] is True, rep["all_passed"]
+for item in rep["results"]:
+    assert item["passed"] is True, item["id"]
+    if item["expected"] == "sat":
+        assert item["model_verified_in_lean"] is True, item["id"]
 PYEOF
 
 lake exe canon-cli lookup cic 1078 | grep -q "CanonLaw.Marriage"
@@ -198,14 +211,14 @@ lake exe canon-cli particular --jurisdiction germany --feast assumption --day mo
 lake exe canon-cli open-texture false open moral false | grep -q "KNOWN FALSE"
 lake exe canon-cli stats | grep -q "3298"
 
-echo "      PASS: lake exe canon-smt verified 12/12 QF_LIA queries ($SMT_HASH_MSG)."
+echo "      PASS: lake exe canon-smt verified 24/24 queries & 12/12 live Z3 SAT models in Lean ($SMT_HASH_MSG)."
 echo "      PASS: lake exe canon-cli passed 7/7 subcommand smoke checks."
 echo
 
 # ------------------------------------------------------------------------------
-# Step 4: Static soundness scan across all 46 Lean files (44 library + 2 exe)
+# Step 4: Static soundness scan across all 50 Lean files (48 library + 2 exe)
 # ------------------------------------------------------------------------------
-echo "[4/5] Running static soundness scan across all Lean files (44 library + 2 exe)..."
+echo "[4/5] Running static soundness scan across all Lean files (48 library + 2 exe)..."
 STATIC_SUMMARY="$("$PYTHON_BIN" - <<'PYEOF'
 import glob, re, sys
 
@@ -277,8 +290,8 @@ for path in files:
     if path in lib_files:
         lib_lines += nlines
     cleaned = strip_comments_and_strings(raw)
-    declared_thms += len(re.findall(r"^(?:(?:private|protected|@\[[^\]]+\])\s+)*theorem\s+", cleaned, re.M))
-    public_thms += len(re.findall(r"^(?:(?:protected|@\[[^\]]+\])\s+)*theorem\s+", cleaned, re.M))
+    declared_thms += len(re.findall(r"^[ \t]*(?:(?:private|protected|@\[[^\]]+\])\s+)*theorem\s+", cleaned, re.M))
+    public_thms += len(re.findall(r"^[ \t]*(?:(?:protected|@\[[^\]]+\])\s+)*theorem\s+", cleaned, re.M))
     for tok in forbidden:
         for m in re.finditer(r"\b" + tok + r"\b", cleaned):
             line_no = cleaned[:m.start()].count("\n") + 1
@@ -296,7 +309,7 @@ echo "      PASS: $STATIC_SUMMARY"
 echo
 
 # ------------------------------------------------------------------------------
-# Step 5: Exhaustive Lean.collectAxioms kernel audit across all 44 library files
+# Step 5: Exhaustive Lean.collectAxioms kernel audit across all 48 library files
 # ------------------------------------------------------------------------------
 echo "[5/5] Running exhaustive Lean.collectAxioms audit across all compiled constants..."
 lake env lean --stdin >"$AXIOM_LOG" <<'LEANEOF'
@@ -359,9 +372,9 @@ echo "  REPRODUCIBILITY SUMMARY"
 echo "========================================================================"
 printf "  %-34s | %s\n" "Check" "Result"
 printf "  %-34s-+-%s\n" "----------------------------------" "------------------------------------"
-printf "  %-34s | %s\n" "Z3 SMT, Corpus & Dossier (9/9)" "PASS (Z3 $Z3_VER, deterministic)"
-printf "  %-34s | %s\n" "Lean 4 Build + Executables" "PASS (44 lib + 2 exe, 0 errors, 0 warnings)"
-printf "  %-34s | %s\n" "Native canon-smt & canon-cli" "PASS (12/12 QF_LIA Z3 + 7/7 CLI subcommands)"
+printf "  %-34s | %s\n" "Z3 SMT, Corpus & Dossier (10/10)" "PASS (Z3 $Z3_VER, deterministic)"
+printf "  %-34s | %s\n" "Lean 4 Build + Executables" "PASS (48 lib + 2 exe, 0 errors, 0 warnings)"
+printf "  %-34s | %s\n" "Native canon-smt & canon-cli" "PASS (24/24 Z3 + 12/12 live models + 7/7 CLI)"
 printf "  %-34s | %s\n" "Static Soundness Scan" "PASS ($STATIC_SUMMARY)"
 printf "  %-34s | %s\n" "Exhaustive Lean.collectAxioms" "PASS ($AUDITED_CONSTS consts, $AUDITED_THMINFO thmInfo, 0 bad)"
 printf "  %-34s | %s\n" "Kernel Axioms Used" "$USED_AXIOMS"

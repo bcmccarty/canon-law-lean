@@ -84,6 +84,186 @@ import {
   type AlienationOwnerKindKey,
   type ConclaveEasternSimInput,
 } from '../evaluators/conclaveEasternLogic'
+import {
+  CALENDAR_JURISDICTION_LABELS,
+  evaluateGregorianCalendarSim,
+  evaluateVelmSim,
+  formatCalendarDate,
+  type MatrixJurisdictionKey,
+  type GregorianCalendarSimInput,
+  type VelmEditionKey,
+  type VelmOffenseKindKey,
+  type VictimVulnerabilityKey,
+  type VelmSubjectRoleKey,
+  type ReporterRoleKey,
+  type KnowledgeSourceKey,
+  type VelmSimInput,
+} from '../evaluators/calendarAndVelmLogic'
+
+type ParticularSubMode = 'conferences' | 'calendar' | 'velm'
+
+const INIT_GREGORIAN_CAL: GregorianCalendarSimInput = {
+  dateISO: '2030-12-09',
+  jurisdiction: 'usccb',
+  ascensionThursdayProvince: false,
+  dbkRegionalLander: false,
+}
+
+const GREGORIAN_CALENDAR_EXAMPLES: {
+  id: string
+  label: string
+  build: () => GregorianCalendarSimInput
+}[] = [
+  {
+    id: 'cal_dec9_2030',
+    label: 'Dec 9, 2030 Transfer',
+    build: () => ({
+      dateISO: '2030-12-09',
+      jurisdiction: 'usccb',
+      ascensionThursdayProvince: false,
+      dbkRegionalLander: false,
+    }),
+  },
+  {
+    id: 'cal_mar25_2029',
+    label: 'Apr 9, 2029 Leap',
+    build: () => ({
+      dateISO: '2029-04-09',
+      jurisdiction: 'universalCIC',
+      ascensionThursdayProvince: false,
+      dbkRegionalLander: false,
+    }),
+  },
+  {
+    id: 'cal_mar25_2016',
+    label: 'Mar 25, 2016 Good Friday',
+    build: () => ({
+      dateISO: '2016-03-25',
+      jurisdiction: 'universalCIC',
+      ascensionThursdayProvince: false,
+      dbkRegionalLander: false,
+    }),
+  },
+  {
+    id: 'cal_aug15_2026',
+    label: 'Aug 15, 2026 Sat Assumption',
+    build: () => ({
+      dateISO: '2026-08-15',
+      jurisdiction: 'usccb',
+      ascensionThursdayProvince: false,
+      dbkRegionalLander: false,
+    }),
+  },
+  {
+    id: 'cal_jun24_2038',
+    label: 'Jun 24, 2038 Corpus Christi',
+    build: () => ({
+      dateISO: '2038-06-24',
+      jurisdiction: 'universalCIC',
+      ascensionThursdayProvince: false,
+      dbkRegionalLander: false,
+    }),
+  },
+  {
+    id: 'cal_jan1_2027',
+    label: 'Jan 1, 2027 Fri Solemnity',
+    build: () => ({
+      dateISO: '2027-01-01',
+      jurisdiction: 'cbcewEnglandWales',
+      ascensionThursdayProvince: false,
+      dbkRegionalLander: false,
+    }),
+  },
+  {
+    id: 'cal_mar25_2039',
+    label: 'Mar 25, 2039 Lenten Fri',
+    build: () => ({
+      dateISO: '2039-03-25',
+      jurisdiction: 'usccb',
+      ascensionThursdayProvince: false,
+      dbkRegionalLander: false,
+    }),
+  },
+]
+
+const INIT_VELM: VelmSimInput = {
+  edition: 'permanent2023',
+  offense: 'sexualDelictWithMinorOrVulnerable_Art1a2',
+  vulnerability: 'minorUnder18',
+  subjectRole: 'layModeratorInternationalAssoc',
+  reporterRole: 'cleric',
+  knowledgeSource: 'externalForum',
+  hasWellFoundedMotive: true,
+  stateLawRequiresReporting: false,
+  isEasternChurch: false,
+  isPatriarchalOrMajorArchiepiscopal: false,
+  insideOwnChurchTerritory: true,
+  metropolitanSeeVacant: false,
+  immediatelySubjectToHolySee: false,
+  inRomeOrSuburbicarianDiocese: false,
+  inMissionTerritory: false,
+  isDDFReservedDelict: false,
+  metropolitanHasConflictOfInterest: false,
+  elapsedDays: 100,
+  instructedLimitDays: 120,
+  extensionGrantedByDicastery: false,
+  victimAgeAtDelict: 8,
+  victimAgeAtReport: 15,
+}
+
+const VELM_EXAMPLES: {
+  id: string
+  label: string
+  build: () => VelmSimInput
+}[] = [
+  {
+    id: 'velm_lay_mod',
+    label: 'Art. 6 f) Lay Moderator Trap',
+    build: () => ({ ...INIT_VELM }),
+  },
+  {
+    id: 'velm_vuln_split',
+    label: 'Situational Vulnerable Adult',
+    build: () => ({
+      ...INIT_VELM,
+      subjectRole: 'diocesanOrEparchialBishop',
+      vulnerability: 'situationalOrPhysicalVulnerableAdult',
+      victimAgeAtDelict: 30,
+      victimAgeAtReport: 31,
+    }),
+  },
+  {
+    id: 'velm_csam_inv',
+    label: 'CSAM Inclusion Inversion',
+    build: () => ({
+      ...INIT_VELM,
+      offense: 'pornographicImages_Art1a3',
+      subjectRole: 'diocesanOrEparchialBishop',
+      vulnerability: 'habitualTotalLackOfReason',
+      victimAgeAtDelict: 25,
+      victimAgeAtReport: 26,
+    }),
+  },
+  {
+    id: 'velm_seal',
+    label: 'Sacramental Seal Immunity',
+    build: () => ({
+      ...INIT_VELM,
+      subjectRole: 'diocesanOrEparchialBishop',
+      knowledgeSource: 'sacramentalConfessionSeal',
+      stateLawRequiresReporting: true,
+    }),
+  },
+  {
+    id: 'velm_metro_recusal',
+    label: 'Accused Metropolitan Recusal',
+    build: () => ({
+      ...INIT_VELM,
+      subjectRole: 'metropolitanArchbishop',
+      offense: 'coverUpOrInterference_Art1b',
+    }),
+  },
+]
 
 interface CalculatorWorkbenchProps {
   domain: CalculatorDomain
@@ -1272,6 +1452,9 @@ export const CalculatorWorkbench: React.FC<CalculatorWorkbenchProps> = ({
   const [alienation, setAlienation] = useState<AlienationSimInput>(INIT_ALIENATION)
   const [processes, setProcesses] = useState<ProcessesSimInput>(INIT_PROCESSES)
   const [particularLaw, setParticularLaw] = useState<ParticularLawSimInput>(INIT_PARTICULAR_LAW)
+  const [particularSubMode, setParticularSubMode] = useState<ParticularSubMode>('conferences')
+  const [gregorianCal, setGregorianCal] = useState<GregorianCalendarSimInput>(INIT_GREGORIAN_CAL)
+  const [velm, setVelm] = useState<VelmSimInput>(INIT_VELM)
   const [timelineEvents, setTimelineEvents] = useState<CanonicalEventTSM[]>(INIT_TIMELINE)
   const [openTexture, setOpenTexture] = useState<OpenTextureSimInput>(INIT_OPEN_TEXTURE)
   const [conclaveEastern, setConclaveEastern] =
@@ -1294,6 +1477,8 @@ export const CalculatorWorkbench: React.FC<CalculatorWorkbenchProps> = ({
   const alienationRes = useMemo(() => evaluateAlienationSim(alienation), [alienation])
   const processesRes = useMemo(() => evaluateProcessesSim(processes), [processes])
   const particularLawRes = useMemo(() => evaluateParticularLawSim(particularLaw), [particularLaw])
+  const gregorianCalRes = useMemo(() => evaluateGregorianCalendarSim(gregorianCal), [gregorianCal])
+  const velmRes = useMemo(() => evaluateVelmSim(velm), [velm])
   const timelineRes = useMemo(() => evaluateTimelineSim(timelineEvents), [timelineEvents])
   const openTextureRes = useMemo(() => evaluateOpenTextureSim(openTexture), [openTexture])
   const conclaveRes = useMemo(
@@ -1376,8 +1561,16 @@ export const CalculatorWorkbench: React.FC<CalculatorWorkbenchProps> = ({
       const ex = PROCESSES_EXAMPLES.find((e) => e.id === id)
       if (ex) setProcesses(ex.build())
     } else if (domain === 'particularLaw') {
-      const ex = PARTICULAR_LAW_EXAMPLES.find((e) => e.id === id)
-      if (ex) setParticularLaw(ex.build())
+      if (particularSubMode === 'calendar') {
+        const ex = GREGORIAN_CALENDAR_EXAMPLES.find((e) => e.id === id)
+        if (ex) setGregorianCal(ex.build())
+      } else if (particularSubMode === 'velm') {
+        const ex = VELM_EXAMPLES.find((e) => e.id === id)
+        if (ex) setVelm(ex.build())
+      } else {
+        const ex = PARTICULAR_LAW_EXAMPLES.find((e) => e.id === id)
+        if (ex) setParticularLaw(ex.build())
+      }
     } else if (domain === 'timeline') {
       const ex = TIMELINE_EXAMPLES.find((e) => e.id === id)
       if (ex) setTimelineEvents(ex.build())
@@ -1406,7 +1599,11 @@ export const CalculatorWorkbench: React.FC<CalculatorWorkbenchProps> = ({
       setAlienAdvancedOpen(false)
     }
     if (domain === 'processes') setProcesses(INIT_PROCESSES)
-    if (domain === 'particularLaw') setParticularLaw(INIT_PARTICULAR_LAW)
+    if (domain === 'particularLaw') {
+      if (particularSubMode === 'calendar') setGregorianCal(INIT_GREGORIAN_CAL)
+      else if (particularSubMode === 'velm') setVelm(INIT_VELM)
+      else setParticularLaw(INIT_PARTICULAR_LAW)
+    }
     if (domain === 'timeline') setTimelineEvents(INIT_TIMELINE)
     if (domain === 'openTexture') setOpenTexture(INIT_OPEN_TEXTURE)
     if (domain === 'conclaveEastern') setConclaveEastern(INIT_CONCLAVE_EASTERN)
@@ -1428,7 +1625,11 @@ export const CalculatorWorkbench: React.FC<CalculatorWorkbenchProps> = ({
                 : domain === 'processes'
                   ? PROCESSES_EXAMPLES
                   : domain === 'particularLaw'
-                    ? PARTICULAR_LAW_EXAMPLES
+                    ? particularSubMode === 'calendar'
+                      ? GREGORIAN_CALENDAR_EXAMPLES
+                      : particularSubMode === 'velm'
+                        ? VELM_EXAMPLES
+                        : PARTICULAR_LAW_EXAMPLES
                     : domain === 'timeline'
                       ? TIMELINE_EXAMPLES
                       : domain === 'openTexture'
@@ -1812,83 +2013,224 @@ export const CalculatorWorkbench: React.FC<CalculatorWorkbenchProps> = ({
     derivation = processesRes.derivation
     leanSnippet = processesRes.leanSnippet
   } else if (domain === 'particularLaw') {
-    verdicts = [
-      {
-        label: 'Holy Day Obligation',
-        value: particularLawRes.holyDayLabel,
-        detail: particularLawRes.holyDayDetail,
-        canon: particularLawRes.holyDayCanon,
-        tone: particularLawRes.holyDayObligatory ? 'pass' : 'neutral',
-      },
-      {
-        label: 'Friday Penance',
-        value: particularLawRes.penanceLabel,
-        detail: particularLawRes.penanceDetail,
-        canon: 'cc. 1250–1253',
-        tone:
-          particularLawRes.penanceObligation === 'liftedBySolemnity'
-            ? 'neutral'
-            : particularLawRes.penanceObligation === 'meatAbstinenceOrSubstitutePenance'
-              ? 'warn'
-              : 'pass',
-      },
-      {
-        label: 'Marriage Age (c. 1083)',
-        value: particularLawRes.marriageAgeLabel,
-        detail: particularLawRes.marriageAgeDetail,
-        canon: 'CIC c. 1083 §§1–2',
-        tone: !particularLawRes.marriageAgeValid
-          ? 'fail'
-          : particularLawRes.marriageAgeLicit
+    if (particularSubMode === 'calendar') {
+      const confListSummary = gregorianCalRes.conferenceComparison
+        .map((c) => `${c.shortName}: ${c.massObligatory ? 'Obligatory' : 'Not obligatory'}`)
+        .join(' · ')
+      verdicts = [
+        {
+          label: 'Gregorian Date',
+          value: gregorianCalRes.validDate
+            ? `${gregorianCalRes.dateFormatted} (${gregorianCalRes.dayOfWeekLabel})`
+            : 'Invalid Gregorian date (fallback 2030-12-09)',
+          detail: `Easter Sunday ${gregorianCalRes.date.year}: ${gregorianCalRes.easterFormatted} (Meeus/Jones/Butcher computus).`,
+          canon: 'Gregorian Computus',
+          tone: gregorianCalRes.validDate ? 'neutral' : 'fail',
+        },
+        {
+          label: 'Liturgical Celebration',
+          value: gregorianCalRes.celebrationLabel,
+          detail: gregorianCalRes.transferredFrom
+            ? `Occasionally transferred from ${formatCalendarDate(gregorianCalRes.transferredFrom)} (UNLY n. 60).`
+            : gregorianCalRes.isSolemnity
+              ? 'Carries Solemnity rank (eligible for c. 1251 Friday abstinence lift).'
+              : 'Celebrated on proper liturgical day.',
+          canon: 'UNLY nn. 59–61',
+          tone: gregorianCalRes.occasionallyTransferred ? 'warn' : 'neutral',
+        },
+        {
+          label: 'UNLY Precedence',
+          value: gregorianCalRes.rankLabel,
+          canon: 'UNLY Table I–III',
+          tone: 'neutral',
+        },
+        {
+          label: `Mass Obligation (${CALENDAR_JURISDICTION_LABELS[gregorianCal.jurisdiction].short})`,
+          value: gregorianCalRes.massLabel,
+          detail: gregorianCalRes.massDetail,
+          canon: gregorianCalRes.occasionallyTransferred ? 'DDW Prot. n. 51/25' : 'CIC c. 1246 §§1–2',
+          tone: gregorianCalRes.massObligatory
             ? 'pass'
-            : 'warn',
-      },
-      {
-        label: '2012 DBK Kirchenaustritt',
-        value: particularLawRes.kirchenaustrittLabel,
-        detail: particularLawRes.kirchenaustrittDetail,
-        canon: 'DBK 2012; c. 1117',
-        tone: !particularLaw.declaredCivilKirchenaustritt
-          ? 'neutral'
-          : particularLawRes.kirchenaustrittDecreeActive && !particularLaw.kirchenaustrittDangerOfDeath
-            ? 'warn'
-            : 'pass',
-      },
-      {
-        label: 'Alienation Tier',
-        value: particularLawRes.alienationLabel,
-        detail: particularLawRes.alienationDetail,
-        canon: particularLaw.isExVotoOrPrecious ? 'c. 1292 §2' : 'c. 1292 §§1–2',
-        tone:
-          particularLawRes.alienationTier === 'holySeePermissionRequired'
+            : gregorianCalRes.occasionallyTransferred
+              ? 'warn'
+              : 'neutral',
+        },
+        {
+          label: 'Friday Penance / Fast',
+          value: gregorianCalRes.penanceLabel,
+          detail: gregorianCalRes.penanceDetail,
+          canon: 'CIC cc. 1250–1253',
+          tone:
+            gregorianCalRes.penanceObligation === 'liftedBySolemnity'
+              ? 'neutral'
+              : gregorianCalRes.penanceObligation === 'meatAbstinenceOrSubstitutePenance'
+                ? 'warn'
+                : gregorianCalRes.penanceObligation
+                  ? 'pass'
+                  : 'neutral',
+        },
+        {
+          label: '5-Conference Mass Parity',
+          value: gregorianCalRes.conferencesDivergeMass ? 'Cross-Border Split' : 'All 5 Conferences Agree',
+          detail: confListSummary,
+          canon: '5 Conferences',
+          tone: gregorianCalRes.conferencesDivergeMass ? 'warn' : 'pass',
+        },
+      ]
+      plainSummary = `${gregorianCalRes.dateFormatted} (${gregorianCalRes.dayOfWeekLabel}): ${gregorianCalRes.celebrationLabel}. Mass in ${CALENDAR_JURISDICTION_LABELS[gregorianCal.jurisdiction].short}: ${gregorianCalRes.massLabel}. Penance: ${gregorianCalRes.penanceLabel}.`
+      derivation = gregorianCalRes.derivation
+      leanSnippet = gregorianCalRes.leanSnippet
+    } else if (particularSubMode === 'velm') {
+      verdicts = [
+        {
+          label: 'Title II Accountability',
+          value: velmRes.isTitleII ? `Title II Subject (${velmRes.articleCount} Arts.)` : 'Title I Ordinary Scope',
+          detail: velmRes.requiresPapalMandateForDDF
+            ? 'Prelate (Art. 6 a)): DDF judicial competence requires prior papal mandate (SST Art. 1 §2).'
+            : velm.subjectRole === 'layModeratorInternationalAssoc'
+              ? 'Added in March 25, 2023 permanent VELM Art. 6 f) (absent in 2019 ad experimentum text).'
+              : 'Standard Title I/II accountability tier.',
+          canon: velm.edition === 'permanent2023' ? '2023 VELM Arts. 6, 10' : '2019 VELM Art. 6',
+          tone: velmRes.isTitleII ? 'pass' : 'neutral',
+        },
+        {
+          label: 'Reporting Duty & Seal',
+          value: velmRes.reportingLabel,
+          detail: velmRes.reportingDetail,
+          canon: '2023 VELM Arts. 3–4, 20',
+          tone:
+            velmRes.reportingDuty === 'strictlyBarredByInternalForumOrSeal'
+              ? 'fail'
+              : velmRes.reportingDuty === 'mandatoryReportRequired'
+                ? 'pass'
+                : 'neutral',
+        },
+        {
+          label: 'Competent Investigator',
+          value: velmRes.investigatorLabel,
+          canon: '2023 VELM Arts. 8–13',
+          tone:
+            velmRes.investigator === 'seniorSuffraganByPromotion' ||
+            velmRes.investigator === 'dicasteryAppointedPerson'
+              ? 'warn'
+              : 'neutral',
+        },
+        {
+          label: 'Competent Dicastery',
+          value: velmRes.dicasteryLabel,
+          canon: 'VELM Art. 7 §1; PE',
+          tone: 'neutral',
+        },
+        {
+          label: '4-Instrument Coverage',
+          value: velmRes.csamInversionActive
+            ? 'Fragmented (CSAM Inclusion Inversion)'
+            : velmRes.coverageFragmented
+              ? 'Fragmented Across 4 Instruments'
+              : velmRes.coveredVelm2023
+                ? 'Uniformly Covered'
+                : 'Outside All 4 Instruments',
+          detail: velmRes.coverageSummary,
+          canon: 'VELM × SST × CIC × CCEO',
+          tone: velmRes.coverageFragmented ? 'warn' : velmRes.coveredVelm2023 ? 'pass' : 'neutral',
+        },
+        {
+          label: 'Prescription & Sanctions',
+          value: velmRes.prescriptionLabel,
+          detail: `${velmRes.prescriptionDetail} Clerical dismissal eligible: ${velmRes.canDismissFromClericalState ? 'Yes' : 'No (lay/non-clerical role)'}.`,
+          canon: 'SST Art. 8 §2; c. 1398 §2',
+          tone: velmRes.preMajorityTrapTriggered ? 'fail' : velmRes.isClerical ? 'pass' : 'warn',
+        },
+        {
+          label: 'Investigation Timeline',
+          value: velmRes.timelineLabel,
+          detail: velmRes.timelineDetail,
+          canon: velm.edition === 'permanent2023' ? '2023 Arts. 11 §2, 15' : '2019 Arts. 10 §2, 14',
+          tone: velmRes.timely ? 'pass' : 'fail',
+        },
+      ]
+      plainSummary = `2023 VELM (${velmRes.articleCount} articles): ${velmRes.reportingLabel}. Investigator: ${velmRes.investigatorLabel}. Dicastery: ${velmRes.dicasteryLabel}. ${velmRes.coverageSummary}.`
+      derivation = velmRes.derivation
+      leanSnippet = velmRes.leanSnippet
+    } else {
+      verdicts = [
+        {
+          label: 'Holy Day Obligation',
+          value: particularLawRes.holyDayLabel,
+          detail: particularLawRes.holyDayDetail,
+          canon: particularLawRes.holyDayCanon,
+          tone: particularLawRes.holyDayObligatory ? 'pass' : 'neutral',
+        },
+        {
+          label: 'Friday Penance',
+          value: particularLawRes.penanceLabel,
+          detail: particularLawRes.penanceDetail,
+          canon: 'cc. 1250–1253',
+          tone:
+            particularLawRes.penanceObligation === 'liftedBySolemnity'
+              ? 'neutral'
+              : particularLawRes.penanceObligation === 'meatAbstinenceOrSubstitutePenance'
+                ? 'warn'
+                : 'pass',
+        },
+        {
+          label: 'Marriage Age (c. 1083)',
+          value: particularLawRes.marriageAgeLabel,
+          detail: particularLawRes.marriageAgeDetail,
+          canon: 'CIC c. 1083 §§1–2',
+          tone: !particularLawRes.marriageAgeValid
             ? 'fail'
-            : particularLawRes.alienationTier === 'diocesanBishopWithCouncils'
+            : particularLawRes.marriageAgeLicit
+              ? 'pass'
+              : 'warn',
+        },
+        {
+          label: '2012 DBK Kirchenaustritt',
+          value: particularLawRes.kirchenaustrittLabel,
+          detail: particularLawRes.kirchenaustrittDetail,
+          canon: 'DBK 2012; c. 1117',
+          tone: !particularLaw.declaredCivilKirchenaustritt
+            ? 'neutral'
+            : particularLawRes.kirchenaustrittDecreeActive && !particularLaw.kirchenaustrittDangerOfDeath
               ? 'warn'
               : 'pass',
-      },
-      {
-        label: 'SST Prescription',
-        value: particularLawRes.sstLabel,
-        detail: particularLawRes.sstDetail,
-        canon: particularLawRes.sstCanon,
-        tone:
-          particularLawRes.sstStatus === 'activeWithinWindow'
-            ? 'pass'
-            : particularLawRes.sstStatus === 'activeByDDFDerogation'
-              ? 'warn'
-              : 'fail',
-      },
-      {
-        label: 'Curial Competence',
-        value: particularLawRes.curialDicasteryLabel,
-        detail: particularLawRes.curialDicasteryDetail,
-        canon: particularLawRes.curialArticle,
-        tone: 'neutral',
-      },
-    ]
-    plainSummary = `Holy Day: ${particularLawRes.holyDayLabel}${particularLawRes.holyDayDetail ? ` (${particularLawRes.holyDayDetail})` : ''}. Penance: ${particularLawRes.penanceLabel}. Marriage Age: ${particularLawRes.marriageAgeLabel}. Kirchenaustritt: ${particularLawRes.kirchenaustrittLabel}. SST: ${particularLawRes.sstLabel}.`
-    derivation = particularLawRes.derivation
-    leanSnippet = particularLawRes.leanSnippet
+        },
+        {
+          label: 'Alienation Tier',
+          value: particularLawRes.alienationLabel,
+          detail: particularLawRes.alienationDetail,
+          canon: particularLaw.isExVotoOrPrecious ? 'c. 1292 §2' : 'c. 1292 §§1–2',
+          tone:
+            particularLawRes.alienationTier === 'holySeePermissionRequired'
+              ? 'fail'
+              : particularLawRes.alienationTier === 'diocesanBishopWithCouncils'
+                ? 'warn'
+                : 'pass',
+        },
+        {
+          label: 'SST Prescription',
+          value: particularLawRes.sstLabel,
+          detail: particularLawRes.sstDetail,
+          canon: particularLawRes.sstCanon,
+          tone:
+            particularLawRes.sstStatus === 'activeWithinWindow'
+              ? 'pass'
+              : particularLawRes.sstStatus === 'activeByDDFDerogation'
+                ? 'warn'
+                : 'fail',
+        },
+        {
+          label: 'Curial Competence',
+          value: particularLawRes.curialDicasteryLabel,
+          detail: particularLawRes.curialDicasteryDetail,
+          canon: particularLawRes.curialArticle,
+          tone: 'neutral',
+        },
+      ]
+      plainSummary = `Holy Day: ${particularLawRes.holyDayLabel}${particularLawRes.holyDayDetail ? ` (${particularLawRes.holyDayDetail})` : ''}. Penance: ${particularLawRes.penanceLabel}. Marriage Age: ${particularLawRes.marriageAgeLabel}. Kirchenaustritt: ${particularLawRes.kirchenaustrittLabel}. SST: ${particularLawRes.sstLabel}.`
+      derivation = particularLawRes.derivation
+      leanSnippet = particularLawRes.leanSnippet
+    }
   } else {
     const w = timelineRes.world
     const clericalDetailParts: string[] = []
@@ -4045,11 +4387,305 @@ export const CalculatorWorkbench: React.FC<CalculatorWorkbenchProps> = ({
             )}
 
 
-            {/* ─── DOMAIN 8: PARTICULAR LAW (USCCB vs. UNIVERSAL), 2021 SST & 2022 PE ─── */}
+            {/* ─── DOMAIN 8: PARTICULAR LAW, GREGORIAN CALENDAR & 2023 VELM ─── */}
             {domain === 'particularLaw' && (
               <>
                 <fieldset className="fieldset-90s">
-                  <legend className="legend-90s">Holy Days of Obligation (c. 1246; DDW Prot. n. 51/25)</legend>
+                  <legend className="legend-90s">Evaluator Module</legend>
+                  <div className="flex flex-wrap gap-1.5">
+                    {(
+                      [
+                        ['conferences', 'Conference Norms & SST'],
+                        ['calendar', 'Gregorian Calendar'],
+                        ['velm', '2023 Vos Estis Lux Mundi'],
+                      ] as const
+                    ).map(([mKey, mLabel]) => (
+                      <button
+                        key={mKey}
+                        type="button"
+                        onClick={() => {
+                          setParticularSubMode(mKey)
+                          setActiveExample('')
+                        }}
+                        className={`btn-90s ${particularSubMode === mKey ? 'btn-90s-active' : ''}`}
+                      >
+                        {mLabel}
+                      </button>
+                    ))}
+                  </div>
+                </fieldset>
+
+                {particularSubMode === 'calendar' && (
+                  <>
+                    <fieldset className="fieldset-90s">
+                      <legend className="legend-90s">Gregorian Date &amp; Easter Computus (UNLY 1969)</legend>
+                      <div className="space-y-2">
+                        <InputRow label="Calendar date (YYYY-MM-DD)">
+                          <input
+                            type="date"
+                            value={gregorianCal.dateISO}
+                            min="1583-01-01"
+                            max="2200-12-31"
+                            onChange={(e) => {
+                              setActiveExample('')
+                              setGregorianCal((c) => ({ ...c, dateISO: e.target.value }))
+                            }}
+                            className="acad-input font-mono-code w-40"
+                            aria-label="Gregorian calendar date"
+                          />
+                        </InputRow>
+                        <InputRow label="Primary jurisdiction">
+                          <select
+                            value={gregorianCal.jurisdiction}
+                            onChange={(e) =>
+                              setGregorianCal((c) => ({
+                                ...c,
+                                jurisdiction: e.target.value as MatrixJurisdictionKey,
+                              }))
+                            }
+                            className="acad-select max-w-[240px]"
+                          >
+                            <option value="universalCIC">Universal 1983 CIC Baseline</option>
+                            <option value="usccb">USCCB (United States)</option>
+                            <option value="cccbCanada">CCCB (Canada)</option>
+                            <option value="cbcewEnglandWales">CBCEW (England &amp; Wales)</option>
+                            <option value="dbkGermany">DBK (Germany)</option>
+                          </select>
+                        </InputRow>
+                        <CheckRow
+                          checked={gregorianCal.ascensionThursdayProvince}
+                          onChange={(v) =>
+                            setGregorianCal((c) => ({ ...c, ascensionThursdayProvince: v }))
+                          }
+                          label="U.S. province retaining Ascension Thursday (Boston, Hartford, NY, Omaha, Philadelphia)"
+                        />
+                        <CheckRow
+                          checked={gregorianCal.dbkRegionalLander}
+                          onChange={(v) => setGregorianCal((c) => ({ ...c, dbkRegionalLander: v }))}
+                          label="German regional Länder feasts active (Epiphany, Corpus Christi, Assumption, All Saints)"
+                        />
+                      </div>
+                    </fieldset>
+                  </>
+                )}
+
+                {particularSubMode === 'velm' && (
+                  <>
+                    <fieldset className="fieldset-90s">
+                      <legend className="legend-90s">2023 Permanent Vos Estis Lux Mundi (Arts. 1 &amp; 6)</legend>
+                      <div className="space-y-1.5">
+                        <InputRow label="VELM edition">
+                          <select
+                            value={velm.edition}
+                            onChange={(e) =>
+                              setVelm((v) => ({ ...v, edition: e.target.value as VelmEditionKey }))
+                            }
+                            className="acad-select"
+                          >
+                            <option value="permanent2023">March 25, 2023 Permanent (20 Articles)</option>
+                            <option value="adExperimentum2019">May 7, 2019 Ad Experimentum (19 Articles)</option>
+                          </select>
+                        </InputRow>
+                        <label className="block text-[14px]">
+                          <span className="mb-0.5 block">Accused office / status (Art. 6 a)–f))</span>
+                          <select
+                            value={velm.subjectRole}
+                            onChange={(e) =>
+                              setVelm((v) => ({ ...v, subjectRole: e.target.value as VelmSubjectRoleKey }))
+                            }
+                            className="acad-select w-full"
+                          >
+                            <option value="layModeratorInternationalAssoc">Lay Moderator of International Association (2023 Art. 6 f))</option>
+                            <option value="diocesanOrEparchialBishop">Diocesan / Eparchial Bishop (Art. 6 a))</option>
+                            <option value="metropolitanArchbishop">Metropolitan Archbishop (Art. 6 a) / Art. 8 §2)</option>
+                            <option value="cardinal">Cardinal (Art. 6 a))</option>
+                            <option value="patriarchOrMajorArchbishop">Eastern Patriarch / Major Archbishop (Art. 6 a) / Art. 9 §5)</option>
+                            <option value="papalLegate">Papal Legate (Art. 6 a) / Art. 8 §3)</option>
+                            <option value="supremeModeratorConsecrated">Supreme Moderator of ICV / SAL (Art. 6 e) / 2023 Art. 10)</option>
+                            <option value="leaderPublicClericalAssocIncardination">Leader of Public Clerical Assoc. w/ Incardination (2023 Art. 6 d))</option>
+                            <option value="prelatePersonalPrelature">Prelate of Personal Prelature (Art. 6 c))</option>
+                            <option value="pastoralHeadParticularChurchOrOrdinariate">Pastoral Head of Particular Church / Ordinariate (Art. 6 b))</option>
+                            <option value="ordinaryClericOrReligious">Ordinary Cleric or Religious (Title I Only)</option>
+                          </select>
+                        </label>
+                        <label className="block text-[14px]">
+                          <span className="mb-0.5 block">Alleged conduct (Art. 1 §1 a)–b))</span>
+                          <select
+                            value={velm.offense}
+                            onChange={(e) =>
+                              setVelm((v) => ({ ...v, offense: e.target.value as VelmOffenseKindKey }))
+                            }
+                            className="acad-select w-full"
+                          >
+                            <option value="sexualDelictWithMinorOrVulnerable_Art1a2">Art. 1 §1 a) ** — Sexual delict w/ minor or vulnerable adult</option>
+                            <option value="pornographicImages_Art1a3">Art. 1 §1 a) *** — CSAM / pornographic images (CSAM inversion check)</option>
+                            <option value="pornographicInducement_Art1a4">Art. 1 §1 a) **** — Pornographic recruitment / inducement</option>
+                            <option value="coercedSexualDelict_Art1a1">Art. 1 §1 a) * — Violence, threat, or abuse of authority</option>
+                            <option value="coverUpOrInterference_Art1b">Art. 1 §1 b) — Cover-up / interference w/ civil or canonical investigation</option>
+                          </select>
+                        </label>
+                        <label className="block text-[14px]">
+                          <span className="mb-0.5 block">Victim vulnerability category (4-instrument matrix)</span>
+                          <select
+                            value={velm.vulnerability}
+                            onChange={(e) =>
+                              setVelm((v) => ({ ...v, vulnerability: e.target.value as VictimVulnerabilityKey }))
+                            }
+                            className="acad-select w-full"
+                          >
+                            <option value="minorUnder18">Minor under age 18</option>
+                            <option value="habitualTotalLackOfReason">Adult w/ habitual total lack of reason (CCEO c. 1453 §5)</option>
+                            <option value="habitualImperfectUseOfReason">Adult w/ habitual imperfect use of reason (SST Art. 6 / CIC c. 1398)</option>
+                            <option value="situationalOrPhysicalVulnerableAdult">Situational / physically infirm vulnerable adult (2023 VELM Art. 1 §2 b))</option>
+                            <option value="unimpairedAdult">Unimpaired adult</option>
+                          </select>
+                        </label>
+                        <InputRow label="Victim age at delict → at report">
+                          <div className="flex items-center gap-1.5">
+                            <input
+                              type="number"
+                              min={0}
+                              max={90}
+                              value={velm.victimAgeAtDelict}
+                              onChange={(e) =>
+                                setVelm((v) => ({ ...v, victimAgeAtDelict: Math.max(0, Number(e.target.value) || 0) }))
+                              }
+                              className="acad-input font-mono-code w-16"
+                              aria-label="Victim age at delict"
+                            />
+                            <span>→</span>
+                            <input
+                              type="number"
+                              min={0}
+                              max={110}
+                              value={velm.victimAgeAtReport}
+                              onChange={(e) =>
+                                setVelm((v) => ({ ...v, victimAgeAtReport: Math.max(0, Number(e.target.value) || 0) }))
+                              }
+                              className="acad-input font-mono-code w-16"
+                              aria-label="Victim age at report"
+                            />
+                          </div>
+                        </InputRow>
+                      </div>
+                    </fieldset>
+
+                    <fieldset className="fieldset-90s">
+                      <legend className="legend-90s">Reporting Duty, Seal Immunity &amp; Routing (Arts. 3–15)</legend>
+                      <div className="space-y-1.5">
+                        <InputRow label="Reporter role (Art. 3)">
+                          <select
+                            value={velm.reporterRole}
+                            onChange={(e) =>
+                              setVelm((v) => ({ ...v, reporterRole: e.target.value as ReporterRoleKey }))
+                            }
+                            className="acad-select"
+                          >
+                            <option value="cleric">Cleric (mandatory Art. 3 §1)</option>
+                            <option value="consecratedOrSALMember">ICV / SAL Member (mandatory Art. 3 §1)</option>
+                            <option value="layOfficeHolder">Lay Office-Holder (permissive Art. 3 §2)</option>
+                            <option value="layFaithful">Lay Faithful (permissive Art. 3 §2)</option>
+                            <option value="victimOrRepresentative">Victim or Representative</option>
+                          </select>
+                        </InputRow>
+                        <InputRow label="Forum of knowledge">
+                          <select
+                            value={velm.knowledgeSource}
+                            onChange={(e) =>
+                              setVelm((v) => ({ ...v, knowledgeSource: e.target.value as KnowledgeSourceKey }))
+                            }
+                            className="acad-select max-w-[230px]"
+                          >
+                            <option value="externalForum">External forum</option>
+                            <option value="sacramentalConfessionSeal">Sacramental Confession seal (c. 983 §1)</option>
+                            <option value="nonSacramentalInternalForumMinistry">Non-sacramental internal-forum ministry (2023 Art. 3 §1)</option>
+                          </select>
+                        </InputRow>
+                        <CheckRow
+                          checked={velm.stateLawRequiresReporting}
+                          onChange={(v) => setVelm((prev) => ({ ...prev, stateLawRequiresReporting: v }))}
+                          label="Civil state law mandates reporting (Art. 20 — never overrides seal)"
+                        />
+                        <CheckRow
+                          checked={velm.metropolitanSeeVacant}
+                          onChange={(v) => setVelm((prev) => ({ ...prev, metropolitanSeeVacant: v }))}
+                          label="Metropolitan See is vacant (routes to senior suffragan, Art. 8 §2)"
+                        />
+                        <CheckRow
+                          checked={velm.metropolitanHasConflictOfInterest}
+                          onChange={(v) => setVelm((prev) => ({ ...prev, metropolitanHasConflictOfInterest: v }))}
+                          label="Metropolitan conflict of interest (Dicastery appoints investigator, Art. 13 §6)"
+                        />
+                        <CheckRow
+                          checked={velm.isEasternChurch}
+                          onChange={(v) => setVelm((prev) => ({ ...prev, isEasternChurch: v }))}
+                          label="Eastern Catholic Church sui iuris (Art. 9)"
+                        />
+                        {velm.isEasternChurch && (
+                          <>
+                            <CheckRow
+                              checked={velm.isPatriarchalOrMajorArchiepiscopal}
+                              onChange={(v) => setVelm((prev) => ({ ...prev, isPatriarchalOrMajorArchiepiscopal: v }))}
+                              label="Patriarchal or Major Archiepiscopal Church"
+                            />
+                            <CheckRow
+                              checked={velm.insideOwnChurchTerritory}
+                              onChange={(v) => setVelm((prev) => ({ ...prev, insideOwnChurchTerritory: v }))}
+                              label="Inside proper patriarchal/church territory (uncheck for diaspora Art. 9 §4)"
+                            />
+                          </>
+                        )}
+                        <CheckRow
+                          checked={velm.inRomeOrSuburbicarianDiocese}
+                          onChange={(v) => setVelm((prev) => ({ ...prev, inRomeOrSuburbicarianDiocese: v }))}
+                          label="Supreme Moderator resides in Rome / suburbicarian diocese (2023 Art. 10)"
+                        />
+                        <CheckRow
+                          checked={velm.isDDFReservedDelict}
+                          onChange={(v) => setVelm((prev) => ({ ...prev, isDDFReservedDelict: v }))}
+                          label="DDF-reserved delict under SST Arts. 2–6 (routes Dicastery to DDF)"
+                        />
+                        <InputRow label="Elapsed days / Instructed limit">
+                          <div className="flex items-center gap-1.5">
+                            <input
+                              type="number"
+                              min={0}
+                              max={365}
+                              value={velm.elapsedDays}
+                              onChange={(e) =>
+                                setVelm((v) => ({ ...v, elapsedDays: Math.max(0, Number(e.target.value) || 0) }))
+                              }
+                              className="acad-input font-mono-code w-16"
+                              aria-label="Investigation elapsed days"
+                            />
+                            <span>/</span>
+                            <input
+                              type="number"
+                              min={1}
+                              max={365}
+                              value={velm.instructedLimitDays}
+                              onChange={(e) =>
+                                setVelm((v) => ({ ...v, instructedLimitDays: Math.max(1, Number(e.target.value) || 90) }))
+                              }
+                              className="acad-input font-mono-code w-16"
+                              aria-label="Dicastery instructed limit days"
+                            />
+                          </div>
+                        </InputRow>
+                        <CheckRow
+                          checked={velm.extensionGrantedByDicastery}
+                          onChange={(v) => setVelm((prev) => ({ ...prev, extensionGrantedByDicastery: v }))}
+                          label="Extension granted by Dicastery for just reasons (Art. 15 §2)"
+                        />
+                      </div>
+                    </fieldset>
+                  </>
+                )}
+
+                {particularSubMode === 'conferences' && (
+                  <>
+                    <fieldset className="fieldset-90s">
+                      <legend className="legend-90s">Holy Days of Obligation (c. 1246; DDW Prot. n. 51/25)</legend>
                   <div className="space-y-1">
                     <InputRow label="Jurisdiction profile">
                       <select
@@ -4383,6 +5019,8 @@ export const CalculatorWorkbench: React.FC<CalculatorWorkbenchProps> = ({
                     </select>
                   </label>
                 </fieldset>
+                  </>
+                )}
               </>
             )}
 

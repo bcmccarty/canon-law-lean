@@ -12,6 +12,7 @@ export interface VerificationReport {
   verifiedAt: string
   toolchain: string
   dependencies: string
+  publicTheorems?: number
   lakeBuild: {
     command: string
     summary?: string
@@ -32,6 +33,7 @@ export interface VerificationReport {
   safetyAudit: SafetyAudit
   collectAxioms: {
     constantsAudited: number
+    compiledThmInfo?: number
     standardAxioms: string[]
     customAxiomsDetected: string[]
     perModuleConstants?: Record<string, number>
@@ -846,14 +848,19 @@ export interface ParticularLawMatrixReport {
 
 export interface LeanSmtExportQueryResult {
   id: string
+  suite?: 'v1_qf_lia' | 'v2_declare_datatype' | string
+  logic?: string
   title: string
   canons: string
   expected: 'sat' | 'unsat' | string
   actual: 'sat' | 'unsat' | string
+  model_verified_in_lean?: boolean | null
   passed: boolean
   z3_exit_code: number
+  enum_decls?: string[]
   int_vars: string[]
   bool_vars: string[]
+  enum_vars?: string[]
   model_summary: string
   smtlib2: string
 }
@@ -861,15 +868,191 @@ export interface LeanSmtExportQueryResult {
 export interface LeanSmtExportReport {
   schema_version: string
   generator: string
-  logic: string
+  logic?: string
+  logics?: string[]
   smt_random_seed: number
   z3_version: string
   total_queries: number
+  v1_queries?: number
+  v2_datatype_queries?: number
   passed_queries: number
   sat_queries: number
+  sat_models_verified_in_lean?: number
+  all_sat_models_verified_in_lean?: boolean
   unsat_queries: number
   all_passed: boolean
   results: LeanSmtExportQueryResult[]
+}
+
+export interface NoveltyStressReport {
+  schema_version: string
+  z3_version: string
+  lean_kernel_module: string
+  deterministic_output: boolean
+  summary: {
+    stress_test_1_z3_vars: number
+    stress_test_1_fragmented_profiles_of_60: number
+    stress_test_1_cleric_fragmented_profiles: number
+    stress_test_2_delict_canons_audited: number
+    stress_test_2_cic_purely_facultative_specific_delicts: number
+    stress_test_2_cceo_purely_facultative_specific_delicts: number
+    stress_test_3_canons_scanned: number
+    stress_test_3_true_orphan_paragraphs: number
+    stress_test_3_total_sccs_size_ge_2: number
+    stress_test_4_calendar_days_swept: number
+    stress_test_4_mass_split_days: number
+    stress_test_4_abstinence_split_days: number
+    stress_test_4_any_split_days: number
+  }
+  stress_tests: {
+    stress_test_1_vulnerable_adult_cube: {
+      name: string
+      symbolic_variable_count: number
+      total_offense_victim_perp_grid: number
+      fragmented_profile_count: number
+      cleric_only_fragmented_count: number
+      cleric_only_fragmented_profiles: {
+        offense_kind: string
+        victim_kind: string
+        perpetrator_role: string
+        velm_2023: boolean
+        sst_2021: boolean
+        cic_2021: boolean
+        cceo_2023: boolean
+      }[]
+      novel_findings: Record<
+        string,
+        {
+          z3_status: string
+          canons: string[]
+          summary?: string
+          property?: string
+        }
+      >
+    }
+    stress_test_2_penal_discretion_audit: {
+      name: string
+      total_delict_canons_audited: number
+      vocare_peccatores_2023_amended_canons_count: number
+      cic_2021_part_ii_1364_1399: {
+        total_canons: number
+        mandatory_primary_total: number
+        mandatory_only_count: number
+        mandatory_with_optional_addon_count: number
+        purely_facultative_count: number
+        purely_facultative_canons: number[]
+      }
+      cceo_post2023_title_xxvii_1436_1467: {
+        total_canons: number
+        mandatory_primary_total: number
+        mandatory_only_count: number
+        mandatory_with_optional_addon_count: number
+        purely_facultative_count: number
+        purely_facultative_canons: number[]
+      }
+      novel_findings: {
+        T2_1_sole_surviving_facultative_specific_delict_cceo_c1440: {
+          cic_canon: string
+          cic_modality: string
+          cic_verbatim: string
+          cceo_canon: string
+          cceo_modality: string
+          cceo_verbatim: string
+          summary: string
+        }
+        T2_2_reversed_clerical_addon_discretion_eucharistic_profanation: {
+          cic_canon: string
+          cic_secondary_modality: string
+          cic_verbatim: string
+          cceo_canon: string
+          cceo_secondary_modality: string
+          cceo_verbatim: string
+          summary: string
+        }
+        T2_3_structural_delict_coverage_gaps: {
+          cic_only_delicts: string[]
+          cceo_only_delicts: string[]
+        }
+      }
+    }
+    stress_test_3_structural_corpus_stress: {
+      name: string
+      total_canons_scanned: number
+      cic: {
+        canons_scanned: number
+        non_existent_canon_refs: number
+        self_referential_loops: number
+        confirmed_true_orphan_paragraphs: number
+        confirmed_true_orphan_items: number
+        explicit_range_citations_count: number
+        cycles_of_size_ge_3: number
+        rejected_html_false_positives: {
+          source: number
+          target: number
+          ref: string
+          classification: string
+          reason: string
+        }[]
+      }
+      cceo_with_2015_mmi: {
+        canons_scanned: number
+        non_existent_canon_refs: number
+        self_referential_loops: number
+        confirmed_true_orphan_paragraphs: number
+        confirmed_true_orphan_items: number
+        explicit_range_citations_count: number
+        cycles_of_size_ge_3: number
+      }
+      total_explicit_ranges: number
+      complete_scc_taxonomy: {
+        code: string
+        canons: number[]
+        edge_type: string
+        theme: string
+        novel_note?: string
+      }[]
+      zero_defect_verdict: string
+    }
+    stress_test_4_century_calendar_sweep: {
+      name: string
+      start_date: string
+      end_date: string
+      total_years: number
+      leap_years_in_window: number
+      secular_non_leap_year_note: string
+      total_calendar_days: number
+      rare_collisions: {
+        dec8_sunday_to_dec9_ddw2025_non_obligatory: { count: number; years: number[] }
+        good_friday_on_march_25_in_2025_2124: {
+          count: number
+          years: number[]
+          exact_2000_2200_occurrences: number[]
+          novel_computus_note: string
+        }
+        annunciation_holy_week_or_octave_to_easter_plus_8: {
+          total_count: number
+          years: number[]
+          easter_sunday_on_mar25_years: number[]
+          holy_saturday_on_mar25_years: number[]
+          palm_sunday_on_mar25_15day_max_leap_years: number[]
+        }
+        annunciation_lenten_sunday_to_mar26: { count: number; years: number[] }
+        saint_joseph_mar19_holy_week_to_sat_before_palm: { count: number; years: number[] }
+        saint_joseph_mar19_lenten_sunday_to_mar20: { count: number; years: number[] }
+        easter_april_25_corpus_christi_john_baptist_collision: { count: number; years: number[] }
+        sacred_heart_on_jun24_john_baptist: { count: number; years: number[] }
+        sacred_heart_on_jun29_peter_paul: { count: number; years: number[] }
+      }
+      five_conference_century_divergence: {
+        mass_obligation_days_per_jurisdiction: Record<string, number>
+        days_with_mass_obligation_split: number
+        days_with_friday_abstinence_split: number
+        days_with_any_mass_or_abstinence_split: number
+        solemnity_friday_abstinence_lifts_c1251: number
+        lenten_solemnity_friday_lifts_c1251: number
+      }
+    }
+  }
 }
 
 export interface FullLatinCanonEntry {
@@ -926,6 +1109,7 @@ export interface CanonDataset {
   modalityAuditReport?: ModalityAuditReport | null
   particularLawReport?: ParticularLawMatrixReport | null
   leanSmtExportReport?: LeanSmtExportReport | null
+  noveltyStressReport?: NoveltyStressReport | null
   modules: CanonModule[]
   declarations: CanonDeclaration[]
   caseStudies: CaseStudy[]

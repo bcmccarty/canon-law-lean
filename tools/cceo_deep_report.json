@@ -4,13 +4,13 @@
   "total_queries": 29,
   "sat_witness_queries": 18,
   "unsat_invariant_proofs": 11,
-  "total_elapsed_ms": 61.85,
+  "total_elapsed_ms": 58.47,
   "lean_kernel_module": "CanonLaw/EasternCodeCore.lean",
   "modules": {
     "module_1_initiation_eucharist": {
       "name": "Module 1: Unified Sacraments of Initiation & Infant Holy Communion",
       "symbolic_variable_count": 11,
-      "elapsed_ms": 9.32,
+      "elapsed_ms": 9.0,
       "findings": {
         "M1_infant_eucharist_ordinary_split": {
           "z3_status": "sat",
@@ -113,7 +113,7 @@
     "module_2_marriage_form_dispensation": {
       "name": "Module 2: Eastern Marriage Form, Faculties & Patriarchal Dispensation Scope",
       "symbolic_variable_count": 18,
-      "elapsed_ms": 24.11,
+      "elapsed_ms": 23.36,
       "findings": {
         "M2_deacon_sacred_blessing_split": {
           "z3_status": "sat",
@@ -299,7 +299,7 @@
     "module_3_processes_tribunals_recourse": {
       "name": "Module 3: Patriarchal Ordinary Tribunal, 2015 Mitis et Misericors Iesus & Eastern Recourse",
       "symbolic_variable_count": 17,
-      "elapsed_ms": 11.92,
+      "elapsed_ms": 10.35,
       "findings": {
         "M3_third_instance_routing_split": {
           "z3_status": "sat",
@@ -398,7 +398,7 @@
     "module_4_temporal_goods_alienation": {
       "name": "Module 4: Eastern Temporal Goods & Patriarchal Alienation Tiers",
       "symbolic_variable_count": 15,
-      "elapsed_ms": 12.25,
+      "elapsed_ms": 11.95,
       "findings": {
         "M4_patriarchal_double_max_autonomous_band": {
           "z3_status": "sat_optimized",

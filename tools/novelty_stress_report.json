@@ -1,0 +1,661 @@
+{
+  "schema_version": "1.0.0",
+  "z3_version": "5.3.0",
+  "lean_kernel_module": "CanonLaw/NoveltyStressTests.lean",
+  "deterministic_output": true,
+  "summary": {
+    "stress_test_1_z3_vars": 10,
+    "stress_test_1_fragmented_profiles_of_60": 37,
+    "stress_test_1_cleric_fragmented_profiles": 6,
+    "stress_test_2_delict_canons_audited": 68,
+    "stress_test_2_cic_purely_facultative_specific_delicts": 0,
+    "stress_test_2_cceo_purely_facultative_specific_delicts": 1,
+    "stress_test_3_canons_scanned": 3298,
+    "stress_test_3_true_orphan_paragraphs": 0,
+    "stress_test_3_total_sccs_size_ge_2": 5,
+    "stress_test_4_calendar_days_swept": 36524,
+    "stress_test_4_mass_split_days": 1082,
+    "stress_test_4_abstinence_split_days": 4782,
+    "stress_test_4_any_split_days": 5849
+  },
+  "stress_tests": {
+    "stress_test_1_vulnerable_adult_cube": {
+      "name": "Stress Test 1: Complete 4-Instrument Vulnerable Adult & CSAM Coverage Cube",
+      "symbolic_variable_count": 10,
+      "total_offense_victim_perp_grid": 60,
+      "fragmented_profile_count": 37,
+      "cleric_only_fragmented_count": 6,
+      "cleric_only_fragmented_profiles": [
+        {
+          "offense_kind": "sexualAct",
+          "victim_kind": "habitualImperfectReason",
+          "perpetrator_role": "cleric",
+          "velm_2023": true,
+          "sst_2021": true,
+          "cic_2021": true,
+          "cceo_2023": false
+        },
+        {
+          "offense_kind": "sexualAct",
+          "victim_kind": "vulnerableAdultSituationalOrPhysical",
+          "perpetrator_role": "cleric",
+          "velm_2023": true,
+          "sst_2021": false,
+          "cic_2021": false,
+          "cceo_2023": false
+        },
+        {
+          "offense_kind": "groomingExhibition",
+          "victim_kind": "habitualImperfectReason",
+          "perpetrator_role": "cleric",
+          "velm_2023": true,
+          "sst_2021": true,
+          "cic_2021": true,
+          "cceo_2023": false
+        },
+        {
+          "offense_kind": "groomingExhibition",
+          "victim_kind": "vulnerableAdultSituationalOrPhysical",
+          "perpetrator_role": "cleric",
+          "velm_2023": true,
+          "sst_2021": false,
+          "cic_2021": false,
+          "cceo_2023": false
+        },
+        {
+          "offense_kind": "csam",
+          "victim_kind": "habitualTotalLackOfReason",
+          "perpetrator_role": "cleric",
+          "velm_2023": true,
+          "sst_2021": false,
+          "cic_2021": true,
+          "cceo_2023": true
+        },
+        {
+          "offense_kind": "csam",
+          "victim_kind": "habitualImperfectReason",
+          "perpetrator_role": "cleric",
+          "velm_2023": true,
+          "sst_2021": false,
+          "cic_2021": true,
+          "cceo_2023": false
+        }
+      ],
+      "novel_findings": {
+        "T1_2_csam_habitual_imperfect_four_way_inversion": {
+          "z3_status": "sat",
+          "canons": [
+            "2023 VELM Art. 1 §1 a) iii",
+            "2021 SST Art. 6 §1 n. 2°",
+            "2021 CIC c. 1398 §1 n. 3°",
+            "2023 CCEO c. 1453 §5 n. 3°"
+          ],
+          "summary": "Clerical CSAM involving an adult with habitual imperfect use of reason triggers 2023 VELM and 2021 CIC c. 1398 §1 n. 3°, yet is EXCLUDED from both DDF reservation under 2021 SST Art. 6 §1 n. 2° (minors < 18 only) and 2023 CCEO c. 1453 §5 n. 3° (requiring total habitual lack of reason).",
+          "witness": {
+            "offense_kind": "csam",
+            "victim_kind": "habitualImperfectReason",
+            "perpetrator_role": "cleric",
+            "victim_age_at_delict": 25,
+            "years_elapsed": 1,
+            "victim_age_at_report": 26,
+            "equal_protection_clause_applied": false,
+            "force_or_abuse_of_authority": false,
+            "durante_munere": true,
+            "learned_in_sacramental_seal": false,
+            "coverage": {
+              "velm_2023": true,
+              "sst_2021_ddf_reserved": false,
+              "cic_2021_c1398": true,
+              "cceo_2023_c1453": false,
+              "criminal_action_active": true
+            }
+          }
+        },
+        "T1_3_csam_total_lack_of_reason_sst_exclusion": {
+          "z3_status": "sat",
+          "canons": [
+            "2023 VELM Art. 1 §1 a) iii",
+            "2021 SST Art. 6 §1 n. 2°",
+            "2021 CIC c. 1398 §1 n. 3°",
+            "2023 CCEO c. 1453 §5 n. 3°"
+          ],
+          "summary": "Clerical CSAM involving an adult with total habitual lack of reason is covered by 2023 VELM, 2021 CIC c. 1398 §1 n. 3°, AND 2023 CCEO c. 1453 §5 n. 3°, yet STILL falls OUTSIDE DDF reservation under 2021 SST Art. 6 §1 n. 2° (minorum infra aetatem duodeviginti annorum), inverting the sexual-act inclusion order.",
+          "witness": {
+            "offense_kind": "csam",
+            "victim_kind": "habitualTotalLackOfReason",
+            "perpetrator_role": "cleric",
+            "victim_age_at_delict": 25,
+            "years_elapsed": 1,
+            "victim_age_at_report": 26,
+            "equal_protection_clause_applied": false,
+            "force_or_abuse_of_authority": false,
+            "durante_munere": true,
+            "learned_in_sacramental_seal": false,
+            "coverage": {
+              "velm_2023": true,
+              "sst_2021_ddf_reserved": false,
+              "cic_2021_c1398": true,
+              "cceo_2023_c1453": true,
+              "criminal_action_active": true
+            }
+          }
+        },
+        "T1_4_situational_vulnerable_adult_split": {
+          "z3_status": "sat",
+          "canons": [
+            "2023 VELM Art. 1 §2 b)",
+            "2021 SST Art. 6 §1 n. 1°",
+            "2021 CIC c. 1398 §1 n. 1°",
+            "2023 CCEO c. 1453 §5 n. 1°"
+          ],
+          "summary": "A clerical sexual delict against an adult suffering situational deprivation of liberty or physical infirmity (retaining unimpaired habitual use of reason) triggers 2023 VELM Art. 1 §2 b) yet falls outside 2021 SST Art. 6 §1 n. 1° and outside the literal mental-capacity prongs of CIC c. 1398 §1 n. 1° and CCEO c. 1453 §5 n. 1°.",
+          "witness": {
+            "offense_kind": "sexualAct",
+            "victim_kind": "vulnerableAdultSituationalOrPhysical",
+            "perpetrator_role": "cleric",
+            "victim_age_at_delict": 30,
+            "years_elapsed": 1,
+            "victim_age_at_report": 31,
+            "equal_protection_clause_applied": false,
+            "force_or_abuse_of_authority": false,
+            "durante_munere": true,
+            "learned_in_sacramental_seal": false,
+            "coverage": {
+              "velm_2023": true,
+              "sst_2021_ddf_reserved": false,
+              "cic_2021_c1398": false,
+              "cceo_2023_c1453": false,
+              "criminal_action_active": true
+            }
+          }
+        },
+        "T1_5_lay_moderator_pre_majority_prescription_trap": {
+          "z3_status": "sat_optimized",
+          "canons": [
+            "2023 VELM Art. 6 f)",
+            "2021 SST Art. 6",
+            "2021 CIC cc. 1362 §1 n. 2°, 1398 §2",
+            "2023 CCEO cc. 1152 §2 n. 2°, 1453 §7"
+          ],
+          "summary": "Z3 Optimize synthesizes the exact maximum minor age (age 10) at which sexual abuse by a 2023 VELM Art. 6 f) lay moderator expires under CIC c. 1362 §1 n. 2° / CCEO c. 1152 §2 n. 2° (7-year delict-date prescription) at victim age 17 — BEFORE the victim reaches adulthood — while an identical clerical delict stays active until victim age 38.",
+          "witness": {
+            "offense_kind": "sexualAct",
+            "victim_kind": "minorUnder18",
+            "perpetrator_role": "layModeratorInternationalAssoc",
+            "victim_age_at_delict": 10,
+            "years_elapsed": 7,
+            "victim_age_at_report": 17,
+            "equal_protection_clause_applied": false,
+            "force_or_abuse_of_authority": false,
+            "durante_munere": true,
+            "learned_in_sacramental_seal": false,
+            "coverage": {
+              "velm_2023": true,
+              "sst_2021_ddf_reserved": false,
+              "cic_2021_c1398": true,
+              "cceo_2023_c1453": true,
+              "criminal_action_active": false
+            }
+          }
+        },
+        "T1_6_sacramental_seal_immunity_unsat": {
+          "z3_status": "unsat",
+          "canons": [
+            "2023 VELM Art. 3 §1",
+            "CIC c. 983 §1",
+            "CCEO c. 733 §1"
+          ],
+          "property": "UNSAT: Information learned under the sacramental seal never triggers mandatory VELM reporting."
+        },
+        "T1_7_sst_csam_adults_excluded_unsat": {
+          "z3_status": "unsat",
+          "canons": [
+            "2021 SST Art. 6 §1 n. 2°"
+          ],
+          "property": "UNSAT: 2021 SST Art. 6 §1 n. 2° never reserves CSAM of any person aged >= 18 to the DDF."
+        },
+        "T1_8_noncleric_seven_year_pre18_unsat": {
+          "z3_status": "unsat",
+          "canons": [
+            "2021 CIC c. 1362 §1 n. 2°",
+            "2023 CCEO c. 1152 §2 n. 2°"
+          ],
+          "property": "UNSAT: For every minor aged <= 10, a non-cleric's 7-year delict-date prescription always expires before victim age 18."
+        }
+      }
+    },
+    "stress_test_2_penal_discretion_audit": {
+      "name": "Stress Test 2: Blind Mandatory vs. Facultative Penal Discretion Audit (CIC Book VI x CCEO Title XXVII)",
+      "total_delict_canons_audited": 68,
+      "vocare_peccatores_2023_amended_canons_count": 23,
+      "vocare_peccatores_2023_amended_canons": [
+        1152,
+        1402,
+        1406,
+        1407,
+        1409,
+        1410,
+        1414,
+        1416,
+        1424,
+        1429,
+        1430,
+        1436,
+        1442,
+        1443,
+        1446,
+        1449,
+        1453,
+        1456,
+        1459,
+        1463,
+        1464,
+        1466,
+        1467
+      ],
+      "cic_2021_part_ii_1364_1399": {
+        "range": [
+          1364,
+          1399
+        ],
+        "total_canons": 36,
+        "mandatory_primary_total": 35,
+        "mandatory_only_count": 27,
+        "mandatory_with_optional_addon_count": 8,
+        "mandatory_with_optional_addon_canons": [
+          1364,
+          1365,
+          1370,
+          1379,
+          1382,
+          1390,
+          1392,
+          1395
+        ],
+        "purely_facultative_count": 1,
+        "purely_facultative_canons": [
+          1399
+        ],
+        "other_count": 0
+      },
+      "cceo_post2023_title_xxvii_1436_1467": {
+        "range": [
+          1436,
+          1467
+        ],
+        "total_canons": 32,
+        "mandatory_primary_total": 31,
+        "mandatory_only_count": 27,
+        "mandatory_with_optional_addon_count": 4,
+        "mandatory_with_optional_addon_canons": [
+          1436,
+          1443,
+          1453,
+          1459
+        ],
+        "purely_facultative_count": 1,
+        "purely_facultative_canons": [
+          1440
+        ],
+        "other_count": 0
+      },
+      "novel_findings": {
+        "T2_1_sole_surviving_facultative_specific_delict_cceo_c1440": {
+          "classification": "CONFIRMED_NOVEL_ASYMMETRY",
+          "cic_canon": "CIC 2021 c. 1381",
+          "cic_modality": "MANDATORY (puniatur)",
+          "cic_verbatim": "Reus vetitae communicationis in sacris iusta poena puniatur.",
+          "cceo_canon": "CCEO 1990/post-2023 c. 1440 (untouched by 2023 Vocare Peccatores)",
+          "cceo_modality": "FACULTATIVE (puniri potest)",
+          "cceo_verbatim": "Qui normas iuris de communicatione in sacris violat, congrua poena puniri potest.",
+          "summary": "Across all 35 specific delict canons in 2021 CIC Book VI (cc. 1364-1398), 100% (35/35) carry a mandatory primary sanction (only general catch-all c. 1399 remains purely facultative). Across all 32 specific delict canons in post-2023 CCEO Title XXVII (cc. 1436-1467), 31/32 carry a mandatory primary sanction while EXACTLY ONE specific delict — CCEO c. 1440 (prohibited communicatio in sacris) — was untouched by 2023 Vocare Peccatores and remains purely facultative ('puniri potest'), directly splitting against mandatory 2021 CIC c. 1381 ('puniatur')."
+        },
+        "T2_2_reversed_clerical_addon_discretion_eucharistic_profanation": {
+          "classification": "CONFIRMED_NOVEL_REVERSED_ASYMMETRY",
+          "cic_canon": "CIC 2021 c. 1382 §1",
+          "cic_secondary_modality": "FACULTATIVE (puniri potest)",
+          "cic_verbatim": "§ 1. Qui species consecratas abicit aut in sacrilegum finem abducit vel retinet, in excommunicationem latae sententiae Sedi Apostolicae reservatam incurrit; clericus praeterea alia poena, non exclusa dimissione e statu clericali, puniri potest. § 2. Reus consecrationis in sacrilegum finem unius materiae vel utriusque in eucharistica celebratione aut extra eam pro gravitate delicti puniatur non exclusa dimissione e statu clericali.",
+          "cceo_canon": "CCEO 2023 c. 1442 §1 (Vocare Peccatores Art. 12)",
+          "cceo_secondary_modality": "MANDATORY (puniatur)",
+          "cceo_verbatim": "§ 1. Qui Divinam Eucharistiam abiecit aut in sacrilegum finem abduxit vel retinuit, excommunicatione maiore puniatur et, si clericus est, etiam aliis poenis non exclusa depositione. § 2. Reus consecrationis in sacrilegum finem utriusque sacri doni vel unius in celebratione Divinae Liturgiae aut extra eam pro gravitate delicti puniatur non exclusa depositione.",
+          "summary": "In the opposite direction, for Eucharistic profanation, 2021 CIC c. 1382 §1 makes the additional clerical penalty facultative ('clericus praeterea alia poena, non exclusa dimissione e statu clericali, puniri potest'), whereas 2023 CCEO c. 1442 §1 binds the additional clerical penalty under the same mandatory verb 'puniatur' ('excommunicatione maiore puniatur et, si clericus est, etiam aliis poenis non exclusa depositione')."
+        },
+        "T2_3_structural_delict_coverage_gaps": {
+          "classification": "CONFIRMED_CROSS_CODE_SCOPE_DELTA",
+          "cic_only_delicts": [
+            "CIC 2021 c. 1392 (6-month unauthorized clerical ministry abandonment)",
+            "CIC c. 1399 (general equity penal norm)"
+          ],
+          "cceo_only_delicts": [
+            "CCEO c. 1438 (omitting Hierarch commemoration in Divine Liturgy)",
+            "CCEO c. 1465 (inducing illicit transfer of Church sui iuris contra c. 31)"
+          ]
+        }
+      }
+    },
+    "stress_test_3_structural_corpus_stress": {
+      "name": "Stress Test 3: Blind 3,298-Canon Structural Range, Orphan-Paragraph & Tarjan SCC Audit",
+      "total_canons_scanned": 3298,
+      "cic": {
+        "canons_scanned": 1752,
+        "non_existent_canon_refs": 0,
+        "self_referential_loops": 0,
+        "confirmed_true_orphan_paragraphs": 0,
+        "confirmed_true_orphan_items": 0,
+        "rejected_html_false_positives": [
+          {
+            "source": 1642,
+            "target": 1645,
+            "ref": "can. 1645, § 1",
+            "classification": "FALSE_POSITIVE_VATICAN_HTML_PUNCTUATION_TYPO",
+            "reason": "Target canon 1645 prints '§ 1,' with a comma instead of '§ 1.' in Vatican HTML; paragraph genuinely exists."
+          },
+          {
+            "source": 1394,
+            "target": 694,
+            "ref": "can. 694, § 1, n. 2",
+            "classification": "FALSE_POSITIVE_VATICAN_HTML_ITEM_STYLE",
+            "reason": "2019 Communis Vita c. 694 §1 uses '1)/2)/3)' numbering instead of '1°/2°/3°'; item n. 2 genuinely exists."
+          }
+        ],
+        "explicit_range_citations_count": 34,
+        "point_citation_sccs": [
+          [
+            967,
+            974
+          ],
+          [
+            1358,
+            1361
+          ],
+          [
+            1736,
+            1737
+          ]
+        ],
+        "full_graph_sccs": [
+          [
+            967,
+            974
+          ],
+          [
+            1342,
+            1720
+          ],
+          [
+            1358,
+            1361
+          ],
+          [
+            1736,
+            1737
+          ]
+        ],
+        "cycles_of_size_ge_3": 0
+      },
+      "cceo_with_2015_mmi": {
+        "canons_scanned": 1546,
+        "non_existent_canon_refs": 0,
+        "self_referential_loops": 0,
+        "confirmed_true_orphan_paragraphs": 0,
+        "confirmed_true_orphan_items": 0,
+        "rejected_html_false_positives": [],
+        "explicit_range_citations_count": 36,
+        "point_citation_sccs": [
+          [
+            102,
+            149
+          ]
+        ],
+        "full_graph_sccs": [
+          [
+            102,
+            149
+          ]
+        ],
+        "cycles_of_size_ge_3": 0
+      },
+      "total_explicit_ranges": 70,
+      "confirmed_boundary_drifted_ranges": [
+        {
+          "code": "CCEO",
+          "source_canon": 1084,
+          "cited_range": "cann. 1372-1374",
+          "status": "PRE_EXISTING_CONFIRMED_IN_FULL_CORPUS_AUDIT",
+          "detail": "2015 Mitis et Misericors Iesus reassigned cc. 1372-1373 to processus brevior and shifted the documentary process to cc. 1374-1376; all 69 other ranges across both Codes remain structurally intact (0 new undetected range drifts)."
+        }
+      ],
+      "complete_scc_taxonomy": [
+        {
+          "code": "CIC",
+          "canons": [
+            967,
+            974
+          ],
+          "edge_type": "point_bidirectional",
+          "theme": "Ubique terrarum confession faculty <-> revocation notification"
+        },
+        {
+          "code": "CIC",
+          "canons": [
+            1342,
+            1720
+          ],
+          "edge_type": "range_mediated (cann. 1342-1350)",
+          "theme": "Extrajudicial penal decree <-> procedural requirements"
+        },
+        {
+          "code": "CIC",
+          "canons": [
+            1358,
+            1361
+          ],
+          "edge_type": "point_bidirectional (NEW 2021 Pascite Gregem Dei)",
+          "theme": "Mandatory censure remission upon withdrawal from contumacy (c. 1358 §1) <-> non-invalidating reparation guard ('dari non debet', c. 1361 §4) pointing back to c. 1358 §1",
+          "novel_note": "2021 Pascite created this bidirectional coupling by inserting 'salvo praescripto can. 1361, § 4' into c. 1358 §1 and referencing 'can. 1358, § 1' inside new c. 1361 §4."
+        },
+        {
+          "code": "CIC",
+          "canons": [
+            1736,
+            1737
+          ],
+          "edge_type": "point_bidirectional",
+          "theme": "Interim suspension of administrative decree <-> hierarchical recourse confirmation/revocation"
+        },
+        {
+          "code": "CCEO",
+          "canons": [
+            102,
+            149
+          ],
+          "edge_type": "point_bidirectional",
+          "theme": "Patriarchal Synod deliberative vote <-> terna election for diaspora bishops"
+        }
+      ],
+      "zero_defect_verdict": "CLEAN ZERO-DEFECT ON ORPHANS & NEW DRIFTS: 0 non-existent canon references, 0 self-referential loops, 0 true orphan paragraphs, 0 true orphan items (after filtering 2 Vatican HTML formatting quirks: CIC c. 1645 comma and CIC c. 694 parentheses), 0 cycles of size >= 3, and 0 newly undetected range drifts beyond already-cataloged CCEO c. 1084 (cann. 1372-1374)."
+    },
+    "stress_test_4_century_calendar_sweep": {
+      "name": "Stress Test 4: 100-Year Gregorian Liturgical-Canonical Collision Sweep (2025-2124)",
+      "start_date": "2025-01-01",
+      "end_date": "2124-12-31",
+      "total_years": 100,
+      "leap_years_in_window": 24,
+      "secular_non_leap_year_note": "Year 2100 is not a Gregorian leap year (divisible by 100, not 400), giving exactly 36,524 days rather than 36,525.",
+      "total_calendar_days": 36524,
+      "rare_collisions": {
+        "dec8_sunday_to_dec9_ddw2025_non_obligatory": {
+          "count": 13,
+          "years": [
+            2030,
+            2041,
+            2047,
+            2052,
+            2058,
+            2069,
+            2075,
+            2080,
+            2086,
+            2097,
+            2109,
+            2115,
+            2120
+          ]
+        },
+        "good_friday_on_march_25_in_2025_2124": {
+          "count": 0,
+          "years": [],
+          "exact_2000_2200_occurrences": [
+            2005,
+            2016,
+            2157,
+            2168
+          ],
+          "novel_computus_note": "Exact Meeus/Jones/Butcher computus proves Good Friday NEVER falls on March 25 during 2025-2124 (0 years; both 2039 and 2050 have Easter on April 10 / Good Friday April 8). A 141-year drought separates 2016-03-25 from 2157-03-25."
+        },
+        "annunciation_holy_week_or_octave_to_easter_plus_8": {
+          "total_count": 25,
+          "years": [
+            2027,
+            2029,
+            2032,
+            2035,
+            2040,
+            2043,
+            2046,
+            2054,
+            2059,
+            2062,
+            2065,
+            2070,
+            2073,
+            2081,
+            2084,
+            2086,
+            2092,
+            2097,
+            2100,
+            2103,
+            2108,
+            2111,
+            2116,
+            2119,
+            2122
+          ],
+          "easter_sunday_on_mar25_years": [
+            2035,
+            2046,
+            2103
+          ],
+          "holy_saturday_on_mar25_years": [
+            2062,
+            2073,
+            2084,
+            2119
+          ],
+          "palm_sunday_on_mar25_15day_max_leap_years": [
+            2029,
+            2040,
+            2108
+          ]
+        },
+        "annunciation_lenten_sunday_to_mar26": {
+          "count": 8,
+          "years": [
+            2057,
+            2063,
+            2068,
+            2074,
+            2085,
+            2091,
+            2096,
+            2114
+          ]
+        },
+        "saint_joseph_mar19_holy_week_to_sat_before_palm": {
+          "count": 7,
+          "years": [
+            2035,
+            2046,
+            2062,
+            2073,
+            2084,
+            2103,
+            2119
+          ]
+        },
+        "saint_joseph_mar19_lenten_sunday_to_mar20": {
+          "count": 10,
+          "years": [
+            2028,
+            2034,
+            2045,
+            2051,
+            2056,
+            2079,
+            2090,
+            2102,
+            2113,
+            2124
+          ]
+        },
+        "easter_april_25_corpus_christi_john_baptist_collision": {
+          "count": 1,
+          "years": [
+            2038
+          ]
+        },
+        "sacred_heart_on_jun24_john_baptist": {
+          "count": 4,
+          "years": [
+            2033,
+            2044,
+            2101,
+            2112
+          ]
+        },
+        "sacred_heart_on_jun29_peter_paul": {
+          "count": 3,
+          "years": [
+            2057,
+            2068,
+            2114
+          ]
+        }
+      },
+      "five_conference_century_divergence": {
+        "jurisdictions": [
+          "universalCIC",
+          "usccb",
+          "cccbCanada",
+          "cbcewEnglandWales",
+          "dbkGermany"
+        ],
+        "mass_obligation_days_per_jurisdiction": {
+          "universalCIC": 6101,
+          "usccb": 5560,
+          "cccbCanada": 5390,
+          "cbcewEnglandWales": 5631,
+          "dbkGermany": 5775
+        },
+        "days_with_mass_obligation_split": 1082,
+        "days_with_friday_abstinence_split": 4782,
+        "days_with_any_mass_or_abstinence_split": 5849,
+        "solemnity_friday_abstinence_lifts_c1251": 336,
+        "lenten_solemnity_friday_lifts_c1251": 29,
+        "pairwise_mass_obligation_divergence_days": {
+          "universalCIC_vs_usccb": 541,
+          "universalCIC_vs_cccbCanada": 711,
+          "universalCIC_vs_cbcewEnglandWales": 470,
+          "universalCIC_vs_dbkGermany": 896,
+          "usccb_vs_cccbCanada": 226,
+          "usccb_vs_cbcewEnglandWales": 361,
+          "usccb_vs_dbkGermany": 611,
+          "cccbCanada_vs_cbcewEnglandWales": 413,
+          "cccbCanada_vs_dbkGermany": 385,
+          "cbcewEnglandWales_vs_dbkGermany": 598
+        }
+      }
+    }
+  }
+}
