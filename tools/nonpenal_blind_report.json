@@ -1,0 +1,2649 @@
+{
+  "corpus_summary": {
+    "cceo_canons": 1546,
+    "cceo_overlay": "2015 Mitis et Misericors Iesus (CCEO cc. 1357-1377)",
+    "cic_canons": 1752,
+    "offline_deterministic": true,
+    "total_canons": 3298
+  },
+  "generator": "tools/nonpenal_blind_hunter.py",
+  "honest_zero_defect_verdicts": [
+    {
+      "detail": "Verified verbatim: CCEO c. 797 §§1-2 provides a complete casus perplexus (omnia parata) dispensation mechanism parallel to CIC c. 1080 §§1-2, including marriage convalidation (§2). Asymmetries are strictly scoped to eparchial-right monastery/order vows (c. 795 §1 n. 2°), deacon exclusion (c. 796 §2), and technology-neutral inaccessibility wording (c. 796 §3 vs. c. 1079 §4).",
+      "id": "ZERO-01",
+      "scope": "CCEO c. 797 vs. CIC c. 1080 Casus Perplexus Existence & Convalidation",
+      "verdict": "NO_MISSING_LACUNA"
+    },
+    {
+      "detail": "Verified verbatim: Both Codes enforce identical core validity rules: absolute majority of those present for collegial consent (§1), unanimous consent for individuals uti singularum (§2 n. 1°), and invalidity whenever required consent OR counsel is not sought/heard (§§1-2).",
+      "id": "ZERO-02",
+      "scope": "Core CIC c. 127 §§1-2 vs. CCEO c. 934 §§1-2 Quorum & Unheard-Consultation Nullity",
+      "verdict": "STRICT_CONVERGENCE"
+    },
+    {
+      "detail": "All 4 Z3 UNSAT invariants confirm zero local or emergency bypass for: unheard required consultation/consent (Z3-SAFE-1), omitted homicide/abortion or missing offense count (Z3-SAFE-2), direct/2nd-collateral consanguinity and danger-of-death priesthood (Z3-SAFE-3), and constitutive, procedural/penal, or clerical celibacy laws (Z3-SAFE-4).",
+      "id": "ZERO-03",
+      "scope": "Universal Indispensable Safety Floors Across Both Codes",
+      "verdict": "ZERO_VIOLATIONS_UNSAT"
+    }
+  ],
+  "scan_a_governance_census": {
+    "CCEO": {
+      "both_canons": [
+        85,
+        89,
+        90,
+        100,
+        120,
+        186,
+        213,
+        263,
+        269,
+        282,
+        319,
+        414,
+        422,
+        438,
+        439,
+        440,
+        486,
+        487,
+        506,
+        507,
+        544,
+        548,
+        551,
+        575,
+        642,
+        873,
+        928,
+        934,
+        1024,
+        1037,
+        1038,
+        1049,
+        1054,
+        1205,
+        1391,
+        1449
+      ],
+      "both_count": 36,
+      "consensus_only_count": 96,
+      "consilium_only_count": 47,
+      "divisions": [
+        {
+          "both_count": 0,
+          "consensus_canons": [],
+          "consensus_count": 0,
+          "consilium_canons": [],
+          "consilium_count": 0,
+          "division": "Canones Praeliminares",
+          "end": 6,
+          "start": 1,
+          "total_canons": 6,
+          "union_count": 0
+        },
+        {
+          "both_count": 0,
+          "consensus_canons": [
+            19
+          ],
+          "consensus_count": 1,
+          "consilium_canons": [],
+          "consilium_count": 0,
+          "division": "Title I: Christian Faithful",
+          "end": 26,
+          "start": 7,
+          "total_canons": 20,
+          "union_count": 1
+        },
+        {
+          "both_count": 0,
+          "consensus_canons": [
+            32
+          ],
+          "consensus_count": 1,
+          "consilium_canons": [],
+          "consilium_count": 0,
+          "division": "Title II: Churches sui iuris & Rites",
+          "end": 41,
+          "start": 27,
+          "total_canons": 15,
+          "union_count": 1
+        },
+        {
+          "both_count": 0,
+          "consensus_canons": [],
+          "consensus_count": 0,
+          "consilium_canons": [],
+          "consilium_count": 0,
+          "division": "Title III: Supreme Authority",
+          "end": 54,
+          "start": 42,
+          "total_canons": 13,
+          "union_count": 0
+        },
+        {
+          "both_count": 5,
+          "consensus_canons": [
+            57,
+            62,
+            65,
+            83,
+            85,
+            89,
+            90,
+            98,
+            100,
+            102,
+            104,
+            106,
+            108,
+            110,
+            119,
+            120,
+            122,
+            130,
+            141,
+            143
+          ],
+          "consensus_count": 20,
+          "consilium_canons": [
+            85,
+            89,
+            90,
+            100,
+            112,
+            114,
+            120,
+            126,
+            139,
+            146
+          ],
+          "consilium_count": 10,
+          "division": "Title IV: Patriarchal Churches",
+          "end": 150,
+          "start": 55,
+          "total_canons": 96,
+          "union_count": 25
+        },
+        {
+          "both_count": 0,
+          "consensus_canons": [],
+          "consensus_count": 0,
+          "consilium_canons": [],
+          "consilium_count": 0,
+          "division": "Title V: Major Archiepiscopal Churches",
+          "end": 154,
+          "start": 151,
+          "total_canons": 4,
+          "union_count": 0
+        },
+        {
+          "both_count": 0,
+          "consensus_canons": [
+            167,
+            170,
+            173,
+            176
+          ],
+          "consensus_count": 4,
+          "consilium_canons": [],
+          "consilium_count": 0,
+          "division": "Title VI: Metropolitan & Other Churches",
+          "end": 176,
+          "start": 155,
+          "total_canons": 22,
+          "union_count": 4
+        },
+        {
+          "both_count": 5,
+          "consensus_canons": [
+            186,
+            200,
+            210,
+            211,
+            213,
+            231,
+            233,
+            247,
+            255,
+            263,
+            269,
+            271,
+            282,
+            284
+          ],
+          "consensus_count": 14,
+          "consilium_canons": [
+            186,
+            213,
+            220,
+            232,
+            236,
+            241,
+            262,
+            263,
+            269,
+            270,
+            276,
+            277,
+            280,
+            282,
+            285,
+            291,
+            301
+          ],
+          "consilium_count": 17,
+          "division": "Title VII: Eparchies & Bishops",
+          "end": 310,
+          "start": 177,
+          "total_canons": 134,
+          "union_count": 26
+        },
+        {
+          "both_count": 1,
+          "consensus_canons": [
+            314,
+            319
+          ],
+          "consensus_count": 2,
+          "consilium_canons": [
+            319
+          ],
+          "consilium_count": 1,
+          "division": "Title VIII: Exarchies & Exarchs",
+          "end": 321,
+          "start": 311,
+          "total_canons": 11,
+          "union_count": 2
+        },
+        {
+          "both_count": 0,
+          "consensus_canons": [],
+          "consensus_count": 0,
+          "consilium_canons": [],
+          "consilium_count": 0,
+          "division": "Title IX: Assemblies of Hierarchs",
+          "end": 322,
+          "start": 322,
+          "total_canons": 1,
+          "union_count": 0
+        },
+        {
+          "both_count": 0,
+          "consensus_canons": [
+            334,
+            357,
+            363,
+            365,
+            388,
+            397
+          ],
+          "consensus_count": 6,
+          "consilium_canons": [
+            385,
+            390
+          ],
+          "consilium_count": 2,
+          "division": "Title X: Clerics",
+          "end": 398,
+          "start": 323,
+          "total_canons": 76,
+          "union_count": 8
+        },
+        {
+          "both_count": 0,
+          "consensus_canons": [],
+          "consensus_count": 0,
+          "consilium_canons": [],
+          "consilium_count": 0,
+          "division": "Title XI: Laity",
+          "end": 409,
+          "start": 399,
+          "total_canons": 11,
+          "union_count": 0
+        },
+        {
+          "both_count": 12,
+          "consensus_canons": [
+            414,
+            415,
+            422,
+            431,
+            432,
+            436,
+            437,
+            438,
+            439,
+            440,
+            444,
+            447,
+            464,
+            477,
+            480,
+            482,
+            483,
+            485,
+            486,
+            487,
+            488,
+            490,
+            498,
+            499,
+            500,
+            506,
+            507,
+            508,
+            509,
+            516,
+            521,
+            522,
+            527,
+            529,
+            534,
+            544,
+            545,
+            546,
+            548,
+            551,
+            552,
+            562
+          ],
+          "consensus_count": 42,
+          "consilium_canons": [
+            414,
+            422,
+            438,
+            439,
+            440,
+            452,
+            456,
+            475,
+            486,
+            487,
+            489,
+            492,
+            496,
+            497,
+            506,
+            507,
+            510,
+            539,
+            544,
+            548,
+            549,
+            551
+          ],
+          "consilium_count": 22,
+          "division": "Title XII: Monks & Religious",
+          "end": 572,
+          "start": 410,
+          "total_canons": 163,
+          "union_count": 52
+        },
+        {
+          "both_count": 1,
+          "consensus_canons": [
+            575,
+            578,
+            579,
+            583
+          ],
+          "consensus_count": 4,
+          "consilium_canons": [
+            575
+          ],
+          "consilium_count": 1,
+          "division": "Title XIII: Associations of Faithful",
+          "end": 583,
+          "start": 573,
+          "total_canons": 11,
+          "union_count": 4
+        },
+        {
+          "both_count": 0,
+          "consensus_canons": [],
+          "consensus_count": 0,
+          "consilium_canons": [],
+          "consilium_count": 0,
+          "division": "Title XIV: Evangelization of Nations",
+          "end": 594,
+          "start": 584,
+          "total_canons": 11,
+          "union_count": 0
+        },
+        {
+          "both_count": 1,
+          "consensus_canons": [
+            642,
+            657,
+            663
+          ],
+          "consensus_count": 3,
+          "consilium_canons": [
+            642
+          ],
+          "consilium_count": 1,
+          "division": "Title XV: Ecclesiastical Magisterium",
+          "end": 666,
+          "start": 595,
+          "total_canons": 72,
+          "union_count": 3
+        },
+        {
+          "both_count": 1,
+          "consensus_canons": [
+            727,
+            750,
+            870,
+            873,
+            887,
+            888
+          ],
+          "consensus_count": 6,
+          "consilium_canons": [
+            762,
+            763,
+            792,
+            873
+          ],
+          "consilium_count": 4,
+          "division": "Title XVI: Divine Worship & Sacraments",
+          "end": 895,
+          "start": 667,
+          "total_canons": 229,
+          "union_count": 9
+        },
+        {
+          "both_count": 0,
+          "consensus_canons": [
+            898
+          ],
+          "consensus_count": 1,
+          "consilium_canons": [],
+          "consilium_count": 0,
+          "division": "Title XVII: Baptized Non-Catholics",
+          "end": 901,
+          "start": 896,
+          "total_canons": 6,
+          "union_count": 1
+        },
+        {
+          "both_count": 0,
+          "consensus_canons": [],
+          "consensus_count": 0,
+          "consilium_canons": [],
+          "consilium_count": 0,
+          "division": "Title XVIII: Ecumenism",
+          "end": 908,
+          "start": 902,
+          "total_canons": 7,
+          "union_count": 0
+        },
+        {
+          "both_count": 2,
+          "consensus_canons": [
+            916,
+            924,
+            928,
+            934
+          ],
+          "consensus_count": 4,
+          "consilium_canons": [
+            927,
+            928,
+            934
+          ],
+          "consilium_count": 3,
+          "division": "Title XIX: Persons & Juridic Acts",
+          "end": 935,
+          "start": 909,
+          "total_canons": 27,
+          "union_count": 5
+        },
+        {
+          "both_count": 0,
+          "consensus_canons": [],
+          "consensus_count": 0,
+          "consilium_canons": [],
+          "consilium_count": 0,
+          "division": "Title XX: Offices",
+          "end": 978,
+          "start": 936,
+          "total_canons": 43,
+          "union_count": 0
+        },
+        {
+          "both_count": 0,
+          "consensus_canons": [],
+          "consensus_count": 0,
+          "consilium_canons": [],
+          "consilium_count": 0,
+          "division": "Title XXI: Power of Governance",
+          "end": 995,
+          "start": 979,
+          "total_canons": 17,
+          "union_count": 0
+        },
+        {
+          "both_count": 0,
+          "consensus_canons": [],
+          "consensus_count": 0,
+          "consilium_canons": [],
+          "consilium_count": 0,
+          "division": "Title XXII: Recourse Against Decrees",
+          "end": 1006,
+          "start": 996,
+          "total_canons": 11,
+          "union_count": 0
+        },
+        {
+          "both_count": 5,
+          "consensus_canons": [
+            1012,
+            1015,
+            1024,
+            1028,
+            1035,
+            1036,
+            1037,
+            1038,
+            1039,
+            1048,
+            1049,
+            1054
+          ],
+          "consensus_count": 12,
+          "consilium_canons": [
+            1020,
+            1024,
+            1037,
+            1038,
+            1049,
+            1054
+          ],
+          "consilium_count": 6,
+          "division": "Title XXIII: Temporal Goods",
+          "end": 1054,
+          "start": 1007,
+          "total_canons": 48,
+          "union_count": 13
+        },
+        {
+          "both_count": 0,
+          "consensus_canons": [
+            1062,
+            1063,
+            1067,
+            1102,
+            1138
+          ],
+          "consensus_count": 5,
+          "consilium_canons": [
+            1084,
+            1087,
+            1137
+          ],
+          "consilium_count": 3,
+          "division": "Title XXIV: Trials in General",
+          "end": 1184,
+          "start": 1055,
+          "total_canons": 130,
+          "union_count": 8
+        },
+        {
+          "both_count": 1,
+          "consensus_canons": [
+            1205
+          ],
+          "consensus_count": 1,
+          "consilium_canons": [
+            1205
+          ],
+          "consilium_count": 1,
+          "division": "Title XXV: Contentious Trial",
+          "end": 1356,
+          "start": 1185,
+          "total_canons": 172,
+          "union_count": 1
+        },
+        {
+          "both_count": 1,
+          "consensus_canons": [
+            1391
+          ],
+          "consensus_count": 1,
+          "consilium_canons": [
+            1373,
+            1383,
+            1391,
+            1394,
+            1399
+          ],
+          "consilium_count": 5,
+          "division": "Title XXVI: Special Processes",
+          "end": 1400,
+          "start": 1357,
+          "total_canons": 44,
+          "union_count": 5
+        },
+        {
+          "both_count": 1,
+          "consensus_canons": [
+            1406,
+            1423,
+            1429,
+            1449
+          ],
+          "consensus_count": 4,
+          "consilium_canons": [
+            1403,
+            1420,
+            1438,
+            1449
+          ],
+          "consilium_count": 4,
+          "division": "Title XXVII: Penal Sanctions",
+          "end": 1467,
+          "start": 1401,
+          "total_canons": 67,
+          "union_count": 7
+        },
+        {
+          "both_count": 0,
+          "consensus_canons": [],
+          "consensus_count": 0,
+          "consilium_canons": [
+            1469,
+            1473
+          ],
+          "consilium_count": 2,
+          "division": "Title XXVIII: Penal Procedure",
+          "end": 1487,
+          "start": 1468,
+          "total_canons": 20,
+          "union_count": 2
+        },
+        {
+          "both_count": 0,
+          "consensus_canons": [
+            1507
+          ],
+          "consensus_count": 1,
+          "consilium_canons": [
+            1517
+          ],
+          "consilium_count": 1,
+          "division": "Title XXIX: Law, Custom & Admin Acts",
+          "end": 1539,
+          "start": 1488,
+          "total_canons": 52,
+          "union_count": 2
+        },
+        {
+          "both_count": 0,
+          "consensus_canons": [],
+          "consensus_count": 0,
+          "consilium_canons": [],
+          "consilium_count": 0,
+          "division": "Title XXX: Prescription & Time",
+          "end": 1546,
+          "start": 1540,
+          "total_canons": 7,
+          "union_count": 0
+        }
+      ],
+      "excluded_non_governance_consensus_canons": [
+        {
+          "canon": 769,
+          "reason": "spousal_consent_ordination_document"
+        },
+        {
+          "canon": 776,
+          "reason": "matrimonial_consent_chapter"
+        },
+        {
+          "canon": 781,
+          "reason": "matrimonial_consent_chapter"
+        },
+        {
+          "canon": 816,
+          "reason": "matrimonial_consent_chapter"
+        },
+        {
+          "canon": 817,
+          "reason": "matrimonial_consent_chapter"
+        },
+        {
+          "canon": 819,
+          "reason": "matrimonial_consent_chapter"
+        },
+        {
+          "canon": 821,
+          "reason": "matrimonial_consent_chapter"
+        },
+        {
+          "canon": 822,
+          "reason": "matrimonial_consent_chapter"
+        },
+        {
+          "canon": 823,
+          "reason": "matrimonial_consent_chapter"
+        },
+        {
+          "canon": 824,
+          "reason": "matrimonial_consent_chapter"
+        },
+        {
+          "canon": 827,
+          "reason": "matrimonial_consent_chapter"
+        },
+        {
+          "canon": 837,
+          "reason": "matrimonial_consent_chapter"
+        },
+        {
+          "canon": 839,
+          "reason": "matrimonial_consent_chapter"
+        },
+        {
+          "canon": 843,
+          "reason": "matrimonial_consent_chapter"
+        },
+        {
+          "canon": 844,
+          "reason": "matrimonial_consent_chapter"
+        },
+        {
+          "canon": 845,
+          "reason": "matrimonial_consent_chapter"
+        },
+        {
+          "canon": 846,
+          "reason": "matrimonial_consent_chapter"
+        },
+        {
+          "canon": 848,
+          "reason": "matrimonial_consent_chapter"
+        },
+        {
+          "canon": 850,
+          "reason": "matrimonial_consent_chapter"
+        },
+        {
+          "canon": 851,
+          "reason": "matrimonial_consent_chapter"
+        },
+        {
+          "canon": 1136,
+          "reason": "parent_guardian_litigation_consent"
+        },
+        {
+          "canon": 1364,
+          "reason": "matrimonial_defectu_consensus_mmi2015"
+        }
+      ],
+      "excluded_non_governance_consensus_count": 22,
+      "governance_consensus_canons": [
+        19,
+        32,
+        57,
+        62,
+        65,
+        83,
+        85,
+        89,
+        90,
+        98,
+        100,
+        102,
+        104,
+        106,
+        108,
+        110,
+        119,
+        120,
+        122,
+        130,
+        141,
+        143,
+        167,
+        170,
+        173,
+        176,
+        186,
+        200,
+        210,
+        211,
+        213,
+        231,
+        233,
+        247,
+        255,
+        263,
+        269,
+        271,
+        282,
+        284,
+        314,
+        319,
+        334,
+        357,
+        363,
+        365,
+        388,
+        397,
+        414,
+        415,
+        422,
+        431,
+        432,
+        436,
+        437,
+        438,
+        439,
+        440,
+        444,
+        447,
+        464,
+        477,
+        480,
+        482,
+        483,
+        485,
+        486,
+        487,
+        488,
+        490,
+        498,
+        499,
+        500,
+        506,
+        507,
+        508,
+        509,
+        516,
+        521,
+        522,
+        527,
+        529,
+        534,
+        544,
+        545,
+        546,
+        548,
+        551,
+        552,
+        562,
+        575,
+        578,
+        579,
+        583,
+        642,
+        657,
+        663,
+        727,
+        750,
+        870,
+        873,
+        887,
+        888,
+        898,
+        916,
+        924,
+        928,
+        934,
+        1012,
+        1015,
+        1024,
+        1028,
+        1035,
+        1036,
+        1037,
+        1038,
+        1039,
+        1048,
+        1049,
+        1054,
+        1062,
+        1063,
+        1067,
+        1102,
+        1138,
+        1205,
+        1391,
+        1406,
+        1423,
+        1429,
+        1449,
+        1507
+      ],
+      "governance_consensus_count": 132,
+      "governance_consensus_pct": 8.54,
+      "governance_consilium_canons": [
+        85,
+        89,
+        90,
+        100,
+        112,
+        114,
+        120,
+        126,
+        139,
+        146,
+        186,
+        213,
+        220,
+        232,
+        236,
+        241,
+        262,
+        263,
+        269,
+        270,
+        276,
+        277,
+        280,
+        282,
+        285,
+        291,
+        301,
+        319,
+        385,
+        390,
+        414,
+        422,
+        438,
+        439,
+        440,
+        452,
+        456,
+        475,
+        486,
+        487,
+        489,
+        492,
+        496,
+        497,
+        506,
+        507,
+        510,
+        539,
+        544,
+        548,
+        549,
+        551,
+        575,
+        642,
+        762,
+        763,
+        792,
+        873,
+        927,
+        928,
+        934,
+        1020,
+        1024,
+        1037,
+        1038,
+        1049,
+        1054,
+        1084,
+        1087,
+        1137,
+        1205,
+        1373,
+        1383,
+        1391,
+        1394,
+        1399,
+        1403,
+        1420,
+        1438,
+        1449,
+        1469,
+        1473,
+        1517
+      ],
+      "governance_consilium_count": 83,
+      "governance_consilium_pct": 5.37,
+      "named_bodies": {
+        "college_of_consultors": {
+          "canons": [
+            214,
+            220,
+            221,
+            226,
+            231,
+            232,
+            233,
+            255,
+            262,
+            263,
+            270,
+            271,
+            284,
+            319,
+            363,
+            750,
+            928,
+            1036
+          ],
+          "count": 18
+        },
+        "council_of_hierarchs": {
+          "canons": [
+            155,
+            156,
+            157,
+            159,
+            164,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            171,
+            173,
+            211,
+            322,
+            330,
+            334,
+            585,
+            621,
+            652,
+            657,
+            664,
+            671,
+            709,
+            727,
+            760,
+            898
+          ],
+          "count": 27
+        },
+        "finance_council": {
+          "canons": [
+            225,
+            243,
+            261,
+            262,
+            263,
+            1012,
+            1036
+          ],
+          "count": 7
+        },
+        "permanent_synod": {
+          "canons": [
+            65,
+            82,
+            83,
+            85,
+            90,
+            95,
+            100,
+            102,
+            104,
+            106,
+            112,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            127,
+            141,
+            186,
+            210,
+            213,
+            220,
+            231,
+            232,
+            233,
+            314,
+            357,
+            363,
+            397,
+            438,
+            440,
+            486,
+            506,
+            507,
+            575,
+            579,
+            583,
+            888,
+            928,
+            1036,
+            1037,
+            1054,
+            1062,
+            1063,
+            1084,
+            1087,
+            1406
+          ],
+          "count": 51
+        },
+        "presbyteral_council": {
+          "canons": [
+            236,
+            238,
+            263,
+            265,
+            266,
+            267,
+            268,
+            269,
+            270,
+            271,
+            276,
+            280,
+            282,
+            291,
+            319,
+            873,
+            1391
+          ],
+          "count": 17
+        },
+        "superior_council": {
+          "canons": [
+            264,
+            444,
+            447,
+            453,
+            456,
+            464,
+            477,
+            482,
+            485,
+            488,
+            489,
+            490,
+            492,
+            496,
+            497,
+            498,
+            499,
+            500,
+            508,
+            516,
+            521,
+            522,
+            527,
+            534,
+            544,
+            545,
+            546,
+            547,
+            548,
+            549,
+            551,
+            552
+          ],
+          "count": 32
+        },
+        "synod_of_bishops": {
+          "canons": [
+            46,
+            57,
+            63,
+            65,
+            66,
+            68,
+            69,
+            70,
+            72,
+            73,
+            75,
+            76,
+            77,
+            82,
+            85,
+            87,
+            98,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            115,
+            119,
+            121,
+            122,
+            125,
+            126,
+            128,
+            130,
+            133,
+            137,
+            138,
+            140,
+            141,
+            144,
+            145,
+            146,
+            148,
+            149,
+            150,
+            153,
+            182,
+            183,
+            186,
+            206,
+            210,
+            211,
+            213,
+            314,
+            330,
+            334,
+            397,
+            431,
+            440,
+            585,
+            621,
+            642,
+            652,
+            657,
+            664,
+            671,
+            709,
+            727,
+            760,
+            898,
+            928,
+            1036,
+            1037,
+            1062,
+            1063,
+            1067,
+            1423
+          ],
+          "count": 80
+        }
+      },
+      "raw_consensus_count": 154,
+      "total_canons": 1546,
+      "union_count": 179,
+      "union_pct": 11.58
+    },
+    "CIC": {
+      "both_canons": [
+        127,
+        320,
+        500,
+        726,
+        1215,
+        1222,
+        1277,
+        1292,
+        1524
+      ],
+      "both_count": 9,
+      "consensus_only_count": 42,
+      "consilium_only_count": 37,
+      "divisions": [
+        {
+          "both_count": 1,
+          "consensus_canons": [
+            127,
+            174
+          ],
+          "consensus_count": 2,
+          "consilium_canons": [
+            50,
+            127
+          ],
+          "consilium_count": 2,
+          "division": "Book I: General Norms",
+          "end": 203,
+          "start": 1,
+          "total_canons": 203,
+          "union_count": 3
+        },
+        {
+          "both_count": 3,
+          "consensus_canons": [
+            216,
+            272,
+            297,
+            300,
+            307,
+            312,
+            320,
+            390,
+            442,
+            455,
+            485,
+            488,
+            500,
+            520,
+            587,
+            609,
+            611,
+            612,
+            627,
+            638,
+            647,
+            665,
+            682,
+            684,
+            686,
+            688,
+            690,
+            703,
+            726,
+            733,
+            743,
+            744,
+            745
+          ],
+          "consensus_count": 33,
+          "consilium_canons": [
+            317,
+            318,
+            320,
+            377,
+            448,
+            461,
+            494,
+            500,
+            509,
+            515,
+            524,
+            528,
+            531,
+            536,
+            547,
+            567,
+            595,
+            616,
+            630,
+            689,
+            691,
+            697,
+            726
+          ],
+          "consilium_count": 23,
+          "division": "Book II: People of God",
+          "end": 746,
+          "start": 204,
+          "total_canons": 543,
+          "union_count": 53
+        },
+        {
+          "both_count": 0,
+          "consensus_canons": [
+            764,
+            803,
+            808
+          ],
+          "consensus_count": 3,
+          "consilium_canons": [],
+          "consilium_count": 0,
+          "division": "Book III: Teaching Function",
+          "end": 833,
+          "start": 747,
+          "total_canons": 87,
+          "union_count": 3
+        },
+        {
+          "both_count": 2,
+          "consensus_canons": [
+            1003,
+            1018,
+            1177,
+            1215,
+            1222,
+            1223
+          ],
+          "consensus_count": 6,
+          "consilium_canons": [
+            858,
+            971,
+            1041,
+            1044,
+            1127,
+            1215,
+            1222
+          ],
+          "consilium_count": 7,
+          "division": "Book IV: Sanctifying Function",
+          "end": 1253,
+          "start": 834,
+          "total_canons": 420,
+          "union_count": 11
+        },
+        {
+          "both_count": 2,
+          "consensus_canons": [
+            1277,
+            1284,
+            1292
+          ],
+          "consensus_count": 3,
+          "consilium_canons": [
+            1263,
+            1277,
+            1281,
+            1292,
+            1305,
+            1310
+          ],
+          "consilium_count": 6,
+          "division": "Book V: Temporal Goods",
+          "end": 1310,
+          "start": 1254,
+          "total_canons": 57,
+          "union_count": 7
+        },
+        {
+          "both_count": 0,
+          "consensus_canons": [
+            1337,
+            1376
+          ],
+          "consensus_count": 2,
+          "consilium_canons": [],
+          "consilium_count": 0,
+          "division": "Book VI: Penal Sanctions",
+          "end": 1399,
+          "start": 1311,
+          "total_canons": 89,
+          "union_count": 2
+        },
+        {
+          "both_count": 1,
+          "consensus_canons": [
+            1524,
+            1678
+          ],
+          "consensus_count": 2,
+          "consilium_canons": [
+            1479,
+            1524,
+            1699,
+            1707,
+            1718,
+            1742,
+            1745,
+            1750
+          ],
+          "consilium_count": 8,
+          "division": "Book VII: Processes",
+          "end": 1752,
+          "start": 1400,
+          "total_canons": 353,
+          "union_count": 9
+        }
+      ],
+      "excluded_non_governance_consensus_canons": [
+        {
+          "canon": 1031,
+          "reason": "spousal_consent_permanent_diaconate"
+        },
+        {
+          "canon": 1050,
+          "reason": "spousal_consent_ordination_document"
+        },
+        {
+          "canon": 1057,
+          "reason": "matrimonial_consent_chapter"
+        },
+        {
+          "canon": 1096,
+          "reason": "matrimonial_consent_chapter"
+        },
+        {
+          "canon": 1098,
+          "reason": "matrimonial_consent_chapter"
+        },
+        {
+          "canon": 1099,
+          "reason": "matrimonial_consent_chapter"
+        },
+        {
+          "canon": 1100,
+          "reason": "matrimonial_consent_chapter"
+        },
+        {
+          "canon": 1101,
+          "reason": "matrimonial_consent_chapter"
+        },
+        {
+          "canon": 1104,
+          "reason": "matrimonial_consent_chapter"
+        },
+        {
+          "canon": 1107,
+          "reason": "matrimonial_consent_chapter"
+        },
+        {
+          "canon": 1108,
+          "reason": "matrimonial_consent_chapter"
+        },
+        {
+          "canon": 1120,
+          "reason": "matrimonial_consent_chapter"
+        },
+        {
+          "canon": 1127,
+          "reason": "matrimonial_consent_chapter"
+        },
+        {
+          "canon": 1156,
+          "reason": "matrimonial_consent_chapter"
+        },
+        {
+          "canon": 1157,
+          "reason": "matrimonial_consent_chapter"
+        },
+        {
+          "canon": 1158,
+          "reason": "matrimonial_consent_chapter"
+        },
+        {
+          "canon": 1159,
+          "reason": "matrimonial_consent_chapter"
+        },
+        {
+          "canon": 1161,
+          "reason": "matrimonial_consent_chapter"
+        },
+        {
+          "canon": 1162,
+          "reason": "matrimonial_consent_chapter"
+        },
+        {
+          "canon": 1163,
+          "reason": "matrimonial_consent_chapter"
+        },
+        {
+          "canon": 1324,
+          "reason": "mental_voluntatis_consensum_imputability"
+        },
+        {
+          "canon": 1478,
+          "reason": "parent_guardian_litigation_consent"
+        }
+      ],
+      "excluded_non_governance_consensus_count": 22,
+      "governance_consensus_canons": [
+        127,
+        174,
+        216,
+        272,
+        297,
+        300,
+        307,
+        312,
+        320,
+        390,
+        442,
+        455,
+        485,
+        488,
+        500,
+        520,
+        587,
+        609,
+        611,
+        612,
+        627,
+        638,
+        647,
+        665,
+        682,
+        684,
+        686,
+        688,
+        690,
+        703,
+        726,
+        733,
+        743,
+        744,
+        745,
+        764,
+        803,
+        808,
+        1003,
+        1018,
+        1177,
+        1215,
+        1222,
+        1223,
+        1277,
+        1284,
+        1292,
+        1337,
+        1376,
+        1524,
+        1678
+      ],
+      "governance_consensus_count": 51,
+      "governance_consensus_pct": 2.91,
+      "governance_consilium_canons": [
+        50,
+        127,
+        317,
+        318,
+        320,
+        377,
+        448,
+        461,
+        494,
+        500,
+        509,
+        515,
+        524,
+        528,
+        531,
+        536,
+        547,
+        567,
+        595,
+        616,
+        630,
+        689,
+        691,
+        697,
+        726,
+        858,
+        971,
+        1041,
+        1044,
+        1127,
+        1215,
+        1222,
+        1263,
+        1277,
+        1281,
+        1292,
+        1305,
+        1310,
+        1479,
+        1524,
+        1699,
+        1707,
+        1718,
+        1742,
+        1745,
+        1750
+      ],
+      "governance_consilium_count": 46,
+      "governance_consilium_pct": 2.63,
+      "named_bodies": {
+        "college_of_consultors": {
+          "canons": [
+            272,
+            377,
+            382,
+            404,
+            413,
+            419,
+            421,
+            422,
+            485,
+            494,
+            501,
+            502,
+            833,
+            1018,
+            1277,
+            1292
+          ],
+          "count": 16
+        },
+        "council_of_hierarchs": {
+          "canons": [],
+          "count": 0
+        },
+        "finance_council": {
+          "canons": [
+            423,
+            491,
+            492,
+            493,
+            494,
+            537,
+            1263,
+            1277,
+            1280,
+            1281,
+            1287,
+            1292,
+            1310
+          ],
+          "count": 13
+        },
+        "permanent_synod": {
+          "canons": [],
+          "count": 0
+        },
+        "presbyteral_council": {
+          "canons": [
+            443,
+            461,
+            463,
+            495,
+            496,
+            497,
+            498,
+            499,
+            500,
+            501,
+            502,
+            515,
+            531,
+            536,
+            1215,
+            1222,
+            1263,
+            1742
+          ],
+          "count": 18
+        },
+        "superior_council": {
+          "canons": [
+            638,
+            647,
+            656,
+            665,
+            686,
+            688,
+            689,
+            690,
+            691,
+            694,
+            697,
+            699,
+            703,
+            720,
+            726,
+            743,
+            744,
+            745
+          ],
+          "count": 18
+        },
+        "synod_of_bishops": {
+          "canons": [
+            334,
+            342,
+            343,
+            344,
+            345,
+            346,
+            347,
+            348,
+            833
+          ],
+          "count": 9
+        }
+      },
+      "raw_consensus_count": 73,
+      "total_canons": 1752,
+      "union_count": 88,
+      "union_pct": 5.02
+    },
+    "combined": {
+      "cceo_to_cic_consensus_density_ratio": 2.933,
+      "cceo_to_cic_consilium_density_ratio": 2.045,
+      "governance_consensus_total": 183,
+      "governance_consilium_total": 129,
+      "governance_union_total": 267,
+      "total_canons": 3298
+    }
+  },
+  "scan_a_procedural_and_governance_findings": {
+    "governance_comparisons": [
+      {
+        "anchors": [
+          {
+            "canon": 1263,
+            "code": "CIC",
+            "verbatim_latin": "auditis consilio a rebus oeconomicis et consilio presbyterali",
+            "verified_in_corpus": true
+          },
+          {
+            "canon": 1012,
+            "code": "CCEO",
+            "verbatim_latin": "de consensu consilii a rebus oeconomicis imponendi personis iuridicis sibi subditis tributa",
+            "verified_in_corpus": true
+          },
+          {
+            "canon": 1012,
+            "code": "CCEO",
+            "verbatim_latin": "nullum vero tributum imponi potest super oblationibus receptis occasione celebrationis Divinae Liturgiae.",
+            "verified_in_corpus": true
+          }
+        ],
+        "cceo_modality": "consensus (finance council only; presbyteral council omitted)",
+        "cceo_ref": "CCEO c. 1012 §1",
+        "cic_modality": "consilium (finance council + presbyteral council)",
+        "cic_ref": "CIC c. 1263",
+        "classification": "technical_validity_liceity_flip",
+        "id": "GOV-01",
+        "lean_theorem": "gov01_taxation_orthogonal_two_way_validity_flip",
+        "summary": "Orthogonal two-way flip: (a) if both councils are heard and the finance council votes NO, the tax is VALID in CIC (c. 1263 requires only consilium) yet INVALID in CCEO (c. 1012 §1 requires binding consensus under c. 934 §1); (b) conversely, if the finance council consents but the presbyteral council is omitted, the tax is INVALID in CIC (c. 1263 + c. 127 §1) yet VALID in CCEO (which omits the presbyteral council and protects Divine Liturgy stipends).",
+        "title": "Diocesan / Eparchial Taxation — Two-Way Orthogonal Validity/Liceity Flip",
+        "z3_query": "Z3-G1"
+      },
+      {
+        "anchors": [
+          {
+            "canon": 1277,
+            "code": "CIC",
+            "verbatim_latin": "eiusdem tamen consilii atque etiam collegii consultorum consensu eget, praeterquam in casibus iure universali vel tabulis fundationis specialiter expressis, ad ponendos actus extraordinariae administrationis.",
+            "verified_in_corpus": true
+          },
+          {
+            "canon": 263,
+            "code": "CCEO",
+            "verbatim_latin": "Episcopus eparchialis in actibus maioris momenti rem oeconomicam respicientibus consilium a rebus oeconomicis audire ne praetermittat; huius autem membra tantum suffragium consultivum habent, nisi iure communi in casibus specialiter expressis vel ex documento fundationis eorum consensus exigitur.",
+            "verified_in_corpus": true
+          },
+          {
+            "canon": 1024,
+            "code": "CCEO",
+            "verbatim_latin": "Actus, qui fines et modum ordinariae administrationis excedunt administrator bonorum ecclesiasticorum valide ponere, non potest nisi de consensu auctoritatis competentis scripto dato.",
+            "verified_in_corpus": true
+          }
+        ],
+        "cceo_modality": "consilium (finance council only for bishop's major economic acts; c. 1024 governs subordinate administrators)",
+        "cceo_ref": "CCEO c. 263 §4 & c. 1024",
+        "cic_modality": "consensus (finance council + college of consultors for extraordinary admin; consilium of both for major importance)",
+        "cic_ref": "CIC c. 1277",
+        "classification": "technical_validity_liceity_flip",
+        "id": "GOV-02",
+        "lean_theorem": "gov02_extraordinary_admin_bishop_consent_vs_consultative_flip",
+        "summary": "For non-alienation acts of extraordinary administration of diocesan/eparchial goods, CIC c. 1277 binds the Diocesan Bishop to obtain consensus of BOTH finance council and college of consultors; CCEO Title XXIII has no bishop-level c. 1277 parallel (c. 1024 parallels CIC c. 1281 for subordinate administrators), leaving CCEO c. 263 §4 where the finance council holds only consultative vote unless common law expressly specifies consent.",
+        "title": "Extraordinary Administration of Diocesan/Eparchial Goods — Consent vs. Consultative Vote",
+        "z3_query": "Z3-G2"
+      },
+      {
+        "anchors": [
+          {
+            "canon": 492,
+            "code": "CIC",
+            "verbatim_latin": "quod constat tribus saltem christifidelibus, in re oeconomica necnon in iure civili vere peritis et integritate praestantibus, ab Episcopo nominatis.",
+            "verified_in_corpus": true
+          },
+          {
+            "canon": 263,
+            "code": "CCEO",
+            "verbatim_latin": "ab Episcopo eparchiali consulto collegio consultorum eparchialium nominandis",
+            "verified_in_corpus": true
+          }
+        ],
+        "cceo_modality": "consilium (mandatory consultation of college of eparchial consultors)",
+        "cceo_ref": "CCEO c. 263 §1",
+        "cic_modality": "unilateral appointment (no consultation required)",
+        "cic_ref": "CIC c. 492 §1",
+        "classification": "technical_validity_liceity_flip",
+        "id": "GOV-03",
+        "lean_theorem": "gov03_finance_council_appointment_unilateral_vs_consulted_flip",
+        "summary": "A Diocesan Bishop appoints finance council members unilaterally under CIC c. 492 §1, whereas an Eparchial Bishop must first consult the college of eparchial consultors under CCEO c. 263 §1 (ad validitatem under c. 934 §1; failure to consult invalidates the appointment in CCEO while remaining valid in CIC).",
+        "title": "Appointment of Finance Council Members — Unilateral vs. Mandatory Consultation",
+        "z3_query": "Z3-G2"
+      },
+      {
+        "anchors": [
+          {
+            "canon": 1215,
+            "code": "CIC",
+            "verbatim_latin": "Episcopus dioecesanus consensum ne praebeat nisi, audito consilio presbyterali et vicinarum ecclesiarum rectoribus, censeat novam ecclesiam bono animarum inservire posse",
+            "verified_in_corpus": true
+          },
+          {
+            "canon": 870,
+            "code": "CCEO",
+            "verbatim_latin": "Nulla aedes ad ecclesiam destinata aedificetur sine expresso Episcopi eparchialis consensu scripto dato, nisi aliter iure communi cavetur.",
+            "verified_in_corpus": true
+          }
+        ],
+        "cceo_modality": "written episcopal consent only (no common-law consultation clause)",
+        "cceo_ref": "CCEO c. 870",
+        "cic_modality": "written episcopal consent gated by mandatory consilium of presbyteral council & neighboring rectors",
+        "cic_ref": "CIC c. 1215 §§1-2",
+        "classification": "technical_validity_liceity_flip",
+        "id": "GOV-04",
+        "lean_theorem": "gov04_church_building_consultation_vs_direct_consent_flip",
+        "summary": "Granting written permission to build a new church without first consulting the presbyteral council and neighboring rectors violates CIC c. 1215 §2 (invalid under CIC c. 127), whereas CCEO c. 870 imposes no common-law consultation prerequisite.",
+        "title": "Approval to Build a Church — Mandatory Consultation vs. Direct Written Consent",
+        "z3_query": "Z3-G2"
+      },
+      {
+        "anchors": [
+          {
+            "canon": 1292,
+            "code": "CIC",
+            "verbatim_latin": "cum valor bonorum, quorum alienatio proponitur, continetur intra summam minimam et summam maximam",
+            "verified_in_corpus": true
+          },
+          {
+            "canon": 1292,
+            "code": "CIC",
+            "verbatim_latin": "Si res alienanda sit divisibilis, in petenda licentia pro alienatione exprimi debent partes antea alienatae; secus licentia irrita est.",
+            "verified_in_corpus": true
+          },
+          {
+            "canon": 1039,
+            "code": "CCEO",
+            "verbatim_latin": "Pro quacumque alienatione requiritur consensus eorum, quorum interest.",
+            "verified_in_corpus": true
+          },
+          {
+            "canon": 1038,
+            "code": "CCEO",
+            "verbatim_latin": "Consilium, consensus aut confirmatio pro non datis habentur, nisi in eis petendis exprimuntur alienationes iam peractae.",
+            "verified_in_corpus": true
+          }
+        ],
+        "cceo_modality": "interested-party consensus for ANY alienation (even < minSum); omission voids counsel, consent & confirmation for ANY asset",
+        "cceo_ref": "CCEO cc. 1038 §2, 1039",
+        "cic_modality": "interested-party consent in [minSum, maxSum]+ only; omission voids license only if res divisibilis",
+        "cic_ref": "CIC c. 1292 §§1, 3",
+        "classification": "technical_validity_liceity_flip",
+        "id": "GOV-05",
+        "lean_theorem": "gov05_alienation_below_min_and_indivisible_disclosure_flip",
+        "summary": "Two validity divergences in temporal alienation: (a) below minSum, omitting consent of interested parties is valid under CIC c. 1292 §1 yet invalid under CCEO c. 1039 ('Pro quacumque alienatione'); (b) omitting prior alienations when petitioning for an indivisible asset leaves a Latin license valid under CIC c. 1292 §3 ('Si res alienanda sit divisibilis') yet voids counsel, consent, and confirmation under CCEO c. 1038 §2.",
+        "title": "Alienation Interested-Party Consent Below Minimum & Indivisible Prior-Alienation Disclosure",
+        "z3_query": "Z3-G3"
+      },
+      {
+        "anchors": [
+          {
+            "canon": 271,
+            "code": "CCEO",
+            "verbatim_latin": "Quoties ius statuit Episcopum eparchialem indigere consensu collegii consultorum eparchialium, Patriarcha in negotiis eparchiae, quam ipse regit, sufficit, ut hoc collegium consulat.",
+            "verified_in_corpus": true
+          },
+          {
+            "canon": 269,
+            "code": "CCEO",
+            "verbatim_latin": "firmo iure Patriarchae circa negotia eparchiae, quam ipse regit, consilium presbyterale etiam in his casibus nonnisi consulendi.",
+            "verified_in_corpus": true
+          },
+          {
+            "canon": 1037,
+            "code": "CCEO",
+            "verbatim_latin": "1° consilio Synodi permanentis, si valor bonorum continetur intra summam minimam et summam maximam",
+            "verified_in_corpus": true
+          }
+        ],
+        "cceo_modality": "Patriarch in his own eparchy needs only consilium where Eparchial Bishops need consensus",
+        "cceo_ref": "CCEO cc. 269 §2, 271 §6, 1037 n. 1°",
+        "cic_modality": "binding consensus of college of consultors / presbyteral council where required",
+        "cic_ref": "CIC cc. 500 §2, 502, 1292 §1",
+        "classification": "intentional_eastern_synodal_governance",
+        "id": "GOV-06",
+        "lean_theorem": "gov06_patriarch_downgrades_consultor_consensus_to_consilium",
+        "summary": "Intentional Eastern patriarchal governance norm: CCEO cc. 269 §2 and 271 §6 explicitly convert every common-law consensus requirement of the presbyteral council or college of eparchial consultors into mere consultation (consilium) when the Patriarch acts for his own eparchy (preserving validity even against a negative consultor vote once heard).",
+        "title": "Patriarchal Consensus-to-Consilium Downgrade in Own Eparchy",
+        "z3_query": "Z3-G4"
+      },
+      {
+        "anchors": [
+          {
+            "canon": 272,
+            "code": "CIC",
+            "verbatim_latin": "concedere nequit Administrator dioecesanus, nisi post annum a vacatione sedis episcopalis, et cum consensu collegii consultorum.",
+            "verified_in_corpus": true
+          },
+          {
+            "canon": 363,
+            "code": "CCEO",
+            "verbatim_latin": "1° Administrator Ecclesiae patriarchalis sine consensu Synodi permanentis; Exarchus patriarchalis et Administrator eparchiae sine consensu Patriarchae; 2° in ceteris casibus Administrator eparchiae nisi post annum a sedis eparchialis vacatione et de consensu collegii consultorum eparchialium.",
+            "verified_in_corpus": true
+          }
+        ],
+        "cceo_modality": "inside patriarchal territory: immediate with Patriarch's consensus (no 1-year bar); diaspora: 1-year bar + consultors' consensus",
+        "cceo_ref": "CCEO c. 363 nn. 1°-2°",
+        "cic_modality": "1-year vacancy bar + consensus of college of consultors",
+        "cic_ref": "CIC c. 272",
+        "classification": "intentional_eastern_synodal_governance",
+        "id": "GOV-07",
+        "lean_theorem": "gov07_vacant_see_ascription_patriarchal_territory_vs_one_year_bar",
+        "summary": "Intentional Eastern patriarchal governance norm: inside patriarchal territory, an Eparchial Administrator may validly excardinate/ascribe a cleric immediately upon obtaining the Patriarch's consensus (CCEO c. 363 n. 1°), whereas CIC c. 272 (and CCEO c. 363 n. 2° outside patriarchal territory) requires both 1 full year of vacancy and consent of the college of consultors.",
+        "title": "Vacant-See Clerical Excardination / Ascription — Patriarchal Territory vs. 1-Year Bar",
+        "z3_query": "Z3-G4"
+      },
+      {
+        "anchors": [
+          {
+            "canon": 1190,
+            "code": "CIC",
+            "verbatim_latin": "nequeunt quoquo modo valide alienari neque perpetuo transferri sine Apostolicae Sedis licentia.",
+            "verified_in_corpus": true
+          },
+          {
+            "canon": 888,
+            "code": "CCEO",
+            "verbatim_latin": "nisi de consensu Sedis Apostolicae vel Patriarchae, qui eum dare non potest nisi de consensu Synodi permanentis firmo can. 1037.",
+            "verified_in_corpus": true
+          },
+          {
+            "canon": 1288,
+            "code": "CIC",
+            "verbatim_latin": "Administratores litem nomine personae iuridicae publicae ne inchoent neve contestentur in foro civili, nisi licentiam scripto datam Ordinarii proprii obtinuerint.",
+            "verified_in_corpus": true
+          },
+          {
+            "canon": 1138,
+            "code": "CCEO",
+            "verbatim_latin": "Quoties in periculo versantur bona, ad quae alienanda alicuius consensus vel consilium vel licentia requiritur, idem consensus vel consilium vel licentia requiritur etiam ad litem incohandam vel contestandam.",
+            "verified_in_corpus": true
+          }
+        ],
+        "cceo_modality": "relics/icons: Apostolic See OR Patriarch + Permanent Synod consensus; litigation endangering assets: full alienation consent/counsel chain",
+        "cceo_ref": "CCEO cc. 888 §2, 1138 §2",
+        "cic_modality": "relics: Apostolic See only; civil litigation: Ordinary written license only (liceity)",
+        "cic_ref": "CIC cc. 1190 §2, 1288",
+        "classification": "intentional_eastern_synodal_governance",
+        "id": "GOV-08",
+        "lean_theorem": "gov08_relics_synodal_power_and_litigation_alienation_chain",
+        "summary": "Intentional Eastern synodal/patrimonial safeguards: CCEO c. 888 §2 empowers the Patriarch with Permanent Synod consensus alongside the Apostolic See over notable relics/icons (vs. Apostolic-See-only in CIC c. 1190 §2), while CCEO c. 1138 §2 requires the full alienation consent/counsel chain whenever litigation endangers alienation-protected assets (vs. Ordinary's written license only in CIC c. 1288).",
+        "title": "Notable Relics/Icons & Litigation Alienation-Chain Coupling",
+        "z3_query": "Z3-G4"
+      }
+    ],
+    "procedural_contrasts": [
+      {
+        "anchors": [
+          {
+            "canon": 127,
+            "code": "CIC",
+            "verbatim_latin": "ut autem actus valeant requiritur ut obtineatur consensus partis absolute maioris eorum qui sunt praesentes aut omnium exquiratur consilium.",
+            "verified_in_corpus": true
+          },
+          {
+            "canon": 934,
+            "code": "CCEO",
+            "verbatim_latin": "ut autem actus iuridicus valeat requiritur, ut obtineatur consensus partis absolute maioris eorum, qui sunt praesentes, aut omnium exquiratur consilium, firma § 2, n. 3.",
+            "verified_in_corpus": true
+          },
+          {
+            "canon": 934,
+            "code": "CCEO",
+            "verbatim_latin": "tamen sine praevalenti ratione, suo iudicio aestimanda, ab earundem consilio praesertim concordi ne discedat.",
+            "verified_in_corpus": true
+          }
+        ],
+        "cceo_ref": "CCEO c. 934 §1 & §2 n. 3°",
+        "cic_ref": "CIC c. 127 §1 vs. §2 n. 2°",
+        "classification": "technical_drafting_asymmetry",
+        "id": "PROC-01",
+        "summary": "CCEO c. 934 §1 explicitly cross-references 'firma § 2, n. 3' to bind an authority not to depart from unanimous collegial counsel without an overriding reason, whereas CIC c. 127 §1 omits that cross-reference from the collegial paragraph (stating it only in §2 n. 2° for individuals consulted uti singularum).",
+        "title": "Collegial Unanimous Counsel Override Guard"
+      },
+      {
+        "anchors": [
+          {
+            "canon": 934,
+            "code": "CCEO",
+            "verbatim_latin": "Illis, quorum consensus aut consilium requiritur, auctoritas, quae consensu vel consilio indiget, informationes necessarias praebere et eorum liberam mentis manifestationem omni modo tueri debet.",
+            "verified_in_corpus": true
+          }
+        ],
+        "cceo_ref": "CCEO c. 934 §3",
+        "cic_ref": "CIC c. 127 (silent)",
+        "classification": "procedural_safeguard_enhancement",
+        "id": "PROC-02",
+        "summary": "CCEO c. 934 §3 imposes an explicit statutory duty on the authority to supply all necessary information and safeguard the free manifestation of opinion of consultors/voters; CIC c. 127 contains no general equivalent (requiring economic disclosure only specifically for alienation in CIC c. 1292 §4).",
+        "title": "Affirmative Information Disclosure & Free-Expression Duty"
+      },
+      {
+        "anchors": [
+          {
+            "canon": 127,
+            "code": "CIC",
+            "verbatim_latin": "atque, si negotiorum gravitas id postulat, secretum sedulo servandi; quae quidem obligatio a Superiore urgeri potest.",
+            "verified_in_corpus": true
+          },
+          {
+            "canon": 934,
+            "code": "CCEO",
+            "verbatim_latin": "atque secretum servandi, quae quidem obligatio ab auctoritate urgeri potest.",
+            "verified_in_corpus": true
+          }
+        ],
+        "cceo_ref": "CCEO c. 934 §4",
+        "cic_ref": "CIC c. 127 §3",
+        "classification": "technical_drafting_asymmetry",
+        "id": "PROC-03",
+        "summary": "CIC c. 127 §3 qualifies consultor secrecy by 'si negotiorum gravitas id postulat', whereas CCEO c. 934 §4 states an unconditional statutory duty 'secretum servandi'.",
+        "title": "Unconditional vs. Gravity-Qualified Secrecy Duty"
+      },
+      {
+        "anchors": [
+          {
+            "canon": 127,
+            "code": "CIC",
+            "verbatim_latin": "nisi, cum agatur de consilio tantum exquirendo, aliter iure particulari aut proprio cautum sit",
+            "verified_in_corpus": true
+          },
+          {
+            "canon": 934,
+            "code": "CCEO",
+            "verbatim_latin": "nisi aliter iure particulari cavetur pro casibus ab eodem iure statutis, in quibus de consilio tantum exquirendo agitur",
+            "verified_in_corpus": true
+          }
+        ],
+        "cceo_ref": "CCEO c. 934 §1",
+        "cic_ref": "CIC c. 127 §1",
+        "classification": "technical_drafting_asymmetry",
+        "id": "PROC-04",
+        "summary": "CCEO c. 934 §1 restricts particular-law waivers of collegial convocation strictly to cases established by particular law itself ('pro casibus ab eodem iure statutis'), barring particular law from waiving convocation for common-law counsel requirements.",
+        "title": "Narrowed Particular-Law Convocation Waiver for Counsel"
+      },
+      {
+        "anchors": [
+          {
+            "canon": 50,
+            "code": "CIC",
+            "verbatim_latin": "atque, quantum fieri potest, eos audiat quorum iura laedi possint.",
+            "verified_in_corpus": true
+          },
+          {
+            "canon": 1517,
+            "code": "CCEO",
+            "verbatim_latin": "iure audiendos vel consulendos audiat vel consulat; eos, quos directe decretum attingit ac praesertim eos, quorum iura laedi possunt, audiat.",
+            "verified_in_corpus": true
+          },
+          {
+            "canon": 1517,
+            "code": "CCEO",
+            "verbatim_latin": "rationes forte contrarias ostendat data eis opportunitate respondendi, etiam per patronum",
+            "verified_in_corpus": true
+          }
+        ],
+        "cceo_ref": "CCEO c. 1517 §§1-2",
+        "cic_ref": "CIC c. 50",
+        "classification": "procedural_safeguard_enhancement",
+        "id": "PROC-05",
+        "summary": "Before issuing an extrajudicial decree, CIC c. 50 qualifies hearing affected persons by 'quantum fieri potest', whereas CCEO c. 1517 drops that qualifier and adds §2 mandating disclosure of proofs and adverse reasons with an opportunity to reply including through an advocate.",
+        "title": "Mandatory Administrative Hearing & Right of Defense Disclosure"
+      }
+    ]
+  },
+  "scan_b_dispensation_verbatim_anchors": {
+    "general_dispensations": [
+      {
+        "canon": 86,
+        "code": "CIC",
+        "verbatim_latin": "Dispensationi obnoxiae non sunt leges quatenus ea definiunt, quae institutorum aut actuum iuridicorum essentialiter sunt constitutiva.",
+        "verified_in_corpus": true
+      },
+      {
+        "canon": 87,
+        "code": "CIC",
+        "verbatim_latin": "non tamen in legibus processualibus aut poenalibus, nec in iis quarum dispensatio Apostolicae Sedis aliive auctoritati specialiter reservatur.",
+        "verified_in_corpus": true
+      },
+      {
+        "canon": 87,
+        "code": "CIC",
+        "verbatim_latin": "Si difficilis sit recursus ad Sanctam Sedem et simul in mora sit periculum gravis damni, Ordinarius quicumque dispensare valet in iisdem legibus, etiam si dispensatio reservatur Sanctae Sedi, dummodo agatur de dispensatione quam ipsa in iisdem adiunctis concedere solet, firmo praescripto can. 291.",
+        "verified_in_corpus": true
+      },
+      {
+        "canon": 88,
+        "code": "CIC",
+        "verbatim_latin": "Ordinarius loci in legibus dioecesanis atque, quoties id ad fidelium bonum conferre iudicet, in legibus a Concilio plenario vel provinciali aut ab Episcoporum conferentia latis dispensare valet.",
+        "verified_in_corpus": true
+      },
+      {
+        "canon": 1537,
+        "code": "CCEO",
+        "verbatim_latin": "Dispensationi obnoxiae non sunt leges, quatenus determinant ea, quae institutorum aut actuum iuridicorum essentialiter sunt constitutiva, nec leges processuales et poenales.",
+        "verified_in_corpus": true
+      },
+      {
+        "canon": 1538,
+        "code": "CCEO",
+        "verbatim_latin": "Episcopus eparchialis dispensare potest tam a legibus iuris communis quam a legibus iuris particularis propriae Ecclesiae sui iuris",
+        "verified_in_corpus": true
+      },
+      {
+        "canon": 1538,
+        "code": "CCEO",
+        "verbatim_latin": "Si difficile est adire auctoritatem, cui dispensatio reservata est, et simul in mora est periculum gravis damni, omnis Hierarcha in casu speciali dispensare potest christifideles, in quos ad normam iuris potestatem suam exercet, dummodo agatur de dispensatione, quam eadem auctoritas in eisdem adiunctis concedit, firmo can. 396.",
+        "verified_in_corpus": true
+      }
+    ],
+    "marriage_dispensations": [
+      {
+        "canon": 1078,
+        "code": "CIC",
+        "verbatim_latin": "1° impedimentum ortum ex sacris ordinibus aut ex voto publico perpetuo castitatis in instituto religioso iuris pontificii; 2° impedimentum criminis de quo in can. 1090.",
+        "verified_in_corpus": true
+      },
+      {
+        "canon": 1078,
+        "code": "CIC",
+        "verbatim_latin": "Numquam datur dispensatio ab impedimento consanguinitatis in linea recta aut in secundo gradu lineae collateralis.",
+        "verified_in_corpus": true
+      },
+      {
+        "canon": 1079,
+        "code": "CIC",
+        "verbatim_latin": "excepto impedimento orto ex sacro ordine presbyteratus.",
+        "verified_in_corpus": true
+      },
+      {
+        "canon": 1079,
+        "code": "CIC",
+        "verbatim_latin": "tum sacerdos vel diaconus qui matrimonio, ad normam can. 1116, § 2, assistit.",
+        "verified_in_corpus": true
+      },
+      {
+        "canon": 1079,
+        "code": "CIC",
+        "verbatim_latin": "si tantum per telegraphum vel telephonum id fieri possit.",
+        "verified_in_corpus": true
+      },
+      {
+        "canon": 1080,
+        "code": "CIC",
+        "verbatim_latin": "ab omnibus impedimentis, iis exceptis de quibus in can. 1078, § 2, n. 1, loci Ordinarius et, dummodo casus sit occultus, omnes de quibus in can. 1079, §§ 2-3",
+        "verified_in_corpus": true
+      },
+      {
+        "canon": 795,
+        "code": "CCEO",
+        "verbatim_latin": "christifideles sibi subditos ubicumque commorantes necnon ceteros christifideles propriae Ecclesiae sui iuris ascriptos et intra fines territorii eparchiae actu degentes",
+        "verified_in_corpus": true
+      },
+      {
+        "canon": 795,
+        "code": "CCEO",
+        "verbatim_latin": "2° voti publici perpetui castitatis in instituto religioso emissi, nisi agitur de congregationibus iuris eparchialis; 3° coniugicidii.",
+        "verified_in_corpus": true
+      },
+      {
+        "canon": 795,
+        "code": "CCEO",
+        "verbatim_latin": "Patriarcha vero dispensare potest ab impedimentis coniugicidii et voti publici perpetui castitatis in congregationibus cuiusvis condicionis iuridicae emissi.",
+        "verified_in_corpus": true
+      },
+      {
+        "canon": 796,
+        "code": "CCEO",
+        "verbatim_latin": "excepto impedimento ordinis sacri sacerdotii.",
+        "verified_in_corpus": true
+      },
+      {
+        "canon": 796,
+        "code": "CCEO",
+        "verbatim_latin": "parochus, alius sacerdos facultate matrimonium benedicendi praeditus et sacerdos catholicus, de quo in can. 832, § 2",
+        "verified_in_corpus": true
+      },
+      {
+        "canon": 796,
+        "code": "CCEO",
+        "verbatim_latin": "si tantum alio modo quam per epistulam vel personalem accessum id fieri potest.",
+        "verified_in_corpus": true
+      },
+      {
+        "canon": 797,
+        "code": "CCEO",
+        "verbatim_latin": "ab omnibus impedimentis, eis exceptis, de quibus in can. 795, § 1, nn. 1 et 2, habent Hierarcha loci et, dummodo casus sit occultus, omnes, de quibus in can. 796, § 2",
+        "verified_in_corpus": true
+      }
+    ],
+    "ordination_irregularities": [
+      {
+        "canon": 1044,
+        "code": "CIC",
+        "verbatim_latin": "2° qui delictum commisit, de quo in can. 1041, n. 2, si delictum est publicum;",
+        "verified_in_corpus": true
+      },
+      {
+        "canon": 1047,
+        "code": "CIC",
+        "verbatim_latin": "1° ab irregularitatibus ex delictis publicis, de quibus in can. 1041, nn. 2 et 3;",
+        "verified_in_corpus": true
+      },
+      {
+        "canon": 1047,
+        "code": "CIC",
+        "verbatim_latin": "Apostolicae Sedi etiam reservatur dispensatio ab irregularitatibus ad exercitium ordinis suscepti, de quibus in can. 1041, n. 3, in casibus publicis tantum, atque in eodem canone, n. 4, etiam in casibus occultis.",
+        "verified_in_corpus": true
+      },
+      {
+        "canon": 1048,
+        "code": "CIC",
+        "verbatim_latin": "In casibus occultis urgentioribus, si adiri nequeat Ordinarius aut cum de irregularitatibus agatur de quibus in can. 1041, nn. 3 et 4, Paenitentiaria, et si periculum immineat gravis damni aut infamiae, potest qui irregularitate ab ordine exercendo impeditur eundem exercere",
+        "verified_in_corpus": true
+      },
+      {
+        "canon": 1049,
+        "code": "CIC",
+        "verbatim_latin": "Si agatur de irregularitate ex voluntario homicidio aut ex procurato abortu, etiam numerus delictorum ad validitatem dispensationis exprimendus est.",
+        "verified_in_corpus": true
+      },
+      {
+        "canon": 763,
+        "code": "CCEO",
+        "verbatim_latin": "2° qui delicta vel actus commisit, de quibus in can. 762, § 1, nn. 2 - 6;",
+        "verified_in_corpus": true
+      },
+      {
+        "canon": 767,
+        "code": "CCEO",
+        "verbatim_latin": "1° si factum, quo impedimentum innititur, ad forum iudiciale deductum est; 2° ab impedimentis, de quibus in can. 762, § 1, nn. 2 - 4.",
+        "verified_in_corpus": true
+      },
+      {
+        "canon": 767,
+        "code": "CCEO",
+        "verbatim_latin": "Dispensatio ab his impedimentis reservatur Patriarchae circa candidatos vel clericos, qui domicilium vel quasi-domicilium intra fines territorii Ecclesiae, cui praeest, habent; secus Sedi Apostolicae.",
+        "verified_in_corpus": true
+      },
+      {
+        "canon": 767,
+        "code": "CCEO",
+        "verbatim_latin": "Eadem potestas dispensandi competit cuilibet confessario in casibus occultis urgentioribus, in quibus auctoritas competens adiri non potest et periculum imminet gravis damni vel infamiae, sed ad hoc dumtaxat, ut paenitentes ordines sacros iam susceptos exercere licite possint",
+        "verified_in_corpus": true
+      },
+      {
+        "canon": 768,
+        "code": "CCEO",
+        "verbatim_latin": "Si agitur de impedimento ex voluntario homicidio aut ex procurato abortu, etiam numerus delictorum ad validitatem dispensationis exprimendus est.",
+        "verified_in_corpus": true
+      }
+    ]
+  },
+  "scan_b_z3_suite": {
+    "all_passed": true,
+    "checks": [
+      {
+        "actual": "sat",
+        "canons": "CIC c. 1263 vs. CCEO c. 1012 §1",
+        "expected": "sat",
+        "id": "Z3-G1A",
+        "lean_theorem": "gov01_taxation_orthogonal_two_way_validity_flip",
+        "note": "Finance council heard & votes NO, presbyteral council heard -> valid in CIC (consilium), invalid in CCEO (consensus).",
+        "passed": true,
+        "suite": "governance_flips",
+        "title": "Taxation Flip (CIC valid / CCEO invalid when finance council votes NO)",
+        "witness": {
+          "fc_consents": false,
+          "fc_heard": true,
+          "is_liturgy_stipend": false,
+          "pc_heard": true
+        }
+      },
+      {
+        "actual": "sat",
+        "canons": "CIC c. 1263 vs. CCEO c. 1012 §1",
+        "expected": "sat",
+        "id": "Z3-G1B",
+        "lean_theorem": "gov01_taxation_orthogonal_two_way_validity_flip",
+        "note": "Finance council consents while presbyteral council is omitted -> invalid in CIC (c. 1263 + c. 127), valid in CCEO.",
+        "passed": true,
+        "suite": "governance_flips",
+        "title": "Taxation Flip (CCEO valid / CIC invalid when presbyteral council omitted)",
+        "witness": {
+          "fc_consents": true,
+          "fc_heard": true,
+          "is_liturgy_stipend": false,
+          "pc_heard": false
+        }
+      },
+      {
+        "actual": "sat",
+        "canons": "CIC c. 1277 vs. CCEO c. 263 §4 & c. 1024",
+        "expected": "sat",
+        "id": "Z3-G2",
+        "lean_theorem": "gov02_extraordinary_admin_bishop_consent_vs_consultative_flip",
+        "note": "Bishop hears finance council which votes NO: invalid in CIC (c. 1277 dual consensus), valid in CCEO (c. 263 §4 consultative).",
+        "passed": true,
+        "suite": "governance_flips",
+        "title": "Extraordinary Administration Flip (CIC binding dual-consent vs. CCEO consultative vote)",
+        "witness": {
+          "consultors_consent": false,
+          "consultors_heard": false,
+          "fc_consents": false,
+          "fc_heard": true
+        }
+      },
+      {
+        "actual": "sat",
+        "canons": "CIC c. 1292 §§1, 3 vs. CCEO cc. 1038 §2, 1039",
+        "expected": "sat",
+        "id": "Z3-G3",
+        "lean_theorem": "gov05_alienation_below_min_and_indivisible_disclosure_flip",
+        "note": "Below-minSum indivisible asset without interested-party consent or prior-alienation disclosure: valid in CIC, invalid in CCEO.",
+        "passed": true,
+        "suite": "governance_flips",
+        "title": "Alienation Below-Minimum & Indivisible Disclosure Flip",
+        "witness": {
+          "asset_value_usd": 32449,
+          "interested_parties_consent": false,
+          "is_divisible": false,
+          "min_sum_usd": 500000,
+          "prior_alienations_disclosed": false
+        }
+      },
+      {
+        "actual": "sat",
+        "canons": "CCEO c. 271 §6 & c. 269 §2 vs. CIC c. 127 §1",
+        "expected": "sat",
+        "id": "Z3-G4",
+        "lean_theorem": "gov06_patriarch_downgrades_consultor_consensus_to_consilium",
+        "note": "Consultors heard & vote NO: invalid for an Eparchial/Diocesan Bishop, valid for a Patriarch in his own eparchy (c. 271 §6).",
+        "passed": true,
+        "suite": "governance_flips",
+        "title": "Patriarchal Consensus-to-Consilium Downgrade in Own Eparchy",
+        "witness": {
+          "consultors_consented": false,
+          "consultors_heard": true,
+          "is_patriarch_own_eparchy": true
+        }
+      },
+      {
+        "actual": "unsat",
+        "canons": "CIC c. 127 §§1-2 & CCEO c. 934 §§1-2",
+        "expected": "unsat",
+        "id": "Z3-SAFE-1",
+        "lean_theorem": "safe01_unheard_consent_or_counsel_always_invalid",
+        "note": "In both Codes, omitting consultation of a required college or individual ALWAYS yields invalidity.",
+        "passed": true,
+        "suite": "universal_safety_floors",
+        "title": "UNSAT: Unheard Required Consent or Counsel Always Invalidates Juridic Act"
+      },
+      {
+        "actual": "sat",
+        "canons": "CIC c. 1047 §§2-4 vs. CCEO c. 767 §§1-2",
+        "expected": "sat",
+        "id": "Z3-D1",
+        "lean_theorem": "disp01_occult_ordination_reservation_flip",
+        "note": "Occult c. 1041 nn. 2-3 (non-judicial): CIC Ordinary can dispense (c. 1047 §4), whereas CCEO Eparchial Bishop cannot (c. 767 §1 n. 2°), escalating diaspora candidates to the Apostolic See (c. 767 §2).",
+        "passed": true,
+        "suite": "dispensation_deadlocks",
+        "title": "Occult Apostasy / Attempted Marriage Ordination Reservation Flip (CIC Ordinary vs. CCEO Diaspora Holy See)",
+        "witness": {
+          "in_judicial_forum": false,
+          "in_patriarchal_territory": false,
+          "irregularity_cause": 1,
+          "is_public": false
+        }
+      },
+      {
+        "actual": "sat",
+        "canons": "CIC c. 1044 §1 n. 2° vs. CCEO c. 763 n. 2°",
+        "expected": "sat",
+        "id": "Z3-D2",
+        "lean_theorem": "disp02_occult_apostasy_exercise_asymmetry",
+        "note": "Occult apostasy/heresy/schism creates NO irregularity for exercising orders in CIC (c. 1044 §1 n. 2° 'si delictum est publicum'), yet impedes exercise in CCEO (c. 763 n. 2°).",
+        "passed": true,
+        "suite": "dispensation_deadlocks",
+        "title": "Occult Apostasy/Heresy/Schism Exercise-of-Orders Asymmetry",
+        "witness": {
+          "for_exercise": true,
+          "irregularity_cause": 1,
+          "is_public": false
+        }
+      },
+      {
+        "actual": "sat",
+        "canons": "CIC cc. 1047 §3, 1048 vs. CCEO c. 767 §3",
+        "expected": "sat",
+        "id": "Z3-D3",
+        "lean_theorem": "disp03_cic1047_vs_1048_friction_and_confessor_split",
+        "note": "Occult attempted marriage (n. 3°): c. 1047 §3 reserves exercise ONLY in public cases, yet c. 1048 routes occult n. 3° to the Apostolic Penitentiary; CCEO c. 767 §3 grants confessor actual dispensing power vs. CIC self-exercise.",
+        "passed": true,
+        "suite": "dispensation_deadlocks",
+        "title": "Internal CIC Drafting Friction (c. 1047 §3 vs. c. 1048) & Confessor Power Split (CCEO c. 767 §3)",
+        "witness": {
+          "for_exercise": true,
+          "in_judicial_forum": false,
+          "irregularity_cause": 2,
+          "is_public": false
+        }
+      },
+      {
+        "actual": "sat",
+        "canons": "CCEO c. 767 §2 vs. CIC c. 1047 §§1-3",
+        "expected": "sat",
+        "id": "Z3-D4",
+        "lean_theorem": "disp04_homicide_patriarchal_territorial_power",
+        "note": "Inside patriarchal territory, CCEO c. 767 §2 empowers the Patriarch to dispense even voluntary homicide/abortion (c. 762 §1 n. 4°) and judicial-forum cases, reserved strictly to the Apostolic See in CIC and Eastern diaspora.",
+        "passed": true,
+        "suite": "dispensation_deadlocks",
+        "title": "Homicide/Abortion (n. 4°) Patriarchal Territorial Competence vs. CIC & Diaspora Holy-See-Only",
+        "witness": {
+          "in_judicial_forum": false,
+          "in_patriarchal_territory": true,
+          "irregularity_cause": 3,
+          "is_public": false
+        }
+      },
+      {
+        "actual": "unsat",
+        "canons": "CIC c. 1049 §§1-2 & CCEO c. 768 §§1-2",
+        "expected": "unsat",
+        "id": "Z3-SAFE-2",
+        "lean_theorem": "safe02_homicide_abortion_omission_or_missing_count_invalid",
+        "note": "Neither Code allows a general dispensation to cover omitted voluntary homicide/abortion or dispense without expressing the number of delicts.",
+        "passed": true,
+        "suite": "universal_safety_floors",
+        "title": "UNSAT: Homicide/Abortion Omission or Missing Offense Count Always Invalidates Dispensation"
+      },
+      {
+        "actual": "sat",
+        "canons": "CIC cc. 1078 §2 n. 1°, 1080 §1 vs. CCEO cc. 795 §§1-2, 797 §1",
+        "expected": "sat",
+        "id": "Z3-D5",
+        "lean_theorem": "disp05_eparchial_monastery_vow_casus_perplexus_deadlock",
+        "note": "Perpetual vow in an eparchial-right monastery/order (kind=1): CIC Local Ordinary dispenses ordinarily and in casus perplexus, whereas in CCEO neither Local Hierarch nor Patriarch (congregations only!) nor casus perplexus can dispense -> Apostolic-See-only.",
+        "passed": true,
+        "suite": "dispensation_deadlocks",
+        "title": "Eparchial-Right Monastery/Order Vow Deadlock (Ordinary, Patriarchal & Casus Perplexus)",
+        "witness": {
+          "in_patriarchal_territory": true,
+          "omnia_parata": true,
+          "vow_institute_kind": 1
+        }
+      },
+      {
+        "actual": "sat",
+        "canons": "CIC cc. 1078 §1, 1079 §2 vs. CCEO cc. 795 §1, 796 §§1-2",
+        "expected": "sat",
+        "id": "Z3-D6",
+        "lean_theorem": "disp06_interritual_scope_and_deacon_dod_exclusion",
+        "note": "CCEO c. 795 §1 limits ordinary impediment dispensation to faithful of the Hierarch's own Church sui iuris (dropped in danger of death c. 796 §1), and c. 796 §2 excludes deacons who can dispense in CIC c. 1079 §2.",
+        "passed": true,
+        "suite": "dispensation_deadlocks",
+        "title": "Inter-Ritual Ordinary Scope Restriction & Danger-of-Death Deacon Exclusion",
+        "witness": {
+          "danger_of_death": true,
+          "minister_is_deacon": true,
+          "same_sui_iuris": false
+        }
+      },
+      {
+        "actual": "unsat",
+        "canons": "CIC cc. 1078 §3, 1079 §1 & CCEO cc. 795 §3, 796 §1",
+        "expected": "unsat",
+        "id": "Z3-SAFE-3",
+        "lean_theorem": "safe03_consanguinity_and_priesthood_never_locally_dispensed",
+        "note": "In both Codes, direct-line / 2nd-degree collateral consanguinity is NEVER dispensed, and priesthood is excluded even in danger of death.",
+        "passed": true,
+        "suite": "universal_safety_floors",
+        "title": "UNSAT: Direct/2nd-Collateral Consanguinity & Priesthood Impediment Never Locally Dispensable"
+      },
+      {
+        "actual": "sat",
+        "canons": "CIC c. 87 §2 vs. CCEO c. 1538 §2",
+        "expected": "sat",
+        "id": "Z3-D7",
+        "lean_theorem": "disp07_urgent_bypass_patriarchal_reservation_scope",
+        "note": "For a non-Holy-See (Patriarchal, res_auth=1) reservation in urgent grave harm, CCEO c. 1538 §2 explicitly allows any Hierarch to dispense, whereas CIC c. 87 §2 covers only Holy See reservations.",
+        "passed": true,
+        "suite": "dispensation_deadlocks",
+        "title": "Urgent Grave-Harm Reservation Bypass Scope (Any Reserved Authority in CCEO vs. Holy See Only in CIC)",
+        "witness": {
+          "is_celibacy": false,
+          "is_constitutive": false,
+          "is_proc_or_penal": false,
+          "is_urgent_grave_harm": true,
+          "reserved_authority_kind": 1
+        }
+      },
+      {
+        "actual": "sat",
+        "canons": "CIC c. 88 vs. CCEO c. 1538 §1",
+        "expected": "sat",
+        "id": "Z3-D8",
+        "lean_theorem": "disp08_vicar_general_vs_protosyncellus_particular_law_disp",
+        "note": "CIC c. 88 empowers any Local Ordinary (incl. Vicar General) to dispense diocesan/conference laws, whereas CCEO c. 1538 §1 vests ordinary common/particular dispensation power strictly in the Eparchial Bishop.",
+        "passed": true,
+        "suite": "dispensation_deadlocks",
+        "title": "Ordinary Particular-Law Dispensation by Vicar General / Protosyncellus",
+        "witness": {
+          "is_constitutive": false,
+          "is_proc_or_penal": false,
+          "is_protosyncellus_or_vg": true,
+          "is_urgent_grave_harm": false,
+          "reserved_authority_kind": 0
+        }
+      },
+      {
+        "actual": "unsat",
+        "canons": "CIC cc. 86, 87 §§1-2, 291 & CCEO cc. 1537, 1538 §2, 396",
+        "expected": "unsat",
+        "id": "Z3-SAFE-4",
+        "lean_theorem": "safe04_constitutive_procedural_penal_celibacy_emergency_bar",
+        "note": "Neither CIC c. 87 §2 (firmo can. 291) nor CCEO c. 1537/1538 §2 (firmo can. 396) ever allows emergency dispensation of constitutive, procedural, penal, or clerical celibacy laws.",
+        "passed": true,
+        "suite": "universal_safety_floors",
+        "title": "UNSAT: Constitutive, Procedural/Penal & Clerical Celibacy Laws Immune to Emergency Dispensation Bypass"
+      }
+    ],
+    "random_seed": 42,
+    "sat_checks": 13,
+    "total_checks": 17,
+    "unsat_checks": 4,
+    "z3_version": "5.3.0"
+  },
+  "schema_version": "1.0"
+}

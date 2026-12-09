@@ -683,6 +683,7 @@ export interface AmendmentDossierData {
     tier1_cceo_count: number
     tier2_vocare_harmonization_count: number
     tier3_dual_code_structural_count: number
+    tier4_cross_instrument_safeguarding_discretion_count?: number
     preserved_eastern_traditions_excluded: number
     vatican_web_edition_lag_checkpoints: number
     vatican_web_edition_lag_total_canons: number
@@ -1055,6 +1056,101 @@ export interface NoveltyStressReport {
   }
 }
 
+export interface NonPenalBlindReport {
+  schema_version: string
+  generator: string
+  corpus_summary: {
+    cic_canons: number
+    cceo_canons: number
+    total_canons: number
+    cceo_overlay: string
+    offline_deterministic: boolean
+  }
+  scan_a_governance_census: {
+    CIC: {
+      total_canons: number
+      raw_consensus_count: number
+      excluded_non_governance_consensus_count: number
+      governance_consensus_count: number
+      governance_consensus_pct: number
+      governance_consilium_count: number
+      governance_consilium_pct: number
+      both_count: number
+      union_count: number
+      union_pct: number
+      named_bodies: Record<string, { count: number }>
+    }
+    CCEO: {
+      total_canons: number
+      raw_consensus_count: number
+      excluded_non_governance_consensus_count: number
+      governance_consensus_count: number
+      governance_consensus_pct: number
+      governance_consilium_count: number
+      governance_consilium_pct: number
+      both_count: number
+      union_count: number
+      union_pct: number
+      named_bodies: Record<string, { count: number }>
+    }
+    combined: {
+      total_canons: number
+      governance_consensus_total: number
+      governance_consilium_total: number
+      governance_union_total: number
+      cceo_to_cic_consensus_density_ratio: number
+      cceo_to_cic_consilium_density_ratio: number
+    }
+  }
+  scan_a_procedural_and_governance_findings: {
+    procedural_contrasts: {
+      id: string
+      title: string
+      cic_ref: string
+      cceo_ref: string
+      classification: string
+      summary: string
+    }[]
+    governance_comparisons: {
+      id: string
+      title: string
+      cic_ref: string
+      cceo_ref: string
+      cic_modality: string
+      cceo_modality: string
+      classification: string
+      lean_theorem: string
+      summary: string
+      z3_query?: string
+    }[]
+  }
+  scan_b_z3_suite: {
+    z3_version: string
+    random_seed: number
+    total_checks: number
+    sat_checks: number
+    unsat_checks: number
+    all_passed: boolean
+    checks: {
+      id: string
+      suite: string
+      title: string
+      canons: string
+      expected: string
+      actual: string
+      passed: boolean
+      lean_theorem: string
+      note: string
+    }[]
+  }
+  honest_zero_defect_verdicts: {
+    id: string
+    scope: string
+    verdict: string
+    detail: string
+  }[]
+}
+
 export interface FullLatinCanonEntry {
   t: string
   inv: boolean
@@ -1110,6 +1206,7 @@ export interface CanonDataset {
   particularLawReport?: ParticularLawMatrixReport | null
   leanSmtExportReport?: LeanSmtExportReport | null
   noveltyStressReport?: NoveltyStressReport | null
+  nonpenalBlindReport?: NonPenalBlindReport | null
   modules: CanonModule[]
   declarations: CanonDeclaration[]
   caseStudies: CaseStudy[]

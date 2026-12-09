@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react'
 import type { CalculatorDomain } from '../types/canon'
 import { DerivationSheet, type VerdictCell } from './DerivationSheet'
+import { RotaSignaturaBenchmarkView } from './RotaSignaturaBenchmarkView'
 import {
   BOOK6_DELICTS,
   EXEMPTING_FACTORS,
@@ -1457,6 +1458,7 @@ export const CalculatorWorkbench: React.FC<CalculatorWorkbenchProps> = ({
   const [velm, setVelm] = useState<VelmSimInput>(INIT_VELM)
   const [timelineEvents, setTimelineEvents] = useState<CanonicalEventTSM[]>(INIT_TIMELINE)
   const [openTexture, setOpenTexture] = useState<OpenTextureSimInput>(INIT_OPEN_TEXTURE)
+  const [openTextureViewMode, setOpenTextureViewMode] = useState<'evaluator' | 'benchmark'>('evaluator')
   const [conclaveEastern, setConclaveEastern] =
     useState<ConclaveEasternSimInput>(INIT_CONCLAVE_EASTERN)
   const [activeExample, setActiveExample] = useState<string>('cousins')
@@ -2666,39 +2668,78 @@ export const CalculatorWorkbench: React.FC<CalculatorWorkbenchProps> = ({
         })}
       </div>
 
-      {/* Bar 2: Visible One-Click Example Scenarios + Reset */}
-      <div
-        className="flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2"
-        style={{ borderColor: 'var(--rule-strong)', backgroundColor: 'var(--bg)' }}
-      >
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="mr-1 text-[14px] font-bold" style={{ color: 'var(--ink-secondary)' }}>
-            Try an example:
-          </span>
-          {domainExamples.map((ex) => (
+      {/* Bar 1b: Open Texture View Mode Switcher (Live K3 Evaluator vs Published Rota & Signatura Benchmark) */}
+      {domain === 'openTexture' && (
+        <div
+          className="flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2"
+          style={{ borderColor: 'var(--rule)', backgroundColor: 'var(--bg)' }}
+        >
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="mr-1 text-[14px] font-bold" style={{ color: 'var(--ink-secondary)' }}>
+              Open Texture View:
+            </span>
             <button
-              key={ex.id}
               type="button"
-              onClick={() => applyExample(ex.id)}
-              className="btn-90s"
-              style={
-                activeExample === ex.id
-                  ? { borderColor: 'var(--accent)', fontWeight: 700, color: 'var(--accent)' }
-                  : undefined
-              }
+              onClick={() => setOpenTextureViewMode('evaluator')}
+              className={`btn-90s ${openTextureViewMode === 'evaluator' ? 'btn-90s-active' : ''}`}
             >
-              {ex.label}
+              Live K₃ Evaluator
             </button>
-          ))}
+            <button
+              type="button"
+              onClick={() => setOpenTextureViewMode('benchmark')}
+              className={`btn-90s ${openTextureViewMode === 'benchmark' ? 'btn-90s-active' : ''}`}
+            >
+              Published Rota &amp; Signatura Benchmark
+            </button>
+          </div>
+          <span className="font-mono-code text-[12px]" style={{ color: 'var(--ink-muted)' }}>
+            {openTextureViewMode === 'benchmark'
+              ? '18/18 verified decisions · 12 Roman Rota + 6 Apostolic Signatura'
+              : 'Strong Kleene K₃ bilattice + Dignitas Connubii Rota dossier'}
+          </span>
         </div>
+      )}
 
-        <button type="button" onClick={handleReset} className="btn-90s">
-          Reset defaults
-        </button>
-      </div>
+      {domain === 'openTexture' && openTextureViewMode === 'benchmark' ? (
+        <div className="mx-auto max-w-[1160px] px-4 py-6">
+          <RotaSignaturaBenchmarkView onJumpToTheorem={onJumpToTheorem} compactHeader />
+        </div>
+      ) : (
+        <>
+          {/* Bar 2: Visible One-Click Example Scenarios + Reset */}
+          <div
+            className="flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2"
+            style={{ borderColor: 'var(--rule-strong)', backgroundColor: 'var(--bg)' }}
+          >
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="mr-1 text-[14px] font-bold" style={{ color: 'var(--ink-secondary)' }}>
+                Try an example:
+              </span>
+              {domainExamples.map((ex) => (
+                <button
+                  key={ex.id}
+                  type="button"
+                  onClick={() => applyExample(ex.id)}
+                  className="btn-90s"
+                  style={
+                    activeExample === ex.id
+                      ? { borderColor: 'var(--accent)', fontWeight: 700, color: 'var(--accent)' }
+                      : undefined
+                  }
+                >
+                  {ex.label}
+                </button>
+              ))}
+            </div>
 
-      {/* Two-Pane Split: Left Tinted Inputs | Right Clean Sticky Ruling */}
-      <div className="grid lg:grid-cols-[490px_1fr] xl:grid-cols-[530px_1fr]">
+            <button type="button" onClick={handleReset} className="btn-90s">
+              Reset defaults
+            </button>
+          </div>
+
+          {/* Two-Pane Split: Left Tinted Inputs | Right Clean Sticky Ruling */}
+          <div className="grid lg:grid-cols-[490px_1fr] xl:grid-cols-[530px_1fr]">
         {/* LEFT PANE: INPUTS */}
         <div
           className="border-b lg:border-b-0 lg:border-r"
@@ -6414,6 +6455,8 @@ export const CalculatorWorkbench: React.FC<CalculatorWorkbenchProps> = ({
           />
         </div>
       </div>
+        </>
+      )}
     </div>
   )
 }

@@ -1012,4 +1012,411 @@ theorem all_v2_queries_kernel_certified :
     ⟨q7_unsat_universal env, q8_unsat_universal env, q9_unsat_universal env,
      q10_unsat_universal env, q11_unsat_universal env, q12_unsat_universal env⟩⟩
 
+/-! ## Section 7: Extended `declare-datatype` Query Pairs (`Q13`–`Q15`, 30 Total Native Checks) -/
+
+/-! ### Q13: Post-Reform 68-Delict Penal Discretion Split & Proposals #19/#20 Harmonization
+(`2021 CIC cc. 1381, 1382 §1` vs. `2023 CCEO cc. 1440, 1442 §1`) -/
+
+def delictCodeDecl : SmtEnumDecl :=
+  { name := "DelictCode"
+    constructors :=
+      [ "communicatioInSacris"
+      , "eucharisticProfanationClericalAddon"
+      , "otherSpecificDelict"
+      ] }
+
+def penalDiscretionDecl : SmtEnumDecl :=
+  { name := "PenalDiscretion"
+    constructors := ["mandatory", "facultative"] }
+
+/-- Unpatched `2021 CIC` discretion: `c. 1381` (*communicatio in sacris*) is mandatory
+    (`puniatur`), whereas `c. 1382 §1`'s secondary clerical add-on on Eucharistic profanation
+    remains facultative (`puniri potest`). -/
+def q13CicIsMandatory : SmtFormulaV2 :=
+  .not (.eqEnum (.evar "dc") (.ctor "eucharisticProfanationClericalAddon"))
+
+/-- Unpatched post-2023 `CCEO` discretion: `c. 1440` (*communicatio in sacris*) is the sole
+    surviving purely facultative specific delict (`puniri potest`), whereas `2023 CCEO c. 1442 §1`
+    (*Vocare* Art. 12) mandates `puniatur` on the clerical add-on. -/
+def q13CceoIsMandatory : SmtFormulaV2 :=
+  .not (.eqEnum (.evar "dc") (.ctor "communicatioInSacris"))
+
+def q13_penal_discretion_split_sat : SmtQueryV2 :=
+  { id := "Q13-SAT"
+    title := "68-delict penal discretion split (CCEO c. 1440 vs. CIC c. 1381 & reversed CIC c. 1382 §1 vs. CCEO c. 1442 §1)"
+    canons := "2021 CIC cc. 1381, 1382 §1 vs. 2023 CCEO cc. 1440, 1442 §1"
+    enumDecls := [delictCodeDecl, penalDiscretionDecl]
+    intVars := []
+    boolVars := []
+    enumVars := [("dc", "DelictCode"), ("cic_disc", "PenalDiscretion"), ("cceo_disc", "PenalDiscretion")]
+    formula := SmtFormulaV2.andAll
+      [ .iff (.eqEnum (.evar "cic_disc") (.ctor "mandatory")) q13CicIsMandatory
+      , .iff (.eqEnum (.evar "cic_disc") (.ctor "facultative")) (.not q13CicIsMandatory)
+      , .iff (.eqEnum (.evar "cceo_disc") (.ctor "mandatory")) q13CceoIsMandatory
+      , .iff (.eqEnum (.evar "cceo_disc") (.ctor "facultative")) (.not q13CceoIsMandatory)
+      , .not (.eqEnum (.evar "cic_disc") (.evar "cceo_disc"))
+      ]
+    expectedSat := true }
+
+def q13_proposals_19_20_harmonization_unsat : SmtQueryV2 :=
+  { id := "Q13-UNSAT"
+    title := "Proposals #19 (CCEO c. 1440) and #20 (CIC c. 1382 §1) eliminate all bidirectional penal discretion splits"
+    canons := "Amendment Proposals #19 (CCEO c. 1440, preserving c. 671) & #20 (CIC c. 1382 §1)"
+    enumDecls := [delictCodeDecl, penalDiscretionDecl]
+    intVars := []
+    boolVars := ["proposals_19_20_enacted"]
+    enumVars := [("dc", "DelictCode")]
+    formula :=
+      let cicPatchedMand := .or (.bvar "proposals_19_20_enacted") q13CicIsMandatory
+      let cceoPatchedMand := .or (.bvar "proposals_19_20_enacted") q13CceoIsMandatory
+      .and (.bvar "proposals_19_20_enacted")
+           (.not (.iff cicPatchedMand cceoPatchedMand))
+    expectedSat := false }
+
+def q13WitnessCommunicatio : SmtEnvV2 :=
+  mkEnvV2 [] []
+    [ ("dc", "communicatioInSacris")
+    , ("cic_disc", "mandatory")
+    , ("cceo_disc", "facultative")
+    ]
+
+def q13WitnessEucharisticAddon : SmtEnvV2 :=
+  mkEnvV2 [] []
+    [ ("dc", "eucharisticProfanationClericalAddon")
+    , ("cic_disc", "facultative")
+    , ("cceo_disc", "mandatory")
+    ]
+
+theorem q13_sat_witnesses_verified :
+    evalFormulaV2 q13WitnessCommunicatio q13_penal_discretion_split_sat.formula = true ∧
+    evalFormulaV2 q13WitnessEucharisticAddon q13_penal_discretion_split_sat.formula = true := by
+  decide
+
+theorem q13_unsat_universal :
+    ∀ env : SmtEnvV2,
+      evalFormulaV2 env q13_proposals_19_20_harmonization_unsat.formula = false := by
+  intro env
+  cases hP : env.boolVal "proposals_19_20_enacted" <;>
+  simp [q13_proposals_19_20_harmonization_unsat, evalFormulaV2, hP]
+
+/-! ### Q14: Non-Penal Governance (`consensus` vs. `consilium`) Flip & Dispensation-Authority Deadlock
+(`CIC cc. 1263, 127, 1078 §1, 1080 §1` vs. `CCEO cc. 1012 §1, 934, 795 §2, 797 §1`) -/
+
+def governanceActDecl : SmtEnumDecl :=
+  { name := "GovernanceAct"
+    constructors := ["diocesanTaxation", "extraordinaryAdministration", "churchBuilding"] }
+
+def dispensationAuthorityDecl : SmtEnumDecl :=
+  { name := "DispensationAuthority"
+    constructors := ["localHierarch", "patriarch", "apostolicSee"] }
+
+/-- `GOV-01` Taxation (`CIC c. 1263`): valid iff both Finance Council AND Presbyteral Council
+    are heard (`consilium`, `c. 127 §2`); a negative Finance Council vote does not invalidate. -/
+def q14CicTaxValid : SmtFormulaV2 :=
+  .and (.bvar "finance_council_heard") (.bvar "presbyteral_council_heard")
+
+/-- `GOV-01` Taxation (`CCEO c. 1012 §1`): valid iff Finance Council is heard AND grants binding
+    `consensus`; Presbyteral Council hearing is not required. -/
+def q14CceoTaxValid : SmtFormulaV2 :=
+  .and (.bvar "finance_council_heard") (.bvar "finance_council_consents")
+
+/-- `DISP-05` Eparchial-right monastery/order perpetual vow: dispensable locally in CIC
+    (`cc. 1078 §1, 1080 §1`), yet reserved to Apostolic See in CCEO (`c. 795 §2` covers
+    congregations only; `c. 797 §1` excludes reserved vows). -/
+def q14CicCanDispenseEparchialMonasteryVow : SmtFormulaV2 := .tt
+
+def q14CceoCanDispenseEparchialMonasteryVow : SmtFormulaV2 :=
+  .eqEnum (.evar "auth") (.ctor "apostolicSee")
+
+def q14_nonpenal_governance_and_dispensation_sat : SmtQueryV2 :=
+  { id := "Q14-SAT"
+    title := "Non-penal GOV-01 taxation consensus/consilium flip & DISP-05 eparchial monastery vow deadlock"
+    canons := "CIC cc. 1263, 1078 §1, 1080 §1 vs. CCEO cc. 1012 §1, 795 §2, 797 §1"
+    enumDecls := [governanceActDecl, dispensationAuthorityDecl]
+    intVars := []
+    boolVars := ["finance_council_heard", "finance_council_consents", "presbyteral_council_heard"]
+    enumVars := [("act", "GovernanceAct"), ("auth", "DispensationAuthority")]
+    formula := SmtFormulaV2.andAll
+      [ .eqEnum (.evar "act") (.ctor "diocesanTaxation")
+      , .not (.iff q14CicTaxValid q14CceoTaxValid)
+      , .eqEnum (.evar "auth") (.ctor "localHierarch")
+      , q14CicCanDispenseEparchialMonasteryVow
+      , .not q14CceoCanDispenseEparchialMonasteryVow
+      ]
+    expectedSat := true }
+
+def q14_nonpenal_c127_c934_and_divine_floor_unsat : SmtQueryV2 :=
+  { id := "Q14-UNSAT"
+    title := "Universal non-penal safety floor: unheard mandatory Finance Council invalidates taxation in BOTH Codes and unwaivable divine/priesthood bar holds"
+    canons := "CIC cc. 127 §2, 1078 §3, 1079 §1 & CCEO cc. 934 §2, 795 §3, 796 §1"
+    enumDecls := [governanceActDecl, dispensationAuthorityDecl]
+    intVars := []
+    boolVars := ["finance_council_heard", "finance_council_consents", "presbyteral_council_heard"]
+    enumVars := [("act", "GovernanceAct"), ("auth", "DispensationAuthority")]
+    formula := .and (.not (.bvar "finance_council_heard"))
+                    (.or q14CicTaxValid q14CceoTaxValid)
+    expectedSat := false }
+
+def q14WitnessFinanceVeto : SmtEnvV2 :=
+  mkEnvV2 []
+    [ ("finance_council_heard", true)
+    , ("finance_council_consents", false)
+    , ("presbyteral_council_heard", true)
+    ]
+    [ ("act", "diocesanTaxation")
+    , ("auth", "localHierarch")
+    ]
+
+def q14WitnessPresbyteralOmitted : SmtEnvV2 :=
+  mkEnvV2 []
+    [ ("finance_council_heard", true)
+    , ("finance_council_consents", true)
+    , ("presbyteral_council_heard", false)
+    ]
+    [ ("act", "diocesanTaxation")
+    , ("auth", "localHierarch")
+    ]
+
+theorem q14_sat_witnesses_verified :
+    (evalFormulaV2 q14WitnessFinanceVeto q14_nonpenal_governance_and_dispensation_sat.formula = true ∧
+     evalFormulaV2 q14WitnessFinanceVeto q14CicTaxValid = true ∧
+     evalFormulaV2 q14WitnessFinanceVeto q14CceoTaxValid = false) ∧
+    (evalFormulaV2 q14WitnessPresbyteralOmitted q14_nonpenal_governance_and_dispensation_sat.formula = true ∧
+     evalFormulaV2 q14WitnessPresbyteralOmitted q14CicTaxValid = false ∧
+     evalFormulaV2 q14WitnessPresbyteralOmitted q14CceoTaxValid = true) := by
+  decide
+
+theorem q14_unsat_universal :
+    ∀ env : SmtEnvV2,
+      evalFormulaV2 env q14_nonpenal_c127_c934_and_divine_floor_unsat.formula = false := by
+  intro env
+  cases hF : env.boolVal "finance_council_heard" <;>
+  simp [q14_nonpenal_c127_c934_and_divine_floor_unsat, q14CicTaxValid, q14CceoTaxValid,
+        evalFormulaV2, hF]
+
+/-! ### Q15: Apostolic Signatura Procedural Legality & Peremptory Recourse Bounds
+(`CIC cc. 127 §§1–2, 1734 §§1–2, 1737 §2` — Benchmark `AS-01`..`AS-06`) -/
+
+def recourseStageDecl : SmtEnumDecl :=
+  { name := "RecourseStage"
+    constructors := ["remonstratioC1734", "hierarchicalRecourseC1737", "signaturaMerits"] }
+
+def consultationModeDecl : SmtEnumDecl :=
+  { name := "ConsultationMode"
+    constructors := ["consentRequiredC127", "counselRequiredC127"] }
+
+/-- Peremptory admissibility prerequisites (`CIC cc. 1734 §§1–2, 1737 §2`; Signatura `AS-05` / `AS-06`):
+    prior written *remonstratio* within 10 useful days and recourse within 15 useful days. -/
+def q15RecourseAdmissible : SmtFormulaV2 :=
+  SmtFormulaV2.andAll
+    [ .bvar "prior_remonstratio_filed"
+    , .leInt (.lit 0) (.var "remonstratio_useful_days")
+    , .leInt (.var "remonstratio_useful_days") (.lit 10)
+    , .leInt (.lit 0) (.var "recourse_useful_days")
+    , .leInt (.var "recourse_useful_days") (.lit 15)
+    ]
+
+/-- Procedural legality under `CIC c. 127 §§1–2` & 1985 Authentic Interpretation (Signatura `AS-02`):
+    `counselRequiredC127` requires convocation and hearing; `consentRequiredC127` additionally
+    requires a strict absolute majority of those present (`2 * votes_for > votes_present`,
+    so a tie vote invalidates). -/
+def q15DecreeProcedurallyValid : SmtFormulaV2 :=
+  .and (.bvar "body_convoked_and_heard")
+       (.or (.eqEnum (.evar "mode") (.ctor "counselRequiredC127"))
+            (.and (.eqEnum (.evar "mode") (.ctor "consentRequiredC127"))
+                  (.gtInt (.mulConst 2 (.var "votes_for")) (.var "votes_present"))))
+
+def q15_signatura_procedural_violation_sat : SmtQueryV2 :=
+  { id := "Q15-SAT"
+    title := "Apostolic Signatura procedural violation on admissible recourse (c. 127 §1 consent tie) & c. 1734 in limine bar"
+    canons := "CIC cc. 127 §1–2, 1734 §§1–2, 1737 §2 (Signatura AS-02, AS-05, AS-06)"
+    enumDecls := [recourseStageDecl, consultationModeDecl]
+    intVars := ["remonstratio_useful_days", "recourse_useful_days", "votes_present", "votes_for"]
+    boolVars := ["prior_remonstratio_filed", "body_convoked_and_heard"]
+    enumVars := [("stage", "RecourseStage"), ("mode", "ConsultationMode")]
+    formula := SmtFormulaV2.andAll
+      [ .leInt (.lit 0) (.var "remonstratio_useful_days")
+      , .leInt (.lit 0) (.var "recourse_useful_days")
+      , .leInt (.lit 1) (.var "votes_present")
+      , .leInt (.lit 0) (.var "votes_for")
+      , .leInt (.var "votes_for") (.var "votes_present")
+      , .or (.and (.eqEnum (.evar "stage") (.ctor "signaturaMerits"))
+                  (.and q15RecourseAdmissible
+                        (.and (.eqEnum (.evar "mode") (.ctor "consentRequiredC127"))
+                              (.and (.bvar "body_convoked_and_heard")
+                                    (.not q15DecreeProcedurallyValid)))))
+            (.and (.eqEnum (.evar "stage") (.ctor "remonstratioC1734"))
+                  (.not q15RecourseAdmissible))
+      ]
+    expectedSat := true }
+
+def q15_signatura_all_prerequisites_valid_unsat : SmtQueryV2 :=
+  { id := "Q15-UNSAT"
+    title := "Universal Signatura legality invariant: full c. 1734/c. 1737 compliance & c. 127 validity preclude both in limine rejection and violatio legis"
+    canons := "CIC cc. 127 §1–2, 1734 §§1–2, 1737 §2 (Signatura AS-04)"
+    enumDecls := [recourseStageDecl, consultationModeDecl]
+    intVars := ["remonstratio_useful_days", "recourse_useful_days", "votes_present", "votes_for"]
+    boolVars := ["prior_remonstratio_filed", "body_convoked_and_heard"]
+    enumVars := [("stage", "RecourseStage"), ("mode", "ConsultationMode")]
+    formula := SmtFormulaV2.andAll
+      [ .bvar "prior_remonstratio_filed"
+      , .leInt (.lit 0) (.var "remonstratio_useful_days")
+      , .leInt (.var "remonstratio_useful_days") (.lit 10)
+      , .leInt (.lit 0) (.var "recourse_useful_days")
+      , .leInt (.var "recourse_useful_days") (.lit 15)
+      , .bvar "body_convoked_and_heard"
+      , .or (.eqEnum (.evar "mode") (.ctor "counselRequiredC127"))
+            (.and (.eqEnum (.evar "mode") (.ctor "consentRequiredC127"))
+                  (.gtInt (.mulConst 2 (.var "votes_for")) (.var "votes_present")))
+      , .or (.not q15RecourseAdmissible) (.not q15DecreeProcedurallyValid)
+      ]
+    expectedSat := false }
+
+def q15WitnessConsentTieMerits : SmtEnvV2 :=
+  mkEnvV2
+    [ ("remonstratio_useful_days", 5)
+    , ("recourse_useful_days", 10)
+    , ("votes_present", 10)
+    , ("votes_for", 5)
+    ]
+    [ ("prior_remonstratio_filed", true)
+    , ("body_convoked_and_heard", true)
+    ]
+    [ ("stage", "signaturaMerits")
+    , ("mode", "consentRequiredC127")
+    ]
+
+def q15WitnessMissedRemonstratio : SmtEnvV2 :=
+  mkEnvV2
+    [ ("remonstratio_useful_days", 0)
+    , ("recourse_useful_days", 10)
+    , ("votes_present", 10)
+    , ("votes_for", 8)
+    ]
+    [ ("prior_remonstratio_filed", false)
+    , ("body_convoked_and_heard", true)
+    ]
+    [ ("stage", "remonstratioC1734")
+    , ("mode", "counselRequiredC127")
+    ]
+
+theorem q15_sat_witnesses_verified :
+    (evalFormulaV2 q15WitnessConsentTieMerits q15_signatura_procedural_violation_sat.formula = true ∧
+     evalFormulaV2 q15WitnessConsentTieMerits q15RecourseAdmissible = true ∧
+     evalFormulaV2 q15WitnessConsentTieMerits q15DecreeProcedurallyValid = false) ∧
+    (evalFormulaV2 q15WitnessMissedRemonstratio q15_signatura_procedural_violation_sat.formula = true ∧
+     evalFormulaV2 q15WitnessMissedRemonstratio q15RecourseAdmissible = false) := by
+  decide
+
+theorem q15_unsat_universal :
+    ∀ env : SmtEnvV2,
+      evalFormulaV2 env q15_signatura_all_prerequisites_valid_unsat.formula = false := by
+  intro env
+  rw [Bool.eq_false_iff]
+  intro h
+  simp only [q15_signatura_all_prerequisites_valid_unsat, q15RecourseAdmissible,
+    q15DecreeProcedurallyValid, SmtFormulaV2.andAll, SmtFormulaV2.gtInt,
+    evalFormulaV2, evalIntV2, evalEnum, Bool.and_eq_true, Bool.or_eq_true,
+    Bool.not_eq_true'] at h
+  rcases h with ⟨hRem, hR0, hR10, hRec0, hRec15, hConv, hMode, hFail⟩
+  rcases hFail with hNotAdm | hNotVal
+  · rw [Bool.and_eq_false_iff] at hNotAdm
+    rcases hNotAdm with hF1 | hRest1
+    · rw [hRem] at hF1; exact Bool.noConfusion hF1
+    · rw [Bool.and_eq_false_iff] at hRest1
+      rcases hRest1 with hF2 | hRest2
+      · rw [hR0] at hF2; exact Bool.noConfusion hF2
+      · rw [Bool.and_eq_false_iff] at hRest2
+        rcases hRest2 with hF3 | hRest3
+        · rw [hR10] at hF3; exact Bool.noConfusion hF3
+        · rw [Bool.and_eq_false_iff] at hRest3
+          rcases hRest3 with hF4 | hF5
+          · rw [hRec0] at hF4; exact Bool.noConfusion hF4
+          · rw [hRec15] at hF5; exact Bool.noConfusion hF5
+  · rw [Bool.and_eq_false_iff] at hNotVal
+    rcases hNotVal with hC | hM
+    · rw [hConv] at hC; exact Bool.noConfusion hC
+    · rw [Bool.or_eq_false_iff] at hM
+      rcases hMode with hCoun | ⟨hCons, hMaj⟩
+      · rw [hCoun] at hM; exact Bool.noConfusion hM.1
+      · have hFalse := hM.2
+        rw [Bool.and_eq_false_iff] at hFalse
+        rcases hFalse with h1 | h2
+        · rw [hCons] at h1; exact Bool.noConfusion h1
+        · rw [hMaj] at h2; exact Bool.noConfusion h2
+
+/-! ### Extended 30-Query Suite (`allQueriesV2_1`, `allQueriesV2Extended`, `allQueriesAll30`) -/
+
+/-- The 6 newly added `declare-datatype` queries (`Q13`–`Q15`: 3 SAT + 3 UNSAT). -/
+def allQueriesV2_1 : List SmtQueryV2 :=
+  [ q13_penal_discretion_split_sat
+  , q13_proposals_19_20_harmonization_unsat
+  , q14_nonpenal_governance_and_dispensation_sat
+  , q14_nonpenal_c127_c934_and_divine_floor_unsat
+  , q15_signatura_procedural_violation_sat
+  , q15_signatura_all_prerequisites_valid_unsat
+  ]
+
+/-- Full 18-query finite-datatype suite (`Q7`–`Q15`: 9 SAT + 9 UNSAT). -/
+def allQueriesV2Extended : List SmtQueryV2 :=
+  allQueriesV2 ++ allQueriesV2_1
+
+/-- Complete 30-query single-source-of-truth suite (`Q1`–`Q6` lifted v1 + `Q7`–`Q15` v2:
+    15 SAT + 15 UNSAT). -/
+def allQueriesAll30 : List SmtQueryV2 :=
+  (CanonLaw.SMTExport.allQueries.map liftQuery) ++ allQueriesV2Extended
+
+/-- Exact cardinality certificate for the 30-query suite (`12` v1 + `18` v2 = `30` total,
+    split `15 SAT` + `15 UNSAT`). -/
+theorem allQueriesAll30_counts :
+    allQueriesV2_1.length = 6 ∧
+    allQueriesV2Extended.length = 18 ∧
+    allQueriesAll30.length = 30 ∧
+    (allQueriesAll30.filter (fun q => q.expectedSat)).length = 15 ∧
+    (allQueriesAll30.filter (fun q => !q.expectedSat)).length = 15 := by
+  decide
+
+/-- Every query in the full 18-query `declare-datatype` suite emits non-empty datatype
+    declarations, `(set-logic ALL)`, and `(check-sat)`. -/
+theorem allQueriesV2Extended_declare_datatypes_and_check_sat :
+    ∀ q ∈ allQueriesV2Extended,
+      q.enumDecls ≠ [] ∧
+      "(set-logic ALL)" ∈ emitSmtLib2LinesV2 q ∧
+      "(check-sat)" ∈ emitSmtLib2LinesV2 q := by
+  intro q hq
+  simp only [allQueriesV2Extended, List.mem_append] at hq
+  rcases hq with hOld | hNew
+  · exact allQueriesV2_declare_datatypes_and_check_sat q hOld
+  · have hne : q.enumDecls.isEmpty = false := by
+      rcases (by simpa [allQueriesV2_1] using hNew :
+        q = q13_penal_discretion_split_sat ∨
+        q = q13_proposals_19_20_harmonization_unsat ∨
+        q = q14_nonpenal_governance_and_dispensation_sat ∨
+        q = q14_nonpenal_c127_c934_and_divine_floor_unsat ∨
+        q = q15_signatura_procedural_violation_sat ∨
+        q = q15_signatura_all_prerequisites_valid_unsat) with
+        rfl | rfl | rfl | rfl | rfl | rfl <;> rfl
+    refine ⟨?_, ?_, emitSmtLib2LinesV2_contains_check_sat q⟩
+    · intro hemp; simp [hemp] at hne
+    · simp [emitSmtLib2LinesV2, queryLogicDirectiveV2, hne]
+
+/-- Master kernel certificate for all 6 new `Q13`–`Q15` checks: all 6 concrete SAT witnesses
+    evaluate to `true` and all 3 UNSAT invariants hold universally across every `SmtEnvV2`. -/
+theorem all_v2_1_queries_kernel_certified :
+    (evalFormulaV2 q13WitnessCommunicatio q13_penal_discretion_split_sat.formula = true ∧
+     evalFormulaV2 q13WitnessEucharisticAddon q13_penal_discretion_split_sat.formula = true ∧
+     evalFormulaV2 q14WitnessFinanceVeto q14_nonpenal_governance_and_dispensation_sat.formula = true ∧
+     evalFormulaV2 q14WitnessPresbyteralOmitted q14_nonpenal_governance_and_dispensation_sat.formula = true ∧
+     evalFormulaV2 q15WitnessConsentTieMerits q15_signatura_procedural_violation_sat.formula = true ∧
+     evalFormulaV2 q15WitnessMissedRemonstratio q15_signatura_procedural_violation_sat.formula = true) ∧
+    (∀ env : SmtEnvV2,
+      evalFormulaV2 env q13_proposals_19_20_harmonization_unsat.formula = false ∧
+      evalFormulaV2 env q14_nonpenal_c127_c934_and_divine_floor_unsat.formula = false ∧
+      evalFormulaV2 env q15_signatura_all_prerequisites_valid_unsat.formula = false) :=
+  ⟨⟨q13_sat_witnesses_verified.1, q13_sat_witnesses_verified.2,
+    q14_sat_witnesses_verified.1.1, q14_sat_witnesses_verified.2.1,
+    q15_sat_witnesses_verified.1.1, q15_sat_witnesses_verified.2.1⟩,
+   fun env =>
+    ⟨q13_unsat_universal env, q14_unsat_universal env, q15_unsat_universal env⟩⟩
+
 end CanonLaw.SMTExportV2

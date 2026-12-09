@@ -2,12 +2,12 @@ import CanonLaw.SMTExport
 import CanonLaw.SMTExportV2
 
 /-!
-# Native Lean 4 → SMT-LIB2 v2 Z3 Verification Runner (`MainSMT`)
+# Native Lean 4 → SMT-LIB2 v2.1 Z3 Verification Runner (`MainSMT`)
 
-Executable entrypoint for `lake exe canon-smt`. Executes all **24** single-source
+Executable entrypoint for `lake exe canon-smt`. Executes all **30** single-source
 canonical verification queries authored directly in Lean 4:
 - **12 v1 queries (`Q1`–`Q6`)** from `CanonLaw.SMTExport.allQueries` (`QF_LIA`), and
-- **12 v2 queries (`Q7`–`Q12`)** from `CanonLaw.SMTExportV2.allQueriesV2`
+- **18 v2 queries (`Q7`–`Q15`)** from `CanonLaw.SMTExportV2.allQueriesV2Extended`
   (`(set-logic ALL)` with `(declare-datatype ...)` finite enum declarations).
 
 For every query, `canon-smt` compiles the Lean AST directly to SMT-LIB2 2.6,
@@ -204,7 +204,7 @@ def runZ3OnQueryV1 (z3Bin : String) (q : SmtQuery) : IO QueryResult := do
     stderr := stderr.trimAscii.toString
   }
 
-/-- Execute a v2 `SmtQueryV2` (`Q7`–`Q12`, `declare-datatype`) on Z3 and verify any SAT model inside Lean. -/
+/-- Execute a v2 `SmtQueryV2` (`Q7`–`Q15`, `declare-datatype`) on Z3 and verify any SAT model inside Lean. -/
 def runZ3OnQueryV2 (z3Bin : String) (q : SmtQueryV2) : IO QueryResult := do
   let smt := emitSmtLib2V2 q
   let (exitCode, stdout, stderr) ← invokeZ3Raw z3Bin smt
@@ -265,7 +265,7 @@ def resultToJson (r : QueryResult) : String :=
   s!"      \"smtlib2\": {jsonStr r.smtLib2}\n" ++
   "    }"
 
-/-- Serialize the complete deterministic 24-query verification report JSON. -/
+/-- Serialize the complete deterministic 30-query verification report JSON. -/
 def reportToJson (z3Version : String) (results : List QueryResult) : String :=
   let total := results.length
   let passedCount := (results.filter (fun r => r.passed)).length
@@ -279,7 +279,7 @@ def reportToJson (z3Version : String) (results : List QueryResult) : String :=
   let allOk := (passedCount == total) && allSatModelsOk
   let items := String.intercalate ",\n" (results.map resultToJson)
   "{\n" ++
-  "  \"schema_version\": \"2.0\",\n" ++
+  "  \"schema_version\": \"2.1\",\n" ++
   "  \"generator\": \"CanonLaw.SMTExport + CanonLaw.SMTExportV2 / MainSMT (native Lean 4 -> SMT-LIB2 QF_LIA + declare-datatype)\",\n" ++
   "  \"logics\": [\"QF_LIA\", \"ALL\"],\n" ++
   "  \"smt_random_seed\": 42,\n" ++
@@ -328,7 +328,7 @@ def main (args : List String) : IO UInt32 := do
       else
         let z3Bin ← resolveZ3Binary cfg.z3Override
         let z3Ver ← queryZ3Version z3Bin
-        IO.println "CanonLaw Native Lean 4 -> SMT-LIB2 v2 Verifier (QF_LIA + declare-datatype)"
+        IO.println "CanonLaw Native Lean 4 -> SMT-LIB2 v2.1 Verifier (QF_LIA + declare-datatype)"
         IO.println s!"Z3 Solver: {z3Ver} ({z3Bin})"
         IO.println "------------------------------------------------------------------------------------"
         let mut results : List QueryResult := []
@@ -341,7 +341,7 @@ def main (args : List String) : IO UInt32 := do
           if !r.stderr.isEmpty then
             IO.eprintln s!"  stderr: {r.stderr}"
           results := results ++ [r]
-        for q in CanonLaw.SMTExportV2.allQueriesV2 do
+        for q in CanonLaw.SMTExportV2.allQueriesV2Extended do
           if cfg.printSmt then
             IO.println s!"\n--- {q.id} SMT-LIB2 (v2 declare-datatype) ---"
             IO.print (emitSmtLib2V2 q)

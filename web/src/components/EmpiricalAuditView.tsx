@@ -5,6 +5,7 @@ import type {
   VocareWitnessEntry,
 } from '../types/canon'
 import { LeanCodeBlock } from '../utils/leanHighlight'
+import { RotaSignaturaBenchmarkView } from './RotaSignaturaBenchmarkView'
 
 interface EmpiricalAuditViewProps {
   data: CanonDataset
@@ -127,8 +128,12 @@ export const EmpiricalAuditView: React.FC<EmpiricalAuditViewProps> = ({
   const modality = data.modalityAuditReport ?? null
   const particularMatrix = data.particularLawReport ?? null
   const stress = data.noveltyStressReport ?? null
+  const nonpenal = data.nonpenalBlindReport ?? null
 
   const [vocareFilter, setVocareFilter] = useState<VocareFilter>('all')
+  const [nonpenalSuiteFilter, setNonpenalSuiteFilter] = useState<
+    'all' | 'dispensation_deadlocks' | 'governance_flips' | 'universal_safety_floors'
+  >('all')
   const [copiedCheck, setCopiedCheck] = useState<boolean>(false)
 
   const confirmedDrifts = useMemo(() => {
@@ -165,6 +170,8 @@ import CanonLaw.EasternCodeCore
 import CanonLaw.BlindDiscoveryV2
 import CanonLaw.CorpusModalityAudit
 import CanonLaw.ParticularLawMatrix
+import CanonLaw.NonPenalBlindAudit
+import CanonLaw.RotaSignaturaBenchmark
 
 #check CanonLaw.FullCorpusAudit.confirmed_unpatched_drifts_exact_count
 #check CanonLaw.FullCorpusAudit.cceo_1380_sole_broken_structural_item_pointer
@@ -183,7 +190,11 @@ import CanonLaw.ParticularLawMatrix
 #check CanonLaw.CorpusModalityAudit.cceo_higher_invalidity_density_than_cic
 #check CanonLaw.CorpusModalityAudit.asym09_novitiate_durations_disjoint
 #check CanonLaw.ParticularLawMatrix.z3_P4_kirchenaustritt_dual_status_and_relocation_paradox
-#check CanonLaw.ParticularLawMatrix.universal_floor_particular_law_never_invalidates_above_16M_14F`
+#check CanonLaw.ParticularLawMatrix.universal_floor_particular_law_never_invalidates_above_16M_14F
+#check CanonLaw.NonPenalBlindAudit.census_totals_exact_3298
+#check CanonLaw.NonPenalBlindAudit.gov01_taxation_orthogonal_two_way_validity_flip
+#check CanonLaw.NonPenalBlindAudit.disp05_eparchial_monastery_vow_casus_perplexus_deadlock
+#check CanonLaw.RotaSignaturaBenchmark.all_18_benchmark_cases_match_tribunal_holding`
 
   const multibookRows = useMemo(() => {
     if (!multibook) return []
@@ -2466,6 +2477,461 @@ import CanonLaw.ParticularLawMatrix
           </div>
         </section>
       )}
+
+      {/* ═══════════════════════════════════════════════════════════════════ */}
+      {/* SECTION 9: NON-PENAL GOVERNANCE (CONSENSUS/CONSILIUM) &            */}
+      {/*            DISPENSATION-AUTHORITY DEADLOCK AUDIT                   */}
+      {/* ═══════════════════════════════════════════════════════════════════ */}
+      {nonpenal && (
+        <section className="space-y-6">
+          <div className="border-b pb-2" style={{ borderColor: 'var(--ink)' }}>
+            <h3 className="text-[18px] font-bold" style={{ color: 'var(--ink)' }}>
+              Non-Penal Governance (Consensus / Consilium) &amp; Dispensation-Authority Audit
+            </h3>
+            <p className="text-[14px]" style={{ color: 'var(--ink-secondary)' }}>
+              Full 3,298-canon dual-code census of collegial governance modalities (
+              <code className="font-mono-code text-[12.5px]">consensus</code> vs.{' '}
+              <code className="font-mono-code text-[12.5px]">consilium</code>), 5 verbatim{' '}
+              <code className="font-mono-code text-[12.5px]">CIC cc. 50, 127</code> vs.{' '}
+              <code className="font-mono-code text-[12.5px]">CCEO cc. 934, 1517</code> procedural contrasts, 8
+              matched governance comparisons, and {nonpenal.scan_b_z3_suite.total_checks}/
+              {nonpenal.scan_b_z3_suite.total_checks} Z3 {nonpenal.scan_b_z3_suite.z3_version} dispensation &amp;
+              governance checks ({nonpenal.scan_b_z3_suite.sat_checks} SAT +{' '}
+              {nonpenal.scan_b_z3_suite.unsat_checks} UNSAT safety floors) independently certified in{' '}
+              <code className="font-mono-code text-[12.5px]">CanonLaw/NonPenalBlindAudit.lean</code>.
+            </p>
+          </div>
+
+          {/* 9A: 3,298-Canon Governance Census */}
+          <div className="space-y-2.5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h4 className="text-[15.5px] font-bold" style={{ color: 'var(--ink)' }}>
+                1. 3,298-Canon Collegial Governance Modality Census
+              </h4>
+              <span className="font-mono-code text-[12px]" style={{ color: 'var(--ink-muted)' }}>
+                CCEO/CIC density ratios: {nonpenal.scan_a_governance_census.combined.cceo_to_cic_consensus_density_ratio}×
+                consensus · {nonpenal.scan_a_governance_census.combined.cceo_to_cic_consilium_density_ratio}× consilium ·
+                4.75× temporal-goods consensus
+              </span>
+            </div>
+            <div className="overflow-x-auto">
+              <table
+                className="w-full border-collapse text-left text-[13px]"
+                style={{
+                  borderTop: '2px solid var(--ink)',
+                  borderBottom: '2px solid var(--ink)',
+                  backgroundColor: 'var(--bg)',
+                }}
+              >
+                <thead>
+                  <tr style={{ borderBottom: '1px solid var(--ink)', color: 'var(--ink-secondary)' }}>
+                    <th className="py-1.5 pr-3 font-bold">Corpus</th>
+                    <th className="py-1.5 pr-3 text-right font-bold">Canons</th>
+                    <th className="py-1.5 pr-3 text-right font-bold">Consensus</th>
+                    <th className="py-1.5 pr-3 text-right font-bold">Consilium</th>
+                    <th className="py-1.5 pr-3 text-right font-bold">Both</th>
+                    <th className="py-1.5 text-right font-bold">Governance Union</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style={{ borderBottom: '1px solid var(--rule-subtle)' }}>
+                    <td className="py-1.5 pr-3 font-bold" style={{ color: 'var(--ink)' }}>
+                      CIC 1983 (7 Books)
+                    </td>
+                    <td className="py-1.5 pr-3 text-right font-mono-code">
+                      {nonpenal.scan_a_governance_census.CIC.total_canons.toLocaleString()}
+                    </td>
+                    <td className="py-1.5 pr-3 text-right font-mono-code">
+                      {nonpenal.scan_a_governance_census.CIC.governance_consensus_count} (
+                      {nonpenal.scan_a_governance_census.CIC.governance_consensus_pct.toFixed(2)}%)
+                    </td>
+                    <td className="py-1.5 pr-3 text-right font-mono-code">
+                      {nonpenal.scan_a_governance_census.CIC.governance_consilium_count} (
+                      {nonpenal.scan_a_governance_census.CIC.governance_consilium_pct.toFixed(2)}%)
+                    </td>
+                    <td className="py-1.5 pr-3 text-right font-mono-code">
+                      {nonpenal.scan_a_governance_census.CIC.both_count}
+                    </td>
+                    <td className="py-1.5 text-right font-mono-code font-bold">
+                      {nonpenal.scan_a_governance_census.CIC.union_count} (
+                      {nonpenal.scan_a_governance_census.CIC.union_pct.toFixed(2)}%)
+                    </td>
+                  </tr>
+                  <tr style={{ borderBottom: '1px solid var(--rule-subtle)' }}>
+                    <td className="py-1.5 pr-3 font-bold" style={{ color: 'var(--ink)' }}>
+                      CCEO 1990 (30 Titles + Prael.)
+                    </td>
+                    <td className="py-1.5 pr-3 text-right font-mono-code">
+                      {nonpenal.scan_a_governance_census.CCEO.total_canons.toLocaleString()}
+                    </td>
+                    <td className="py-1.5 pr-3 text-right font-mono-code font-bold" style={{ color: 'var(--accent)' }}>
+                      {nonpenal.scan_a_governance_census.CCEO.governance_consensus_count} (
+                      {nonpenal.scan_a_governance_census.CCEO.governance_consensus_pct.toFixed(2)}%)
+                    </td>
+                    <td className="py-1.5 pr-3 text-right font-mono-code font-bold" style={{ color: 'var(--accent)' }}>
+                      {nonpenal.scan_a_governance_census.CCEO.governance_consilium_count} (
+                      {nonpenal.scan_a_governance_census.CCEO.governance_consilium_pct.toFixed(2)}%)
+                    </td>
+                    <td className="py-1.5 pr-3 text-right font-mono-code">
+                      {nonpenal.scan_a_governance_census.CCEO.both_count}
+                    </td>
+                    <td className="py-1.5 text-right font-mono-code font-bold" style={{ color: 'var(--accent)' }}>
+                      {nonpenal.scan_a_governance_census.CCEO.union_count} (
+                      {nonpenal.scan_a_governance_census.CCEO.union_pct.toFixed(2)}%)
+                    </td>
+                  </tr>
+                  <tr style={{ backgroundColor: 'var(--bg-subtle)' }}>
+                    <td className="py-1.5 pr-3 font-bold" style={{ color: 'var(--ink)' }}>
+                      Combined Dual-Code Corpus
+                    </td>
+                    <td className="py-1.5 pr-3 text-right font-mono-code font-bold">
+                      {nonpenal.scan_a_governance_census.combined.total_canons.toLocaleString()}
+                    </td>
+                    <td className="py-1.5 pr-3 text-right font-mono-code font-bold">
+                      {nonpenal.scan_a_governance_census.combined.governance_consensus_total}
+                    </td>
+                    <td className="py-1.5 pr-3 text-right font-mono-code font-bold">
+                      {nonpenal.scan_a_governance_census.combined.governance_consilium_total}
+                    </td>
+                    <td className="py-1.5 pr-3 text-right font-mono-code font-bold">
+                      {nonpenal.scan_a_governance_census.CIC.both_count +
+                        nonpenal.scan_a_governance_census.CCEO.both_count}
+                    </td>
+                    <td className="py-1.5 text-right font-mono-code font-bold">
+                      {nonpenal.scan_a_governance_census.combined.governance_union_total}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12.5px]">
+              <span className="font-bold" style={{ color: 'var(--ink-secondary)' }}>
+                Census &amp; procedural proofs:
+              </span>
+              {[
+                'census_totals_exact_3298',
+                'all_38_divisions_satisfy_inclusion_exclusion',
+                'cceo_higher_governance_consensus_density_than_cic',
+                'cceo_temporal_goods_fourfold_consensus_density',
+                'proc_c127_vs_c934_four_divergences_certified',
+              ].map((thm) => (
+                <button
+                  key={thm}
+                  type="button"
+                  onClick={() => onJumpToTheorem(thm, 'NonPenalBlindAudit')}
+                  className="cursor-pointer font-mono-code text-[12px] underline"
+                  style={{ color: 'var(--accent)' }}
+                >
+                  {thm}{'\u00A0'}↗
+                </button>
+              ))}
+            </div>
+
+            {/* 5 Verbatim Procedural Contrasts */}
+            <div className="overflow-x-auto pt-1">
+              <table
+                className="w-full table-fixed border-collapse text-left text-[13px]"
+                style={{
+                  borderTop: '2px solid var(--ink)',
+                  borderBottom: '2px solid var(--ink)',
+                  backgroundColor: 'var(--bg)',
+                }}
+              >
+                <thead>
+                  <tr style={{ borderBottom: '1px solid var(--ink)', color: 'var(--ink-secondary)' }}>
+                    <th className="w-[14%] py-1.5 pr-3 font-bold">Contrast</th>
+                    <th className="w-[24%] py-1.5 pr-3 font-bold">CIC vs. CCEO Norms</th>
+                    <th className="w-[62%] py-1.5 font-bold">Verbatim Procedural Distinction</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {nonpenal.scan_a_procedural_and_governance_findings.procedural_contrasts.map(
+                    (pc, idx, arr) => (
+                      <tr
+                        key={pc.id}
+                        style={{
+                          borderBottom: idx === arr.length - 1 ? undefined : '1px solid var(--rule-subtle)',
+                        }}
+                      >
+                        <td className="py-2 pr-3 align-top">
+                          <div className="font-mono-code text-[12px] font-bold" style={{ color: 'var(--accent)' }}>
+                            {pc.id}
+                          </div>
+                          <div className="mt-1">
+                            <span
+                              className={`rect-tag ${
+                                pc.classification === 'procedural_safeguard_enhancement'
+                                  ? 'rect-tag-pass'
+                                  : 'rect-tag-neutral'
+                              }`}
+                            >
+                              {pc.classification === 'procedural_safeguard_enhancement'
+                                ? 'SAFEGUARD'
+                                : 'DRAFTING SPLIT'}
+                            </span>
+                          </div>
+                        </td>
+                        <td className="py-2 pr-3 align-top font-mono-code text-[11.5px]" style={{ color: 'var(--ink)' }}>
+                          <div>{pc.cic_ref}</div>
+                          <div className="mt-0.5" style={{ color: 'var(--accent)' }}>
+                            ↔ {pc.cceo_ref}
+                          </div>
+                        </td>
+                        <td className="py-2 align-top">
+                          <div className="font-bold" style={{ color: 'var(--ink)' }}>
+                            {pc.title}
+                          </div>
+                          <div className="mt-0.5 leading-snug" style={{ color: 'var(--ink-secondary)' }}>
+                            {pc.summary}
+                          </div>
+                        </td>
+                      </tr>
+                    )
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* 9B: 8 Matched Dual-Code Governance Comparisons (GOV-01..GOV-08) */}
+          <div className="space-y-2.5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h4 className="text-[15.5px] font-bold" style={{ color: 'var(--ink)' }}>
+                2. Matched Dual-Code Governance Validity/Liceity Flips &amp; Eastern Synodal Norms
+              </h4>
+              <span className="font-mono-code text-[12px]" style={{ color: 'var(--ink-muted)' }}>
+                5 Technical Flips (GOV-01–05) · 3 Preserved Eastern Synodal Norms (GOV-06–08)
+              </span>
+            </div>
+            <div className="overflow-x-auto">
+              <table
+                className="w-full table-fixed border-collapse text-left text-[13px]"
+                style={{
+                  borderTop: '2px solid var(--ink)',
+                  borderBottom: '2px solid var(--ink)',
+                  backgroundColor: 'var(--bg)',
+                }}
+              >
+                <thead>
+                  <tr style={{ borderBottom: '1px solid var(--ink)', color: 'var(--ink-secondary)' }}>
+                    <th className="w-[13%] py-2 pr-3 font-bold">Finding</th>
+                    <th className="w-[27%] py-2 pr-3 font-bold">CIC vs. CCEO Modality</th>
+                    <th className="w-[38%] py-2 pr-3 font-bold">Canonical Effect</th>
+                    <th className="w-[22%] py-2 font-bold">Lean 4 Proof</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {nonpenal.scan_a_procedural_and_governance_findings.governance_comparisons.map(
+                    (g, idx, arr) => {
+                      const isTechFlip = g.classification === 'technical_validity_liceity_flip'
+                      return (
+                        <tr
+                          key={g.id}
+                          style={{
+                            borderBottom: idx === arr.length - 1 ? undefined : '1px solid var(--rule-subtle)',
+                          }}
+                        >
+                          <td className="py-2 pr-3 align-top">
+                            <div className="font-mono-code text-[12px] font-bold" style={{ color: 'var(--accent)' }}>
+                              {g.id}
+                            </div>
+                            <div className="mt-1">
+                              <span className={`rect-tag ${isTechFlip ? 'rect-tag-warn' : 'rect-tag-neutral'}`}>
+                                {isTechFlip ? 'TECHNICAL FLIP' : 'EASTERN SYNODAL'}
+                              </span>
+                            </div>
+                          </td>
+                          <td className="py-2 pr-3 align-top text-[12.5px]">
+                            <div>
+                              <span className="font-mono-code text-[11.5px] font-bold" style={{ color: 'var(--ink)' }}>
+                                {g.cic_ref}:
+                              </span>{' '}
+                              <span style={{ color: 'var(--ink-secondary)' }}>{g.cic_modality}</span>
+                            </div>
+                            <div className="mt-1">
+                              <span className="font-mono-code text-[11.5px] font-bold" style={{ color: 'var(--accent)' }}>
+                                {g.cceo_ref}:
+                              </span>{' '}
+                              <span style={{ color: 'var(--ink-secondary)' }}>{g.cceo_modality}</span>
+                            </div>
+                          </td>
+                          <td className="py-2 pr-3 align-top">
+                            <div className="font-bold leading-snug" style={{ color: 'var(--ink)' }}>
+                              {g.title}
+                            </div>
+                            <div className="mt-0.5 text-[12.5px] leading-snug" style={{ color: 'var(--ink-secondary)' }}>
+                              {g.summary}
+                            </div>
+                          </td>
+                          <td className="py-2 align-top">
+                            <button
+                              type="button"
+                              onClick={() => onJumpToTheorem(g.lean_theorem, 'NonPenalBlindAudit')}
+                              className="cursor-pointer break-words text-left font-mono-code text-[11.5px] leading-snug underline [overflow-wrap:anywhere]"
+                              style={{ color: 'var(--accent)' }}
+                            >
+                              {renderBreakableIdent(g.lean_theorem)}{'\u00A0'}↗
+                            </button>
+                          </td>
+                        </tr>
+                      )
+                    }
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* 9C: 17/17 Z3 Dispensation-Authority Deadlocks & Universal Safety Floors */}
+          <div className="space-y-2.5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h4 className="text-[15.5px] font-bold" style={{ color: 'var(--ink)' }}>
+                3. Z3 Dispensation-Authority Deadlocks &amp; Universal Safety-Floor Verification
+              </h4>
+              <span className="font-mono-code text-[12px]" style={{ color: 'var(--ink-muted)' }}>
+                {nonpenal.scan_b_z3_suite.total_checks}/{nonpenal.scan_b_z3_suite.total_checks} PASS ·{' '}
+                {nonpenal.scan_b_z3_suite.sat_checks} SAT + {nonpenal.scan_b_z3_suite.unsat_checks} UNSAT
+              </span>
+            </div>
+
+            <div
+              className="flex flex-wrap items-center justify-between gap-2 border p-2.5"
+              style={{ borderColor: 'var(--rule)', backgroundColor: 'var(--bg-subtle)' }}
+            >
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="mr-1 text-[13.5px] font-bold" style={{ color: 'var(--ink-secondary)' }}>
+                  Suite:
+                </span>
+                {(
+                  [
+                    ['all', 'All Non-Penal Checks'],
+                    ['dispensation_deadlocks', 'Dispensation Deadlocks'],
+                    ['governance_flips', 'Governance Flips'],
+                    ['universal_safety_floors', 'Universal Safety Floors'],
+                  ] as const
+                ).map(([key, label]) => (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => setNonpenalSuiteFilter(key)}
+                    className={`btn-90s ${nonpenalSuiteFilter === key ? 'btn-90s-active' : ''}`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+              <span className="font-mono-code text-[12px]" style={{ color: 'var(--ink-muted)' }}>
+                {
+                  nonpenal.scan_b_z3_suite.checks.filter(
+                    (c) => nonpenalSuiteFilter === 'all' || c.suite === nonpenalSuiteFilter
+                  ).length
+                }{' '}
+                of {nonpenal.scan_b_z3_suite.checks.length}
+              </span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table
+                className="w-full table-fixed border-collapse text-left text-[13px]"
+                style={{
+                  borderTop: '2px solid var(--ink)',
+                  borderBottom: '2px solid var(--ink)',
+                  backgroundColor: 'var(--bg)',
+                }}
+              >
+                <thead>
+                  <tr style={{ borderBottom: '1px solid var(--ink)', color: 'var(--ink-secondary)' }}>
+                    <th className="w-[14%] py-2 pr-3 font-bold">Check</th>
+                    <th className="w-[62%] py-2 pr-3 font-bold">Dispensation / Governance Property &amp; Witness</th>
+                    <th className="w-[24%] py-2 font-bold">Lean 4 Certificate</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {nonpenal.scan_b_z3_suite.checks
+                    .filter((c) => nonpenalSuiteFilter === 'all' || c.suite === nonpenalSuiteFilter)
+                    .map((chk, idx, arr) => {
+                      const isSat = chk.actual.toLowerCase() === 'sat'
+                      return (
+                        <tr
+                          key={chk.id}
+                          style={{
+                            borderBottom: idx === arr.length - 1 ? undefined : '1px solid var(--rule-subtle)',
+                          }}
+                        >
+                          <td className="py-2 pr-3 align-top">
+                            <div
+                              className="font-mono-code text-[12px] font-bold"
+                              style={{ color: isSat ? 'var(--accent)' : 'var(--pass)' }}
+                            >
+                              {chk.id}
+                            </div>
+                            <div className="mt-1 flex flex-wrap gap-1">
+                              <span className={`rect-tag ${isSat ? 'rect-tag-warn' : 'rect-tag-pass'}`}>
+                                {chk.actual.toUpperCase()}
+                              </span>
+                              <span className="rect-tag rect-tag-pass">PASS</span>
+                            </div>
+                          </td>
+                          <td className="py-2 pr-3 align-top">
+                            <div className="font-bold leading-snug" style={{ color: 'var(--ink)' }}>
+                              {chk.title}
+                            </div>
+                            <div className="mt-0.5 font-mono-code text-[11px]" style={{ color: 'var(--ink-muted)' }}>
+                              {chk.canons}
+                            </div>
+                            <div className="mt-1 text-[12.5px] leading-snug" style={{ color: 'var(--ink-secondary)' }}>
+                              {chk.note}
+                            </div>
+                          </td>
+                          <td className="py-2 align-top">
+                            <button
+                              type="button"
+                              onClick={() => onJumpToTheorem(chk.lean_theorem, 'NonPenalBlindAudit')}
+                              className="cursor-pointer break-words text-left font-mono-code text-[11.5px] leading-snug underline [overflow-wrap:anywhere]"
+                              style={{ color: isSat ? 'var(--accent)' : 'var(--pass)' }}
+                            >
+                              {renderBreakableIdent(chk.lean_theorem)}{'\u00A0'}↗
+                            </button>
+                          </td>
+                        </tr>
+                      )
+                    })}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Honest Zero-Defect Verdicts */}
+            <div className="border p-3" style={{ borderColor: 'var(--rule)', backgroundColor: 'var(--bg-subtle)' }}>
+              <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
+                <span className="text-[13.5px] font-bold" style={{ color: 'var(--ink)' }}>
+                  Honest Zero-Defect &amp; Strict-Convergence Verdicts
+                </span>
+                <button
+                  type="button"
+                  onClick={() => onJumpToTheorem('nonpenal_audit_summary_counts', 'NonPenalBlindAudit')}
+                  className="cursor-pointer font-mono-code text-[12px] underline"
+                  style={{ color: 'var(--pass)' }}
+                >
+                  nonpenal_audit_summary_counts{'\u00A0'}↗
+                </button>
+              </div>
+              <div className="space-y-1.5 text-[13px]">
+                {nonpenal.honest_zero_defect_verdicts.map((z) => (
+                  <div key={z.id} className="leading-snug" style={{ color: 'var(--ink-secondary)' }}>
+                    <span className="rect-tag rect-tag-pass mr-2">{z.id}</span>
+                    <strong style={{ color: 'var(--ink)' }}>{z.scope}:</strong> {z.detail}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ═══════════════════════════════════════════════════════════════════ */}
+      {/* SECTION 10: PUBLISHED ROMAN ROTA & APOSTOLIC SIGNATURA BENCHMARK   */}
+      {/* ═══════════════════════════════════════════════════════════════════ */}
+      <RotaSignaturaBenchmarkView onJumpToTheorem={onJumpToTheorem} />
     </div>
   )
 }

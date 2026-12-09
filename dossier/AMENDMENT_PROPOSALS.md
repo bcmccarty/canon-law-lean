@@ -11,7 +11,8 @@
 | **Part I — Mechanical Cross-Reference Restorations** | **8** (5 CIC, 3 CCEO) | Surgical pointer restoration (2015 marriage reforms) | `CanonLaw.FullCorpusAudit` |
 | **Part II — Post-2023 *Vocare Peccatores* Harmonizations** | **5** | Safeguarding, age-16 parity, prescription & tolling repair | `CanonLaw.VocarePeccatoresAudit`, `CanonLaw.AmendmentAuditor` |
 | **Part III — Dual-Code Structural & *Lacuna* Proposals** | **4** | Gender reciprocity, *Ecclesia supplet*, *sede vacante* routing | `CanonLaw.CrossCodeHunter`, `CanonLaw.LacunaHunter`, `CanonLaw.BlindDiscoveryV2` |
-| **Total Legislative Amendment Proposals** | **17** | Formal legislative drafts (`Textus Vigens` -> `Textus Emendatus`) | `CanonLaw.AmendmentDossier` |
+| **Tier 4 — Cross-Instrument Safeguarding & Penal Discretion (`#18–#21`)** | **4** | 2021 SST CSAM parity, CCEO c. 1440, CIC c. 1382 §1, VELM Art. 6 f) clock | `CanonLaw.AmendmentDossierV2`, `CanonLaw.NoveltyStressTests`, `CanonLaw.VosEstisLuxMundi` |
+| **Total Legislative Amendment Proposals** | **21** | Formal legislative drafts (`Textus Vigens` -> `Textus Emendatus`) | `CanonLaw.AmendmentDossier`, `CanonLaw.AmendmentDossierV2` |
 | **Part IV — `vatican.va` Web Edition Sync Checklist** | **38 canons** (18 checkpoints) | **Non-legislative** HTML publishing maintenance only | `CanonLaw.FullCorpusAudit` |
 | **Section V — Preserved Eastern Traditions Excluded** | **12** | Explicitly protected against over-harmonization (0 overlap) | `CanonLaw.AmendmentDossier` |
 
@@ -355,6 +356,88 @@ Focused inter-ritual reciprocity and procedural clarity drafts resolving verifie
 - **Lean 4 Witness Theorem(s):** `CanonLaw.LacunaHunter.hunter2_discovers_sede_vacante_brevior_deadlock`, `CanonLaw.LacunaHunter.hunter2_reachable_prolonged_vacancy_deadlock`
 - **Lean 4 Patch / Invariant Theorem(s):** `CanonLaw.LacunaHunter.patch2_clears_brevior_deadlock_zero_regressions`, `CanonLaw.LacunaHunter.hunter2_coadjutor_prevents_deadlock`
 - **Zero-Regression Verification:** Strictly preserves the rule that only a consecrated Diocesan Bishop renders a processus brevior sentence; zero expansion of presbyteral administrator authority.
+
+---
+
+## Tier 4 — Cross-Instrument Safeguarding & Penal Discretion Harmonization (Proposals #18–#21)
+
+Verbatim legislative drafts resolving the verified four-instrument CSAM inclusion inversion (`2021 SST Art. 6 n. 2°`), the sole surviving purely facultative specific delict across all 68 post-reform delict canons (`CCEO c. 1440`), the reversed secondary clerical add-on discretion on Eucharistic profanation (`2021 CIC c. 1382 §1`), and the `2023 VELM Art. 6 f)` lay-moderator pre-majority prescription trap. Certified in `CanonLaw.AmendmentDossierV2`.
+
+### AP-4.1 (Proposal #18) — `2021 SST Art. 6 n. 2°`: Close Non-Linear CSAM Inclusion Inversion by Extending DDF Reservation to Adults Habitually Having Imperfect Use of Reason
+
+- **Instrument:** `2021 SST` (*Normae de delictis Congregationi pro Doctrina Fidei reservatis*, Oct 11, 2021)
+- **Affected Clause:** `2021 SST Art. 6 n. 2°`: `libidinis vel lucri causa, imaginum pornographicarum minorum infra aetatem duodeviginti annorum` -> `contra bonos mores, imaginum pornographicarum minorum infra aetatem duodeviginti annorum vel personarum quae habitualiter rationis usum imperfectum habent`
+
+**Textus Vigens (Official Latin):**
+
+> Art. 6 ... 2° comparatio, detentio, exhibitio vel divulgatio, libidinis vel lucri causa, imaginum pornographicarum minorum infra aetatem duodeviginti annorum quovis modo et quolibet instrumento a clerico patrata.
+
+**Textus Emendatus Propositus:**
+
+> Art. 6 ... 2° comparatio, detentio, exhibitio vel divulgatio, contra bonos mores, imaginum pornographicarum minorum infra aetatem duodeviginti annorum vel personarum quae habitualiter rationis usum imperfectum habent, quovis modo et quolibet instrumento a clerico patrata.
+
+**Canonical Rationale:** While 2021 SST Art. 6 n. 1° expressly extends DDF reservation for sixth-commandment sexual delicts to adults who habitually have an imperfect use of reason (`vel cum eo, qui habitualiter rationis usum imperfectum habet`), n. 2° (pornographic images) remained restricted solely to minors under age eighteen (`minorum infra aetatem duodeviginti annorum`). This generates a non-linear cross-instrument inclusion inversion (`SST ⊂ CCEO ⊂ CIC = VELM` on CSAM vs. `CCEO ⊂ SST = CIC ⊂ VELM` on sexual delicts), excluding clerical CSAM of cognitively impaired adults from DDF reservation and Art. 8 §3 prescription derogation. Harmonizing n. 2° with `CIC c. 1398 §1 n. 3°` and `2023 VELM Art. 1 §1 a) ***` restores monotonic coherence across all four papal safeguarding instruments.
+
+- **Lean 4 Witness Theorem(s):** `CanonLaw.NoveltyStressTests.st1_witness_csam_habitual_imperfect_four_way_inversion`, `CanonLaw.NoveltyStressTests.st1_witness_csam_total_lack_sst_exclusion`, `CanonLaw.NoveltyStressTests.st1_sst_and_cceo_inclusion_inverts_across_offenses`, `CanonLaw.NoveltyStressTests.st1_sst_2021_csam_never_covers_any_adult`
+- **Lean 4 Patch / Invariant Theorem(s):** `CanonLaw.AmendmentDossierV2.proposal18_repairs_csam_habitual_imperfect_and_total_lack`, `CanonLaw.AmendmentDossierV2.proposal18_eliminates_csam_inversion_with_zero_regression`
+- **Zero-Regression Verification:** Strictly preserves cleric-only DDF reservation (`SST Art. 1 §1`), prior papal mandate for prelates (`Art. 1 §2`), sacramental seal inviolability (`CIC c. 983 §1` / `CCEO c. 733 §1`), and leaves all non-CSAM delicts invariant.
+
+### AP-4.2 (Proposal #19) — `CCEO c. 1440`: Harmonize Sole Surviving Purely Facultative Specific Delict (*Communicatio in Sacris*) While Preserving `CCEO c. 671`
+
+- **Code:** `CCEO` | **Origin:** 1990 CCEO c. 1440 (untouched by 2023 *Vocare peccatores*) vs. mandatory 2021 CIC c. 1381
+- **Affected Clause:** `CCEO c. 1440`: `congrua poena puniri potest` -> `firmo praescripto can. 671, congrua poena puniatur`
+
+**Textus Vigens (Official Latin):**
+
+> Can. 1440 - Qui normas iuris de communicatione in sacris violat, congrua poena puniri potest.
+
+**Textus Emendatus Propositus:**
+
+> Can. 1440 - Qui normas iuris de communicatione in sacris violat, firmo praescripto can. 671, congrua poena puniatur.
+
+**Canonical Rationale:** Empirical scanning of all 68 post-reform delict canons (`36` CIC Book VI Part II `cc. 1364–1399` and `32` post-2023 CCEO Title XXVII `cc. 1436–1467`) proves that `35/35` specific CIC delicts and `31/32` CCEO delicts impose mandatory primary sanctions, leaving `CCEO c. 1440` as the sole surviving purely facultative specific delict (`puniri potest`) against mandatory `2021 CIC c. 1381` (`puniatur`). Updating `puniri potest` to `firmo praescripto can. 671, congrua poena puniatur` completes mandatory penal harmonization while expressly safeguarding Eastern ecumenical sacramental sharing (`CCEO c. 671 §§2–5`), *ferendae sententiae* discipline (`CCEO c. 1408`), and judicial moderation (`CCEO c. 1409 §1`).
+
+- **Lean 4 Witness Theorem(s):** `CanonLaw.NoveltyStressTests.st2_penal_discretion_exact_counts_68_canons`, `CanonLaw.NoveltyStressTests.st2_communicatio_in_sacris_mandatory_vs_facultative_split`
+- **Lean 4 Patch / Invariant Theorem(s):** `CanonLaw.AmendmentDossierV2.proposal19_eliminates_sole_facultative_cceo_delict`, `CanonLaw.AmendmentDossierV2.proposal19_preserves_cceo_c671_and_other_canons`
+- **Zero-Regression Verification:** Expressly safeguards lawful Eastern ecumenical sacramental sharing (`CCEO c. 671 §§2–5`), preserves *ferendae sententiae* discipline (`CCEO c. 1408`) and judicial moderation (`c. 1409 §1`), and leaves all other 31 CCEO Title XXVII canons untouched.
+
+### AP-4.3 (Proposal #20) — `2021 CIC c. 1382 §1`: Align Secondary Clerical Sanction on Eucharistic Profanation with Mandatory `2023 CCEO c. 1442 §1`
+
+- **Code:** `CIC` | **Origin:** 2021 CIC c. 1382 §1 (*Pascite gregem Dei*) vs. 2023 CCEO c. 1442 §1 (*Vocare peccatores* Art. 12)
+- **Affected Clause:** `CIC c. 1382 §1`: `clericus praeterea alia poena, non exclusa dimissione e statu clericali, puniri potest` -> `clericus praeterea, pro delicti gravitate, alia poena, non exclusa dimissione e statu clericali, puniatur`
+
+**Textus Vigens (Official Latin):**
+
+> Can. 1382 - § 1. Qui species consecratas abicit aut in sacrilegum finem abducit vel retinet, in excommunicationem latae sententiae Sedi Apostolicae reservatam incurrit; clericus praeterea alia poena, non exclusa dimissione e statu clericali, puniri potest.
+
+**Textus Emendatus Propositus:**
+
+> Can. 1382 - § 1. Qui species consecratas abicit aut in sacrilegum finem abducit vel retinet, in excommunicationem latae sententiae Sedi Apostolicae reservatam incurrit; clericus praeterea, pro delicti gravitate, alia poena, non exclusa dimissione e statu clericali, puniatur.
+
+**Canonical Rationale:** Art. 12 of 2023 *Vocare peccatores* drafted `CCEO c. 1442 §1` with a single mandatory governing verb covering both major excommunication and additional clerical sanctions (`excommunicatione maiore puniatur et, si clericus est, etiam aliis poenis non exclusa depositione`), whereas `2021 CIC c. 1382 §1` retained facultative `puniri potest` for the secondary clerical penalty—contrasting with both `2023 CCEO c. 1442 §1` and `CIC c. 1382 §2` (`pro gravitate delicti puniatur`). Adopting `pro delicti gravitate ... puniatur` restores dual-code parity while retaining `c. 1344` judicial proportionality.
+
+- **Lean 4 Witness Theorem(s):** `CanonLaw.NoveltyStressTests.st2_eucharistic_profanation_reversed_clerical_addon_split`, `CanonLaw.NoveltyStressTests.st2_penal_discretion_exact_counts_68_canons`
+- **Lean 4 Patch / Invariant Theorem(s):** `CanonLaw.AmendmentDossierV2.proposal20_harmonizes_eucharistic_profanation_clerical_addon`, `CanonLaw.AmendmentDossierV2.proposal20_leaves_other_cic_canons_unchanged`
+- **Zero-Regression Verification:** Preserves Apostolic-See-reserved *latae sententiae* excommunication (`c. 1382 §1`), judicial proportionality (`c. 1344`), and leaves all other 35 CIC Book VI Part II canons unchanged.
+
+### AP-4.4 (Proposal #21) — `2021 CIC c. 1362 §1 n. 2°` & `2023 CCEO c. 1152 §2 n. 2°`: Close `2023 VELM Art. 6 f)` Lay-Moderator & Non-Cleric Minor-Abuse Pre-Majority Prescription Trap
+
+- **Code:** `BOTH` (`CIC` + `CCEO`, bridged to `2023 VELM Art. 6 f)` & `2021 SST Art. 8 §2`)
+- **Affected Clause:** Moves minor-abuse delicts committed under `CIC c. 1398 §2` / `CCEO c. 1453 §7` (expressly including lay moderators of international associations under `2023 VELM Art. 6 f)`) from the 7-year delict-date tier to the 20-year tier running from victim age 18, and repairs `2021 SST Art. 8 §2`'s stale `can. 1152 § 3 CCEO` pointer to `can. 1152 § 4 CCEO`.
+
+**Textus Vigens (Official Latin):**
+
+> CIC c. 1362 § 1 n. 2°: firmo praescripto n. 1, de actione ob delicta de quibus in cann. 1376, 1377, 1378, 1393, § 1, 1394, 1395, 1397, 1398, § 2, quae septennio praescribitur, vel de ea ob delicta de quibus in can. 1398, § 1, quae viginti annorum spatio praescribitur; [CCEO c. 1152 § 2 n. 2°: ... de actione ob delicta, de quibus in cann. 1449, 1450, 1451 et 1453 §§ 1-4 et 6-7, 1463, 1464, 1466, quae praescriptione exstinguitur septennio vel de ea ob delicta de quibus in can. 1453 § 5, quae viginti annorum spatio praescribitur;]
+
+**Textus Emendatus Propositus:**
+
+> CIC c. 1362 § 1 n. 2°: firmo praescripto n. 1, de actione ob delicta de quibus in cann. 1376, 1377, 1378, 1393, § 1, 1394, 1395, 1397 necnon in can. 1398, § 2 quoad delicta cum adultis, quae septennio praescribitur; de actione vero ob delicta de quibus in can. 1398, § 1 atque in can. 1398, § 2 cum minore commissa—inclusis Moderatoribus laicis de quibus in Litteris Apostolicis 'Vos estis lux mundi' art. 6, f)—quae viginti annorum spatio praescribitur, decurrente a die quo minor duodevicesimum aetatis annum explevit; [CCEO c. 1152 § 2 n. 2°: mutatis mutandis pro can. 1453, § 7 quoad delicta cum minore commissa, atque in Normis SST art. 8, § 2 pro 'can. 1152 § 3 CCEO' legatur 'can. 1152 § 4 CCEO'].
+
+**Canonical Rationale:** Permanent *Vos Estis Lux Mundi* (March 25, 2023) Art. 6 f) newly brought lay moderators of international associations of the faithful under Title II accountability. Because `2021 SST Art. 6` and `Art. 8 §2` apply strictly to clerics, substantiated minor abuse by a lay moderator or non-clerical religious remains governed by `CIC c. 1362 §1 n. 2°` (`c. 1398 §2`) and `CCEO c. 1152 §2 n. 2°` (`c. 1453 §7`)—a 7-year clock from the date of the delict. Z3 optimization proves the exact upper boundary: for every minor victim aged `≤ 10` (maximum witness: age 10 + 7 yr = age 17 < 18), the penal action expires prior to legal adulthood while an identical clerical delict remains active until age 38. Amending `CIC c. 1362 §1 n. 2°` and `CCEO c. 1152 §2 n. 2°` directly (complementing `AP-2.4` and updating `SST Art. 8 §2`'s shifted `can. 1152 § 3 CCEO` reference to `§ 4`) eliminates pre-majority prescription universally across all institutional roles.
+
+- **Lean 4 Witness Theorem(s):** `CanonLaw.NoveltyStressTests.st1_witness_lay_moderator_pre_majority_prescription_trap`, `CanonLaw.NoveltyStressTests.st1_noncleric_seven_year_clock_expires_before_18`, `CanonLaw.VosEstisLuxMundi.velm_2023_lay_moderator_accountability_and_prescription_gap`, `CanonLaw.VosEstisLuxMundi.lay_moderator_minor_abuse_expires_before_adulthood_while_cleric_active`
+- **Lean 4 Patch / Invariant Theorem(s):** `CanonLaw.AmendmentDossierV2.proposal21_repairs_lay_moderator_max_pre18_witness`, `CanonLaw.AmendmentDossierV2.proposal21_universal_no_pre_majority_expiry_and_zero_regression`
+- **Zero-Regression Verification:** Preserves absolute sacramental seal inviolability (`VELM Art. 3 §1` / `CIC c. 983 §1` / `CCEO c. 733 §1`), clerical-only dismissal boundaries, and adult-delict prescription windows (`v2_patches_preserve_all_universal_safety_floors`).
 
 ---
 

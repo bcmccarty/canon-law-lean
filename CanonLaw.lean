@@ -44,14 +44,17 @@ import CanonLaw.VosEstisLuxMundi
 import CanonLaw.LiturgicalCalendar
 import CanonLaw.SMTExportV2
 import CanonLaw.NoveltyStressTests
+import CanonLaw.AmendmentDossierV2
+import CanonLaw.NonPenalBlindAudit
+import CanonLaw.RotaSignaturaBenchmark
 import CanonLaw.Examples
 
 /-!
 # Lean 4 Formalization of the Complete 1983 Code of Canon Law (*Codex Iuris Canonici*)
 
-Root library module aggregating all **47 Lean 4 submodules (48 library files,
+Root library module aggregating all **50 Lean 4 submodules (51 library files,
 complemented by 2 native executable entrypoints `MainSMT.lean` and `MainCLI.lean`
-= 50 `.lean` files total)** spanning all seven Books (Canons 1–1752) of the 1983
+= 53 `.lean` files total)** spanning all seven Books (Canons 1–1752) of the 1983
 Code of Canon Law, the complete zero-gap 1,546-canon partition of its Eastern
 counterpart the 1990 *Codex Canonum Ecclesiarum Orientalium* (CCEO, Preliminary
 Canons + Titles I–XXX = 3,298 dual-code canons), surrounding universal and
@@ -61,15 +64,18 @@ liturgical precedence engine), the complete official corpus of Authentic
 Interpretations (1984–2025) operationalized in permutation-invariant defeasible
 logic, preference-based Dyadic Deontic Logic resolving Chisholm's Paradox across
 five canonical Contrary-to-Duty chains, *Dignitas Connubii* (2005) and Roman Rota
-jurisprudence bridged into 3-valued open-texture sensitivity analysis, multi-step
-temporal state machines, direct single-source-of-truth Lean 4 → SMT-LIB2 (`QF_LIA`
-and `declare-datatype` finite enums with live Z3 `(get-model)` runtime verification
-inside Lean across 24 native checks) and Z3-backed kernel-checked proof
-certificates, a pure native command-line interface (`canon-cli`), verbatim Latin
-*Editio Typica* anchors, empirical full-corpus citation-graph, modality/discretion,
-and blind edge-case stress-test audits, post-2023 *Vocare Peccatores* differential
-verification, deep Eastern-code comparative subsystems, multi-book atomic SMT
-discovery certificates, and a machine-readable JCD canonist amendment proposal
+& Apostolic Signatura jurisprudence empirically validated against 18 published
+ecclesiastical court decisions bridged into 3-valued open-texture sensitivity
+analysis, multi-step temporal state machines, direct single-source-of-truth
+Lean 4 → SMT-LIB2 (`QF_LIA` and `declare-datatype` finite enums with live Z3
+`(get-model)` runtime verification inside Lean across 30 native checks) and
+Z3-backed kernel-checked proof certificates, a pure native command-line
+interface (`canon-cli`), verbatim Latin *Editio Typica* anchors, empirical
+full-corpus citation-graph, modality/discretion, non-penal governance
+(`consensus`/`consilium`) & dispensation-deadlock, and blind edge-case
+stress-test audits, post-2023 *Vocare Peccatores* differential verification,
+deep Eastern-code comparative subsystems, multi-book atomic SMT discovery
+certificates, and a 21-proposal machine-readable JCD canonist amendment proposal
 dossier (incorporating 1942 Pius XII & 1987–1988 St. John Paul II Rota
 Allocutions, 1969 *Universal Norms on the Liturgical Year* [UNLY], 1996 *Universi
 Dominici Gregis*, 1998 *Ad Tuendam Fidem*, 2005 *Dignitas Connubii*, 2007 *De
@@ -318,11 +324,11 @@ Worship Note `Prot. n. 51/25`):
   engine for Immaculate Conception / St. Joseph / Annunciation / June solemnities, 140-year
   Good Friday = March 25 drought [`2017`–`2156`] & exact `2039`/`2050` clarification, Jan 23, 2025
   DDW `Prot. n. 51/25` non-transfer enforcement, and 5-jurisdiction obligation/penance evaluation).
-- `CanonLaw.SMTExportV2` — **Single-Source Lean 4 → SMT-LIB2 v2 (`declare-datatype` Enums &
+- `CanonLaw.SMTExportV2` — **Single-Source Lean 4 → SMT-LIB2 v2.1 (`declare-datatype` Enums &
   Runtime Z3 `(get-model)` Verification)** (finite algebraic datatypes `(declare-datatype ...)`,
   semantic-preserving lift from `SMTExport`, pure total S-expression `(get-model)` parser directly
-  in Lean 4, and 6 new high-complexity dual-code/multi-book pairs [`Q7`–`Q12`, `24` combined
-  native checks] with live runtime Z3 model verification inside `MainSMT.lean` / `lake exe canon-smt`).
+  in Lean 4, and 9 high-complexity dual-code/multi-book pairs [`Q7`–`Q15`, `30` combined native
+  checks] with live runtime Z3 model verification inside `MainSMT.lean` / `lake exe canon-smt`).
 - `CanonLaw.NoveltyStressTests` — **Blind Novelty & Edge-Case Stress-Test Certification**
   (deterministically backed by `tools/novelty_stress_hunter.py` and `tools/novelty_stress_report.json`:
   non-linear 4-instrument CSAM inclusion inversion [`SST ⊂ CCEO ⊂ CIC = VELM` vs. sexual delicts
@@ -330,18 +336,40 @@ Worship Note `Prot. n. 51/25`):
   penal discretion audit isolating `CCEO c. 1440` as the sole surviving purely facultative specific
   delict and `CIC c. 1382 §1` vs. `2023 CCEO c. 1442 §1` reversed add-on, 3,298-canon zero-orphan
   & 5 size-2 SCC audit incl. `[1358, 1361]`, and live `36,524`-day `2025–2124` 5-Conference sweep).
+- `CanonLaw.AmendmentDossierV2` — **Legislative Amendment Dossier Expansion (Proposals `#18–#21`)**
+  (verbatim official Latin *Textus Vigens* and *Textus Emendatus Propositus* drafts `AP-4.1`..`AP-4.4`
+  extending `AmendmentDossier` from `17` → `21` legislative proposals: `2021 SST Art. 6 n. 2°` CSAM
+  inversion repair, `CCEO c. 1440` mandatory alignment saving `c. 671`, `2021 CIC c. 1382 §1`
+  clerical add-on parity, and `CIC c. 1362 §1 n. 2°` / `CCEO c. 1152 §2 n. 2°` × `2023 VELM Art. 6 f)`
+  minor-abuse prescription reform, with zero-regression and universal safety-floor proofs).
+- `CanonLaw.NonPenalBlindAudit` — **Second-Wave Non-Penal Governance (`consensus` vs. `consilium`)
+  & Dispensation-Authority Deadlock Audit** (deterministically backed by `tools/nonpenal_blind_hunter.py`
+  and `tools/nonpenal_blind_report.json` across all 3,298 official Vatican Latin canons: exact
+  38-division governance census [`51` CIC vs. `132` CCEO `consensus`, `> 2.9×` higher Eastern
+  density], `CIC c. 127` vs. `CCEO c. 934` procedural contrasts, `8` matched governance comparisons
+  incl. `GOV-01` two-way orthogonal taxation flip, `8` Z3-synthesized dispensation/irregularity
+  deadlocks incl. `DISP-03` internal `c. 1047 §3`/`c. 1048` friction & `DISP-05` eparchial monastery
+  vow *casus perplexus* deadlock, and `4` universal UNSAT safety floors).
+- `CanonLaw.RotaSignaturaBenchmark` — **Published Roman Rota & Apostolic Signatura Validation
+  Benchmark (18 Real Ecclesiastical Court Decisions)** (empirically validates the compiled Lean 4
+  statutory, procedural, and $K_3$ open-texture engines against `12` published Roman Rota nullity
+  decisions [`4` determinate + `8` open-texture, balanced `4+4`] and `6` Apostolic Signatura
+  administrative recourse decisions [balanced `3+3`], proving exact `18/18` concordance [`11` TP,
+  `7` TN, `0` FP, `0` FN], crisp zero-pivot evaluation on determinate/administrative cases, and
+  singleton minimal $K_3$ pivot exposure with monotone evidentiary refinement on open-texture cases).
 - `CanonLaw.Examples` — Cross-book canonical case studies and end-to-end
-  integration theorems (49 case studies) spanning all seven Books of the 1983 CIC,
+  integration theorems (52 case studies) spanning all seven Books of the 1983 CIC,
   the complete 1,752-canon CIC & 1,546-canon CCEO zero-gap catalogs (3,298 canons),
   surrounding universal & five-jurisdiction particular legislation (incl. 2023
   permanent *Vos Estis Lux Mundi* and verified Gregorian Easter *computus*), the
   complete 1984–2025 authentic interpretations corpus & 20-rule-base defeasible
   layer, dyadic deontic contrary-to-duty chains, *Dignitas Connubii* & Roman Rota
-  jurisprudence, temporal state machines, comparative & deep Eastern canon law,
-  open-texture sensitivity, direct Lean 4 → SMT-LIB2 v1/v2 single-source
-  verification (`24` native checks) & SMT proof certificates, pure native CLI
-  dispatch, verbatim Latin anchors, empirical full-corpus cross-reference,
-  modality/discretion, & blind stress-test audits, post-2023 penal differential
-  verification, multi-book & constitutional interregnum discovery suites, and
-  the JCD amendment proposal dossier.
+  / Apostolic Signatura published jurisprudence validation (18 decisions),
+  temporal state machines, comparative & deep Eastern canon law, open-texture
+  sensitivity, direct Lean 4 → SMT-LIB2 v1/v2.1 single-source verification (`30`
+  native checks) & SMT proof certificates, pure native CLI dispatch, verbatim
+  Latin anchors, empirical full-corpus cross-reference, modality/discretion,
+  non-penal governance & dispensation-deadlock, & blind stress-test audits,
+  post-2023 penal differential verification, multi-book & constitutional
+  interregnum discovery suites, and the 21-proposal JCD amendment dossier.
 -/

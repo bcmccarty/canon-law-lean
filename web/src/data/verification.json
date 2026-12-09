@@ -3,10 +3,10 @@
   "verifiedAt": "2026-12-09",
   "toolchain": "leanprover/lean4:v4.35.0",
   "dependencies": "Pure Lean 4 standard library (zero external dependencies)",
-  "publicTheorems": 1980,
+  "publicTheorems": 2059,
   "lakeBuild": {
     "command": "lake clean && lake build && lake build canon-smt canon-cli",
-    "summary": "Build completed successfully (50 library jobs + 31 executable jobs).",
+    "summary": "Build completed successfully (53 library jobs + 31 executable jobs).",
     "exitCode": 0,
     "warnings": 0,
     "errors": 0
@@ -19,7 +19,7 @@
         "name": "canon-smt",
         "file": "MainSMT.lean",
         "lines": 363,
-        "summary": "24/24 PASS (12 SAT models verified in Lean + 12 UNSAT) native Lean 4 -> SMT-LIB2 QF_LIA & declare-datatype via Z3 5.3.0"
+        "summary": "30/30 PASS (15 SAT models verified in Lean + 15 UNSAT) native Lean 4 -> SMT-LIB2 QF_LIA & declare-datatype via Z3 5.3.0"
       },
       {
         "name": "canon-cli",
@@ -38,8 +38,8 @@
     "partialCount": 0
   },
   "collectAxioms": {
-    "constantsAudited": 34253,
-    "compiledThmInfo": 12085,
+    "constantsAudited": 35635,
+    "compiledThmInfo": 12499,
     "standardAxioms": ["propext", "Classical.choice", "Quot.sound"],
     "customAxiomsDetected": [],
     "perModuleConstants": {
@@ -87,17 +87,20 @@
       "CLI": 389,
       "VosEstisLuxMundi": 463,
       "LiturgicalCalendar": 417,
-      "SMTExportV2": 676,
+      "SMTExportV2": 728,
       "NoveltyStressTests": 443,
-      "Examples": 97
+      "AmendmentDossierV2": 104,
+      "NonPenalBlindAudit": 517,
+      "RotaSignaturaBenchmark": 706,
+      "Examples": 100
     },
-    "notes": "Exhaustive Lean.collectAxioms audit across all 34,253 compiled constants (12,085 compiled thmInfo entries) spanning 48 Lean library files (+ 2 native executables MainSMT.lean & MainCLI.lean = 50 total .lean files): 0 sorryAx, 0 Lean.ofReduceBool, 0 Lean.trustCompiler, 0 custom axioms."
+    "notes": "Exhaustive Lean.collectAxioms audit across all 35,635 compiled constants (12,499 compiled thmInfo entries) spanning 51 Lean library files (+ 2 native executables MainSMT.lean & MainCLI.lean = 53 total .lean files): 0 sorryAx, 0 Lean.ofReduceBool, 0 Lean.trustCompiler, 0 custom axioms."
   },
   "auditHighlights": [
-    "2023 Permanent Vos Estis Lux Mundi (CanonLaw/VosEstisLuxMundi.lean): Exact 20-article permanent structure (March 25, 2023; Art. 10 insertion shifting Arts. 11–20), adultus vulnerabilis scope, Art. 6 f) lay moderators of international associations, absolute Art. 3/4 internal-forum and sacramental seal immunity, Metropolitan recusal routing, and 4-instrument coverage & lay-moderator pre-adulthood prescription collisions.",
-    "Verified Gregorian Liturgical Calendar & Easter Computus (CanonLaw/LiturgicalCalendar.lean): Pure Lean 4 Meeus/Jones/Butcher Easter computus (verified 2000–2100), all 13 UNLY 1969 precedence ranks, automatic solemnity transfer engine (Dec 8 -> Dec 9 DDW Prot. n. 51/25, Mar 19, Mar 25, June Lord solemnities), and calendar-exact 5-Conference Mass and Friday penance evaluator.",
-    "Single-Source Lean 4 -> SMT-LIB2 v2 Compiler & Live Runtime Model Verifier (CanonLaw/SMTExport.lean, CanonLaw/SMTExportV2.lean & MainSMT.lean -> lake exe canon-smt): Deeply embedded QF_LIA + SMT-LIB2 2.6 declare-datatype AST running 24/24 native Z3 5.3.0 checks (12 SAT models parsed from Z3 stdout and verified true inside Lean's evalFormula/evalFormulaV2 + 12 universal ∀ env UNSAT proofs; deterministic SHA-256 e3ef1215...).",
-    "Four Blind Novelty Stress Tests (CanonLaw/NoveltyStressTests.lean & tools/novelty_stress_hunter.py): Certifies the non-linear 4-instrument CSAM inclusion inversion (SST ⊂ CCEO ⊂ CIC = VELM vs. sexual delicts CCEO ⊂ SST = CIC ⊂ VELM; 37/60 fragmented profiles), sole surviving purely facultative specific delict CCEO c. 1440 vs. mandatory 2021 CIC c. 1381 (and reversed Eucharistic profanation clerical add-on CIC c. 1382 §1 vs. 2023 CCEO c. 1442 §1), 3,298-canon zero-orphan & 5-SCC census (incl. 2021 [1358, 1361]), and 2025–2124 exact 36,524-day century sweep (141-year Good Friday = Mar 25 drought, 13 DDW 2025 transfers, 5,849 5-Conference divergence days).",
-    "Preference-Based Dyadic Deontic Logic (CanonLaw/DeonticCTD.lean), Native Lean 4 CLI (lake exe canon-cli), Full 3,298-Canon Verbatim Vatican Latin Reader, 5-Jurisdiction Particular Law Matrix & 2012 DBK Kirchenaustritt Decree, Dignitas Connubii & Roman Rota K3 Bridge, 17-Proposal JCD Amendment Dossier, and 43 Official Authentic Interpretations (1984–2025)."
+    "Published Roman Rota & Apostolic Signatura Validation Benchmark (CanonLaw/RotaSignaturaBenchmark.lean): Executes compiled Lean 4 statutory, administrative, and Kleene K3 open-texture engines against 18 primary-source-verified decisions (12 Roman Rota + 6 Apostolic Signatura) achieving 18/18 (100%) concordance (11 TP + 7 TN, 0 FP, 0 FN), crisp 0-pivot determinate adjudication, and singleton-pivot monotone K3 refinement across all 8 open-texture Rota cases.",
+    "Non-Penal 3,298-Canon Governance & Dispensation-Authority Blind Audit (CanonLaw/NonPenalBlindAudit.lean & tools/nonpenal_blind_hunter.py): Certifies exact governance consensus/consilium census (51 CIC [2.91%] vs. 132 CCEO [8.54%], 2.933x density; 4.75x in temporal goods), 5 verbatim c. 127/c. 934 procedural contrasts, 8 matched governance comparisons (incl. GOV-01 two-way orthogonal taxation flip CIC c. 1263 vs. CCEO c. 1012 §1), and 17/17 Z3 dispensation-deadlock checks (incl. DISP-05 eparchial-right monastery vow casus perplexus deadlock).",
+    "Expanded 21-Proposal JCD Legislative Amendment Dossier (CanonLaw/AmendmentDossier.lean & CanonLaw/AmendmentDossierV2.lean): Adds verbatim Latin Proposals #18–#21 (Tier 4: 2021 SST Art. 6 n. 2° CSAM inversion repair, CCEO c. 1440 communicatio in sacris harmonization preserving c. 671, CIC c. 1382 §1 Eucharistic clerical add-on alignment, and CIC c. 1362 / CCEO c. 1152 lay-moderator pre-majority prescription repair) with formal before-vs-after zero-regression theorems and 0 overlap with 12 preserved Eastern traditions.",
+    "Single-Source Lean 4 -> SMT-LIB2 v2.1 Compiler & Live Runtime Model Verifier (CanonLaw/SMTExport.lean, CanonLaw/SMTExportV2.lean & MainSMT.lean -> lake exe canon-smt): Runs 30/30 native Z3 5.3.0 checks (12 v1 QF_LIA + 18 v2 declare-datatype, adding Q13–Q15), parsing and verifying 15/15 live Z3 SAT models inside Lean alongside 15 universal ∀ env UNSAT proofs (deterministic SHA-256 e46fc8b6...).",
+    "2023 Permanent Vos Estis Lux Mundi (20 Articles), Verified Gregorian Easter Computus & UNLY 1969 Calendar Engine, Four Blind Novelty Stress Tests (CSAM inclusion inversion, 68-delict discretion audit, 3,298-canon zero-orphan & 5-SCC graph, 36,524-day century sweep), Preference-Based Dyadic Deontic CTD Logic, Native Lean 4 CLI (canon-cli), Full 3,298-Canon Verbatim Latin Reader, and 43 Official Authentic Interpretations (1984–2025)."
   ]
 }

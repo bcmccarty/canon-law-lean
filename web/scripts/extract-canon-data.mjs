@@ -26,6 +26,7 @@ const MODALITY_AUDIT_REPORT_PATH = path.join(REPO_DIR, 'tools', 'modality_audit_
 const PARTICULAR_LAW_REPORT_PATH = path.join(REPO_DIR, 'tools', 'particular_law_report.json')
 const LEAN_SMT_EXPORT_REPORT_PATH = path.join(REPO_DIR, 'tools', 'lean_smt_export_report.json')
 const NOVELTY_STRESS_REPORT_PATH = path.join(REPO_DIR, 'tools', 'novelty_stress_report.json')
+const NONPENAL_BLIND_REPORT_PATH = path.join(REPO_DIR, 'tools', 'nonpenal_blind_report.json')
 const CORPUS_DATA_DIR = path.join(REPO_DIR, 'tools', 'corpus_data')
 const LATIN_CORPUS_OUT_PATH = path.join(WEB_DIR, 'public', 'data', 'latin-corpus.json')
 
@@ -582,17 +583,53 @@ const MODULE_META = {
       'Four blind empirical and Z3 stress tests kernel-certified in Lean 4: 4-instrument CSAM inclusion inversion (SST ⊂ CCEO ⊂ CIC = VELM), sole surviving facultative CCEO c. 1440 vs. mandatory CIC c. 1381 (and reversed c. 1382/1442), 3,298-canon zero-orphan / 5-SCC audit, and 2025–2124 36,524-day century sweep.',
     highlights: ['CSAM Inclusion Inversion', 'Sole Facultative CCEO c. 1440', '0 Orphans & 5 Corpus SCCs', '36,524-Day Century Sweep'],
   },
-  Examples: {
+  AmendmentDossierV2: {
     order: 46,
+    bookKey: 'empirical_audit',
+    bookNumeral: 'Dossier v2',
+    bookLabel: 'Amendment Dossier v2',
+    latinTitle: 'Emendationes Legislativae II',
+    englishTitle: 'Amendment Dossier Tier 4',
+    canonRange: 'Proposals #18–#21 · SST Art. 6 · CCEO c. 1440 · CIC c. 1382 · c. 1362/1152',
+    summary:
+      'Formalizes and proves zero-regression repair theorems for Proposals #18–#21 (extending the JCD dossier from 17 to 21 drafts): closing the CSAM inclusion inversion, harmonizing CCEO c. 1440 & CIC c. 1382 §1, and closing the 2023 VELM Art. 6 f) lay-moderator pre-majority prescription trap.',
+    highlights: ['Proposals #18–#21 (21 Total)', 'Before-vs-After Repair Proofs', 'Zero Eastern Tradition Overlap', 'Universal Safety Floors'],
+  },
+  NonPenalBlindAudit: {
+    order: 47,
+    bookKey: 'empirical_audit',
+    bookNumeral: 'Non-Penal',
+    bookLabel: 'Non-Penal Governance & Dispensation',
+    latinTitle: 'Auditus Consensuum et Dispensationum',
+    englishTitle: 'Non-Penal Governance & Dispensation',
+    canonRange: '3,298-Canon c. 127/934 Census · 8 Gov Flips · 17 Z3 Dispensation Checks',
+    summary:
+      'Full 3,298-canon governance consensus/consilium census (CCEO 2.933× consensus density, 4.75× temporal-goods density), 5 verbatim c. 127/c. 934 procedural contrasts, 8 matched governance comparisons (incl. GOV-01 two-way taxation flip), and 17/17 Z3 dispensation/irregularity deadlock checks.',
+    highlights: ['3,298-Canon Governance Census', 'GOV-01 Two-Way Taxation Flip', 'DISP-05 Monastery Vow Deadlock', '17/17 Z3 Non-Penal Checks'],
+  },
+  RotaSignaturaBenchmark: {
+    order: 48,
+    bookKey: 'formal_theory',
+    bookNumeral: 'Rota Bench',
+    bookLabel: 'Rota & Signatura Benchmark',
+    latinTitle: 'Iurisprudentia Rotale et Signaturae',
+    englishTitle: 'Rota & Signatura Benchmark',
+    canonRange: '12 Published Roman Rota + 6 Apostolic Signatura Decisions · 18/18 Match',
+    summary:
+      'Empirical validation benchmark executing compiled Lean 4 statutory, administrative, and Kleene K3 open-texture engines against 18 primary-source-verified Roman Rota and Apostolic Signatura decisions (11 TP + 7 TN, 100% concordance, 0-pivot determinate vs. singleton-pivot open-texture calibration).',
+    highlights: ['18/18 Published Decisions', '12 Roman Rota + 6 Signatura', '11 TP / 7 TN · 0 FP / 0 FN', 'Determinate vs. K3 Calibration'],
+  },
+  Examples: {
+    order: 49,
     bookKey: 'examples',
     bookNumeral: 'Ex.',
     bookLabel: 'Case Studies',
     latinTitle: 'Quaestiones Disputatae',
     englishTitle: 'Cross-Book Case Studies',
-    canonRange: 'Books I–VII, CCEO, VELM, Calendar, SMTExportV2 & Stress Tests',
+    canonRange: 'Books I–VII, CCEO, VELM, Calendar, SMT v2.1, Non-Penal & Rota Benchmark',
     summary:
-      'Machine-checked canonical scenarios bridging all seven Books of the 1983 Code, authentic interpretations, special laws, temporal traces, defeasible logic, open texture, Dignitas Connubii & Rota jurisprudence, SMT certificates, deep Eastern Code institutions, interregnum boundaries, legislative dossier, modality audit, particular law matrix, direct SMT-LIB2 v1/v2 export, Dyadic Deontic CTD chains, 2023 Vos Estis Lux Mundi, Gregorian Calendar computus, and blind novelty stress tests.',
-    highlights: ['49 Cross-Book Scenarios', '2023 VELM & Calendar Computus', 'SMT v2 24/24 & Dyadic CTD', 'Blind Stress Tests & Dossier'],
+      'Machine-checked canonical scenarios bridging all seven Books of the 1983 Code, authentic interpretations, special laws, temporal traces, defeasible logic, open texture, Dignitas Connubii & Rota jurisprudence, SMT certificates, deep Eastern Code institutions, interregnum boundaries, legislative dossier (#1–#21), modality audit, particular law matrix, direct SMT-LIB2 v2.1 export (30/30), Dyadic Deontic CTD chains, 2023 Vos Estis Lux Mundi, Gregorian Calendar computus, blind stress tests, non-penal governance/dispensation audit, and the 18-case Rota/Signatura benchmark.',
+    highlights: ['52 Cross-Book Scenarios', 'Proposals #18–#21 & Non-Penal', '18/18 Rota & Signatura Bench', 'SMT v2.1 30/30 Live Models'],
   },
 }
 
@@ -1626,6 +1663,11 @@ function main() {
     noveltyStressReport = JSON.parse(fs.readFileSync(NOVELTY_STRESS_REPORT_PATH, 'utf8'))
   }
 
+  let nonpenalBlindReport = null
+  if (fs.existsSync(NONPENAL_BLIND_REPORT_PATH)) {
+    nonpenalBlindReport = JSON.parse(fs.readFileSync(NONPENAL_BLIND_REPORT_PATH, 'utf8'))
+  }
+
   const latinCorpusSummary = buildFullLatinCorpusAsset()
 
   const examplesModule = modules.find((m) => m.module === 'Examples')
@@ -1674,6 +1716,7 @@ function main() {
     particularLawReport,
     leanSmtExportReport,
     noveltyStressReport,
+    nonpenalBlindReport,
     modules: modules.map(({ declarations, ...rest }) => ({
       ...rest,
       declarationCount: declarations.length,
