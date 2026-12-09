@@ -28,6 +28,7 @@ const LEAN_SMT_EXPORT_REPORT_PATH = path.join(REPO_DIR, 'tools', 'lean_smt_expor
 const NOVELTY_STRESS_REPORT_PATH = path.join(REPO_DIR, 'tools', 'novelty_stress_report.json')
 const NONPENAL_BLIND_REPORT_PATH = path.join(REPO_DIR, 'tools', 'nonpenal_blind_report.json')
 const CONSECRATED_PROCESSUAL_REPORT_PATH = path.join(REPO_DIR, 'tools', 'consecrated_processual_report.json')
+const FINAL_BOOKS_AUDIT_REPORT_PATH = path.join(REPO_DIR, 'tools', 'sacraments_teaching_temporal_report.json')
 const CORPUS_DATA_DIR = path.join(REPO_DIR, 'tools', 'corpus_data')
 const LATIN_CORPUS_OUT_PATH = path.join(WEB_DIR, 'public', 'data', 'latin-corpus.json')
 
@@ -531,10 +532,10 @@ const MODULE_META = {
     bookLabel: 'Native Terminal CLI',
     latinTitle: 'Interfacies Terminalis',
     englishTitle: 'Native Lean 4 CLI (canon-cli)',
-    canonRange: '7 Subcommands · 3,298 Canons · Particular, Conclave, Rota & Dossier',
+    canonRange: '10 Subcommands · 3,298 Canons · Calendar, VELM, Benchmark & Dossier',
     summary:
-      'Pure, total argument parser and terminal report dispatcher powering lake exe canon-cli across 7 commands (help, lookup over all 3,298 CIC/CCEO canons, 5-jurisdiction particular law, conclave, Rota K3 open-texture, amendment dossier, and corpus stats).',
-    highlights: ['lake exe canon-cli', '3,298-Canon Terminal Lookup', '7 Pure Verified Subcommands', 'Zero External Dependencies'],
+      'Pure, total argument parser and terminal report dispatcher powering lake exe canon-cli across 10 commands (help, lookup over all 3,298 CIC/CCEO canons, dossier, conclave, 5-jurisdiction particular law, Rota K3 open-texture, Gregorian liturgical calendar, 2023 Vos Estis Lux Mundi, 36-case jurisprudence benchmark, and corpus stats).',
+    highlights: ['lake exe canon-cli', '3,298-Canon Terminal Lookup', '10 Pure Verified Subcommands', 'Zero External Dependencies'],
   },
   VosEstisLuxMundi: {
     order: 42,
@@ -564,13 +565,13 @@ const MODULE_META = {
     order: 44,
     bookKey: 'formal_theory',
     bookNumeral: 'SMT v2',
-    bookLabel: 'SMT-LIB2 v2 (Datatypes)',
+    bookLabel: 'SMT-LIB2 v2.3 (Datatypes)',
     latinTitle: 'Compilatio SMT-LIB2 cum Typis',
-    englishTitle: 'SMT-LIB2 v2 (Datatypes & Parser)',
-    canonRange: 'declare-datatype AST · 24 Native Checks · Live Z3 Model Verification',
+    englishTitle: 'SMT-LIB2 v2.3 (Datatypes & Parser)',
+    canonRange: 'declare-datatype AST · 42 Native Checks · Live Z3 Model Verification',
     summary:
-      'Extends CanonLaw.SMTExport with SMT-LIB2 2.6 finite algebraic datatypes (declare-datatype), 6 new dual-code/multi-book SAT/UNSAT pairs (Q7–Q12 -> 24 total native checks), and a pure total Lean 4 S-expression parser verifying all 12 live Z3 5.3.0 (get-model) outputs in evalFormula.',
-    highlights: ['declare-datatype SMT-LIB2 2.6', '24/24 Native Z3 Checks', '12/12 Live Model Verification', 'Pure Lean S-Expr Parser'],
+      'Extends CanonLaw.SMTExport with SMT-LIB2 2.6 finite algebraic datatypes (declare-datatype), 15 dual-code/multi-book SAT/UNSAT pairs (Q7–Q21 -> 42 total native checks), and a pure total Lean 4 S-expression parser verifying all 21 live Z3 5.3.0 (get-model) outputs in evalFormula.',
+    highlights: ['declare-datatype SMT-LIB2 2.6', '42/42 Native Z3 Checks', '21/21 Live Model Verification', 'Pure Lean S-Expr Parser'],
   },
   NoveltyStressTests: {
     order: 45,
@@ -656,17 +657,53 @@ const MODULE_META = {
       'Scales the verified published jurisprudence benchmark from 18 to 36 real decisions (36/36 = 100%, 20 TP + 16 TN, 0 FP/FN) across Multi-Ground cumulative Roman Rota trials (MG-01..06), Penal/CDF-DDF/Signatura rulings (PD-01..06), and Eastern CCEO rulings (EC-01..06), plus a pure Lean 4 What-If Evidence Toggle engine with monotone K3 pivot-flip theorems.',
     highlights: ['36/36 (100%) Concordance', 'Multi-Ground Split Disjunction', 'Pure Lean 4 What-If Toggle', 'Penal/DDF & Eastern CCEO'],
   },
-  Examples: {
+  AmendmentDossierV4: {
     order: 52,
+    bookKey: 'empirical_audit',
+    bookNumeral: 'Dossier v4',
+    bookLabel: 'Amendment Dossier v4',
+    latinTitle: 'Emendationes Legislativae IV',
+    englishTitle: 'Amendment Dossier Tier 6',
+    canonRange: 'Proposals #26–#28 · CCEO cc. 552 §3, 1315 §3, 497/551',
+    summary:
+      'Formalizes and proves zero-regression repair theorems for Tier 6 Consecrated Life & Processual Proposals #26–#28 (extending the unified JCD dossier from 25 to 28 drafts): closing the 2023 Expedit temporary-vow 16–30d recourse split, adding withheld-copy appeal-prosecution tolling to CCEO c. 1315, and harmonizing the 2019 Communis Vita 12-month absence split while excluding secular institutes and preserving 12 Eastern traditions.',
+    highlights: ['Proposals #26–#28 (28 Total)', 'Zero-Regression Repair Proofs', 'Zero Eastern Tradition Overlap', 'All 6 Safety Floors Preserved'],
+  },
+  FinalBooksBlindAudit: {
+    order: 53,
+    bookKey: 'empirical_audit',
+    bookNumeral: 'Final Books',
+    bookLabel: 'Sacraments, Teaching & Temporal Audit',
+    latinTitle: 'Auditus Sacramentorum, Magisterii et Bonorum',
+    englishTitle: 'Sacraments, Teaching Office & Temporal Goods Audit',
+    canonRange: '594 Canons (324 Sacr. · 159 Teach. · 111 Temp.) · 15 Z3 Checks · 100% Book Coverage',
+    summary:
+      'Completes 100% book-level blind corpus auditing across all 7 CIC Books and 31 CCEO Titles (594 canons): certifying 0/159 strict invalidity across both Teaching Office divisions, the orthogonal two-way mandatum flip (CIC c. 812 vs. CCEO c. 644), the 20-yr diocesan vs. eparchial prescription band (30..49), the post-2022 Competentias Art. 9 religious-superior split, the 12-yr married permanent deacon band (23..34), and the newly detected 1998 Ad Tuendam Fidem web lag on CCEO c. 598 §2.',
+    highlights: ['594-Canon Final-Books Census', '0/159 Teaching Office Invalidity', '20-Yr Prescription & Mandatum Flip', '1998 CCEO c. 598 §2 Web Lag'],
+  },
+  DossierCertificateBridge: {
+    order: 54,
+    bookKey: 'legislative_dossier',
+    bookNumeral: 'Cert Bridge',
+    bookLabel: 'Proof-Carrying Certificate Bridge',
+    latinTitle: 'Pons Testimoniorum Propositorum',
+    englishTitle: '28-Proposal Proof-Carrying Certificate Bridge',
+    canonRange: '28/28 Proposals (#1–#28) × 42/42 canon-smt Checks × 12 Eastern Exclusions',
+    summary:
+      'Constructively unifies all 28 legislative amendment proposals across AmendmentDossier V1–V4 (AP-1.1 through AP-6.3) with their verified Lean 4 kernel repair theorems, executable boolean repair witnesses, and registered native canon-smt SAT/UNSAT query pairs (Q1–Q21), certifying 28/28 coverage and zero overlap with all 12 preserved Eastern traditions.',
+    highlights: ['28/28 Certificate Ledger', 'Mapped to 42/42 canon-smt', 'Zero Eastern Overlap (V1–V4)', 'Universal Soundness Certificate'],
+  },
+  Examples: {
+    order: 55,
     bookKey: 'examples',
     bookNumeral: 'Ex.',
     bookLabel: 'Case Studies',
     latinTitle: 'Quaestiones Disputatae',
     englishTitle: 'Cross-Book Case Studies',
-    canonRange: 'Books I–VII, CCEO, VELM, Calendar, SMT v2.2, Consecrated & 36-Case Bench',
+    canonRange: 'Books I–VII, CCEO, VELM, Calendar, SMT v2.3, Final Books & 28/28 Bridge',
     summary:
-      'Machine-checked canonical scenarios bridging all seven Books of the 1983 Code, authentic interpretations, special laws, temporal traces, defeasible logic, open texture, Dignitas Connubii & Rota jurisprudence, SMT certificates, deep Eastern Code institutions, interregnum boundaries, unified 25-proposal dossier (#1–#25), modality audit, particular law matrix, direct SMT-LIB2 v2.2 export (36/36), Dyadic Deontic CTD chains, 2023 Vos Estis Lux Mundi, Gregorian Calendar computus, blind stress tests, non-penal governance/dispensation audit, Consecrated Life & Processual deadline audit, and the 36-case jurisprudence benchmark + What-If toggles.',
-    highlights: ['55 Cross-Book Scenarios', 'Proposals #22–#25 & Consecrated', '36/36 Jurisprudence & What-If', 'SMT v2.2 36/36 Live Models'],
+      'Machine-checked canonical scenarios bridging all seven Books of the 1983 Code, authentic interpretations, special laws, temporal traces, defeasible logic, open texture, Dignitas Connubii & Rota jurisprudence, SMT certificates, deep Eastern Code institutions, interregnum boundaries, unified 28-proposal dossier (#1–#28) with 28/28 proof-carrying certificate bridge, modality audit, particular law matrix, direct SMT-LIB2 v2.3 export (42/42), Dyadic Deontic CTD chains, 2023 Vos Estis Lux Mundi, Gregorian Calendar computus, blind stress tests, non-penal governance/dispensation audit, Consecrated Life & Processual deadline audit, 36-case jurisprudence benchmark + What-If toggles, and 100% book-level Final Books audit.',
+    highlights: ['58 Cross-Book Scenarios', 'Proposals #26–#28 & 28/28 Bridge', '100% Book-Level Final Audit', 'SMT v2.3 42/42 Live Models'],
   },
 }
 
@@ -1710,6 +1747,15 @@ function main() {
     consecratedProcessualReport = JSON.parse(fs.readFileSync(CONSECRATED_PROCESSUAL_REPORT_PATH, 'utf8'))
   }
 
+  let finalBooksAuditReport = null
+  if (fs.existsSync(FINAL_BOOKS_AUDIT_REPORT_PATH)) {
+    finalBooksAuditReport = JSON.parse(fs.readFileSync(FINAL_BOOKS_AUDIT_REPORT_PATH, 'utf8'))
+  }
+
+  const dossierCertificateBridge = parseDossierCertificateBridgeFile(
+    path.join(CANON_DIR, 'DossierCertificateBridge.lean')
+  )
+
   const latinCorpusSummary = buildFullLatinCorpusAsset()
 
   const examplesModule = modules.find((m) => m.module === 'Examples')
@@ -1760,6 +1806,8 @@ function main() {
     noveltyStressReport,
     nonpenalBlindReport,
     consecratedProcessualReport,
+    finalBooksAuditReport,
+    dossierCertificateBridge,
     modules: modules.map(({ declarations, ...rest }) => ({
       ...rest,
       declarationCount: declarations.length,
@@ -1772,12 +1820,42 @@ function main() {
   fs.writeFileSync(OUTPUT_PATH, JSON.stringify(payload, null, 2), 'utf8')
 
   console.log(
-    `[extract-canon-data] Extracted ${modules.length} modules (+1 root = ${modules.length + 1} files), ${totalLines} lines, ${totalTheorems} theorems, ${allDeclarations.length} decls, ${caseStudies.length} case studies, ${catalog?.totals.totalCanons ?? 0} CIC + ${easternCatalog?.totals.totalCanons ?? 0} CCEO = ${(catalog?.totals.totalCanons ?? 0) + (easternCatalog?.totals.totalCanons ?? 0)} canons, ${authenticInterpretationsComplete?.totals.totalInstruments ?? 0} official AIs, ${amendmentDossier?.summary?.total_legislative_proposals ?? 0} dossier proposals -> ${path.relative(WEB_DIR, OUTPUT_PATH)}`
+    `[extract-canon-data] Extracted ${modules.length} modules (+1 root = ${modules.length + 1} files), ${totalLines} lines, ${totalTheorems} theorems, ${allDeclarations.length} decls, ${caseStudies.length} case studies, ${catalog?.totals.totalCanons ?? 0} CIC + ${easternCatalog?.totals.totalCanons ?? 0} CCEO = ${(catalog?.totals.totalCanons ?? 0) + (easternCatalog?.totals.totalCanons ?? 0)} canons, ${authenticInterpretationsComplete?.totals.totalInstruments ?? 0} official AIs, ${amendmentDossier?.summary?.total_legislative_proposals ?? 0} dossier proposals (${dossierCertificateBridge?.entries?.length ?? 0}/28 cert bridge) -> ${path.relative(WEB_DIR, OUTPUT_PATH)}`
   )
   if (latinCorpusSummary) {
     console.log(
       `[extract-canon-data] Emitted full verbatim Latin corpus (${latinCorpusSummary.cicTotal} CIC [${latinCorpusSummary.cicStrictInvalidity} c.10] + ${latinCorpusSummary.cceoTotal} CCEO [${latinCorpusSummary.cceoStrictInvalidity} c.1495] = ${latinCorpusSummary.cicTotal + latinCorpusSummary.cceoTotal} canons) -> ${path.relative(WEB_DIR, LATIN_CORPUS_OUT_PATH)}`
     )
+  }
+}
+
+function parseDossierCertificateBridgeFile(filePath) {
+  if (!fs.existsSync(filePath)) return null
+  const text = fs.readFileSync(filePath, 'utf8')
+  const startIdx = text.indexOf('def dossierCertificateLedger')
+  const endIdx = text.indexOf('/-! ## Section 3:', startIdx)
+  if (startIdx === -1 || endIdx === -1) return null
+  const slice = text.slice(startIdx, endIdx)
+  const blockPat = /\{\s*proposalNumber\s*:=\s*(\d+)\s+proposalId\s*:=\s*"([^"]+)"\s+tier\s*:=\s*\.([A-Za-z0-9_]+)\s+targetCanons\s*:=\s*"([^"]+)"\s+leanRepairTheorem\s*:=\s*"([^"]+)"[\s\S]*?smtSatQueryId\s*:=\s*"([^"]+)"\s+smtUnsatQueryId\s*:=\s*"([^"]+)"\s*\}/g
+  const entries = []
+  for (const m of slice.matchAll(blockPat)) {
+    entries.push({
+      proposalNumber: parseInt(m[1], 10),
+      proposalId: m[2],
+      tier: m[3],
+      targetCanons: m[4],
+      leanRepairTheorem: m[5],
+      smtSatQueryId: m[6],
+      smtUnsatQueryId: m[7],
+    })
+  }
+  if (entries.length !== 28) {
+    throw new Error(`Expected 28 entries in DossierCertificateBridge.lean, parsed ${entries.length}`)
+  }
+  return {
+    module: 'CanonLaw.DossierCertificateBridge',
+    totalEntries: entries.length,
+    entries,
   }
 }
 

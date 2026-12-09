@@ -50,21 +50,25 @@ import CanonLaw.RotaSignaturaBenchmark
 import CanonLaw.AmendmentDossierV3
 import CanonLaw.ConsecratedAndProcessualAudit
 import CanonLaw.JurisprudenceBenchmarkV2
+import CanonLaw.AmendmentDossierV4
+import CanonLaw.FinalBooksBlindAudit
+import CanonLaw.DossierCertificateBridge
 
 /-!
 # Cross-Book Canonical Case Studies & Integration Suite (`CanonLaw.Examples`)
 
 End-to-end machine-checked canonical case studies exercising the interactions
-across ALL FIFTY-TWO domain, catalog, formal-analysis, temporal, curial,
+across ALL FIFTY-FIVE domain, catalog, formal-analysis, temporal, curial,
 safeguarding, liturgical-calendar, particular-law, comparative, defeasible-logic,
 open-texture, SMT-certificate, direct SMT-LIB2-export (v1 & v2 datatypes),
-dyadic-deontic-logic, native-CLI, verbatim Latin-anchor, complete
-authentic-interpretation, dual-code catalog, deep Eastern-code, Rotal, Penal/DDF,
-Eastern & Signatura jurisprudence validation (36 published decisions + interactive
-What-If Evidence Toggle engine), amendment-dossier (Proposals #1–#25),
-full-corpus modality, non-penal governance & dispensation-deadlock, consecrated-life
-& processual-deadline, multi-jurisdictional conference-law, & empirical blind
-stress-test modules covering
+proof-carrying dossier certificate bridge, dyadic-deontic-logic, 10-subcommand
+native-CLI, verbatim Latin-anchor, complete authentic-interpretation, dual-code
+catalog, deep Eastern-code, Rotal, Penal/DDF, Eastern & Signatura jurisprudence
+validation (36 published decisions + interactive What-If Evidence Toggle engine),
+amendment-dossier (Proposals #1–#28), full-corpus modality, non-penal governance
+& dispensation-deadlock, consecrated-life & processual-deadline, final-books
+(Sacraments, Teaching Office & Temporal Goods) 100% book-level blind audit,
+multi-jurisdictional conference-law, & empirical blind stress-test modules covering
 **all seven Books** (Canons 1–1752) of the 1983 Code of Canon Law (*Codex Iuris
 Canonici*, CIC), its complete 1,546-canon counterpart the 1990 *Codex Canonum
 Ecclesiarum Orientalium* (CCEO, Preliminary Canons + Titles I–XXX = 3,298
@@ -195,6 +199,12 @@ and the Jan 23, 2025 Dicastery for Divine Worship Note (`Prot. n. 51/25`):
     2019 *Communis Vita*, 2023 *Expedit* Temp-Vow Split, `CIC c. 1634 §2` Tolling, `CCEO c. 1151` & `Q16`–`Q17`)**
 55. **36-Case Published Jurisprudence Benchmark, What-If Evidence Toggle Engine & 36-Query SMT Suite
     (`JurisprudenceBenchmarkV2` × `SMTExportV2`: 36/36 Concordance, Live $K_3$ Pivot Flips & `Q18`)**
+56. **Legislative Amendment Dossier Expansion — Proposals `#26–#28` & 28/28 Proof-Carrying Certificate Bridge
+    (`AmendmentDossierV4` × `DossierCertificateBridge`: Tier 6 Repairs, 6 Safety Floors & `AP-1.1..6.3` Bridge)**
+57. **Final Books Blind Corpus Audit — Non-Matrimonial Sacraments, Teaching Office & Temporal Goods
+    (`FinalBooksBlindAudit` × `SMTExportV2`: 594 Canons, `0/159` Teaching Invalidity, 1998 `CCEO c. 598 §2` Lag & `Q19`–`Q20`)**
+58. **Complete 100% Book-Level Dual-Code Synthesis, 42-Query SMT v2.3 Suite & 10-Subcommand Native CLI
+    (`DossierCertificateBridge` × `SMTExportV2` × `CLI`: `21/21` UNSAT Kernel Proofs, `Q21` & Live CLI Dispatch)**
 -/
 
 namespace CanonLaw.Examples
@@ -4511,5 +4521,161 @@ theorem jurisprudence_36_case_benchmark_whatif_and_smt36_suite :
           hEC01, hEC03, hPD01, hPD05⟩,
          ⟨hV2All24, hAll36, hSat18, hUnsat18,
           SMTExportV2.all_v2_2_queries_kernel_certified.2⟩⟩
+
+/-! ## Case Study 56: Tier 6 Proposals `#26–#28` & 28/28 Proof-Carrying Certificate Bridge (`AmendmentDossierV4` × `DossierCertificateBridge`) -/
+
+/-- **Cross-Book Theorem 56 (Unified 28-Proposal Dossier, Tier 6 Repairs & 28/28 Proof-Carrying Certificate Bridge)**:
+Exercises `CanonLaw.AmendmentDossierV4` jointly with `CanonLaw.DossierCertificateBridge`:
+1. **Tier 6 Inventory & Universal Repairs (`Proposals #26–#28`):** `3` new Tier 6 proposals
+   (`AP-6.1`..`AP-6.3`) extend the unified dossier from `25` → **`28` total legislative proposals**
+   with `0` overlap against all `12` preserved Eastern traditions, universally repairing
+   `CONSEC-02` (30-day temporary-vow dismissal recourse parity), `PROC-DEAD-03` (`CCEO c. 1315 §3`
+   withheld-copy appeal tolling parity), and `CONSEC-01` (2019 *Communis Vita* 12-month absence
+   parity preserving `CCEO c. 568` secular-institute carve-out);
+2. **All Six Consecrated & Processual Safety Floors Preserved (`CONSEC_UNSAT_1..3`, `PROC_UNSAT_1..3`);**
+3. **Proof-Carrying 28/28 Certificate Bridge:** Exact 6-tier partition (`8 + 5 + 4 + 4 + 4 + 3 = 28`),
+   ordered 1-to-1 bijection with all registered V1–V4 proposal IDs, `28/28` verified boolean repair
+   witnesses, `28/28` valid SAT+UNSAT mappings into `SMTExportV2.allQueriesAll42`, and universal
+   zero-overlap across all four dossier modules. -/
+theorem amendment_dossier_v4_and_28_proposal_certificate_bridge_suite :
+    (AmendmentDossierV4.proposalsV4.length = 3 ∧
+     AmendmentDossierV4.priorProposalCount + AmendmentDossierV4.proposalsV4.length = 28 ∧
+     AmendmentDossierV4.preservedEasternTraditionCanons.length = 12) ∧
+    ((∀ c : ConsecratedAndProcessualAudit.ConsecratedSeparationCase,
+        AmendmentDossierV4.cceoDismissalRecourseTimelyPatched26 c =
+          ConsecratedAndProcessualAudit.cicDismissalRecourseTimely c) ∧
+     (∀ p : ConsecratedAndProcessualAudit.ProcessualDeadlineCase,
+        AmendmentDossierV4.cceoAppealProsecutionAlivePatched27 p =
+          ConsecratedAndProcessualAudit.cicAppealProsecutionAlive p) ∧
+     (∀ c : ConsecratedAndProcessualAudit.ConsecratedSeparationCase,
+        AmendmentDossierV4.cceoIpsoFactoDismissalPatched28 c =
+          ConsecratedAndProcessualAudit.cicIpsoFactoDismissal c)) ∧
+    (DossierCertificateBridge.dossierCertificateLedger.length = 28 ∧
+     (DossierCertificateBridge.dossierCertificateLedger.map (·.proposalId)) =
+       DossierCertificateBridge.allRegisteredProposalIds ∧
+     DossierCertificateBridge.dossierCertificateLedger.all (fun e =>
+       e.repairWitnessVerified &&
+       DossierCertificateBridge.hasRegisteredSmtQuery e.smtSatQueryId true &&
+       DossierCertificateBridge.hasRegisteredSmtQuery e.smtUnsatQueryId false) = true) := by
+  rcases AmendmentDossierV4.dossier_v4_exact_inventory with ⟨hLen3, hTot28, _, _⟩
+  rcases AmendmentDossierV4.dossier_v4_zero_overlap_with_preserved_eastern_traditions with ⟨hEast12, _⟩
+  rcases DossierCertificateBridge.all_28_proposals_have_verified_certificate_entries with
+    ⟨hBr28, hIdsEq, _, _⟩
+  exact ⟨⟨hLen3, hTot28, hEast12⟩,
+         ⟨fun c => (AmendmentDossierV4.proposal26_universal_30d_recourse_parity_and_zero_regression c).1,
+          fun p => (AmendmentDossierV4.proposal27_universal_prosecution_parity_and_zero_regression p).1,
+          fun c => (AmendmentDossierV4.proposal28_universal_communis_vita_parity_and_safeguards c).1⟩,
+         ⟨hBr28, hIdsEq, by decide⟩⟩
+
+/-! ## Case Study 57: Final Books Blind Corpus Audit (`FinalBooksBlindAudit` × `SMTExportV2`) -/
+
+/-- **Cross-Book Theorem 57 (Non-Matrimonial Sacraments, Teaching Office & Temporal Goods 594-Canon Audit + `Q19`–`Q20`)**:
+Exercises `CanonLaw.FinalBooksBlindAudit` jointly with `CanonLaw.SMTExportV2` (`Q19`–`Q20`),
+completing 100% book-level blind auditing across all 7 CIC Books and all 31 CCEO Titles:
+1. **Exact 594-Canon Empirical Census & Edition Currency:** `324` Non-Matrimonial Sacraments +
+   `159` Teaching Office (`0/159` strict explicit `c. 10`/`c. 1495` invalidity across BOTH Codes!)
+   + `111` Temporal Goods & Prescription = **`594` canons** (`362` CIC + `232` CCEO; `34` strict
+   invalidity), certifying `1` newly discovered 1998 *Ad Tuendam Fidem* web lag (`CCEO c. 598 §2`)
+   and `5` deduplicated 2022 *Competentias* Arts. 8–10 lags;
+2. **Verified Universal Asymmetry Bands & Post-2022 Split:** Exact 12-year married permanent deacon
+   age band (`23 ≤ age ≤ 34`), orthogonal two-way theological `mandatum` scope flip (`CIC c. 812`
+   vs. `CCEO c. 644`), exact 20-year diocesan vs. eparchial prescription band (`30 ≤ y ≤ 49`,
+   `CIC c. 1270` vs. `CCEO c. 1019`), and post-2022 *Competentias* Art. 9 religious-superior
+   Mass-reduction split (`CIC c. 1308 §1` *supremus Moderator* vs. `CCEO c. 1052 §1` *Superior Maior*);
+3. **Universal Sacramental, Teaching & Temporal Safety Floors + `Q19`–`Q20` UNSAT Certificates.** -/
+theorem final_books_sacraments_teaching_temporal_audit_suite :
+    ((FinalBooksBlindAudit.finalBooksCensus.foldl (fun acc r => acc + r.totalCanons) 0) = 594 ∧
+     (FinalBooksBlindAudit.finalBooksCensus.foldl (fun acc r => acc + r.strictInvalidityCount) 0) = 34 ∧
+     ((FinalBooksBlindAudit.finalBooksCensus.filter (fun r => r.totalCanons == 87 || r.totalCanons == 72)).foldl
+       (fun acc r => acc + r.strictInvalidityCount) 0) = 0 ∧
+     (FinalBooksBlindAudit.finalBooksEditionCurrency.filter
+       (fun x => x.isLaggingOnVaticanWeb && !x.alreadyTrackedIn38Ledger)).length = 1) ∧
+    ((∀ age : Nat,
+        (FinalBooksBlindAudit.cceoMarriedPermDeaconAgeMet age = true ∧
+         FinalBooksBlindAudit.cicMarriedPermDeaconAgeMet age = false) ↔
+          (23 ≤ age ∧ age ≤ 34)) ∧
+     (∀ (isCatholicUniv isTheology touchesFaithOrMorals : Bool),
+        (isTheology = true → touchesFaithOrMorals = true) →
+        (FinalBooksBlindAudit.cic812MandatumRequired isTheology ≠
+          FinalBooksBlindAudit.cceo644MandatumRequired isCatholicUniv touchesFaithOrMorals ↔
+          ((isTheology = true ∧ isCatholicUniv = false) ∨
+           (isTheology = false ∧ isCatholicUniv = true ∧ touchesFaithOrMorals = true)))) ∧
+     (∀ elapsedYears : Nat,
+        (FinalBooksBlindAudit.ecclesiasticalPrescriptionCompleted
+            .cic1983 .dioceseOrEparchyOrChurchSuiIuris true false elapsedYears = true ∧
+         FinalBooksBlindAudit.ecclesiasticalPrescriptionCompleted
+            .cceo1990 .dioceseOrEparchyOrChurchSuiIuris true false elapsedYears = false) ↔
+          (30 ≤ elapsedYears ∧ elapsedYears ≤ 49)) ∧
+     (FinalBooksBlindAudit.competentias2022ClericalReductionAuthorized .cceo1990 .provincialMajorSuperior true = true ∧
+      FinalBooksBlindAudit.competentias2022ClericalReductionAuthorized .cic1983 .provincialMajorSuperior true = false)) ∧
+    ((∀ (isPriest isAccomplice dangerOfDeath hasFaculty : Bool),
+        isAccomplice = true → dangerOfDeath = false →
+        FinalBooksBlindAudit.penanceAbsolutionValid .cic1983 isPriest isAccomplice dangerOfDeath hasFaculty = false ∧
+        FinalBooksBlindAudit.penanceAbsolutionValid .cceo1990 isPriest isAccomplice dangerOfDeath hasFaculty = false) ∧
+     (∀ (code : FinalBooksBlindAudit.AuditCode) (tier : FinalBooksBlindAudit.EcclesiasticalOwnerTier) (elapsedYears : Nat),
+        FinalBooksBlindAudit.ecclesiasticalPrescriptionCompleted code tier false false elapsedYears = false ∧
+        FinalBooksBlindAudit.ecclesiasticalPrescriptionCompleted code tier true true elapsedYears = false) ∧
+     (∀ env : SMTExportV2.SmtEnvV2,
+        SMTExportV2.evalFormulaV2 env SMTExportV2.q19_sacramental_validity_floor_unsat.formula = false ∧
+        SMTExportV2.evalFormulaV2 env SMTExportV2.q20_good_faith_and_imprescriptible_floor_unsat.formula = false)) := by
+  rcases FinalBooksBlindAudit.final_books_census_594_canons_exact with ⟨h594, _, _, h34, _, _, _, _⟩
+  rcases FinalBooksBlindAudit.teaching_office_zero_strict_invalidity_both_codes with ⟨_, _, hTeach0⟩
+  rcases FinalBooksBlindAudit.web_edition_currency_new_1998_lag_and_deduplicated_2022_lags with ⟨hNewLag1, _, _⟩
+  rcases FinalBooksBlindAudit.temp02_competentias_2022_mass_reduction_superior_split with ⟨hCceoMaj, hCicMaj, _, _⟩
+  exact ⟨⟨h594, h34, hTeach0, hNewLag1⟩,
+         ⟨FinalBooksBlindAudit.sac03_universal_married_perm_deacon_12yr_band,
+          FinalBooksBlindAudit.teach01_universal_mandatum_orthogonal_characterization,
+          FinalBooksBlindAudit.temp01_universal_diocesan_eparchial_prescription_20yr_band,
+          ⟨hCceoMaj, hCicMaj⟩⟩,
+         ⟨fun p a d f ha hd => (FinalBooksBlindAudit.safe_sac01_penance_validity_and_seal_floor p a d f).2.1 ha hd,
+          FinalBooksBlindAudit.safe_temp01_good_faith_and_imprescriptible_floor,
+          fun env => ⟨SMTExportV2.q19_unsat_universal env, SMTExportV2.q20_unsat_universal env⟩⟩⟩
+
+/-! ## Case Study 58: Complete Dual-Code Synthesis, 42-Query SMT v2.3 & 10-Subcommand CLI (`DossierCertificateBridge` × `SMTExportV2` × `CLI`) -/
+
+/-- **Cross-Book Theorem 58 (Complete 100% Book-Level Dual-Code Corpus Synthesis, 42-Query SMT v2.3 & 10-Subcommand CLI)**:
+Synthesizes the full `v1.4.0` formal verification stack across `DossierCertificateBridge`,
+`SMTExportV2`, `Catalog`/`EasternCatalog`, and `CLI`:
+1. **Complete 42-Query Single-Source SMT-LIB2 v2.3 Suite (`Q1`–`Q21`):** Exact cardinality
+   (`42 = 21 SAT + 21 UNSAT`, `30` `declare-datatype` finite-enum queries) with all `21/21`
+   universal UNSAT safety theorems proved in Lean's trusted kernel via
+   `DossierCertificateBridge.dossier_bridge_universal_soundness_certificate` and
+   `SMTExportV2.all_v2_3_queries_kernel_certified`;
+2. **10-Subcommand Native CLI Parity (`CLI`):** Certified totals (`28` proposals, `38` deduplicated
+   web lags + `8`-canon Consecrated Life cross-check, `12` preserved Eastern traditions, `36`
+   published benchmark decisions) plus verified pure argument parsing & non-empty execution across
+   the new `calendar`, `velm`, and `benchmark` subcommands. -/
+theorem complete_dual_code_synthesis_smt42_and_cli10_suite :
+    (SMTExportV2.allQueriesV2All30.length = 30 ∧
+     SMTExportV2.allQueriesAll42.length = 42 ∧
+     (SMTExportV2.allQueriesAll42.filter (fun q => q.expectedSat)).length = 21 ∧
+     (SMTExportV2.allQueriesAll42.filter (fun q => !q.expectedSat)).length = 21 ∧
+     (∀ env : SMTExportV2.SmtEnvV2,
+        SMTExportV2.evalFormulaV2 env SMTExportV2.q19_sacramental_validity_floor_unsat.formula = false ∧
+        SMTExportV2.evalFormulaV2 env SMTExportV2.q20_good_faith_and_imprescriptible_floor_unsat.formula = false ∧
+        SMTExportV2.evalFormulaV2 env SMTExportV2.q21_dossier_28_proposal_safety_floor_unsat.formula = false)) ∧
+    ((AmendmentDossier.allProposals.length + AmendmentDossierV2.proposalsV2.length +
+        AmendmentDossierV3.proposalsV3.length + AmendmentDossierV4.proposalsV4.length = 28 ∧
+      (AmendmentDossier.webEditionSyncChecklist.map (·.canonCount)).sum = 38 ∧
+      JurisprudenceBenchmarkV2.all36CombinedEntries.length = 36) ∧
+     (CLI.parseArgs ["calendar", "2030-12-09", "usccb"] =
+        .ok (.calendar { date := { year := 2030, month := 12, day := 9 },
+                         conference := .single .usccb }) ∧
+      CLI.parseArgs ["velm", "sexual", "minor", "lay-moderator", "8", "7"] =
+        .ok (.velm (.evaluate .sexualAct .minorUnder18 .layModerator 8 7)) ∧
+      CLI.parseArgs ["benchmark", "MG-01"] = .ok (.benchmark (.byCaseId "MG-01")))) ∧
+    (CLI.runCommand (.calendar { date := { year := 2030, month := 12, day := 9 },
+                                 conference := .single .usccb }) ≠ "" ∧
+     CLI.runCommand (.velm (.evaluate .csam .habitualImperfectReason .cleric 25 1)) ≠ "" ∧
+     CLI.runCommand (.benchmark (.byCaseId "MG-01")) ≠ "") := by
+  rcases SMTExportV2.allQueriesAll42_counts with ⟨_, hV2All30, hAll42, hSat21, hUnsat21⟩
+  rcases CLI.cli_dossier_and_benchmark_totals_verified with ⟨hCli28, hCli38, _, _, hCli36⟩
+  rcases CLI.parseArgs_calendar_valid_and_invalid with ⟨hCalParse, _, _, _⟩
+  rcases CLI.parseArgs_velm_all_modes with ⟨_, _, hVelmParse⟩
+  rcases CLI.parseArgs_benchmark_modes with ⟨_, hBenchParse, _, _, _⟩
+  rcases CLI.runCommand_calendar_velm_benchmark_nonempty with ⟨hCalRun, _, _, hVelmRun, _, _, hBenchRun⟩
+  exact ⟨⟨hV2All30, hAll42, hSat21, hUnsat21, SMTExportV2.all_v2_3_queries_kernel_certified.2⟩,
+         ⟨⟨hCli28, hCli38, hCli36⟩, ⟨hCalParse, hVelmParse, hBenchParse⟩⟩,
+         ⟨hCalRun, hVelmRun, hBenchRun⟩⟩
 
 end CanonLaw.Examples

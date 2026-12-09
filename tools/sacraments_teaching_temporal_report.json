@@ -1,0 +1,775 @@
+{
+  "empirical_census": {
+    "cceo_scanned_canons": 232,
+    "cceo_strict_invalidity_canons": 15,
+    "cic_scanned_canons": 362,
+    "cic_strict_invalidity_canons": 19,
+    "combined_scanned_canons": 594,
+    "combined_strict_invalidity_canons": 34,
+    "scan_a_sacraments_total": 324,
+    "scan_b_teaching_total": 159,
+    "scan_c_temporal_total": 111,
+    "scopes": {
+      "scan_a_cceo_sacraments": {
+        "broad_invalidity_count": 14,
+        "code": "CCEO",
+        "label": "Title XVI Non-Matrimonial (cc. 667-775)",
+        "liceity_marker_count": 11,
+        "strict_invalidity_canons": [
+          669,
+          676,
+          685,
+          706,
+          722,
+          730,
+          739,
+          744,
+          754,
+          762,
+          768
+        ],
+        "strict_invalidity_count": 11,
+        "strict_invalidity_pct": 10.09,
+        "total_canons": 109
+      },
+      "scan_a_cic_sacraments": {
+        "broad_invalidity_count": 23,
+        "code": "CIC",
+        "label": "Book IV Part I (cc. 840-1054)",
+        "liceity_marker_count": 24,
+        "strict_invalidity_canons": [
+          841,
+          842,
+          849,
+          850,
+          887,
+          900,
+          924,
+          962,
+          966,
+          977,
+          1003,
+          1024,
+          1041,
+          1049
+        ],
+        "strict_invalidity_count": 14,
+        "strict_invalidity_pct": 6.51,
+        "total_canons": 215
+      },
+      "scan_b_cceo_teaching": {
+        "broad_invalidity_count": 2,
+        "code": "CCEO",
+        "label": "Title XV Magisterium (cc. 595-666)",
+        "liceity_marker_count": 6,
+        "strict_invalidity_canons": [],
+        "strict_invalidity_count": 0,
+        "strict_invalidity_pct": 0.0,
+        "total_canons": 72
+      },
+      "scan_b_cic_teaching": {
+        "broad_invalidity_count": 4,
+        "code": "CIC",
+        "label": "Book III Teaching Office (cc. 747-833)",
+        "liceity_marker_count": 6,
+        "strict_invalidity_canons": [],
+        "strict_invalidity_count": 0,
+        "strict_invalidity_pct": 0.0,
+        "total_canons": 87
+      },
+      "scan_c_cceo_temporal": {
+        "broad_invalidity_count": 7,
+        "code": "CCEO",
+        "label": "Title XXIII + Prescription (cc. 1007-1054, 1540-1542)",
+        "liceity_marker_count": 0,
+        "strict_invalidity_canons": [
+          1024,
+          1035,
+          1048,
+          1541
+        ],
+        "strict_invalidity_count": 4,
+        "strict_invalidity_pct": 7.84,
+        "total_canons": 51
+      },
+      "scan_c_cic_temporal": {
+        "broad_invalidity_count": 7,
+        "code": "CIC",
+        "label": "Book V + Prescription (cc. 1254-1310, 197-199)",
+        "liceity_marker_count": 0,
+        "strict_invalidity_canons": [
+          1281,
+          1291,
+          1292,
+          1304,
+          198
+        ],
+        "strict_invalidity_count": 5,
+        "strict_invalidity_pct": 8.33,
+        "total_canons": 60
+      }
+    },
+    "teaching_office_combined_strict_invalidity": 0
+  },
+  "scan_a_sacraments": {
+    "anchors": [
+      {
+        "canon": 861,
+        "code": "CIC",
+        "verbatim_latin": "Minister ordinarius baptismi est Episcopus, presbyter et diaconus"
+      },
+      {
+        "canon": 861,
+        "code": "CIC",
+        "verbatim_latin": "in casu necessitatis, quilibet homo debita intentione motus"
+      },
+      {
+        "canon": 677,
+        "code": "CCEO",
+        "verbatim_latin": "Baptismus ministratur ordinarie a sacerdote"
+      },
+      {
+        "canon": 677,
+        "code": "CCEO",
+        "verbatim_latin": "cuilibet alii christifideli; patri vero vel matri"
+      },
+      {
+        "canon": 874,
+        "code": "CIC",
+        "verbatim_latin": "et quidem ut testis tantum baptismi, admittatur"
+      },
+      {
+        "canon": 685,
+        "code": "CCEO",
+        "verbatim_latin": "ad Ecclesiam catholicam pertineat firma § 3"
+      },
+      {
+        "canon": 685,
+        "code": "CCEO",
+        "verbatim_latin": "christifidelem alicuius Ecclesiae orientalis acatholicae ad munus patrini"
+      },
+      {
+        "canon": 882,
+        "code": "CIC",
+        "verbatim_latin": "Confirmationis minister ordinarius est Episcopus"
+      },
+      {
+        "canon": 694,
+        "code": "CCEO",
+        "verbatim_latin": "ministratur a presbytero"
+      },
+      {
+        "canon": 696,
+        "code": "CCEO",
+        "verbatim_latin": "omnibus christifidelibus cuiusque Ecclesiae sui iuris, etiam Ecclesiae latinae"
+      },
+      {
+        "canon": 962,
+        "code": "CIC",
+        "verbatim_latin": "valide fruatur, requiritur"
+      },
+      {
+        "canon": 721,
+        "code": "CCEO",
+        "verbatim_latin": "frui possit, requiritur"
+      },
+      {
+        "canon": 967,
+        "code": "CIC",
+        "verbatim_latin": "eadem facultatem ubique exercere possunt, nisi loci Ordinarius"
+      },
+      {
+        "canon": 722,
+        "code": "CCEO",
+        "verbatim_latin": "necnon de licentia saltem praesumpta rectoris ecclesiae"
+      },
+      {
+        "canon": 974,
+        "code": "CIC",
+        "verbatim_latin": "certiorem reddat Ordinarium qui ratione incardinationis est presbyteri proprius"
+      },
+      {
+        "canon": 976,
+        "code": "CIC",
+        "verbatim_latin": "valide et licite absolvit a quibusvis censuris et peccatis"
+      },
+      {
+        "canon": 725,
+        "code": "CCEO",
+        "verbatim_latin": "valide et licite absolvere potest a quibusvis peccatis"
+      },
+      {
+        "canon": 977,
+        "code": "CIC",
+        "verbatim_latin": "Absolutio complicis in peccato contra sextum Decalogi praeceptum invalida est"
+      },
+      {
+        "canon": 730,
+        "code": "CCEO",
+        "verbatim_latin": "Absolutio complicis in peccato contra castitatem invalida est"
+      },
+      {
+        "canon": 728,
+        "code": "CCEO",
+        "verbatim_latin": "Episcopo eparchiali vero reservatur absolvere a peccato procurationis abortus"
+      },
+      {
+        "canon": 729,
+        "code": "CCEO",
+        "verbatim_latin": "sponsus matrimonii celebrandi causa"
+      },
+      {
+        "canon": 999,
+        "code": "CIC",
+        "verbatim_latin": "in casu necessitatis, quilibet presbyter in ipsa tamen celebratione"
+      },
+      {
+        "canon": 741,
+        "code": "CCEO",
+        "verbatim_latin": "ab ipso sacerdote, qui sacramentum ministrat"
+      },
+      {
+        "canon": 1004,
+        "code": "CIC",
+        "verbatim_latin": "adepto rationis usu, ob infirmitatem vel senium"
+      },
+      {
+        "canon": 738,
+        "code": "CCEO",
+        "verbatim_latin": "quandocumque graviter aegrotant"
+      },
+      {
+        "canon": 1031,
+        "code": "CIC",
+        "verbatim_latin": "trigesimum quintum saltem aetatis annum, atque de uxoris consensu"
+      },
+      {
+        "canon": 1031,
+        "code": "CIC",
+        "verbatim_latin": "intervallo sex saltem mensium inter diaconatum et presbyteratum"
+      },
+      {
+        "canon": 759,
+        "code": "CCEO",
+        "verbatim_latin": "ad diaconatum est vicesimus tertius annus expletus, ad presbyteratum vicesimus quartus expletus"
+      },
+      {
+        "canon": 1032,
+        "code": "CIC",
+        "verbatim_latin": "post expletum quintum curriculi studiorum philosophico-theologicorum annum"
+      },
+      {
+        "canon": 760,
+        "code": "CCEO",
+        "verbatim_latin": "post feliciter expletum quartum curriculi studiorum philosophico-theologicorum annum"
+      },
+      {
+        "canon": 844,
+        "code": "CIC",
+        "verbatim_latin": "sacramenta paenitentiae, Eucharistiae et unctionis infirmorum"
+      },
+      {
+        "canon": 671,
+        "code": "CCEO",
+        "verbatim_latin": "sacramenta paenitentiae, Eucharistiae et unctionis infirmorum"
+      },
+      {
+        "canon": 1003,
+        "code": "CIC",
+        "verbatim_latin": "Unctionem infirmorum valide administrat omnis et solus sacerdos"
+      },
+      {
+        "canon": 739,
+        "code": "CCEO",
+        "verbatim_latin": "Unctionem infirmorum valide ministrant omnes et soli sacerdotes"
+      },
+      {
+        "canon": 1024,
+        "code": "CIC",
+        "verbatim_latin": "Sacram ordinationem valide recipit solus vir baptizatus"
+      },
+      {
+        "canon": 754,
+        "code": "CCEO",
+        "verbatim_latin": "Sacram ordinationem valide suscipere potest solus vir baptizatus"
+      }
+    ],
+    "checks": [
+      {
+        "classification": "technical_and_ecumenical_asymmetry",
+        "id": "SAC-01",
+        "kind": "SAT_ASYMMETRY",
+        "lean_theorem": "sac01_emergency_baptism_and_orthodox_sponsor_split",
+        "title": "Emergency Unbaptized Non-Parent Minister (CIC c. 861 §2 vs. CCEO c. 677 §2) & Orthodox Sponsor (CIC c. 874 §2 vs. CCEO c. 685 §3)",
+        "witness": {
+          "has_catholic_cosponsor": true,
+          "in_necessity": true,
+          "is_baptized_minister": false,
+          "is_eastern_orthodox": true,
+          "is_parent": false,
+          "proper_intent": true
+        },
+        "z3_result": "sat"
+      },
+      {
+        "classification": "technical_statutory_asymmetry",
+        "id": "SAC-02",
+        "kind": "SAT_ASYMMETRY",
+        "lean_theorem": "sac02_penance_general_absolution_and_worldwide_liceity_split",
+        "title": "General Absolution Explicit Validity (CIC c. 962 §1 vs. CCEO c. 721 §1) & Worldwide Confession Faculty Rector-Permission Liceity (CIC c. 967 §2 vs. CCEO c. 722 §4)",
+        "witness": {
+          "has_home_faculty": true,
+          "has_individual_resolution": false,
+          "has_rector_permission": false,
+          "local_hierarch_refused": false
+        },
+        "z3_result": "sat"
+      },
+      {
+        "classification": "statutory_numeric_asymmetry",
+        "id": "SAC-03",
+        "kind": "SAT_ASYMMETRY",
+        "lean_theorem": "sac03_holy_orders_age_interval_and_formation_splits",
+        "title": "Holy Orders Prerequisites Split: 12-Year Married Permanent Deacon Band (ages 23..34), Presbyterate Age 24 vs. 25, 0 vs. 6 Months Interval, 4 vs. 5 Study Years (CIC cc. 1031-1035 vs. CCEO cc. 758-760)",
+        "witness": {
+          "diaconate_interval_months": 0,
+          "married_perm_deacon_band_width_years": 12,
+          "max_married_perm_deacon_split_age": 34,
+          "min_married_perm_deacon_split_age": 23,
+          "presbyter_split_age": 24,
+          "theology_study_years": 4
+        },
+        "z3_result": "sat"
+      },
+      {
+        "classification": "intentional_eastern_sacramental_tradition",
+        "id": "SAC-04",
+        "kind": "SAT_PRESERVED_TRADITION",
+        "lean_theorem": "sac04_eastern_sacramental_traditions_quarantined",
+        "title": "Quarantined Eastern Sacramental Traditions: Presbyteral Chrismation (CCEO cc. 694-696), Priest-Blessed Anointing Oil (c. 741), Child Anointing (c. 738), & Reserved Sins (cc. 727-729)",
+        "witness": {
+          "has_special_faculty": false,
+          "in_necessity_oil": false,
+          "is_presbyter": true
+        },
+        "z3_result": "sat"
+      },
+      {
+        "classification": "universal_sacramental_parity",
+        "id": "SAFE-SAC-01",
+        "kind": "UNSAT_SAFETY_FLOOR",
+        "lean_theorem": "safe_sac01_penance_validity_and_seal_floor",
+        "title": "Universal Penance Validity Floor: Accomplice Invalidity (CIC c. 977 / CCEO c. 730), Danger-of-Death Absolution (c. 976 / c. 725), & Seal Inviolability (c. 983 §1 / c. 733 §1)",
+        "z3_result": "unsat"
+      },
+      {
+        "classification": "universal_sacramental_parity",
+        "id": "SAFE-SAC-02",
+        "kind": "UNSAT_SAFETY_FLOOR",
+        "lean_theorem": "safe_sac02_anointing_and_holy_orders_validity_floor",
+        "title": "Universal Anointing (CIC c. 1003 §1 / CCEO c. 739 §1) & Holy Orders (CIC cc. 1012, 1024 / CCEO cc. 744, 754) Validity Floor",
+        "z3_result": "unsat"
+      }
+    ]
+  },
+  "scan_b_teaching_office": {
+    "anchors": [
+      {
+        "canon": 812,
+        "code": "CIC",
+        "verbatim_latin": "in studiorum superiorum institutis quibuslibet disciplinas tradunt theologicas, auctoritatis ecclesiasticae competentis mandatum habeant oportet"
+      },
+      {
+        "canon": 644,
+        "code": "CCEO",
+        "verbatim_latin": "Qui disciplinas ad fidem et mores spectantes docent in catholicis studiorum universitatibus, muniti esse debent mandato"
+      },
+      {
+        "canon": 644,
+        "code": "CCEO",
+        "verbatim_latin": "eadem auctoritas hoc mandatum gravi de causa auferre potest"
+      },
+      {
+        "canon": 825,
+        "code": "CIC",
+        "verbatim_latin": "nisi ab Apostolica Sede aut ab Episcoporum conferentia approbati sint"
+      },
+      {
+        "canon": 655,
+        "code": "CCEO",
+        "verbatim_latin": "conficiantur cura Episcoporum eparchialium"
+      },
+      {
+        "canon": 655,
+        "code": "CCEO",
+        "verbatim_latin": "ceterae editiones saltem licentia ecclesiastica munitae esse debent"
+      },
+      {
+        "canon": 824,
+        "code": "CIC",
+        "verbatim_latin": "est loci Ordinarius proprius auctoris aut Ordinarius loci in quo libri publici iuris fient"
+      },
+      {
+        "canon": 663,
+        "code": "CCEO",
+        "verbatim_latin": "approbatio ab uno Hierarcha loci legitime concessa non sufficit, ut iidem in alia eparchia adhiberi possint, sed requiritur explicitus consensus Hierarchae loci eiusdem eparchiae"
+      },
+      {
+        "canon": 661,
+        "code": "CCEO",
+        "verbatim_latin": "Licentia ecclesiastica cum solo verbo imprimatur expressa"
+      },
+      {
+        "canon": 666,
+        "code": "CCEO",
+        "verbatim_latin": "Opus intellectuale auctoris sub tutela iuris est"
+      },
+      {
+        "canon": 764,
+        "code": "CIC",
+        "verbatim_latin": "facultate ubique praedicandi, de consensu saltem praesumpto rectoris ecclesiae exercendae, gaudent presbyteri et diaconi"
+      },
+      {
+        "canon": 767,
+        "code": "CIC",
+        "verbatim_latin": "homilia, quae est pars ipsius liturgiae et sacerdoti aut diacono reservatur"
+      },
+      {
+        "canon": 610,
+        "code": "CCEO",
+        "verbatim_latin": "Eadem facultate praedicandi praediti sunt etiam diaconi, nisi ius particulare aliud statuit"
+      },
+      {
+        "canon": 614,
+        "code": "CCEO",
+        "verbatim_latin": "Homilia sacerdoti aut, ad normam iuris particularis, etiam diacono reservatur"
+      },
+      {
+        "canon": 817,
+        "code": "CIC",
+        "verbatim_latin": "nulla universitas vel facultas conferre valet, quae non sit ab Apostolica Sede erecta vel approbata"
+      },
+      {
+        "canon": 649,
+        "code": "CCEO",
+        "verbatim_latin": "fit a Sede Apostolica aut a superiore anctoritate administrativa, de qua in can. 642, una cum Sede Apostolica"
+      }
+    ],
+    "checks": [
+      {
+        "classification": "technical_statutory_asymmetry",
+        "id": "TEACH-01",
+        "kind": "SAT_ORTHOGONAL_FLIP",
+        "lean_theorem": "teach01_mandatum_orthogonal_two_way_flip",
+        "title": "Orthogonal Two-Way Theological Mandatum Flip (CIC c. 812 Any University/Theology vs. CCEO c. 644 Catholic University/Faith-and-Morals + Revocation)",
+        "witness": {
+          "direction_1_cic_only": {
+            "is_catholic_univ": false,
+            "is_theology": true,
+            "touches_faith_or_morals": true
+          },
+          "direction_2_cceo_only": {
+            "is_catholic_univ": true,
+            "is_theology": false,
+            "touches_faith_or_morals": true
+          }
+        },
+        "z3_result": "sat"
+      },
+      {
+        "classification": "technical_statutory_asymmetry",
+        "id": "TEACH-02",
+        "kind": "SAT_ASYMMETRY",
+        "lean_theorem": "teach02_censorship_portability_and_scripture_split",
+        "title": "Cross-Eparchial Approval Non-Portability (CCEO c. 663 §2 vs. CIC c. 824 §1) & Non-Liturgical Scripture Licensing (CIC c. 825 §1 vs. CCEO c. 655 §§1, 3)",
+        "witness": {
+          "approved_by_origin_ordinary": true,
+          "has_conference_or_holy_see_approval": false,
+          "has_single_bishop_license": true,
+          "is_non_liturgical_scripture": true,
+          "second_ordinary_consents": false,
+          "used_in_second_diocese": true
+        },
+        "z3_result": "sat"
+      },
+      {
+        "classification": "eastern_liturgical_and_web_lag_finding",
+        "id": "TEACH-03",
+        "kind": "SAT_ASYMMETRY",
+        "lean_theorem": "teach03_deacon_homily_and_ad_tuendam_fidem_lag",
+        "title": "Deacon Homily Particular-Law Gate (CIC c. 767 §1 vs. CCEO c. 614 §4) & 1998 Ad Tuendam Fidem Web Lag (CCEO c. 598 §2)",
+        "witness": {
+          "cceo_c598_para2_missing_on_vatican_web": true,
+          "is_deacon": true,
+          "particular_law_permits_deacon_homily": false
+        },
+        "z3_result": "sat"
+      },
+      {
+        "classification": "universal_teaching_office_parity",
+        "id": "SAFE-TEACH-01",
+        "kind": "UNSAT_SAFETY_FLOOR",
+        "lean_theorem": "safe_teach01_lay_homily_and_canonical_degree_floor",
+        "title": "Universal Teaching Office Floor: 0/159 Strict Invalidity, Lay Homily Bar (CIC c. 767 §1 / CCEO c. 614 §4), & Canonical Degree Holy See Gate (CIC c. 817 / CCEO c. 649)",
+        "z3_result": "unsat"
+      }
+    ]
+  },
+  "scan_c_temporal_goods": {
+    "anchors": [
+      {
+        "canon": 198,
+        "code": "CIC",
+        "verbatim_latin": "Nulla valet praescriptio, nisi bona fide nitatur, non solum initio, sed toto decursu temporis"
+      },
+      {
+        "canon": 1541,
+        "code": "CCEO",
+        "verbatim_latin": "Nulla valet praescriptio, nisi bona fide nititur non solum initio, sed toto decursu temporis"
+      },
+      {
+        "canon": 199,
+        "code": "CIC",
+        "verbatim_latin": "stipes et onera Missarum"
+      },
+      {
+        "canon": 1542,
+        "code": "CCEO",
+        "verbatim_latin": "obligationes et onera celebrationem Divinae Litnrgiae respicientia"
+      },
+      {
+        "canon": 1270,
+        "code": "CIC",
+        "verbatim_latin": "spatio centum annorum praescribuntur; quae ad aliam personam iuridicam publicam ecclesiasticam pertinent, spatio triginta annorum"
+      },
+      {
+        "canon": 1019,
+        "code": "CCEO",
+        "verbatim_latin": "quae ad aliquam Ecclesiam sui iuris vel eparchiam pertinent, spatio quinquaginta annorum, quae vero ad aliam personam iuridicam, spatio triginta annorum"
+      },
+      {
+        "canon": 1269,
+        "code": "CIC",
+        "verbatim_latin": "tantum ab alia persona iuridica ecclesiastica publica acquiri possunt"
+      },
+      {
+        "canon": 1018,
+        "code": "CCEO",
+        "verbatim_latin": "tantum ab alia persona iuridica ecclesiastica acquiri possunt"
+      },
+      {
+        "canon": 1297,
+        "code": "CIC",
+        "verbatim_latin": "Conferentiae Episcoporum est, attentis locorum adiunctis, normas statuere de bonis Ecclesiae locandis"
+      },
+      {
+        "canon": 1298,
+        "code": "CIC",
+        "verbatim_latin": "usque ad quartum consanguinitatis vel affinitatis gradum non sunt vendenda aut locanda"
+      },
+      {
+        "canon": 1041,
+        "code": "CCEO",
+        "verbatim_latin": "usque ad quartum gradum consanguinitatis aut affinitatis non sunt vendenda aut locanda"
+      },
+      {
+        "canon": 1304,
+        "code": "CIC",
+        "verbatim_latin": "Ut fundatio a persona iuridica valide acceptari possit, requiritur licentia Ordinarii in scriptis data"
+      },
+      {
+        "canon": 1048,
+        "code": "CCEO",
+        "verbatim_latin": "Ut pia fundatio non autonoma a persona iuridica valide acceptari possit, requiritur consensus Hierarchae proprii scripto datus"
+      },
+      {
+        "canon": 1048,
+        "code": "CCEO",
+        "verbatim_latin": "Piae fundationes autonomae nonnisi ab Episcopo eparchiali aliave auctoritate superiore erigi possunt"
+      },
+      {
+        "canon": 1306,
+        "code": "CIC",
+        "verbatim_latin": "Fundationes, etiam viva voce factae, scripto consignentur"
+      },
+      {
+        "canon": 1052,
+        "code": "CCEO",
+        "verbatim_latin": "omni subdelegatione exclusa"
+      },
+      {
+        "canon": 1054,
+        "code": "CCEO",
+        "verbatim_latin": "adiri debet Sedes Apostolica vel Patriarcha, qui de consensu Synodi permanentis agat"
+      }
+    ],
+    "checks": [
+      {
+        "classification": "technical_statutory_asymmetry",
+        "id": "TEMP-01",
+        "kind": "SAT_NUMERIC_BAND",
+        "lean_theorem": "temp01_diocesan_vs_eparchial_prescription_20yr_band",
+        "title": "20-Year Diocesan vs. Eparchial Property Prescription Divergence Band (Years 30..49: CIC c. 1270 30 yr vs. CCEO c. 1019 50 yr)",
+        "witness": {
+          "band_width_years": 20,
+          "cceo_prescribed": false,
+          "cic_prescribed": true,
+          "continuous_good_faith": true,
+          "max_split_year": 49,
+          "min_split_year": 30
+        },
+        "z3_result": "sat"
+      },
+      {
+        "classification": "post_2022_reform_residual_asymmetry",
+        "id": "TEMP-02",
+        "kind": "SAT_ASYMMETRY",
+        "lean_theorem": "temp02_competentias_2022_mass_reduction_superior_split",
+        "title": "Post-2022 Competentias Art. 9 Residual Split: Clerical Religious Mass/Liturgy Reduction (CIC c. 1308 §1 Supreme Moderator Only vs. CCEO c. 1052 §1 Any Major Superior + §6 Anti-Subdelegation)",
+        "witness": {
+          "has_just_necessary_cause": true,
+          "is_clerical_institute": true,
+          "is_provincial_major_superior": true,
+          "is_supreme_moderator": false
+        },
+        "z3_result": "sat"
+      },
+      {
+        "classification": "technical_statutory_asymmetry",
+        "id": "TEMP-03",
+        "kind": "SAT_ASYMMETRY",
+        "lean_theorem": "temp03_leases_and_pious_foundation_asymmetries",
+        "title": "Non-Worsening Third-Party Ecclesiastical Leases (CIC c. 1297 vs. CCEO Title XXIII Omission) & Autonomous Foundation Erection / Oral Documentation (CIC cc. 1303, 1306 §1 vs. CCEO cc. 1048 §1, 1050)",
+        "witness": {
+          "is_self_dealing_4th_deg": false,
+          "is_third_party_lease": true,
+          "worsens_patrimony": false
+        },
+        "z3_result": "sat"
+      },
+      {
+        "classification": "universal_temporal_parity",
+        "id": "SAFE-TEMP-01",
+        "kind": "UNSAT_SAFETY_FLOOR",
+        "lean_theorem": "safe_temp01_good_faith_and_imprescriptible_floor",
+        "title": "Universal Prescription Floor: Continuous Good Faith (CIC c. 198 / CCEO c. 1541) & All 7 Imprescriptible Categories Incl. Mass/Liturgy Obligations (CIC c. 199 / CCEO c. 1542)",
+        "z3_result": "unsat"
+      },
+      {
+        "classification": "universal_temporal_parity",
+        "id": "SAFE-TEMP-02",
+        "kind": "UNSAT_SAFETY_FLOOR",
+        "lean_theorem": "safe_temp02_apostolic_see_and_foundation_validity_floor",
+        "title": "Universal Temporal Floor: 100-Yr Apostolic See Prescription (c. 1270 / c. 1019), Sacred-Thing Transfer Bar (c. 1269 / c. 1018), 4th-Deg Self-Dealing Bar (c. 1298 / c. 1041), & Written Foundation Acceptance Validity (c. 1304 §1 / c. 1048 §2)",
+        "z3_result": "unsat"
+      }
+    ]
+  },
+  "schema_version": "1.0",
+  "seed": 42,
+  "summary": {
+    "cceo_scanned_canons": 232,
+    "cic_scanned_canons": 362,
+    "deduplicated_competentias_web_lags": 5,
+    "lean_certificate_module": "CanonLaw/FinalBooksBlindAudit.lean",
+    "newly_discovered_web_lags": 1,
+    "scan_a_sacraments_canons": 324,
+    "scan_b_teaching_canons": 159,
+    "scan_c_temporal_canons": 111,
+    "total_scanned_canons": 594,
+    "verbatim_latin_anchors_verified": 69,
+    "z3_sat_checks": 10,
+    "z3_total_checks": 15,
+    "z3_unsat_checks": 5
+  },
+  "web_edition_currency": {
+    "confirmed_current_reforms": [
+      {
+        "canon": 750,
+        "code": "CIC",
+        "is_current": true,
+        "reform": "1998 Ad Tuendam Fidem Art. 1"
+      },
+      {
+        "canon": 868,
+        "code": "CIC",
+        "is_current": true,
+        "reform": "2016 De Concordia inter Codices (c. 868 §3)"
+      },
+      {
+        "canon": 838,
+        "code": "CIC",
+        "is_current": true,
+        "reform": "2017 Magnum Principium (c. 838 §§2-3)"
+      },
+      {
+        "canon": 1009,
+        "code": "CIC",
+        "is_current": true,
+        "reform": "2009 Omnium in Mentem (c. 1009 substance; §3 numeral omitted)"
+      }
+    ],
+    "confirmed_current_reforms_count": 4,
+    "deduplicated_competentias_2022_lags": [
+      {
+        "article": "Art. 8",
+        "cached_phrase": "praevia Sedis Apostolicae approbatione",
+        "canon": 775,
+        "code": "CIC",
+        "existing_ledger_id": "WL-09",
+        "is_lagging": true,
+        "promulgated_2022_phrase": "praevia Sedis Apostolicae confirmatione"
+      },
+      {
+        "article": "Art. 9",
+        "cached_phrase": "reservatur Sedi Apostolicae",
+        "canon": 1308,
+        "code": "CIC",
+        "existing_ledger_id": "WL-10",
+        "is_lagging": true,
+        "promulgated_2022_phrase": "reservatur Episcopo dioecesano et supremo Moderatori"
+      },
+      {
+        "article": "Art. 10",
+        "cached_phrase": "si fundator potestatem hanc Ordinario expresse concesserit",
+        "canon": 1310,
+        "code": "CIC",
+        "existing_ledger_id": "WL-11",
+        "is_lagging": true,
+        "promulgated_2022_phrase": "ex iusta tantum et necessaria causa (express founder grant dropped)"
+      },
+      {
+        "article": "Art. 9",
+        "cached_phrase": "reservatur Sedi Apostolicae",
+        "canon": 1052,
+        "code": "CCEO",
+        "existing_ledger_id": "WL-17",
+        "is_lagging": true,
+        "promulgated_2022_phrase": "reservatur Episcopo eparchiali et Superiori Maiori"
+      },
+      {
+        "article": "Art. 10",
+        "cached_phrase": "si fundator potestatem hanc Hierarchae expresse concessit",
+        "canon": 1054,
+        "code": "CCEO",
+        "existing_ledger_id": "WL-18",
+        "is_lagging": true,
+        "promulgated_2022_phrase": "ex iusta tantum et necessaria causa (express founder grant dropped)"
+      }
+    ],
+    "deduplicated_competentias_2022_lags_count": 5,
+    "newly_discovered_non_duplicate_lags": [
+      {
+        "canon": 598,
+        "code": "CCEO",
+        "id": "WL-NEW-01",
+        "is_lagging": true,
+        "lag_years_as_of_2025": 27,
+        "reform": "1998 Ad Tuendam Fidem Art. 3 (May 18, 1998, AAS 90 [1998] 457-461)",
+        "source_file": "tools/corpus_data/cceo_part2_la.html",
+        "summary": "vatican.va updated CIC c. 750 §2, CIC c. 1371, and CCEO c. 1436 §2 for 1998 Ad Tuendam Fidem, yet cceo_part2_la.html still completely omits CCEO c. 598 §2 ('Firmiter etiam amplectenda ac retinenda sunt...')."
+      }
+    ]
+  },
+  "z3_version": "5.3.0"
+}

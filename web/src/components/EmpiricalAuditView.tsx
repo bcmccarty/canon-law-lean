@@ -130,6 +130,7 @@ export const EmpiricalAuditView: React.FC<EmpiricalAuditViewProps> = ({
   const stress = data.noveltyStressReport ?? null
   const nonpenal = data.nonpenalBlindReport ?? null
   const consecrated = data.consecratedProcessualReport ?? null
+  const finalBooks = data.finalBooksAuditReport ?? null
 
   const [vocareFilter, setVocareFilter] = useState<VocareFilter>('all')
   const [nonpenalSuiteFilter, setNonpenalSuiteFilter] = useState<
@@ -173,6 +174,8 @@ import CanonLaw.CorpusModalityAudit
 import CanonLaw.ParticularLawMatrix
 import CanonLaw.NonPenalBlindAudit
 import CanonLaw.ConsecratedAndProcessualAudit
+import CanonLaw.FinalBooksBlindAudit
+import CanonLaw.DossierCertificateBridge
 import CanonLaw.RotaSignaturaBenchmark
 import CanonLaw.JurisprudenceBenchmarkV2
 
@@ -198,6 +201,8 @@ import CanonLaw.JurisprudenceBenchmarkV2
 #check CanonLaw.NonPenalBlindAudit.gov01_taxation_orthogonal_two_way_validity_flip
 #check CanonLaw.NonPenalBlindAudit.disp05_eparchial_monastery_vow_casus_perplexus_deadlock
 #check CanonLaw.ConsecratedAndProcessualAudit.consecrated_and_processual_master_certificate
+#check CanonLaw.FinalBooksBlindAudit.final_books_master_summary_certificate
+#check CanonLaw.DossierCertificateBridge.dossier_bridge_universal_soundness_certificate
 #check CanonLaw.JurisprudenceBenchmarkV2.combined_36_case_benchmark_100_percent_concordance`
 
   const multibookRows = useMemo(() => {
@@ -3297,7 +3302,389 @@ import CanonLaw.JurisprudenceBenchmarkV2
       )}
 
       {/* ═══════════════════════════════════════════════════════════════════ */}
-      {/* SECTION 11: PUBLISHED 36-CASE JURISPRUDENCE BENCHMARK & WHAT-IF    */}
+      {/* SECTION 11: SACRAMENTS, TEACHING OFFICE & TEMPORAL GOODS AUDIT     */}
+      {/* ═══════════════════════════════════════════════════════════════════ */}
+      {finalBooks && (
+        <section className="space-y-5">
+          <div className="border-b pb-2" style={{ borderColor: 'var(--ink)' }}>
+            <h3 className="text-[18px] font-bold" style={{ color: 'var(--ink)' }}>
+              Sacraments, Teaching Office &amp; Temporal Goods Audit
+            </h3>
+            <p className="text-[14px]" style={{ color: 'var(--ink-secondary)' }}>
+              Completes <strong>100% book-level blind corpus auditing</strong> across all 7 CIC Books and 31 CCEO
+              Titles: scanning <strong>{finalBooks.summary.total_scanned_canons} canons</strong> (
+              {finalBooks.summary.scan_a_sacraments_canons} Non-Matrimonial Sacraments,{' '}
+              {finalBooks.summary.scan_b_teaching_canons} Teaching Office, and{' '}
+              {finalBooks.summary.scan_c_temporal_canons} Temporal Goods &amp; Prescription;{' '}
+              {finalBooks.summary.cic_scanned_canons} CIC + {finalBooks.summary.cceo_scanned_canons} CCEO) with{' '}
+              {finalBooks.summary.verbatim_latin_anchors_verified} verbatim Latin anchors and{' '}
+              {finalBooks.summary.z3_total_checks}/{finalBooks.summary.z3_total_checks} Z3 {finalBooks.z3_version}{' '}
+              checks ({finalBooks.summary.z3_sat_checks} SAT + {finalBooks.summary.z3_unsat_checks} universal UNSAT
+              floors) certified in{' '}
+              <code className="font-mono-code text-[12.5px]">{finalBooks.summary.lean_certificate_module}</code>.
+            </p>
+          </div>
+
+          {/* 11A: 594-Canon Census & Web-Edition Currency */}
+          <div className="space-y-2.5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h4 className="text-[15.5px] font-bold" style={{ color: 'var(--ink)' }}>
+                1. 594-Canon Statutory Modality Census &amp; Web-Edition Currency
+              </h4>
+              <span className="font-mono-code text-[12px]" style={{ color: 'var(--ink-muted)' }}>
+                Teaching Office: {finalBooks.empirical_census.teaching_office_combined_strict_invalidity}/
+                {finalBooks.empirical_census.scan_b_teaching_total} (0.00%) strict invalidity in both Codes
+              </span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table
+                className="w-full border-collapse text-left text-[13px]"
+                style={{
+                  borderTop: '2px solid var(--ink)',
+                  borderBottom: '2px solid var(--ink)',
+                  backgroundColor: 'var(--bg)',
+                }}
+              >
+                <thead>
+                  <tr style={{ borderBottom: '1px solid var(--ink)', color: 'var(--ink-secondary)' }}>
+                    <th className="py-2 pr-3 font-bold">Code</th>
+                    <th className="py-2 pr-3 font-bold">Audited Division</th>
+                    <th className="py-2 pr-3 text-right font-bold">Canons</th>
+                    <th className="py-2 pr-3 text-right font-bold">Strict Invalidity</th>
+                    <th className="py-2 pr-3 text-right font-bold">Rate</th>
+                    <th className="py-2 text-right font-bold">Liceity Markers</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {(
+                    [
+                      'scan_a_cic_sacraments',
+                      'scan_a_cceo_sacraments',
+                      'scan_b_cic_teaching',
+                      'scan_b_cceo_teaching',
+                      'scan_c_cic_temporal',
+                      'scan_c_cceo_temporal',
+                    ] as const
+                  ).map((key) => {
+                    const sc = finalBooks.empirical_census.scopes[key]
+                    if (!sc) return null
+                    const isZeroTeaching = sc.strict_invalidity_count === 0
+                    return (
+                      <tr key={key} style={{ borderBottom: '1px solid var(--rule-subtle)' }}>
+                        <td className="py-1.5 pr-3">
+                          <span className="rect-tag rect-tag-neutral">{sc.code}</span>
+                        </td>
+                        <td className="py-1.5 pr-3 font-bold" style={{ color: 'var(--ink)' }}>
+                          {sc.label}
+                        </td>
+                        <td className="py-1.5 pr-3 text-right font-mono-code text-[12.5px]">
+                          {sc.total_canons}
+                        </td>
+                        <td
+                          className="py-1.5 pr-3 text-right font-mono-code text-[12.5px] font-bold"
+                          style={{ color: isZeroTeaching ? 'var(--pass)' : 'var(--ink)' }}
+                        >
+                          {sc.strict_invalidity_count}
+                        </td>
+                        <td
+                          className="py-1.5 pr-3 text-right font-mono-code text-[12.5px]"
+                          style={{ color: isZeroTeaching ? 'var(--pass)' : 'var(--ink-secondary)' }}
+                        >
+                          {sc.strict_invalidity_pct.toFixed(2)}%
+                        </td>
+                        <td
+                          className="py-1.5 text-right font-mono-code text-[12.5px]"
+                          style={{ color: 'var(--ink-secondary)' }}
+                        >
+                          {sc.liceity_marker_count}
+                        </td>
+                      </tr>
+                    )
+                  })}
+                  <tr className="font-bold" style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--ink)' }}>
+                    <td className="py-2 pr-3 font-mono-code text-[12px]">TOTAL</td>
+                    <td className="py-2 pr-3">
+                      Combined Final-Books Scope ({finalBooks.empirical_census.cic_scanned_canons} CIC +{' '}
+                      {finalBooks.empirical_census.cceo_scanned_canons} CCEO)
+                    </td>
+                    <td className="py-2 pr-3 text-right font-mono-code text-[12.5px]">
+                      {finalBooks.empirical_census.combined_scanned_canons}
+                    </td>
+                    <td className="py-2 pr-3 text-right font-mono-code text-[12.5px]">
+                      {finalBooks.empirical_census.combined_strict_invalidity_canons}
+                    </td>
+                    <td className="py-2 pr-3 text-right font-mono-code text-[12.5px]">
+                      {(
+                        (finalBooks.empirical_census.combined_strict_invalidity_canons /
+                          finalBooks.empirical_census.combined_scanned_canons) *
+                        100
+                      ).toFixed(2)}
+                      %
+                    </td>
+                    <td className="py-2 text-right font-mono-code text-[12.5px]">—</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div
+              className="border p-3 text-[13.5px] leading-relaxed"
+              style={{ borderColor: 'var(--rule)', backgroundColor: 'var(--bg-subtle)' }}
+            >
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rect-tag rect-tag-fail">WL-NEW-01 · 1998 LAG</span>
+                <strong style={{ color: 'var(--ink)' }}>
+                  Newly Detected 27-Year Web-Edition Lag on CCEO c. 598 §2 (1998 <em>Ad Tuendam Fidem</em> Art. 3)
+                </strong>
+              </div>
+              <p className="mt-1" style={{ color: 'var(--ink-secondary)' }}>
+                {finalBooks.web_edition_currency.newly_discovered_non_duplicate_lags[0]?.summary} All{' '}
+                {finalBooks.web_edition_currency.deduplicated_competentias_2022_lags_count} 2022{' '}
+                <em>Competentias</em> Teaching/Temporal lags (
+                {finalBooks.web_edition_currency.deduplicated_competentias_2022_lags
+                  .map((l) => l.existing_ledger_id)
+                  .join(', ')}
+                ) are strictly deduplicated within the 38-canon web-sync checklist, bringing total distinct observed{' '}
+                <code className="font-mono-code text-[12px]">vatican.va</code> lags across the full 3,298-canon audit to{' '}
+                <strong>39</strong> ({finalBooks.web_edition_currency.confirmed_current_reforms_count} post-1983
+                reforms verified current on CIC cc. 750, 838, 868 §3, 1009).
+              </p>
+              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12.5px]">
+                {(
+                  [
+                    'final_books_census_594_canons_exact',
+                    'teaching_office_zero_strict_invalidity_both_codes',
+                    'web_edition_currency_new_1998_lag_and_deduplicated_2022_lags',
+                  ] as const
+                ).map((thm) => (
+                  <button
+                    key={thm}
+                    type="button"
+                    onClick={() => onJumpToTheorem(thm, 'FinalBooksBlindAudit')}
+                    className="cursor-pointer font-mono-code text-[12px] underline"
+                    style={{ color: 'var(--accent)' }}
+                  >
+                    {renderBreakableIdent(thm)}
+                    {'\u00A0'}↗
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* 11B: Verified Sacraments, Teaching Office & Temporal Goods Findings */}
+          <div className="space-y-2.5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h4 className="text-[15.5px] font-bold" style={{ color: 'var(--ink)' }}>
+                2. Verified Cross-Code Findings &amp; Universal Safety Floors
+              </h4>
+              <span className="font-mono-code text-[12px]" style={{ color: 'var(--ink-muted)' }}>
+                {finalBooks.summary.z3_sat_checks} SAT witnesses · {finalBooks.summary.z3_unsat_checks} universal UNSAT
+                floors · 22 Lean theorems
+              </span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table
+                className="w-full table-fixed border-collapse text-left text-[13px]"
+                style={{
+                  borderTop: '2px solid var(--ink)',
+                  borderBottom: '2px solid var(--ink)',
+                  backgroundColor: 'var(--bg)',
+                }}
+              >
+                <thead>
+                  <tr style={{ borderBottom: '1px solid var(--ink)', color: 'var(--ink-secondary)' }}>
+                    <th className="w-[15%] py-2 pr-3 font-bold">Finding</th>
+                    <th className="w-[60%] py-2 pr-3 font-bold">Verified Statutory Asymmetry or Safety Floor</th>
+                    <th className="w-[25%] py-2 font-bold">Lean 4 Certificate</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    {
+                      id: 'SAC-01',
+                      tag: 'SACRAMENTS',
+                      tone: 'warn' as const,
+                      title: 'Emergency Unbaptized Non-Parent Minister & Orthodox Baptismal Sponsor Split',
+                      canons: 'CIC cc. 861 §2, 874 §2 · CCEO cc. 677 §2, 685 §3',
+                      summary:
+                        'In necessity, CIC c. 861 §2 permits any human with proper intent to baptize, whereas CCEO c. 677 §2 enumerates baptized faithful or parents; conversely, CCEO c. 685 §3 admits an Eastern Orthodox Christian as a full sponsor (patrinus) alongside a Catholic sponsor, whereas CIC c. 874 §2 restricts non-Catholics to witness (testis tantum).',
+                      theorems: ['sac01_emergency_baptism_and_orthodox_sponsor_split'],
+                    },
+                    {
+                      id: 'SAC-02',
+                      tag: 'PENANCE',
+                      tone: 'warn' as const,
+                      title: 'General Absolution Explicit Validity & Worldwide Confession Rector-Permission Liceity',
+                      canons: 'CIC cc. 962 §1, 967 §2 · CCEO cc. 721 §1, 722 §4',
+                      summary:
+                        'CIC c. 962 §1 explicitly marks resolution to confess grave sins individually as required for validity (valide fruatur), while CCEO c. 721 §1 omits valide; CCEO c. 722 §4 additionally requires at least presumed permission of the church rector for licit worldwide exercise of confession faculties.',
+                      theorems: ['sac02_penance_general_absolution_and_worldwide_liceity_split'],
+                    },
+                    {
+                      id: 'SAC-03',
+                      tag: '12-YR BAND',
+                      tone: 'fail' as const,
+                      title: 'Holy Orders Prerequisites: 12-Year Married Permanent Deacon Band (Ages 23..34), Presbyterate 24 vs. 25, Interval & Study Split',
+                      canons: 'CIC cc. 1031 §§1–2, 1032 §1 · CCEO cc. 759 §1, 760 §1',
+                      summary:
+                        'Married permanent deacon candidates aged 23 through 34 (12-year universal band) meet CCEO c. 759 §1 age requirements but fall below the Latin 35-year minimum (CIC c. 1031 §2); parallel statutory splits govern presbyteral age (24 vs. 25), diaconate-to-presbyterate interval (0 vs. 6 months), and theology study duration (4 vs. 5 years).',
+                      theorems: [
+                        'sac03_holy_orders_age_interval_and_formation_splits',
+                        'sac03_universal_married_perm_deacon_12yr_band',
+                      ],
+                    },
+                    {
+                      id: 'SAC-04',
+                      tag: 'EASTERN TRADITION',
+                      tone: 'neutral' as const,
+                      title: 'Quarantined Eastern Sacramental Traditions (Presbyteral Chrismation, Oil Blessing, Child Anointing, Reserved Sins)',
+                      canons: 'CCEO cc. 694–696, 727–729, 738, 741 · CIC cc. 882, 999, 1004',
+                      summary:
+                        'Presbyteral Chrismation (valid even for Latin faithful per c. 696), priest-blessed oil of the sick outside necessity (c. 741), anointing of seriously ill children prior to age of reason (c. 738), and Eastern reserved sins (cc. 727–729) are preserved patrimonial institutions quarantined from harmonization.',
+                      theorems: ['sac04_eastern_sacramental_traditions_quarantined'],
+                    },
+                    {
+                      id: 'TEACH-01',
+                      tag: 'ORTHOGONAL FLIP',
+                      tone: 'fail' as const,
+                      title: 'Orthogonal Two-Way Theological Mandatum Flip (CIC c. 812 vs. CCEO c. 644)',
+                      canons: 'CIC c. 812 · CCEO c. 644',
+                      summary:
+                        'Strict orthogonal divergence in both directions: CIC c. 812 requires a mandatum for theological disciplines at any institute of higher studies (including non-Catholic universities), whereas CCEO c. 644 scopes to Catholic universities across all disciplines touching faith and morals (including non-theological ethics/philosophy) and expressly codifies revocation for grave cause.',
+                      theorems: [
+                        'teach01_mandatum_orthogonal_two_way_flip',
+                        'teach01_universal_mandatum_orthogonal_characterization',
+                      ],
+                    },
+                    {
+                      id: 'TEACH-02',
+                      tag: 'CENSORSHIP',
+                      tone: 'warn' as const,
+                      title: 'Cross-Eparchial Approval Non-Portability & Non-Liturgical Scripture Licensing Split',
+                      canons: 'CIC cc. 824 §1, 825 §1 · CCEO cc. 655 §§1, 3, 663 §2',
+                      summary:
+                        'CCEO c. 663 §2 expressly bars using books approved by one local Hierarch in another eparchy without explicit consent of the second Hierarch, absent from CIC c. 824 §1; for non-liturgical Scripture editions, CCEO c. 655 §3 accepts single-bishop ecclesiastical license whereas CIC c. 825 §1 requires Apostolic See or Episcopal Conference approval.',
+                      theorems: ['teach02_censorship_portability_and_scripture_split'],
+                    },
+                    {
+                      id: 'TEACH-03',
+                      tag: 'HOMILY & 1998 LAG',
+                      tone: 'warn' as const,
+                      title: 'Deacon Homily Particular-Law Gate & 1998 Ad Tuendam Fidem Web Lag (CCEO c. 598 §2)',
+                      canons: 'CIC cc. 750 §2, 767 §1 · CCEO cc. 598 §2, 614 §4',
+                      summary:
+                        'Latin deacons hold an ordinary statutory right to preach the homily (CIC c. 767 §1), while Eastern deacons depend on particular law (CCEO c. 614 §4); audit also uncovered the 27-year omission of 1998 Ad Tuendam Fidem Art. 3 (CCEO c. 598 §2) on vatican.va.',
+                      theorems: ['teach03_deacon_homily_and_ad_tuendam_fidem_lag'],
+                    },
+                    {
+                      id: 'TEMP-01',
+                      tag: '20-YR BAND',
+                      tone: 'fail' as const,
+                      title: '20-Year Diocesan vs. Eparchial Property Prescription Divergence Band (Years 30..49)',
+                      canons: 'CIC c. 1270 · CCEO c. 1019',
+                      summary:
+                        'Diocesan immovable and precious goods prescribe in 30 years under CIC c. 1270 (grouped with other public juridic persons), whereas eparchial and sui iuris Church property enjoys a 50-year statutory shield under CCEO c. 1019 — yielding an exact 20-year divergence band (elapsed years 30..49) universally characterized in Lean.',
+                      theorems: [
+                        'temp01_diocesan_vs_eparchial_prescription_20yr_band',
+                        'temp01_universal_diocesan_eparchial_prescription_20yr_band',
+                      ],
+                    },
+                    {
+                      id: 'TEMP-02',
+                      tag: '2022 REFORM SPLIT',
+                      tone: 'warn' as const,
+                      title: 'Post-2022 Competentias Art. 9 Split: Clerical Religious Mass/Liturgy Reduction Authority',
+                      canons: 'CIC c. 1308 §1 (2022) · CCEO c. 1052 §§1, 6 (2022)',
+                      summary:
+                        'Although Competentias quasdam decernere Art. 9 simultaneously decentralized Mass/Divine Liturgy obligation reductions from the Apostolic See, CIC c. 1308 §1 restricts religious competence to the Supreme Moderator alone, whereas CCEO c. 1052 §1 empowers any Major Superior (including provincials) while §6 explicitly bars subdelegation.',
+                      theorems: ['temp02_competentias_2022_mass_reduction_superior_split'],
+                    },
+                    {
+                      id: 'TEMP-03',
+                      tag: 'TEMPORAL GOODS',
+                      tone: 'neutral' as const,
+                      title: 'Non-Worsening Third-Party Ecclesiastical Leases & Pious Foundation Structural Splits',
+                      canons: 'CIC cc. 1297, 1303, 1306 §1 · CCEO cc. 1048 §1, 1050',
+                      summary:
+                        'CIC c. 1297 mandates Episcopal Conference norms for leasing ecclesiastical goods regardless of patrimonial worsening (omitted in CCEO Title XXIII); CCEO c. 1048 §1 reserves erection of autonomous pious foundations to the eparchial bishop or higher authority, while CIC c. 1306 §1 explicitly mandates written recording even of oral foundations.',
+                      theorems: ['temp03_leases_and_pious_foundation_asymmetries'],
+                    },
+                    {
+                      id: 'SAFE-FINAL',
+                      tag: '5 UNSAT FLOORS',
+                      tone: 'pass' as const,
+                      title: 'Universal Sacramental, Teaching Office & Temporal Goods Safety Floors',
+                      canons: 'CIC cc. 198–199, 767, 817, 976–983, 1003, 1024, 1269–1270, 1298, 1304 · CCEO parallels',
+                      summary:
+                        'All five universal UNSAT invariants verified across both Codes: accomplice absolution invalidity, danger-of-death absolution, inviolable sacramental seal, priest-only Anointing and baptized-male Holy Orders validity; 0/159 Teaching Office strict invalidity, lay homily bar, and Apostolic See canonical-degree gate; continuous good-faith prescription, all 7 imprescriptible categories, 100-year Apostolic See prescription, sacred-thing bar, 4th-degree self-dealing bar, and written foundation acceptance validity.',
+                      theorems: [
+                        'safe_sac01_penance_validity_and_seal_floor',
+                        'safe_sac02_anointing_and_holy_orders_validity_floor',
+                        'safe_teach01_lay_homily_and_canonical_degree_floor',
+                        'safe_temp01_good_faith_and_imprescriptible_floor',
+                        'safe_temp02_apostolic_see_and_foundation_validity_floor',
+                        'final_books_master_summary_certificate',
+                      ],
+                    },
+                  ].map((row, idx, arr) => (
+                    <tr
+                      key={row.id}
+                      style={{
+                        borderBottom: idx === arr.length - 1 ? undefined : '1px solid var(--rule-subtle)',
+                      }}
+                    >
+                      <td className="py-2 pr-3 align-top">
+                        <div
+                          className="font-mono-code text-[12px] font-bold"
+                          style={{ color: row.tone === 'pass' ? 'var(--pass)' : 'var(--accent)' }}
+                        >
+                          {row.id}
+                        </div>
+                        <div className="mt-1">
+                          <span className={`rect-tag rect-tag-${row.tone}`}>{row.tag}</span>
+                        </div>
+                      </td>
+                      <td className="py-2 pr-3 align-top">
+                        <div className="font-bold leading-snug" style={{ color: 'var(--ink)' }}>
+                          {row.title}
+                        </div>
+                        <div className="mt-0.5 font-mono-code text-[11px]" style={{ color: 'var(--ink-muted)' }}>
+                          {row.canons}
+                        </div>
+                        <div className="mt-1 text-[12.5px] leading-snug" style={{ color: 'var(--ink-secondary)' }}>
+                          {row.summary}
+                        </div>
+                      </td>
+                      <td className="py-2 align-top">
+                        <div className="flex flex-col items-start gap-1">
+                          {row.theorems.map((thm) => (
+                            <button
+                              key={thm}
+                              type="button"
+                              onClick={() => onJumpToTheorem(thm, 'FinalBooksBlindAudit')}
+                              className="cursor-pointer break-words text-left font-mono-code text-[11.5px] leading-snug underline [overflow-wrap:anywhere]"
+                              style={{ color: row.tone === 'pass' ? 'var(--pass)' : 'var(--accent)' }}
+                            >
+                              {renderBreakableIdent(thm)}
+                              {'\u00A0'}↗
+                            </button>
+                          ))}
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ═══════════════════════════════════════════════════════════════════ */}
+      {/* SECTION 12: PUBLISHED 36-CASE JURISPRUDENCE BENCHMARK & WHAT-IF    */}
       {/* ═══════════════════════════════════════════════════════════════════ */}
       <RotaSignaturaBenchmarkView onJumpToTheorem={onJumpToTheorem} />
     </div>

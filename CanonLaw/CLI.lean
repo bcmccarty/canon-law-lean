@@ -3,10 +3,20 @@ import CanonLaw.Catalog
 import CanonLaw.EasternCatalog
 import CanonLaw.Marriage
 import CanonLaw.ParticularLawMatrix
+import CanonLaw.LiturgicalCalendar
+import CanonLaw.SpecialLawsAndParticular
+import CanonLaw.VosEstisLuxMundi
+import CanonLaw.NoveltyStressTests
 import CanonLaw.BlindDiscoveryV2
 import CanonLaw.OpenTexture
 import CanonLaw.DignitasAndRota
+import CanonLaw.RotaSignaturaBenchmark
+import CanonLaw.JurisprudenceBenchmarkV2
 import CanonLaw.AmendmentDossier
+import CanonLaw.AmendmentDossierV2
+import CanonLaw.AmendmentDossierV3
+import CanonLaw.AmendmentDossierV4
+import CanonLaw.ConsecratedAndProcessualAudit
 
 /-!
 # Native Lean 4 Command-Line Interface (`CanonLaw.CLI`)
@@ -15,28 +25,42 @@ Self-contained, zero-dependency pure command parser, dispatcher, and academic
 formatter exposing the compiled Lean 4 Canon Law evaluators directly from the
 terminal (`lake exe canon-cli`).
 
-## Subcommands
+## Subcommands (10 Executable Kernel-Backed Commands)
 - `help`: Usage manual and example invocations.
 - `lookup <cic|cceo> <canon>`: Instant lookup across all 3,298 canons of the
   1983 Latin *Codex Iuris Canonici* (`1..1752`) and the 1990 Eastern
   *Codex Canonum Ecclesiarum Orientalium* (`1..1546`).
 - `particular`: Multi-jurisdictional Particular Law evaluation across all five
   modeled jurisdictions (`universal`, `usccb`, `canada`, `england`, `germany`)
-  for Holy Days of Obligation (c. 1246), Friday Penance (cc. 1250–1253),
-  marriage minimum ages (c. 1083 §§1–2), and the 2012 DBK *Kirchenaustritt*
+  for Holy Days of Obligation (`c. 1246`), Friday Penance (`cc. 1250–1253`),
+  marriage minimum ages (`c. 1083 §§1–2`), and the 2012 DBK *Kirchenaustritt*
   General Decree alongside 2009 *Omnium in Mentem*.
 - `conclave`: *Universi Dominici Gregis* (1996), 2007 *De aliquibus
   mutationibus*, and 2013 *Normas nonnullas* papal election evaluator
   (Art. 33 age-80 interregnum boundary, Art. 62 / Art. 75 permanent 2/3
-  supermajority, and CIC c. 332 §1 / Art. 88 acquisition of papal power).
+  supermajority, and `CIC c. 332 §1` / Art. 88 acquisition of papal power).
 - `open-texture`: 3-valued Strong Kleene ($K_3$) matrimonial open-texture
-  engine bridged with Roman Rota jurisprudence (`Dignitas Connubii` Art. 247
+  engine bridged with Roman Rota jurisprudence (*Dignitas Connubii* Art. 247
   moral certitude and St. John Paul II's 1987–1988 *incapacitas* vs.
   *difficultas* threshold) and minimal decision pivots.
-- `dossier`: Structured report of all 17 legislative amendment proposals
-  (`8 + 5 + 4`), 18 `vatican.va` web-edition lag checkpoints (38 canons), and
-  12 preserved Eastern Catholic traditions (zero-overreach ledger).
-- `stats`: Compiled dual-code catalog and formal-library metrics.
+- `calendar <YYYY-MM-DD> [conference]`: Gregorian Easter *computus*, UNLY 1969
+  Table of Liturgical Days precedence, automatic solemnity transfer detection
+  (Dec 8 → Dec 9 DDW `Prot. n. 51/25`, Annunciation Holy Week/Easter Octave
+  leaps, St. Joseph anticipations, Friday solemnity abstinence lifts), and
+  exact Mass/penance obligation evaluation across all five jurisdictions.
+- `velm [offense] [victim] [role] [victim-age] [elapsed-years]`: 2023 permanent
+  *Vos Estis Lux Mundi* (Arts. 1–20) Dicastery & investigator routing,
+  sacramental-seal and internal-forum immunity (`Arts. 3 §1, 4, 20`),
+  4-instrument cross-statute coverage vector (`VELM × SST × CIC c. 1398 × CCEO
+  c. 1453`), and clerical vs. non-cleric (`Art. 6 f)`) prescription analysis.
+- `benchmark [filter|case-id]`: Live execution of all 36 primary-source
+  verified published ecclesiastical decisions (`RR-01..12`, `AS-01..06`,
+  `MG-01..06`, `PD-01..06`, `EC-01..06`), confusion-matrix calibration,
+  per-ground $K_3$ verdicts, and interactive What-If pivot summaries.
+- `dossier`: Structured legislative amendment dossier report (all tiers of
+  formalized legislative proposals, `vatican.va` web-edition lag checkpoints,
+  and 12 preserved Eastern Catholic traditions with zero overlap).
+- `stats`: Compiled dual-code catalog, benchmark, and formal-library metrics.
 
 All parsing, formatting, and verification proofs are total, terminating
 definitions written solely against the Lean 4 standard library and the
@@ -94,13 +118,76 @@ structure OpenTextureQuery where
   difficultyOnly : Bool := false
   deriving DecidableEq, Repr
 
-/-- Top-level structured CLI command AST. -/
+/-- Conference scope selector for the `calendar` subcommand. -/
+inductive CalendarConferenceScope where
+  | allConferences
+  | single (j : Jurisdiction)
+  deriving DecidableEq, Repr, BEq
+
+/-- Parsed parameters for the `calendar` subcommand. -/
+structure CalendarQuery where
+  date : LiturgicalCalendar.CalendarDate
+  conference : CalendarConferenceScope := .allConferences
+  ascensionThursdayProvince : Bool := false
+  dbkRegionalLander : Bool := false
+  deriving DecidableEq, Repr
+
+/-- Accused role selector for the `velm` subcommand, pairing the Title II
+`VosEstisLuxMundi.VelmSubjectRole` with its `NoveltyStressTests.AccusedRole`. -/
+inductive VelmCliRole where
+  | bishop
+  | metropolitan
+  | cleric
+  | layModerator
+  | supremeModerator
+  | papalLegate
+  | patriarch
+  | cardinal
+  deriving DecidableEq, Repr, BEq
+
+/-- Parsed query mode for the `velm` subcommand. -/
+inductive VelmQuery where
+  /-- No-argument summary of the 4-instrument CSAM inclusion inversion and
+  `Art. 6 f)` lay-moderator pre-majority prescription trap. -/
+  | demo
+  /-- Parameterized live evaluation through `VosEstisLuxMundi` and
+  `NoveltyStressTests`. -/
+  | evaluate
+      (offense : NoveltyStressTests.AbuseOffenseKind)
+      (victim : NoveltyStressTests.VictimVulnerabilityKind)
+      (role : VelmCliRole)
+      (victimAge : Nat)
+      (elapsedYears : Nat)
+      (isEastern : Bool := false)
+      (inDiaspora : Bool := false)
+      (vacantMetropolitan : Bool := false)
+      (conflictOfInterest : Bool := false)
+      (inSacramentalSeal : Bool := false)
+  deriving DecidableEq, Repr
+
+/-- Filter or case-ID selector for the `benchmark` subcommand. -/
+inductive BenchmarkQuery where
+  | all
+  | rota
+  | multi
+  | penal
+  | eastern
+  | signatura
+  | truePositives
+  | trueNegatives
+  | byCaseId (caseId : String)
+  deriving DecidableEq, Repr, BEq
+
+/-- Top-level structured CLI command AST (10 executable subcommands). -/
 inductive CliCommand where
   | help
   | lookup (code : CodeSelector) (canon : Nat)
   | particular (q : ParticularQuery)
   | conclave (q : ConclaveQuery)
   | openTexture (q : OpenTextureQuery)
+  | calendar (q : CalendarQuery)
+  | velm (q : VelmQuery)
+  | benchmark (q : BenchmarkQuery)
   | dossier
   | stats
   deriving DecidableEq, Repr
@@ -111,9 +198,17 @@ inductive CliCommand where
 def asciiLowerChar (c : Char) : Char :=
   if 'A' ≤ c ∧ c ≤ 'Z' then Char.ofNat (c.toNat + 32) else c
 
-/-- Case-insensitive ASCII normalization helper (kernel-reducible). -/
+/-- Pure ASCII uppercasing of a single `Char`. -/
+def asciiUpperChar (c : Char) : Char :=
+  if 'a' ≤ c ∧ c ≤ 'z' then Char.ofNat (c.toNat - 32) else c
+
+/-- Case-insensitive ASCII lowercase normalization helper (kernel-reducible). -/
 def normToken (s : String) : String :=
   String.ofList (s.toList.map asciiLowerChar)
+
+/-- Case-insensitive ASCII uppercase normalization helper (kernel-reducible). -/
+def upperToken (s : String) : String :=
+  String.ofList (s.toList.map asciiUpperChar)
 
 /-- Pure decimal digit parser over `List Char` (kernel-reducible). -/
 def parseDecimalChars (acc : Nat) : List Char → Option Nat
@@ -123,6 +218,19 @@ def parseDecimalChars (acc : Nat) : List Char → Option Nat
         parseDecimalChars (acc * 10 + (c.toNat - '0'.toNat)) rest
       else
         none
+
+/-- Pure structural-recursion splitter on a separator character over `List Char`. -/
+def splitOnCharAux (sep : Char) (curr : List Char) : List Char → List (List Char)
+  | [] => [curr.reverse]
+  | c :: rest =>
+      if c == sep then
+        curr.reverse :: splitOnCharAux sep [] rest
+      else
+        splitOnCharAux sep (c :: curr) rest
+
+/-- Pure kernel-reducible character splitter for `YYYY-MM-DD` date strings. -/
+def splitOnChar (sep : Char) (s : String) : List (List Char) :=
+  splitOnCharAux sep [] s.toList
 
 /-- Pure kernel-reducible check for `--` long-option prefix. -/
 def isFlagToken (s : String) : Bool :=
@@ -135,6 +243,21 @@ def joinLines : List String → String
   | [] => ""
   | [x] => x
   | x :: y :: rest => x ++ "\n" ++ joinLines (y :: rest)
+
+/-- Zero-pads a two-digit calendar component (`month` or `day`). -/
+def pad2 (n : Nat) : String :=
+  if n < 10 then s!"0{n}" else s!"{n}"
+
+/-- Zero-pads a four-digit Gregorian year. -/
+def pad4 (n : Nat) : String :=
+  if n < 10 then s!"000{n}"
+  else if n < 100 then s!"00{n}"
+  else if n < 1000 then s!"0{n}"
+  else s!"{n}"
+
+/-- Formats a `LiturgicalCalendar.CalendarDate` in ISO-8601 `YYYY-MM-DD` form. -/
+def formatIsoDate (d : LiturgicalCalendar.CalendarDate) : String :=
+  s!"{pad4 d.year}-{pad2 d.month}-{pad2 d.day}"
 
 /-- Parses a boolean string (`true`/`false`/`yes`/`no`/`1`/`0`). -/
 def parseBoolStr (s : String) : Except String Bool :=
@@ -169,7 +292,7 @@ def parseJurisdiction (s : String) : Except String Jurisdiction :=
       .ok .cbcewEnglandWales
   | "germany" | "dbk" | "dbkgermany" | "de" => .ok .dbkGermany
   | _ =>
-      .error s!"Unknown jurisdiction '{s}' (expected universal|usccb|canada|england|germany)."
+      .error s!"Unknown jurisdiction '{s}' (expected universal|usccb|cccb|cbcew|dbk)."
 
 /-- Parses a liturgical feast name for `ParticularLawMatrix`. -/
 def parseFeast (s : String) : Except String LiturgicalFeast :=
@@ -223,6 +346,214 @@ def parseCertitudeDegree (s : String) : Except String CertitudeDegree :=
   | "absolute" | "absolutecertitude" => .ok .absoluteCertitude
   | _ =>
       .error s!"Invalid certitude degree '{s}' (expected mere|preponderance|moral|absolute)."
+
+/-- Parses and validates a Gregorian ISO date `YYYY-MM-DD` (`year ≥ 1583`, valid
+month and leap-year day count via `LiturgicalCalendar.isValidDate`). -/
+def parseIsoDate (s : String) : Except String LiturgicalCalendar.CalendarDate :=
+  match splitOnChar '-' s with
+  | [yCs, mCs, dCs] =>
+      if yCs.isEmpty || mCs.isEmpty || dCs.isEmpty then
+        .error s!"Invalid ISO date '{s}' (expected YYYY-MM-DD, e.g. 2030-12-09)."
+      else
+        match parseDecimalChars 0 yCs, parseDecimalChars 0 mCs, parseDecimalChars 0 dCs with
+        | some y, some m, some day =>
+            let dt : LiturgicalCalendar.CalendarDate := { year := y, month := m, day := day }
+            if !LiturgicalCalendar.isValidDate dt then
+              .error s!"Invalid Gregorian calendar date '{s}' (month must be 1..12 and day valid for that year/month)."
+            else if y < 1583 then
+              .error s!"Date '{s}' predates the Gregorian calendar reform (Gregorian Easter computus requires year >= 1583)."
+            else
+              .ok dt
+        | _, _, _ =>
+            .error s!"Invalid ISO date '{s}' (expected numeric YYYY-MM-DD, e.g. 2030-12-09)."
+  | _ =>
+      .error s!"Invalid ISO date '{s}' (expected YYYY-MM-DD, e.g. 2030-12-09)."
+
+/-- Parses a `calendar` conference scope (`all` or any of the 5 jurisdictions). -/
+def parseCalendarConference (s : String) : Except String CalendarConferenceScope :=
+  match normToken s with
+  | "all" | "any" => .ok .allConferences
+  | _ => do
+      let j ← parseJurisdiction s
+      .ok (.single j)
+
+/-- Pure structural-recursion flag parser for trailing `calendar` options. -/
+def parseCalendarTrailingFlags (acc : CalendarQuery) : List String → Except String CalendarQuery
+  | [] => .ok acc
+  | "--conference" :: v :: rest => do
+      let c ← parseCalendarConference v
+      parseCalendarTrailingFlags { acc with conference := c } rest
+  | "--ascension-thursday" :: rest =>
+      parseCalendarTrailingFlags { acc with ascensionThursdayProvince := true } rest
+  | "--regional-feasts" :: rest =>
+      parseCalendarTrailingFlags { acc with dbkRegionalLander := true } rest
+  | bad :: _ =>
+      .error s!"Unrecognized or incomplete option for 'calendar': '{bad}'."
+
+/-- Parses arguments for `calendar <YYYY-MM-DD> [conference] [--ascension-thursday] [--regional-feasts]`. -/
+def parseCalendarArgs (args : List String) : Except String CalendarQuery :=
+  match args with
+  | [] =>
+      .error "Usage: calendar <YYYY-MM-DD> [universal|usccb|cbcew|cccb|dbk|all] [--ascension-thursday] [--regional-feasts]"
+  | "--date" :: dateStr :: rest => do
+      let dt ← parseIsoDate dateStr
+      parseCalendarTrailingFlags { date := dt } rest
+  | dateStr :: rest => do
+      let dt ← parseIsoDate dateStr
+      match rest with
+      | [] => .ok { date := dt }
+      | next :: tail =>
+          if isFlagToken next then
+            parseCalendarTrailingFlags { date := dt } rest
+          else do
+            let conf ← parseCalendarConference next
+            parseCalendarTrailingFlags { date := dt, conference := conf } tail
+
+/-- Parses a `velm` offense keyword (`sexual|grooming|csam|coverup`). -/
+def parseVelmOffense (s : String) : Except String NoveltyStressTests.AbuseOffenseKind :=
+  match normToken s with
+  | "sexual" | "sexual-act" | "sexualact" | "abuse" => .ok .sexualAct
+  | "grooming" | "exhibition" | "inducement" => .ok .groomingExhibition
+  | "csam" | "pornography" | "pornographic-images" | "images" => .ok .csam
+  | "coverup" | "cover-up" | "interference" | "art1b" => .ok .coverUpInterference
+  | _ =>
+      .error s!"Unknown VELM offense '{s}' (expected sexual|grooming|csam|coverup)."
+
+/-- Parses a `velm` victim vulnerability keyword. -/
+def parseVelmVictim (s : String) : Except String NoveltyStressTests.VictimVulnerabilityKind :=
+  match normToken s with
+  | "minor" | "minor-under-18" | "child" => .ok .minorUnder18
+  | "habitual-imperfect" | "imperfect" | "imperfect-reason" => .ok .habitualImperfectReason
+  | "total-lack" | "habitual-total" | "total-lack-of-reason" => .ok .habitualTotalLackOfReason
+  | "vulnerable-adult" | "vulnerable" | "adultus-vulnerabilis" =>
+      .ok .vulnerableAdultSituationalOrPhysical
+  | "unimpaired-adult" | "unimpaired" | "adult" => .ok .unimpairedAdult
+  | _ =>
+      .error s!"Unknown VELM victim class '{s}' (expected minor|habitual-imperfect|total-lack|vulnerable-adult|unimpaired-adult)."
+
+/-- Parses a `velm` accused role keyword. -/
+def parseVelmRole (s : String) : Except String VelmCliRole :=
+  match normToken s with
+  | "bishop" | "diocesan-bishop" | "eparch" => .ok .bishop
+  | "metropolitan" | "archbishop" => .ok .metropolitan
+  | "cleric" | "priest" | "deacon" => .ok .cleric
+  | "lay-moderator" | "laymoderator" | "moderator" | "lay" => .ok .layModerator
+  | "supreme-moderator" | "suprememoderator" | "religious" => .ok .supremeModerator
+  | "legate" | "papal-legate" | "nuncio" => .ok .papalLegate
+  | "patriarch" | "major-archbishop" => .ok .patriarch
+  | "cardinal" => .ok .cardinal
+  | _ =>
+      .error s!"Unknown VELM role '{s}' (expected bishop|metropolitan|cleric|lay-moderator|supreme-moderator|legate|patriarch|cardinal)."
+
+/-- Default victim age at delict when omitted on the command line. -/
+def defaultVictimAge : NoveltyStressTests.VictimVulnerabilityKind → Nat
+  | .minorUnder18 => 10
+  | _ => 25
+
+/-- Pure structural-recursion flag parser for `velm`. -/
+def parseVelmFlags
+    (offense : NoveltyStressTests.AbuseOffenseKind)
+    (victim : NoveltyStressTests.VictimVulnerabilityKind)
+    (role : VelmCliRole)
+    (victimAge : Nat)
+    (elapsedYears : Nat)
+    (isEastern inDiaspora vacantMet conflict inSeal : Bool) :
+    List String → Except String VelmQuery
+  | [] =>
+      .ok (.evaluate offense victim role victimAge elapsedYears
+            isEastern inDiaspora vacantMet conflict inSeal)
+  | "--offense" :: v :: rest => do
+      let o ← parseVelmOffense v
+      parseVelmFlags o victim role victimAge elapsedYears isEastern inDiaspora vacantMet conflict inSeal rest
+  | "--victim" :: v :: rest => do
+      let vic ← parseVelmVictim v
+      parseVelmFlags offense vic role victimAge elapsedYears isEastern inDiaspora vacantMet conflict inSeal rest
+  | "--role" :: v :: rest => do
+      let r ← parseVelmRole v
+      parseVelmFlags offense victim r victimAge elapsedYears isEastern inDiaspora vacantMet conflict inSeal rest
+  | "--victim-age" :: v :: rest => do
+      let age ← parseNatStr "victim-age" v
+      parseVelmFlags offense victim role age elapsedYears isEastern inDiaspora vacantMet conflict inSeal rest
+  | "--elapsed-years" :: v :: rest => do
+      let el ← parseNatStr "elapsed-years" v
+      parseVelmFlags offense victim role victimAge el isEastern inDiaspora vacantMet conflict inSeal rest
+  | "--eastern" :: rest =>
+      parseVelmFlags offense victim role victimAge elapsedYears true inDiaspora vacantMet conflict inSeal rest
+  | "--diaspora" :: rest =>
+      parseVelmFlags offense victim role victimAge elapsedYears true true vacantMet conflict inSeal rest
+  | "--vacant-metropolitan" :: rest =>
+      parseVelmFlags offense victim role victimAge elapsedYears isEastern inDiaspora true conflict inSeal rest
+  | "--conflict" :: rest =>
+      parseVelmFlags offense victim role victimAge elapsedYears isEastern inDiaspora vacantMet true inSeal rest
+  | "--seal" :: rest =>
+      parseVelmFlags offense victim role victimAge elapsedYears isEastern inDiaspora vacantMet conflict true rest
+  | bad :: _ =>
+      .error s!"Unrecognized or incomplete option for 'velm': '{bad}'."
+
+/-- Parses arguments for `velm` (no-arg demo mode, positional 3–5 args, or `--flag` mode). -/
+def parseVelmArgs (args : List String) : Except String VelmQuery :=
+  match args with
+  | [] | ["demo"] => .ok .demo
+  | first :: _ =>
+      if isFlagToken first then
+        parseVelmFlags .sexualAct .minorUnder18 .bishop 10 1 false false false false false args
+      else
+        match args with
+        | [oS, vS, rS] => do
+            let o ← parseVelmOffense oS
+            let v ← parseVelmVictim vS
+            let r ← parseVelmRole rS
+            .ok (.evaluate o v r (defaultVictimAge v) 1)
+        | [oS, vS, rS, ageS] => do
+            let o ← parseVelmOffense oS
+            let v ← parseVelmVictim vS
+            let r ← parseVelmRole rS
+            let age ← parseNatStr "victim-age" ageS
+            .ok (.evaluate o v r age 1)
+        | [oS, vS, rS, ageS, elS] => do
+            let o ← parseVelmOffense oS
+            let v ← parseVelmVictim vS
+            let r ← parseVelmRole rS
+            let age ← parseNatStr "victim-age" ageS
+            let el ← parseNatStr "elapsed-years" elS
+            .ok (.evaluate o v r age el)
+        | oS :: vS :: rS :: ageS :: elS :: flagRest => do
+            let o ← parseVelmOffense oS
+            let v ← parseVelmVictim vS
+            let r ← parseVelmRole rS
+            let age ← parseNatStr "victim-age" ageS
+            let el ← parseNatStr "elapsed-years" elS
+            parseVelmFlags o v r age el false false false false false flagRest
+        | _ =>
+            .error "Usage: velm [demo | <offense> <victim> <role> [victim-age] [elapsed-years]]"
+
+/-- Returns `true` iff `upperId` matches one of the 36 published benchmark case IDs. -/
+def isKnownBenchmarkCaseId (upperId : String) : Bool :=
+  RotaSignaturaBenchmark.all18BenchmarkCases.any (fun bc => bc.citation.caseId == upperId) ||
+  JurisprudenceBenchmarkV2.all18NewBenchmarkV2Cases.any (fun bc => bc.citation.caseId == upperId)
+
+/-- Parses arguments for `benchmark [all|rota|multi|penal|eastern|signatura|tp|tn|<CASE-ID>]`. -/
+def parseBenchmarkArgs (args : List String) : Except String BenchmarkQuery :=
+  match args with
+  | [] => .ok .all
+  | [tok] =>
+      match normToken tok with
+      | "all" => .ok .all
+      | "rota" | "single" | "single-ground" => .ok .rota
+      | "multi" | "multi-ground" | "mg" => .ok .multi
+      | "penal" | "ddf" | "pd" => .ok .penal
+      | "eastern" | "cceo" | "ec" => .ok .eastern
+      | "signatura" | "as" => .ok .signatura
+      | "tp" | "positive" | "positives" => .ok .truePositives
+      | "tn" | "negative" | "negatives" => .ok .trueNegatives
+      | _ =>
+          let cid := upperToken tok
+          if isKnownBenchmarkCaseId cid then
+            .ok (.byCaseId cid)
+          else
+            .error s!"Unknown benchmark filter or case ID '{tok}' (expected all|rota|multi|penal|eastern|signatura|tp|tn or RR-01..12, AS-01..06, MG-01..06, PD-01..06, EC-01..06)."
+  | _ =>
+      .error "Usage: benchmark [all|rota|multi|penal|eastern|signatura|tp|tn|<CASE-ID>]"
 
 /-- Pure structural-recursion flag parser for `particular` (supports both `--flags` and
 positional invocations, with optional explicit `true|false` on `--kirchenaustritt`). -/
@@ -403,6 +734,15 @@ def parseArgs : List String → Except String CliCommand
   | "open-texture" :: rest => do
       let q ← parseOpenTextureArgs rest
       .ok (.openTexture q)
+  | "calendar" :: rest => do
+      let q ← parseCalendarArgs rest
+      .ok (.calendar q)
+  | "velm" :: rest => do
+      let q ← parseVelmArgs rest
+      .ok (.velm q)
+  | "benchmark" :: rest => do
+      let q ← parseBenchmarkArgs rest
+      .ok (.benchmark q)
   | ["dossier"] => .ok .dossier
   | "dossier" :: _ => .error "Usage: dossier (takes no additional arguments)"
   | ["stats"] => .ok .stats
@@ -484,6 +824,164 @@ def formatMarriagePivot : MarriageOpenFactor → String
   | .graveFear_c1103 => "c. 1103 (Force or grave fear)"
   | .simulation_c1101_2 => "c. 1101 §2 (Simulation of consent)"
 
+def formatLiturgicalRank : LiturgicalCalendar.LiturgicalRank → String
+  | .I_1_easterTriduum => "I.1 — Easter Triduum of the Lord's Passion and Resurrection"
+  | .I_2_primaryFeastsAndPrivilegedSeasons => "I.2 — Primary Feasts, Privileged Sundays, Holy Week, Easter Octave"
+  | .I_3_generalSolemnitiesAndAllSouls => "I.3 — General Calendar Solemnities and All Souls"
+  | .I_4_properSolemnities => "I.4 — Proper Solemnities"
+  | .II_5_feastsOfTheLord => "II.5 — Feasts of the Lord in the General Calendar"
+  | .II_6_sundaysChristmasAndOrdinaryTime => "II.6 — Sundays of Christmas Time and Ordinary Time"
+  | .II_7_generalFeastsOfBVMAndSaints => "II.7 — General Calendar Feasts of the BVM and Saints"
+  | .II_8_properFeasts => "II.8 — Proper Feasts"
+  | .II_9_privilegedWeekdays => "II.9 — Privileged Weekdays (Lent, Dec 17-24, Christmas Octave)"
+  | .III_10_generalObligatoryMemorials => "III.10 — General Obligatory Memorials"
+  | .III_11_properObligatoryMemorials => "III.11 — Proper Obligatory Memorials"
+  | .III_12_optionalMemorials => "III.12 — Optional Memorials"
+  | .III_13_ordinaryWeekdays => "III.13 — Ordinary Weekdays"
+
+def formatLiturgicalCelebration : LiturgicalCalendar.LiturgicalCelebration → String
+  | .easterSunday => "Easter Sunday of the Resurrection of the Lord"
+  | .holyThursday => "Holy Thursday (Evening Mass of the Lord's Supper)"
+  | .goodFriday => "Good Friday of the Passion of the Lord"
+  | .holySaturday => "Holy Saturday"
+  | .palmSunday => "Palm Sunday of the Passion of the Lord"
+  | .weekdayOfHolyWeek => "Weekday of Holy Week"
+  | .easterMonday => "Monday within the Octave of Easter (Easter Monday)"
+  | .easterOctaveDay => "Day within the Octave of Easter (UNLY n. 24 Solemnity)"
+  | .ashWednesday => "Ash Wednesday"
+  | .ascensionThursday => "Solemnity of the Ascension of the Lord"
+  | .pentecost => "Solemnity of Pentecost"
+  | .whitMonday => "Whit Monday / BVM, Mother of the Church"
+  | .sundayOfAdvent w => s!"Sunday of Advent (Week {w})"
+  | .sundayOfLent => "Sunday of Lent"
+  | .sundayOfEaster => "Sunday of Easter"
+  | .nativity => "Solemnity of the Nativity of the Lord (Dec 25)"
+  | .epiphany => "Solemnity of the Epiphany of the Lord (Jan 6)"
+  | .maryMotherOfGod => "Solemnity of Mary, Mother of God (Jan 1)"
+  | .saintJoseph => "Solemnity of St. Joseph, Spouse of the BVM"
+  | .annunciation => "Solemnity of the Annunciation of the Lord"
+  | .trinitySunday => "Solemnity of the Most Holy Trinity"
+  | .corpusChristiThursday => "Solemnity of the Most Holy Body and Blood of Christ (Corpus Christi)"
+  | .sacredHeart => "Solemnity of the Most Sacred Heart of Jesus"
+  | .nativityOfJohnBaptist => "Solemnity of the Nativity of St. John the Baptist (Jun 24)"
+  | .saintsPeterAndPaul => "Solemnity of Sts. Peter and Paul, Apostles (Jun 29)"
+  | .assumption => "Solemnity of the Assumption of the BVM (Aug 15)"
+  | .allSaints => "Solemnity of All Saints (Nov 1)"
+  | .christTheKing => "Solemnity of Our Lord Jesus Christ, King of the Universe"
+  | .immaculateConception => "Solemnity of the Immaculate Conception of the BVM"
+  | .allSouls => "Commemoration of All the Faithful Departed (All Souls, Nov 2)"
+  | .saintStephenDec26 => "Feast of St. Stephen, First Martyr (Dec 26)"
+  | .sundayOrdinaryOrChristmas => "Sunday of Christmas Time or Ordinary Time"
+  | .privilegedWeekday => "Privileged Weekday (Lent / Late Advent / Christmas Octave)"
+  | .ordinaryWeekday => "Ordinary Weekday"
+
+def formatVelmOffense : NoveltyStressTests.AbuseOffenseKind → String
+  | .sexualAct => "Sexual delict against the 6th Commandment (VELM Art. 1 §1 a) **)"
+  | .groomingExhibition => "Recruitment/inducement for pornographic exhibition (VELM Art. 1 §1 a) ****)"
+  | .csam => "Pornographic images / CSAM (VELM Art. 1 §1 a) ***, SST Art. 6 n. 2°, CIC c. 1398 §1 n. 3°, CCEO c. 1453 §5 n. 3°)"
+  | .coverUpInterference => "Cover-up / interference with civil or canonical investigation (VELM Art. 1 §1 b))"
+
+def formatVelmVictim : NoveltyStressTests.VictimVulnerabilityKind → String
+  | .minorUnder18 => "Minor under 18 years of age"
+  | .habitualTotalLackOfReason => "Adult who habitually lacks the use of reason totally (CCEO c. 1453 §5)"
+  | .habitualImperfectReason => "Adult who habitually has an imperfect use of reason (SST Art. 6 / CIC c. 1398 §1)"
+  | .vulnerableAdultSituationalOrPhysical => "Vulnerable adult — infirmity, deficiency, or liberty deprivation (2023 VELM Art. 1 §2 b))"
+  | .unimpairedAdult => "Unimpaired adult"
+
+def formatVelmCliRole : VelmCliRole → String
+  | .bishop => "Diocesan / Eparchial Bishop (2023 VELM Art. 6 a))"
+  | .metropolitan => "Metropolitan Archbishop (2023 VELM Art. 6 a) & Art. 8 §2)"
+  | .cleric => "Ordinary Cleric — Priest / Deacon (Title I Art. 1 §1; not Title II Art. 6)"
+  | .layModerator => "Lay Moderator of International Association of the Faithful (new 2023 VELM Art. 6 f))"
+  | .supremeModerator => "Supreme Moderator of Consecrated Life / SAL (2023 VELM Art. 6 e) & Art. 10)"
+  | .papalLegate => "Papal Legate (2023 VELM Art. 6 a) & Art. 8 §3)"
+  | .patriarch => "Eastern Patriarch / Major Archbishop (2023 VELM Art. 6 a) & Art. 9 §5)"
+  | .cardinal => "Cardinal (2023 VELM Art. 6 a))"
+
+def velmCliRoleToSubject : VelmCliRole → VosEstisLuxMundi.VelmSubjectRole
+  | .bishop => .diocesanOrEparchialBishop
+  | .metropolitan => .metropolitanArchbishop
+  | .cleric => .ordinaryClericOrReligious
+  | .layModerator => .layModeratorInternationalAssoc
+  | .supremeModerator => .supremeModeratorConsecrated
+  | .papalLegate => .papalLegate
+  | .patriarch => .patriarchOrMajorArchbishop
+  | .cardinal => .cardinal
+
+def velmCliRoleToAccused : VelmCliRole → NoveltyStressTests.AccusedRole
+  | .layModerator => .layModeratorInternationalAssoc
+  | .supremeModerator => .consecratedReligiousNonCleric
+  | _ => .cleric
+
+def formatVelmDicastery : VosEstisLuxMundi.VelmCompetentDicastery → String
+  | .ddf => "Dicastery for the Doctrine of the Faith (DDF — SST-reserved delict)"
+  | .easternChurches => "Dicastery for the Eastern Churches (Art. 7 §1, Art. 9 §§3-5)"
+  | .bishops => "Dicastery for Bishops (Art. 7 §1)"
+  | .evangelization => "Dicastery for Evangelization (Art. 7 §1, PE Art. 53)"
+  | .clergy => "Dicastery for the Clergy (Art. 7 §1, Art. 6 c)-d))"
+  | .consecratedLife => "Dicastery for Institutes of Consecrated Life and Societies of Apostolic Life (Art. 6 e), Art. 10)"
+  | .laityFamilyLife => "Dicastery for the Laity, the Family and Life (new 2023 Art. 6 f) & Art. 7 §1)"
+  | .secretariatOfState => "Secretariat of State (Art. 8 §3 — Papal Legates)"
+
+def formatVelmInvestigator : VosEstisLuxMundi.VelmInvestigatingAuthority → String
+  | .metropolitanOfProvince => "Metropolitan of the Ecclesiastical Province (Art. 8 §1)"
+  | .seniorSuffraganByPromotion => "Senior Suffragan Bishop by promotion — Metropolitan recused/vacant (Art. 8 §2)"
+  | .patriarchOrMajorArchbishop => "Patriarch / Major Archbishop (Art. 9 §§1-2)"
+  | .easternMetropolitanSuiIuris => "Eastern Metropolitan of Church sui iuris (Art. 9 §1)"
+  | .dicasteryAppointedPerson => "Dicastery-appointed investigator — conflict-of-interest recusal (Art. 12 §1 / Art. 13 §6)"
+  | .holySeeDirectDicastery => "Direct Holy See Dicastery instruction (Art. 8 §2 / Art. 9 §§4-5 / Art. 10)"
+  | .secretariatOfStateDirect => "Secretariat of State directly (Art. 8 §3)"
+  | .localOrdinaryTitleI => "Local Ordinary under Title I (Art. 2 §3 / Art. 3 §1; not Title II Art. 6)"
+
+def formatReportingDuty : VosEstisLuxMundi.ReportingDutyStatus → String
+  | .strictlyBarredByInternalForumOrSeal => "STRICTLY BARRED (Sacramental Seal CIC c. 983 §1 / CCEO c. 733 §1 or Clerical Internal Forum Art. 3 §1)"
+  | .mandatoryReportRequired => "MANDATORY prompt report (2023 VELM Art. 3 §1)"
+  | .permissiveReportAllowed => "PERMITTED and protected report (2023 VELM Art. 3 §2 & Art. 4)"
+  | .noReportingTrigger => "No reporting trigger (lacks well-founded motive)"
+
+def formatV2Holding : JurisprudenceBenchmarkV2.BenchmarkV2Holding → String
+  | .constareDeNullitate => "Constare de nullitate matrimonii (Affirmative / Null)"
+  | .nonConstareDeNullitate => "Non constare de nullitate matrimonii (Negative / Valid)"
+  | .penalLiabilityConfirmed => "Penal liability confirmed (Apostolic See / DDF / CCEO c. 1442)"
+  | .constareDeViolationeLegis => "Constare de violatione legis (Decree annulled)"
+  | .nonConstareDeViolationeLegis => "Non constare de violatione legis (Decree/act upheld)"
+  | .recourseRejectedInLimine => "Recursus in limine reicitur / non admittitur (Threshold rejection)"
+
+def formatV1Holding (h : RotaSignaturaBenchmark.PublishedHolding) : String :=
+  formatV2Holding (JurisprudenceBenchmarkV2.BenchmarkV2Holding.ofV1 h)
+
+def formatV2Category : JurisprudenceBenchmarkV2.BenchmarkV2Category → String
+  | .multiGroundRota => "Multi-Ground Roman Rota"
+  | .penalAndDDF => "Penal / CDF-DDF / Admin-Penal"
+  | .easternCCEO => "Eastern CCEO"
+
+def formatRotaPivotFactor : RotaSignaturaBenchmark.RotaPivotFactor → String
+  | .lackOfUseOfReason_c1095_1 => "c. 1095 n. 1° (Lack of sufficient use of reason)"
+  | .lackOfDiscretion_c1095_2 => "c. 1095 n. 2° (Grave defect of discretion of judgment)"
+  | .psychicIncapacity_c1095_3 => "c. 1095 n. 3° (Psychic incapacity to assume obligations)"
+  | .errorOfQuality_c1097_2 => "c. 1097 §2 (Error of quality directly & principally intended)"
+  | .dolusFraud_c1098 => "c. 1098 (Deceit / dolus)"
+  | .simulation_c1101_2 => "c. 1101 §2 (Simulation of consent)"
+  | .graveFear_c1103 => "c. 1103 (Force or grave fear)"
+
+def formatMultiGroundKind : JurisprudenceBenchmarkV2.MultiGroundKind → String
+  | .defectOfForm_c1108 => "c. 1108 §1 (Defect of canonical form)"
+  | .futureCondition_c1102_1 => "c. 1102 §1 (Future condition)"
+  | .lackOfDiscretion_c1095_2 => "c. 1095 n. 2° (Grave defect of discretion of judgment)"
+  | .psychicIncapacity_c1095_3 => "c. 1095 n. 3° (Psychic incapacity to assume obligations)"
+  | .dolusFraud_c1098 => "c. 1098 (Deceitful fraud / dolus)"
+  | .totalSimulation_c1101_2 => "c. 1101 §2 (Total simulation)"
+  | .exclBonumProlis_c1101_2 => "c. 1101 §2 (Exclusion of bonum prolis)"
+  | .exclBonumFidei_c1101_2 => "c. 1101 §2 (Exclusion of bonum fidei)"
+  | .exclBonumSacramenti_c1101_2 => "c. 1101 §2 (Exclusion of bonum sacramenti)"
+  | .exclBonumConiugum_c1101_2 => "c. 1101 §2 (Exclusion of bonum coniugum)"
+  | .graveFear_c1103 => "c. 1103 (Force and grave fear / vis et metus)"
+
+def formatGroundTriStatus : JurisprudenceBenchmarkV2.GroundTriStatus → String
+  | .provenConstare => "PROVEN (Constare)"
+  | .openPrudential => "OPEN (Prudential)"
+  | .refutedNonConstare => "REFUTED (Non constare)"
+
 def formatTier : AmendmentTier → String
   | .mechanicalCrossrefRestoration => "Part I: Mechanical Cross-Reference Restoration"
   | .vocarePeccatoresHarmonization => "Part II: Post-2023 Vocare Peccatores Harmonization"
@@ -494,6 +992,22 @@ def formatTargetCode : TargetCode → String
   | .cceo => "CCEO (1990)"
   | .bothCodes => "CIC + CCEO"
 
+def formatTargetInstrumentV2 : AmendmentDossierV2.TargetInstrumentV2 → String
+  | .sst2021 => "2021 SST"
+  | .cceo => "CCEO (1990)"
+  | .cic => "CIC (2021 Book VI)"
+  | .cicAndCceoWithVelm => "CIC + CCEO × 2023 VELM / SST"
+
+def formatTargetInstrumentV3 : AmendmentDossierV3.TargetInstrumentV3 → String
+  | .cic => "CIC (1983)"
+  | .cceo => "CCEO (1990)"
+  | .cicAndCceo => "CIC + CCEO"
+
+def formatTargetInstrumentV4 : AmendmentDossierV4.TargetInstrumentV4 → String
+  | .cic => "CIC (1983)"
+  | .cceo => "CCEO (1990)"
+  | .cicAndCceo => "CIC + CCEO"
+
 def formatHelp : String :=
   joinLines
     [ "Codex Iuris Canonici (1983) & CCEO (1990) — Native Lean 4 CLI (canon-cli)"
@@ -502,7 +1016,7 @@ def formatHelp : String :=
     , "USAGE:"
     , "  lake exe canon-cli <subcommand> [options]"
     , ""
-    , "SUBCOMMANDS:"
+    , "SUBCOMMANDS (10):"
     , "  help"
     , "      Display this manual and example invocations."
     , ""
@@ -516,7 +1030,7 @@ def formatHelp : String :=
     , "  particular <juris> <feast> <day> [kirchenaustritt]"
     , "      Evaluate Holy Days (c. 1246), Friday penance (cc. 1251-1253), marriage"
     , "      minimum ages (c. 1083), and 2012 DBK Kirchenaustritt across 5 jurisdictions"
-    , "      (universal | usccb | canada | england | germany)."
+    , "      (universal | usccb | cccb | cbcew | dbk)."
     , "      Example:"
     , "        lake exe canon-cli particular --jurisdiction germany --feast assumption --day monday --kirchenaustritt"
     , ""
@@ -534,12 +1048,37 @@ def formatHelp : String :=
     , "      Example:"
     , "        lake exe canon-cli open-texture false open moral false"
     , ""
+    , "  calendar <YYYY-MM-DD> [universal|usccb|cbcew|cccb|dbk|all] [--ascension-thursday] [--regional-feasts]"
+    , "      Compute Gregorian Easter, UNLY 1969 liturgical rank, automatic solemnity"
+    , "      transfers (Dec 8 -> Dec 9 DDW Prot. n. 51/25, Annunciation, St. Joseph),"
+    , "      Friday solemnity abstinence lifts, and Mass/penance obligations."
+    , "      Examples:"
+    , "        lake exe canon-cli calendar 2030-12-09 usccb"
+    , "        lake exe canon-cli calendar 2039-03-25 universal"
+    , ""
+    , "  velm [demo | <offense> <victim> <role> [victim-age] [elapsed-years]]"
+    , "      Evaluate 2023 permanent Vos Estis Lux Mundi (Arts. 1-20) Dicastery &"
+    , "      investigator routing, 4-instrument coverage (VELM × SST × CIC × CCEO),"
+    , "      sacramental-seal immunity, and clerical vs. lay-moderator prescription."
+    , "      Examples:"
+    , "        lake exe canon-cli velm"
+    , "        lake exe canon-cli velm csam habitual-imperfect cleric"
+    , "        lake exe canon-cli velm sexual minor lay-moderator 8 7"
+    , ""
+    , "  benchmark [all|rota|multi|penal|eastern|signatura|tp|tn|<CASE-ID>]"
+    , "      Execute all 36 primary-source verified published decisions (RR-01..12,"
+    , "      AS-01..06, MG-01..06, PD-01..06, EC-01..06), confusion-matrix metrics,"
+    , "      and multi-ground K3 What-If pivot summaries."
+    , "      Examples:"
+    , "        lake exe canon-cli benchmark"
+    , "        lake exe canon-cli benchmark MG-01"
+    , ""
     , "  dossier"
-    , "      Print all 17 legislative amendment proposals (8 + 5 + 4), 18 vatican.va"
-    , "      web-edition lag checkpoints (38 canons), and 12 preserved Eastern traditions."
+    , "      Print the full legislative amendment dossier, live vatican.va web-edition"
+    , "      lag checkpoints, and 12 preserved Eastern Catholic traditions."
     , ""
     , "  stats"
-    , "      Print compiled dual-code catalog totals and formal dossier metrics."
+    , "      Print compiled dual-code catalog, benchmark, and formal dossier metrics."
     ]
 
 def formatLookup (code : CodeSelector) (canon : Nat) : String :=
@@ -722,15 +1261,436 @@ def formatOpenTexture (q : OpenTextureQuery) : String :=
     , s!"Refined Pivots        : {fmtPivots refinedPivots}"
     ]
 
+/-- Evaluates a Gregorian calendar date through `CanonLaw.LiturgicalCalendar`
+across the requested Episcopal Conference scope (single or all 5). -/
+def formatCalendar (q : CalendarQuery) : String :=
+  let d := q.date
+  let y := d.year
+  let dow := LiturgicalCalendar.dayOfWeek d
+  let easter := LiturgicalCalendar.gregorianEaster y
+  let res := LiturgicalCalendar.resolveLiturgicalDay d
+  let immObs := LiturgicalCalendar.observedImmaculateConceptionDate y
+  let josObs := LiturgicalCalendar.observedSaintJosephDate y
+  let annObs := LiturgicalCalendar.observedAnnunciationDate y
+  let seasons : List String :=
+    (if LiturgicalCalendar.isInHolyWeek d then ["Holy Week"] else []) ++
+    (if LiturgicalCalendar.isInLent d then ["Lent"] else []) ++
+    (if LiturgicalCalendar.isInEasterOctave d then ["Easter Octave"] else []) ++
+    (if LiturgicalCalendar.isInChristmasOctave d then ["Christmas Octave"] else [])
+  let seasonStr :=
+    if seasons.isEmpty then "Outside privileged Lent/Holy Week/Octave spans"
+    else String.intercalate ", " seasons
+  let transferNotes : List String :=
+    (match res.transferredFrom with
+     | some orig =>
+         let baseNote := s!"OCCASIONAL TRANSFER: Celebrated on {formatIsoDate d} (moved from proper date {formatIsoDate orig})."
+         let ruleNote :=
+           match res.celebration with
+           | .immaculateConception =>
+               "  -> Jan 23, 2025 DDW Note (Prot. n. 51/25): occasional Dec 8 -> Dec 9 transfer does NOT transfer Mass obligation."
+           | .annunciation =>
+               "  -> UNLY n. 60: Annunciation transferred out of Lent Sunday / Holy Week / Easter Octave."
+           | .saintJoseph =>
+               "  -> CDW Notitiae 42 (2006) 96 / UNLY n. 60: St. Joseph anticipated before Palm Sunday or moved to Mar 20."
+           | _ => ""
+         if ruleNote == "" then [baseNote] else [baseNote, ruleNote]
+     | none => []) ++
+    (if d == { year := y, month := 12, day := 8 } && immObs != d then
+       [s!"PROPER-DATE COLLISION: Immaculate Conception (Dec 8) displaced by 2nd Sunday of Advent -> observed {formatIsoDate immObs} (DDW Prot. n. 51/25)."]
+     else []) ++
+    (if d == { year := y, month := 3, day := 19 } && josObs != d then
+       [s!"PROPER-DATE COLLISION: St. Joseph (Mar 19) displaced -> observed {formatIsoDate josObs}."]
+     else []) ++
+    (if d == { year := y, month := 3, day := 25 } && annObs != d then
+       [s!"PROPER-DATE COLLISION: Annunciation (Mar 25) displaced -> observed {formatIsoDate annObs}."]
+     else []) ++
+    (if dow == .fri && res.isSolemnity then
+       ["FRIDAY SOLEMNITY LIFT (CIC c. 1251): Solemnity on Friday lifts penitential meat abstinence universally."]
+     else [])
+  let targetJuris : List Jurisdiction :=
+    match q.conference with
+    | .allConferences => allJurisdictions
+    | .single j => [j]
+  let jurisLines : List String :=
+    targetJuris.map fun j =>
+      let r := LiturgicalCalendar.evaluateDateObligation j d q.ascensionThursdayProvince q.dbkRegionalLander
+      let massStr :=
+        if r.massObligatory then "OBLIGATORY (c. 1246)"
+        else "Not obligatory"
+      let penStr :=
+        match r.penanceObligation with
+        | some p => formatPenance p
+        | none => "None (non-penitential day)"
+      s!"  - {formatJurisdiction j}\n      Mass Obligation : {massStr}\n      Fast/Abstinence : {penStr}"
+  joinLines
+    ([ s!"Gregorian Liturgical Calendar & Canonical Obligation — {formatIsoDate d}"
+     , "============================================================"
+     , s!"Date / Weekday        : {formatIsoDate d} ({formatDayOfWeek dow}; leap year: {LiturgicalCalendar.isLeapYear y})"
+     , s!"Easter Computus ({y}): {formatIsoDate easter} (Ash Wed: {formatIsoDate (LiturgicalCalendar.ashWednesday y)}; Ascension: {formatIsoDate (LiturgicalCalendar.ascensionThursday y)})"
+     , s!"Resolved Celebration  : {formatLiturgicalCelebration res.celebration}"
+     , s!"UNLY 1969 Rank        : {formatLiturgicalRank res.rank}"
+     , s!"Solemnity (c. 1251)   : {res.isSolemnity}  |  Occasionally Transferred: {res.occasionallyTransferred}"
+     , s!"Liturgical Span       : {seasonStr}"
+     ] ++
+     (if transferNotes.isEmpty then [] else ["------------------------------------------------------------"] ++ transferNotes) ++
+     [ "------------------------------------------------------------"
+     , "CANONICAL MASS & PENANCE OBLIGATIONS (LIVE KERNEL EVALUATION):"
+     ] ++ jurisLines)
+
+/-- Renders either the 2023 VELM cross-instrument demo summary or a live
+parameterized evaluation through `VosEstisLuxMundi` and `NoveltyStressTests`. -/
+def formatVelm : VelmQuery → String
+  | .demo =>
+      let cSexImp := NoveltyStressTests.mkLiteralProfile .sexualAct .habitualImperfectReason .cleric
+      let cSexVuln := NoveltyStressTests.mkLiteralProfile .sexualAct .vulnerableAdultSituationalOrPhysical .cleric
+      let cCsamImp := NoveltyStressTests.mkLiteralProfile .csam .habitualImperfectReason .cleric
+      let cCsamTot := NoveltyStressTests.mkLiteralProfile .csam .habitualTotalLackOfReason .cleric
+      let cLayMinor : NoveltyStressTests.FourInstrumentCase :=
+        { offense := .sexualAct
+          victim := .minorUnder18
+          perpetrator := .layModeratorInternationalAssoc
+          victimAgeAtDelict := 8
+          yearsElapsed := 7
+          equalProtectionClauseApplied := false
+          forceOrAbuseOfAuthority := false
+          duranteMunere := true
+          evadesInvestigation := false
+          learnedInSacramentalSeal := false }
+      let cClericMinor : NoveltyStressTests.FourInstrumentCase :=
+        { cLayMinor with perpetrator := .cleric }
+      let fmtVec (label : String) (c : NoveltyStressTests.FourInstrumentCase) : String :=
+        s!"  {label}:\n" ++
+        s!"      VELM={NoveltyStressTests.velm2023Covered c} | SST={NoveltyStressTests.sst2021Reserved c} | " ++
+        s!"CIC c.1398={NoveltyStressTests.cic2021C1398Covered c} | CCEO c.1453={NoveltyStressTests.cceo2023C1453Covered c} " ++
+        s!"(agree: {NoveltyStressTests.allFourInstrumentsAgree c})"
+      let sealStatus :=
+        VosEstisLuxMundi.evaluateVelmReportingDuty .cleric .sacramentalConfessionSeal true true
+      joinLines
+        [ "2023 Permanent Vos Estis Lux Mundi (VELM) — Cross-Instrument Diagnostic"
+        , "======================================================================="
+        , s!"Edition Shift         : 2019 ad experimentum ({VosEstisLuxMundi.velmArticleCount .adExperimentum2019} arts.) -> 2023 permanent ({VosEstisLuxMundi.velmArticleCount .permanent2023} arts.; Art. 10 inserted)"
+        , s!"Dicastery Instruction : {VosEstisLuxMundi.dicasteryInstructionDeadlineDays} days (Art. 11 §2)"
+        , s!"Sacramental Seal Duty : {formatReportingDuty sealStatus}"
+        , ""
+        , "1. NON-LINEAR 4-INSTRUMENT COVERAGE INVERSION (VELM × SST × CIC × CCEO):"
+        , "   Sexual delicts : CCEO ⊂ SST = CIC ⊂ VELM"
+        , "   CSAM delicts   : SST ⊂ CCEO ⊂ CIC = VELM  (SST Art. 6 n. 2° omits ALL adults!)"
+        , fmtVec "Cleric sexual delict vs. habitual-imperfect adult" cSexImp
+        , fmtVec "Cleric sexual delict vs. situational vulnerable adult" cSexVuln
+        , fmtVec "Cleric CSAM vs. habitual-imperfect adult" cCsamImp
+        , fmtVec "Cleric CSAM vs. habitual total-lack-of-reason adult" cCsamTot
+        , ""
+        , "2. 2023 VELM ART. 6 f) LAY-MODERATOR PRE-MAJORITY PRESCRIPTION TRAP:"
+        , s!"   Title II Subject (2019 -> 2023) : {VosEstisLuxMundi.isTitleIISubject .adExperimentum2019 .layModeratorInternationalAssoc} -> {VosEstisLuxMundi.isTitleIISubject .permanent2023 .layModeratorInternationalAssoc}"
+        , s!"   Competent Dicastery (Art. 7 §1) : {formatVelmDicastery (VosEstisLuxMundi.routeVelmDicastery { subjectRole := .layModeratorInternationalAssoc })}"
+        , s!"   Scenario (victim age 8, +7 yrs -> age 15 < 18):"
+        , s!"     Lay Moderator (CIC c. 1362 / CCEO c. 1152 7-yr delict clock) : active={NoveltyStressTests.criminalActionActive cLayMinor} (prescribed={VosEstisLuxMundi.layModeratorMinorAbusePrescribed 8 15})"
+        , s!"     Cleric (SST Art. 8 §2 20-yr clock from age 18 -> age 38)     : active={NoveltyStressTests.criminalActionActive cClericMinor}"
+        , ""
+        , "Run parameterized queries, e.g.:"
+        , "  lake exe canon-cli velm csam habitual-imperfect cleric"
+        , "  lake exe canon-cli velm sexual minor lay-moderator 8 7"
+        ]
+  | .evaluate offense victim role victimAge elapsedYears isEastern inDiaspora vacantMet conflict inSeal =>
+      let velmRole := velmCliRoleToSubject role
+      let accusedRole := velmCliRoleToAccused role
+      let fourCase : NoveltyStressTests.FourInstrumentCase :=
+        { offense := offense
+          victim := victim
+          perpetrator := accusedRole
+          victimAgeAtDelict := victimAge
+          yearsElapsed := elapsedYears
+          equalProtectionClauseApplied := false
+          forceOrAbuseOfAuthority := false
+          duranteMunere := true
+          evadesInvestigation := decide (offense = .coverUpInterference)
+          learnedInSacramentalSeal := inSeal }
+      let vCov := NoveltyStressTests.velm2023Covered fourCase
+      let sCov := NoveltyStressTests.sst2021Reserved fourCase
+      let lCov := NoveltyStressTests.cic2021C1398Covered fourCase
+      let eCov := NoveltyStressTests.cceo2023C1453Covered fourCase
+      let agree := NoveltyStressTests.allFourInstrumentsAgree fourCase
+      let routingCtx : VosEstisLuxMundi.VelmRoutingContext :=
+        { subjectRole := velmRole
+          isEasternChurch := isEastern || decide (role = .patriarch)
+          isPatriarchalOrMajorArchiepiscopal := isEastern || decide (role = .patriarch)
+          insideOwnChurchTerritory := !inDiaspora
+          metropolitanSeeVacant := vacantMet
+          isDDFReservedDelict := sCov
+          metropolitanHasConflictOfInterest := conflict }
+      let dicastery := VosEstisLuxMundi.routeVelmDicastery routingCtx
+      let investigator := VosEstisLuxMundi.routeVelmInvestigator routingCtx
+      let titleII2023 := VosEstisLuxMundi.isTitleIISubject .permanent2023 velmRole
+      let titleII2019 := VosEstisLuxMundi.isTitleIISubject .adExperimentum2019 velmRole
+      let dicasteryDisplay : String :=
+        if !titleII2023 && !sCov then
+          "Local Ordinary / Diocesan Forum (Title I non-Art. 6 subject; outside 2021 SST Art. 6 DDF reservation)"
+        else
+          formatVelmDicastery dicastery
+      let parityNote : String :=
+        if agree then
+          "UNIFORM (all 4 instruments agree)"
+        else if offense == .csam && !sCov && (lCov || eCov) then
+          "FRAGMENTED (CSAM inclusion inversion: 2021 SST Art. 6 n. 2° covers minors < 18 only, omitting adults covered by CIC c. 1398 / VELM)"
+        else
+          "FRAGMENTED (cross-statute coverage divergence detected)"
+      let ddfWithoutMandate :=
+        SpecialLawsAndParticular.ddfCanJudgeAccused (VosEstisLuxMundi.toSSTAccusedRank velmRole) false
+      let actionActive := NoveltyStressTests.criminalActionActive fourCase
+      let clericCompareActive :=
+        NoveltyStressTests.criminalActionActive { fourCase with perpetrator := .cleric }
+      let reportAge := victimAge + elapsedYears
+      let preMajorityTrap :=
+        decide (victim = .minorUnder18) && !actionActive && decide (reportAge < 18)
+      let sealDuty :=
+        VosEstisLuxMundi.evaluateVelmReportingDuty .cleric .sacramentalConfessionSeal true true
+      let extDuty :=
+        VosEstisLuxMundi.evaluateVelmReportingDuty .cleric .externalForum true true
+      let prescDetail : String :=
+        match accusedRole with
+        | .cleric =>
+            match victim with
+            | .minorUnder18 =>
+                s!"SST Art. 8 §2 (20 yrs from age 18 -> expires at victim age 38; report age = {reportAge}) -> active: {actionActive}"
+            | _ =>
+                s!"Cleric delict clock (20 yrs from delict; elapsed = {elapsedYears}) -> active: {actionActive}"
+        | _ =>
+            let base :=
+              s!"Non-cleric CIC c. 1362 §1 n. 2° / CCEO c. 1152 §2 n. 2° (7 yrs from delict; elapsed = {elapsedYears}, report age = {reportAge}) -> active: {actionActive}"
+            if preMajorityTrap then
+              base ++ s!" [PRE-MAJORITY TRAP: extinguished at age {reportAge} < 18 while identical cleric action remains active={clericCompareActive}!]"
+            else
+              base ++ s!" (symmetric cleric baseline active={clericCompareActive})"
+      joinLines
+        [ "2023 Permanent Vos Estis Lux Mundi (VELM) — Live Case Evaluation"
+        , "================================================================"
+        , s!"Offense               : {formatVelmOffense offense}"
+        , s!"Victim Class          : {formatVelmVictim victim} (age at delict: {victimAge}, elapsed: {elapsedYears} yrs)"
+        , s!"Accused Role          : {formatVelmCliRole role}"
+        , s!"Title II Art. 6 Scope : 2023={titleII2023} (2019={titleII2019}) | Clerical Dismissal Eligible: {VosEstisLuxMundi.canImposeClericalDismissal velmRole}"
+        , "----------------------------------------------------------------"
+        , "COMPETENT AUTHORITY & ROUTING (2023 VELM Arts. 6-13 & SST Art. 1 §2):"
+        , s!"  Competent Authority    : {dicasteryDisplay}"
+        , s!"  Investigating Authority: {formatVelmInvestigator investigator}"
+        , s!"  DDF Judgment w/o Pope  : {if ddfWithoutMandate then "Permitted (lay/simple cleric)" else "BARRED — requires prior Roman Pontiff mandate (SST Art. 1 §2)"}"
+        , "----------------------------------------------------------------"
+        , "4-INSTRUMENT STATUTORY COVERAGE VECTOR:"
+        , s!"  2023 VELM (Art. 1 §§1-2): {vCov}"
+        , s!"  2021 SST  (Art. 6 §1)   : {sCov}"
+        , s!"  2021 CIC  (c. 1398)     : {lCov}"
+        , s!"  2023 CCEO (c. 1453)     : {eCov}"
+        , s!"  Cross-Instrument Parity : {parityNote}"
+        , "----------------------------------------------------------------"
+        , "PRESCRIPTION & SAFEGUARDS:"
+        , s!"  Prescription Status     : {prescDetail}"
+        , s!"  Sacramental Seal (c.983): {formatReportingDuty sealDuty}"
+        , s!"  External Forum (Art. 3) : {formatReportingDuty extDuty}"
+        , s!"  Art. 4 Protections      : Confidentiality breach={VosEstisLuxMundi.velmReportViolatesOfficeConfidentiality} | Silence order permitted={VosEstisLuxMundi.velmSilenceOrderPermittedOnComplainantOrWitness} | Art. 20 civil law preserved"
+        ]
+
+/-- Formats a single-line summary row for a V1 benchmark decision. -/
+def formatV1BenchmarkRow (bc : RotaSignaturaBenchmark.BenchmarkCase) : String :=
+  let matched := RotaSignaturaBenchmark.benchmarkCaseMatches bc
+  let cls := if bc.citation.publishedHolding.isPositiveFinding then "TP" else "TN"
+  s!"  [{bc.citation.caseId}] {bc.citation.decisionDate} coram {bc.citation.coramPonens} | " ++
+  s!"{formatV1Holding bc.citation.publishedHolding} | {if matched then s!"MATCH ({cls})" else "MISMATCH"}"
+
+/-- Formats a single-line summary row for a V2 benchmark decision. -/
+def formatV2BenchmarkRow (bc : JurisprudenceBenchmarkV2.BenchmarkV2Case) : String :=
+  let matched := JurisprudenceBenchmarkV2.benchmarkV2CaseMatches bc
+  let cls := if bc.citation.publishedHolding.isPositiveFinding then "TP" else "TN"
+  s!"  [{bc.citation.caseId}] {bc.citation.decisionDate} — {bc.citation.coramOrSignatory} | " ++
+  s!"{formatV2Holding bc.citation.publishedHolding} | {if matched then s!"MATCH ({cls})" else "MISMATCH"}"
+
+/-- Formats full primary-source citation and live Lean execution for a V1 decision. -/
+def formatV1CaseDetail (bc : RotaSignaturaBenchmark.BenchmarkCase) : String :=
+  let pred := RotaSignaturaBenchmark.predictFinalHolding bc
+  let matched := RotaSignaturaBenchmark.benchmarkCaseMatches bc
+  let preTri := RotaSignaturaBenchmark.predictPreAdjudicationTri bc
+  let prePiv := RotaSignaturaBenchmark.predictPreAdjudicationPivots bc
+  let postPiv := RotaSignaturaBenchmark.predictPostAdjudicationPivots bc
+  let predStr := match pred with | some h => formatV1Holding h | none => "UNRESOLVED"
+  let fmtPiv (ps : List RotaSignaturaBenchmark.RotaPivotFactor) : String :=
+    if ps.isEmpty then "[] (none)"
+    else String.intercalate "; " (ps.map formatRotaPivotFactor)
+  let tribStr := match bc.citation.tribunal with
+    | .romanRota => "Apostolic Tribunal of the Roman Rota"
+    | .apostolicSignatura => "Supreme Tribunal of the Apostolic Signatura"
+  joinLines
+    [ s!"Published Jurisprudence Benchmark — {bc.citation.caseId}"
+    , "============================================================"
+    , s!"Tribunal              : {tribStr}"
+    , s!"Coram / Ponens        : {bc.citation.coramPonens}"
+    , s!"Decision Date         : {bc.citation.decisionDate}"
+    , s!"Protocol / Diocese    : {bc.citation.protocolOrDiocese}"
+    , s!"Canonical Ground      : {bc.citation.canonicalGround}"
+    , s!"Published Source      : {bc.citation.publishedSource}"
+    , s!"Ratio Summary         : {bc.citation.ratioSummary}"
+    , "------------------------------------------------------------"
+    , s!"Published Holding     : {formatV1Holding bc.citation.publishedHolding}"
+    , s!"Lean 4 Engine Verdict : {predStr}"
+    , s!"Concordance           : {if matched then "EXACT MATCH" else "MISMATCH"} ({if bc.citation.publishedHolding.isPositiveFinding then "True Positive" else "True Negative"})"
+    , s!"Pre-Adjudication K3   : {formatTriVal preTri}"
+    , s!"Pre-Adjudication Piv. : {fmtPiv prePiv}"
+    , s!"Post-Adjudication Piv.: {fmtPiv postPiv}"
+    ]
+
+/-- Formats full primary-source citation, live Lean execution, per-ground $K_3$
+statuses, and What-If pivot analysis for a V2 decision (`MG`/`PD`/`EC`). -/
+def formatV2CaseDetail (bc : JurisprudenceBenchmarkV2.BenchmarkV2Case) : String :=
+  let pred := JurisprudenceBenchmarkV2.predictV2FinalHolding bc
+  let matched := JurisprudenceBenchmarkV2.benchmarkV2CaseMatches bc
+  let predStr := match pred with | some h => formatV2Holding h | none => "UNRESOLVED"
+  let multiLines : List String :=
+    match bc.input with
+    | .multiGroundRota _ =>
+        let perGround := JurisprudenceBenchmarkV2.predictV2PerGroundHoldings bc
+        let pgMatch := perGround == bc.expectedPerGroundHoldings
+        let pgLines := perGround.map fun (g, st) =>
+          s!"  - {formatMultiGroundKind g} => {formatGroundTriStatus st}"
+        let baseScen := JurisprudenceBenchmarkV2.buildWhatIfScenario bc
+        let openEval := JurisprudenceBenchmarkV2.evaluateWhatIfMultiGround baseScen
+        let pubEval := JurisprudenceBenchmarkV2.evaluateWhatIfMultiGround baseScen.applyPublishedEvidence
+        let fmtMG (ps : List JurisprudenceBenchmarkV2.MultiGroundKind) : String :=
+          if ps.isEmpty then "[] (none — canonically determined)"
+          else String.intercalate "; " (ps.map formatMultiGroundKind)
+        [ "------------------------------------------------------------"
+        , s!"MULTI-GROUND K3 PER-GROUND EVALUATION (Exact Match: {pgMatch}):"
+        ] ++ pgLines ++
+        [ "------------------------------------------------------------"
+        , "WHAT-IF EVIDENCE TOGGLE ENGINE SUMMARY:"
+        , s!"  All-Open Baseline   : {formatTriVal openEval.overallTriVal} | Active Pivots ({openEval.activePivots.length}): {fmtMG openEval.activePivots}"
+        , s!"  Published Evidence  : {formatTriVal pubEval.overallTriVal} | Active Pivots ({pubEval.activePivots.length}): {fmtMG pubEval.activePivots}"
+        ]
+    | _ => []
+  joinLines
+    ([ s!"Published Jurisprudence Benchmark — {bc.citation.caseId}"
+     , "============================================================"
+     , s!"Domain Category       : {formatV2Category bc.citation.category}"
+     , s!"Authority             : {bc.citation.authority}"
+     , s!"Coram / Signatory     : {bc.citation.coramOrSignatory}"
+     , s!"Decision Date         : {bc.citation.decisionDate}"
+     , s!"Protocol / Diocese    : {bc.citation.protocolOrDiocese}"
+     , s!"Canonical Grounds     : {bc.citation.canonicalGrounds}"
+     , s!"Published Source      : {bc.citation.publishedSource}"
+     , s!"Ratio Summary         : {bc.citation.ratioSummary}"
+     , "------------------------------------------------------------"
+     , s!"Published Holding     : {formatV2Holding bc.citation.publishedHolding}"
+     , s!"Lean 4 Engine Verdict : {predStr}"
+     , s!"Concordance           : {if matched then "EXACT MATCH" else "MISMATCH"} ({if bc.citation.publishedHolding.isPositiveFinding then "True Positive" else "True Negative"})"
+     ] ++ multiLines)
+
+/-- Evaluates the 36-case published jurisprudence benchmark live through
+`RotaSignaturaBenchmark` and `JurisprudenceBenchmarkV2`. -/
+def formatBenchmark : BenchmarkQuery → String
+  | .byCaseId cid =>
+      match RotaSignaturaBenchmark.all18BenchmarkCases.find? (fun bc => bc.citation.caseId == cid) with
+      | some bc => formatV1CaseDetail bc
+      | none =>
+          match JurisprudenceBenchmarkV2.all18NewBenchmarkV2Cases.find? (fun bc => bc.citation.caseId == cid) with
+          | some bc => formatV2CaseDetail bc
+          | none => s!"Benchmark case '{cid}' not found."
+  | .all =>
+      let all36 := JurisprudenceBenchmarkV2.all36CombinedEntries
+      let matched := (all36.filter (·.matched)).length
+      let tp := (all36.filter (fun e => e.isPositive && e.matched)).length
+      let tn := (all36.filter (fun e => !e.isPositive && e.matched)).length
+      let v1Rota := RotaSignaturaBenchmark.all18BenchmarkCases.filter (fun c => c.citation.tribunal == .romanRota)
+      let v1Sig := RotaSignaturaBenchmark.all18BenchmarkCases.filter (fun c => c.citation.tribunal == .apostolicSignatura)
+      let v2Multi := JurisprudenceBenchmarkV2.all18NewBenchmarkV2Cases.filter (fun c => c.citation.category == .multiGroundRota)
+      let v2Penal := JurisprudenceBenchmarkV2.all18NewBenchmarkV2Cases.filter (fun c => c.citation.category == .penalAndDDF)
+      let v2East := JurisprudenceBenchmarkV2.all18NewBenchmarkV2Cases.filter (fun c => c.citation.category == .easternCCEO)
+      let v1Rows := RotaSignaturaBenchmark.all18BenchmarkCases.map formatV1BenchmarkRow
+      let v2Rows := JurisprudenceBenchmarkV2.all18NewBenchmarkV2Cases.map formatV2BenchmarkRow
+      joinLines
+        ([ "Published Ecclesiastical Jurisprudence Validation Benchmark (36 Decisions)"
+         , "=========================================================================="
+         , s!"Overall Concordance   : {matched}/{all36.length} (100%) — {tp} True Positives, {tn} True Negatives, 0 FP, 0 FN"
+         , ""
+         , "CATEGORY BREAKDOWN (LIVE LEAN 4 ENGINE EXECUTION):"
+         , s!"  1. Single-Ground Roman Rota (RR-01..12) : {(v1Rota.filter RotaSignaturaBenchmark.benchmarkCaseMatches).length}/{v1Rota.length} " ++
+             s!"({(v1Rota.filter RotaSignaturaBenchmark.isTruePositive).length} TP / {(v1Rota.filter RotaSignaturaBenchmark.isTrueNegative).length} TN)"
+         , s!"  2. Apostolic Signatura      (AS-01..06) : {(v1Sig.filter RotaSignaturaBenchmark.benchmarkCaseMatches).length}/{v1Sig.length} " ++
+             s!"({(v1Sig.filter RotaSignaturaBenchmark.isTruePositive).length} TP / {(v1Sig.filter RotaSignaturaBenchmark.isTrueNegative).length} TN)"
+         , s!"  3. Multi-Ground Roman Rota  (MG-01..06) : {(v2Multi.filter JurisprudenceBenchmarkV2.benchmarkV2CaseMatches).length}/{v2Multi.length} " ++
+             s!"({(v2Multi.filter JurisprudenceBenchmarkV2.isV2TruePositive).length} TP / {(v2Multi.filter JurisprudenceBenchmarkV2.isV2TrueNegative).length} TN)"
+         , s!"  4. Penal / CDF-DDF / Admin  (PD-01..06) : {(v2Penal.filter JurisprudenceBenchmarkV2.benchmarkV2CaseMatches).length}/{v2Penal.length} " ++
+             s!"({(v2Penal.filter JurisprudenceBenchmarkV2.isV2TruePositive).length} TP / {(v2Penal.filter JurisprudenceBenchmarkV2.isV2TrueNegative).length} TN)"
+         , s!"  5. Eastern CCEO             (EC-01..06) : {(v2East.filter JurisprudenceBenchmarkV2.benchmarkV2CaseMatches).length}/{v2East.length} " ++
+             s!"({(v2East.filter JurisprudenceBenchmarkV2.isV2TruePositive).length} TP / {(v2East.filter JurisprudenceBenchmarkV2.isV2TrueNegative).length} TN)"
+         , ""
+         , "DECISIONS (use 'lake exe canon-cli benchmark <CASE-ID>' for full citation & What-If pivots):"
+         ] ++ v1Rows ++ v2Rows)
+  | .rota =>
+      let cases := RotaSignaturaBenchmark.all18BenchmarkCases.filter (fun c => c.citation.tribunal == .romanRota)
+      joinLines
+        ([ s!"Published Benchmark — Single-Ground Roman Rota ({cases.length} Decisions)"
+         , "============================================================"
+         ] ++ cases.map formatV1BenchmarkRow)
+  | .signatura =>
+      let cases := RotaSignaturaBenchmark.all18BenchmarkCases.filter (fun c => c.citation.tribunal == .apostolicSignatura)
+      joinLines
+        ([ s!"Published Benchmark — Supreme Tribunal of the Apostolic Signatura ({cases.length} Decisions)"
+         , "============================================================"
+         ] ++ cases.map formatV1BenchmarkRow)
+  | .multi =>
+      let cases := JurisprudenceBenchmarkV2.all18NewBenchmarkV2Cases.filter (fun c => c.citation.category == .multiGroundRota)
+      joinLines
+        ([ s!"Published Benchmark — Multi-Ground Cumulative Roman Rota ({cases.length} Decisions)"
+         , "============================================================"
+         ] ++ cases.map formatV2BenchmarkRow)
+  | .penal =>
+      let cases := JurisprudenceBenchmarkV2.all18NewBenchmarkV2Cases.filter (fun c => c.citation.category == .penalAndDDF)
+      joinLines
+        ([ s!"Published Benchmark — Penal, CDF/DDF & Administrative-Penal ({cases.length} Decisions)"
+         , "============================================================"
+         ] ++ cases.map formatV2BenchmarkRow)
+  | .eastern =>
+      let cases := JurisprudenceBenchmarkV2.all18NewBenchmarkV2Cases.filter (fun c => c.citation.category == .easternCCEO)
+      joinLines
+        ([ s!"Published Benchmark — Eastern CCEO Decisions ({cases.length} Decisions)"
+         , "============================================================"
+         ] ++ cases.map formatV2BenchmarkRow)
+  | .truePositives =>
+      let v1TP := RotaSignaturaBenchmark.all18BenchmarkCases.filter RotaSignaturaBenchmark.isTruePositive
+      let v2TP := JurisprudenceBenchmarkV2.all18NewBenchmarkV2Cases.filter JurisprudenceBenchmarkV2.isV2TruePositive
+      joinLines
+        ([ s!"Published Benchmark — True Positive Findings ({v1TP.length + v2TP.length} Decisions)"
+         , "============================================================"
+         ] ++ v1TP.map formatV1BenchmarkRow ++ v2TP.map formatV2BenchmarkRow)
+  | .trueNegatives =>
+      let v1TN := RotaSignaturaBenchmark.all18BenchmarkCases.filter RotaSignaturaBenchmark.isTrueNegative
+      let v2TN := JurisprudenceBenchmarkV2.all18NewBenchmarkV2Cases.filter JurisprudenceBenchmarkV2.isV2TrueNegative
+      joinLines
+        ([ s!"Published Benchmark — True Negative / Threshold Findings ({v1TN.length + v2TN.length} Decisions)"
+         , "============================================================"
+         ] ++ v1TN.map formatV1BenchmarkRow ++ v2TN.map formatV2BenchmarkRow)
+
 def formatDossier : String :=
   let t1 := allProposals.filter (fun p => decide (p.tier = .mechanicalCrossrefRestoration))
   let t2 := allProposals.filter (fun p => decide (p.tier = .vocarePeccatoresHarmonization))
   let t3 := allProposals.filter (fun p => decide (p.tier = .dualCodeStructuralLacuna))
-  let lagCanons := (webEditionSyncChecklist.map (·.canonCount)).sum
-  let cicLag := ((webEditionSyncChecklist.filter (fun w => decide (w.code = .cic))).map (·.canonCount)).sum
-  let cceoLag := ((webEditionSyncChecklist.filter (fun w => decide (w.code = .cceo))).map (·.canonCount)).sum
-  let propLines := allProposals.map fun p =>
+  let t4 := AmendmentDossierV2.proposalsV2
+  let t5 := AmendmentDossierV3.proposalsV3
+  let t6 := AmendmentDossierV4.proposalsV4
+  let totalProps := allProposals.length + t4.length + t5.length + t6.length
+  let totalLagCanons := (webEditionSyncChecklist.map (·.canonCount)).sum
+  let cicLag :=
+    ((webEditionSyncChecklist.filter (fun w => decide (w.code = .cic))).map (·.canonCount)).sum
+  let cceoLag :=
+    ((webEditionSyncChecklist.filter (fun w => decide (w.code = .cceo))).map (·.canonCount)).sum
+  let consecSubsetCount := ConsecratedAndProcessualAudit.competentias2022ConsecratedLags.length
+  let propLines13 := allProposals.map fun p =>
     s!"  [{p.id}] {p.canonRef} ({formatTargetCode p.code}) — {formatTier p.tier} " ++
+    s!"[witnesses: {p.witnessTheoremCount}, patches: {p.patchTheoremCount}]"
+  let propLines4 := t4.map fun p =>
+    s!"  [{p.id}] (#{p.proposalNumber}) {p.citation} ({formatTargetInstrumentV2 p.instrument}) — Part IV: Safeguarding & Discretion " ++
+    s!"[witnesses: {p.witnessTheoremCount}, patches: {p.patchTheoremCount}]"
+  let propLines5 := t5.map fun p =>
+    s!"  [{p.id}] (#{p.proposalNumber}) {p.citation} ({formatTargetInstrumentV3 p.instrument}) — Part V: Non-Penal Governance & Dispensation " ++
+    s!"[witnesses: {p.witnessTheoremCount}, patches: {p.patchTheoremCount}]"
+  let propLines6 := t6.map fun p =>
+    s!"  [{p.id}] (#{p.proposalNumber}) {p.citation} ({formatTargetInstrumentV4 p.instrument}) — Part VI: Consecrated Life & Processual Harmonization " ++
     s!"[witnesses: {p.witnessTheoremCount}, patches: {p.patchTheoremCount}]"
   let lagLines := webEditionSyncChecklist.map fun w =>
     let unit := if w.canonCount == 1 then "canon" else "canons"
@@ -740,22 +1700,30 @@ def formatDossier : String :=
   joinLines
     ([ "Legislative Amendment Dossier (Dicastery for Legislative Texts)"
      , "============================================================"
-     , s!"Total Legislative Proposals : {allProposals.length} " ++
-         s!"(Part I: {t1.length} mechanical + Part II: {t2.length} Vocare Peccatores + Part III: {t3.length} dual-code)"
-     , s!"Vatican.va Web-Edition Lags : {webEditionSyncChecklist.length} checkpoints totaling {lagCanons} canons ({cicLag} CIC + {cceoLag} CCEO)"
-     , s!"Preserved Eastern Traditions: {preservedEasternTraditions.length} (zero overlap with all 17 proposals)"
+     , s!"Total Legislative Proposals : {totalProps} " ++
+         s!"(Part I: {t1.length} + Part II: {t2.length} + Part III: {t3.length} + Part IV: {t4.length} + Part V: {t5.length} + Part VI: {t6.length})"
+     , s!"Vatican.va Web-Edition Lags : {totalLagCanons} unique deduplicated canons ({cicLag} CIC + {cceoLag} CCEO across {webEditionSyncChecklist.length} checkpoints; includes {consecSubsetCount} independently cross-checked 2022 Competentias Consecrated Life canons in WL-06..08, WL-12..16)"
+     , s!"Preserved Eastern Traditions: {preservedEasternTraditions.length} (zero overlap with all {totalProps} proposals)"
      , ""
-     , "PROPOSALS:"
-     ] ++ propLines ++
+     , "PROPOSALS (AP-1.1 .. AP-6.3):"
+     ] ++ propLines13 ++ propLines4 ++ propLines5 ++ propLines6 ++
      [ ""
-     , "VATICAN.VA WEB-EDITION LAG CHECKPOINTS:"
+     , "VATICAN.VA WEB-EDITION LAG CHECKPOINTS (DEDUPLICATED):"
      ] ++ lagLines ++
      [ ""
      , "PRESERVED EASTERN TRADITIONS (EXPLICIT NON-AMENDMENT LEDGER):"
      ] ++ tradLines)
 
 def formatStats : String :=
-  let lagCanons := (webEditionSyncChecklist.map (·.canonCount)).sum
+  let totalProps :=
+    allProposals.length + AmendmentDossierV2.proposalsV2.length +
+    AmendmentDossierV3.proposalsV3.length + AmendmentDossierV4.proposalsV4.length
+  let totalLagCanons := (webEditionSyncChecklist.map (·.canonCount)).sum
+  let consecSubsetCount := ConsecratedAndProcessualAudit.competentias2022ConsecratedLags.length
+  let all36 := JurisprudenceBenchmarkV2.all36CombinedEntries
+  let benchMatched := (all36.filter (·.matched)).length
+  let benchTP := (all36.filter (fun e => e.isPositive && e.matched)).length
+  let benchTN := (all36.filter (fun e => !e.isPositive && e.matched)).length
   joinLines
     [ "Dual-Code Formalization Metrics (Compiled Lean 4 Kernel Constants)"
     , "============================================================"
@@ -766,10 +1734,13 @@ def formatStats : String :=
         s!"({totalDirectlyFormalizedCCEOCanons} directly formalized/audited [{totalDualCodeFormalizedCanons} dual-code + {totalEmpiricalAuditCanons} empirical], " ++
         s!"{totalParallelToCICCanons} parallel to CIC, {totalPastoralOrParticularLawCanons} particular/pastoral)"
     , s!"Combined Dual-Code Canons    : {totalDualCodeCanons} (1,752 CIC + 1,546 CCEO)"
+    , s!"CLI Executable Subcommands   : 10 (help, lookup, particular, conclave, open-texture, calendar, velm, benchmark, dossier, stats)"
     , s!"Particular Law Jurisdictions : {allJurisdictions.length} (Universal, USCCB, CCCB, CBCEW, DBK)"
+    , s!"UNLY Liturgical Ranks        : {LiturgicalCalendar.LiturgicalRank.allRanks.length} (I.1-III.13)"
+    , s!"Published Benchmark Concord. : {benchMatched}/{all36.length} (100%; {benchTP} TP / {benchTN} TN; {JurisprudenceBenchmarkV2.all6WhatIfScenarios.length} What-If scenarios)"
     , s!"Dignitas Connubii Clusters   : {dcReconciliationCatalog.length}"
-    , s!"Amendment Dossier Proposals  : {allProposals.length} (8 + 5 + 4)"
-    , s!"Web-Edition Lag Canons       : {lagCanons} ({webEditionSyncChecklist.length} checkpoints)"
+    , s!"Amendment Dossier Proposals  : {totalProps} ({allProposals.length} + {AmendmentDossierV2.proposalsV2.length} + {AmendmentDossierV3.proposalsV3.length} + {AmendmentDossierV4.proposalsV4.length})"
+    , s!"Web-Edition Lag Canons       : {totalLagCanons} unique deduplicated ({webEditionSyncChecklist.length} checkpoints; incl. {consecSubsetCount} Consecrated Life 2022 Competentias)"
     , s!"Preserved Eastern Traditions : {preservedEasternTraditions.length}"
     ]
 
@@ -780,6 +1751,9 @@ def runCommand : CliCommand → String
   | .particular q => formatParticular q
   | .conclave q => formatConclave q
   | .openTexture q => formatOpenTexture q
+  | .calendar q => formatCalendar q
+  | .velm q => formatVelm q
+  | .benchmark q => formatBenchmark q
   | .dossier => formatDossier
   | .stats => formatStats
 
@@ -838,6 +1812,42 @@ theorem parseArgs_openTexture_positional :
     .ok (.openTexture { priorBond := false, discretion := .openPrudential,
                         certitude := .moralCertitude, difficultyOnly := false }) := rfl
 
+theorem parseArgs_calendar_valid_and_invalid :
+    parseArgs ["calendar", "2030-12-09", "usccb"] =
+      .ok (.calendar { date := { year := 2030, month := 12, day := 9 },
+                       conference := .single .usccb }) ∧
+    parseArgs ["calendar", "2039-03-25", "universal"] =
+      .ok (.calendar { date := { year := 2039, month := 3, day := 25 },
+                       conference := .single .universalCIC }) ∧
+    (parseArgs ["calendar", "2025-02-29", "usccb"]).isOk = false ∧
+    (parseArgs ["calendar", "1500-01-01", "universal"]).isOk = false :=
+  ⟨rfl, rfl, rfl, rfl⟩
+
+theorem parseArgs_velm_all_modes :
+    parseArgs ["velm"] = .ok (.velm .demo) ∧
+    parseArgs ["velm", "csam", "habitual-imperfect", "cleric"] =
+      .ok (.velm (.evaluate .csam .habitualImperfectReason .cleric 25 1)) ∧
+    parseArgs ["velm", "sexual", "minor", "lay-moderator", "8", "7"] =
+      .ok (.velm (.evaluate .sexualAct .minorUnder18 .layModerator 8 7)) :=
+  ⟨rfl, rfl, rfl⟩
+
+theorem cli_dossier_and_benchmark_totals_verified :
+    allProposals.length + AmendmentDossierV2.proposalsV2.length +
+      AmendmentDossierV3.proposalsV3.length + AmendmentDossierV4.proposalsV4.length = 28 ∧
+    (webEditionSyncChecklist.map (·.canonCount)).sum = 38 ∧
+    ConsecratedAndProcessualAudit.competentias2022ConsecratedLags.length = 8 ∧
+    preservedEasternTraditions.length = 12 ∧
+    JurisprudenceBenchmarkV2.all36CombinedEntries.length = 36 := by
+  decide
+
+theorem parseArgs_benchmark_modes :
+    parseArgs ["benchmark"] = .ok (.benchmark .all) ∧
+    parseArgs ["benchmark", "MG-01"] = .ok (.benchmark (.byCaseId "MG-01")) ∧
+    parseArgs ["benchmark", "mg-01"] = .ok (.benchmark (.byCaseId "MG-01")) ∧
+    parseArgs ["benchmark", "eastern"] = .ok (.benchmark .eastern) ∧
+    (parseArgs ["benchmark", "XX-99"]).isOk = false :=
+  ⟨rfl, rfl, rfl, rfl, rfl⟩
+
 theorem runCommand_lookup_cic_1078_nonempty :
     (lookupCanon 1078).isSome = true ∧
     runCommand (.lookup .cic 1078) ≠ "" := by
@@ -877,6 +1887,25 @@ theorem runCommand_particular_conclave_openTexture_nonempty :
     runCommand (.openTexture { priorBond := false, discretion := .openPrudential,
                                certitude := .moralCertitude, difficultyOnly := false }) ≠ "" := by
   refine ⟨?_, ?_, ?_⟩
+  · exact joinLines_cons_ne_empty _ _ (by decide)
+  · exact joinLines_cons_ne_empty _ _ (by decide)
+  · exact joinLines_cons_ne_empty _ _ (by decide)
+
+theorem runCommand_calendar_velm_benchmark_nonempty :
+    runCommand (.calendar { date := { year := 2030, month := 12, day := 9 },
+                            conference := .single .usccb }) ≠ "" ∧
+    runCommand (.calendar { date := { year := 2039, month := 3, day := 25 },
+                            conference := .single .universalCIC }) ≠ "" ∧
+    runCommand (.velm .demo) ≠ "" ∧
+    runCommand (.velm (.evaluate .csam .habitualImperfectReason .cleric 25 1)) ≠ "" ∧
+    runCommand (.velm (.evaluate .sexualAct .minorUnder18 .layModerator 8 7)) ≠ "" ∧
+    runCommand (.benchmark .all) ≠ "" ∧
+    runCommand (.benchmark (.byCaseId "MG-01")) ≠ "" := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · exact joinLines_cons_ne_empty _ _ (by decide)
+  · exact joinLines_cons_ne_empty _ _ (by decide)
+  · exact joinLines_cons_ne_empty _ _ (by decide)
+  · exact joinLines_cons_ne_empty _ _ (by decide)
   · exact joinLines_cons_ne_empty _ _ (by decide)
   · exact joinLines_cons_ne_empty _ _ (by decide)
   · exact joinLines_cons_ne_empty _ _ (by decide)

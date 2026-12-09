@@ -1,12 +1,12 @@
 {
   "z3_version": "5.3.0",
   "total_symbolic_variables": 54,
-  "total_elapsed_ms": 138.91,
+  "total_elapsed_ms": 144.28,
   "intersections": {
     "intersection_A": {
       "name": "Intersection A: Book II Religious Temporal Goods x Book V Alienation x Book VI c. 1376 x Book VII Recourse",
       "symbolic_variable_count": 28,
-      "elapsed_ms": 78.93,
+      "elapsed_ms": 81.27,
       "findings": {
         "A1_civil_valid_canonical_null_criminal_gap": {
           "query_class": "civil_valid_canonical_null_criminal_gap",
@@ -220,7 +220,7 @@
     "intersection_B": {
       "name": "Intersection B: Sanatio in Radice (CIC cc. 1161-1165) x Impediments x c. 144 x Consent x CCEO (cc. 795, 848-852)",
       "symbolic_variable_count": 26,
-      "elapsed_ms": 57.96,
+      "elapsed_ms": 60.73,
       "findings": {
         "B1_ceased_divine_impediment_and_patriarchal_sanation_split": {
           "query_class": "cross_book_competence_split",

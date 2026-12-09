@@ -685,11 +685,13 @@ export interface AmendmentDossierData {
     tier3_dual_code_structural_count: number
     tier4_cross_instrument_safeguarding_discretion_count?: number
     tier5_nonpenal_governance_dispensation_count?: number
+    tier6_consecrated_processual_count?: number
     preserved_eastern_traditions_excluded: number
     vatican_web_edition_lag_checkpoints: number
     vatican_web_edition_lag_total_canons: number
     vatican_web_edition_lag_cic_canons: number
     vatican_web_edition_lag_cceo_canons: number
+    vatican_web_edition_lag_consecrated_subset_canons?: number
     verified_lean_theorem_refs: number
   }
   tiers: {
@@ -1229,6 +1231,113 @@ export interface ConsecratedProcessualReport {
   }
 }
 
+export interface DossierCertBridgeEntry {
+  proposalNumber: number
+  proposalId: string
+  tier: string
+  targetCanons: string
+  leanRepairTheorem: string
+  smtSatQueryId: string
+  smtUnsatQueryId: string
+}
+
+export interface DossierCertificateBridgeData {
+  module: string
+  totalEntries: number
+  entries: DossierCertBridgeEntry[]
+}
+
+export interface FinalBooksCensusScope {
+  code: string
+  label: string
+  total_canons: number
+  strict_invalidity_count: number
+  strict_invalidity_pct: number
+  strict_invalidity_canons: number[]
+  broad_invalidity_count: number
+  liceity_marker_count: number
+}
+
+export interface FinalBooksCheckEntry {
+  id: string
+  kind: string
+  classification: string
+  title: string
+  lean_theorem: string
+  z3_result: string
+  witness?: Record<string, unknown>
+}
+
+export interface FinalBooksAuditReport {
+  schema_version: string
+  z3_version: string
+  seed: number
+  summary: {
+    total_scanned_canons: number
+    cic_scanned_canons: number
+    cceo_scanned_canons: number
+    scan_a_sacraments_canons: number
+    scan_b_teaching_canons: number
+    scan_c_temporal_canons: number
+    verbatim_latin_anchors_verified: number
+    z3_total_checks: number
+    z3_sat_checks: number
+    z3_unsat_checks: number
+    deduplicated_competentias_web_lags: number
+    newly_discovered_web_lags: number
+    lean_certificate_module: string
+  }
+  empirical_census: {
+    combined_scanned_canons: number
+    cic_scanned_canons: number
+    cceo_scanned_canons: number
+    combined_strict_invalidity_canons: number
+    cic_strict_invalidity_canons: number
+    cceo_strict_invalidity_canons: number
+    scan_a_sacraments_total: number
+    scan_b_teaching_total: number
+    scan_c_temporal_total: number
+    teaching_office_combined_strict_invalidity: number
+    scopes: Record<string, FinalBooksCensusScope>
+  }
+  scan_a_sacraments: {
+    anchors: { code: string; canon: number; verbatim_latin: string }[]
+    checks: FinalBooksCheckEntry[]
+  }
+  scan_b_teaching_office: {
+    anchors: { code: string; canon: number; verbatim_latin: string }[]
+    checks: FinalBooksCheckEntry[]
+  }
+  scan_c_temporal_goods: {
+    anchors: { code: string; canon: number; verbatim_latin: string }[]
+    checks: FinalBooksCheckEntry[]
+  }
+  web_edition_currency: {
+    confirmed_current_reforms_count: number
+    confirmed_current_reforms: { code: string; canon: number; reform: string; is_current: boolean }[]
+    deduplicated_competentias_2022_lags_count: number
+    deduplicated_competentias_2022_lags: {
+      code: string
+      canon: number
+      article: string
+      existing_ledger_id: string
+      cached_phrase: string
+      promulgated_2022_phrase: string
+      is_lagging: boolean
+    }[]
+    newly_discovered_non_duplicate_lags: {
+      id: string
+      code: string
+      canon: number
+      reform: string
+      lag_years_as_of_2025: number
+      source_file: string
+      summary: string
+      is_lagging: boolean
+    }[]
+  }
+}
+
 export interface FullLatinCanonEntry {
   t: string
   inv: boolean
@@ -1286,6 +1395,8 @@ export interface CanonDataset {
   noveltyStressReport?: NoveltyStressReport | null
   nonpenalBlindReport?: NonPenalBlindReport | null
   consecratedProcessualReport?: ConsecratedProcessualReport | null
+  finalBooksAuditReport?: FinalBooksAuditReport | null
+  dossierCertificateBridge?: DossierCertificateBridgeData | null
   modules: CanonModule[]
   declarations: CanonDeclaration[]
   caseStudies: CaseStudy[]

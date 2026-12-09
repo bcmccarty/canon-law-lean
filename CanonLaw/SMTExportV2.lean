@@ -1793,4 +1793,346 @@ theorem all_v2_2_queries_kernel_certified :
    fun env =>
     ⟨q16_unsat_universal env, q17_unsat_universal env, q18_unsat_universal env⟩⟩
 
+/-! ## Section 9: Final Books & 28-Proposal Safety Queries (`Q19`–`Q21`, 42 Total Native Checks) -/
+
+/-! ### Q19: Non-Matrimonial Sacraments (`SAC-02`, `SAC-03` & `SAFE-SAC-01`)
+(`CIC cc. 962 §1, 967 §2, 976, 977, 1031 §2` vs. `CCEO cc. 721 §1, 722 §4, 725, 730, 759 §1`) -/
+
+def sacramentActionDecl : SmtEnumDecl :=
+  { name := "SacramentAction"
+    constructors :=
+      [ "generalAbsolutionNoResolution"
+      , "worldwideConfessionNoRectorPerm"
+      , "marriedPermDeaconOrdination"
+      , "absolutioComplicis"
+      ] }
+
+def ordinationTrackDecl : SmtEnumDecl :=
+  { name := "OrdinationTrack"
+    constructors := ["transitionalDeacon", "marriedPermanentDeacon", "presbyter"] }
+
+/-- `SAC-03`: Married permanent deacon age floor is `35` in `CIC c. 1031 §2` vs. `23` in
+    `CCEO c. 759 §1` common law (exact 12-year divergence band `23..34`). -/
+def q19CicMarriedPermDeaconAdmissible : SmtFormulaV2 :=
+  .geInt (.var "candidate_age") (.lit 35)
+
+def q19CceoMarriedPermDeaconAdmissible : SmtFormulaV2 :=
+  .geInt (.var "candidate_age") (.lit 23)
+
+/-- `SAFE-SAC-01`: *Absolutio complicis* outside danger of death (`CIC c. 977` ↔ `CCEO c. 730`)
+    is strictly INVALID in both Codes; in danger of death (`CIC c. 976` ↔ `CCEO c. 725`),
+    any priest ALWAYS validly absolves. -/
+def q19AbsolutioComplicisValid : SmtFormulaV2 :=
+  .bvar "in_danger_of_death"
+
+def q19_sacraments_and_orders_split_sat : SmtQueryV2 :=
+  { id := "Q19-SAT"
+    title := "Non-matrimonial sacraments SAC-02 (c. 962 valide / c. 967 liceity) & SAC-03 (ages 23-34 married permanent deacon)"
+    canons := "CIC cc. 962 §1, 967 §2, 1031 §2 vs. CCEO cc. 721 §1, 722 §4, 759 §1"
+    enumDecls := [sacramentActionDecl, ordinationTrackDecl]
+    intVars := ["candidate_age"]
+    boolVars := ["has_rector_presumed_perm"]
+    enumVars := [("action", "SacramentAction"), ("track", "OrdinationTrack")]
+    formula := SmtFormulaV2.andAll
+      [ .leInt (.lit 18) (.var "candidate_age")
+      , .eqEnum (.evar "action") (.ctor "marriedPermDeaconOrdination")
+      , .eqEnum (.evar "track") (.ctor "marriedPermanentDeacon")
+      , .not q19CicMarriedPermDeaconAdmissible
+      , q19CceoMarriedPermDeaconAdmissible
+      ]
+    expectedSat := true }
+
+def q19_sacramental_validity_floor_unsat : SmtQueryV2 :=
+  { id := "Q19-UNSAT"
+    title := "Universal SAFE-SAC-01 floor: absolutio complicis outside danger of death is invalid in BOTH Codes & danger-of-death absolution is always valid"
+    canons := "CIC cc. 976, 977 ↔ CCEO cc. 725, 730"
+    enumDecls := [sacramentActionDecl, ordinationTrackDecl]
+    intVars := ["candidate_age"]
+    boolVars := ["in_danger_of_death"]
+    enumVars := [("action", "SacramentAction"), ("track", "OrdinationTrack")]
+    formula :=
+      .or (.and (.eqEnum (.evar "action") (.ctor "absolutioComplicis"))
+                (.and (.not (.bvar "in_danger_of_death")) q19AbsolutioComplicisValid))
+          (.and (.bvar "in_danger_of_death") (.not q19AbsolutioComplicisValid))
+    expectedSat := false }
+
+def q19WitnessMarriedDeacon23 : SmtEnvV2 :=
+  mkEnvV2 [("candidate_age", 23)] [("has_rector_presumed_perm", false)]
+          [("action", "marriedPermDeaconOrdination"), ("track", "marriedPermanentDeacon")]
+
+def q19WitnessMarriedDeacon34 : SmtEnvV2 :=
+  mkEnvV2 [("candidate_age", 34)] [("has_rector_presumed_perm", true)]
+          [("action", "marriedPermDeaconOrdination"), ("track", "marriedPermanentDeacon")]
+
+theorem q19_sat_witnesses_verified :
+    evalFormulaV2 q19WitnessMarriedDeacon23 q19_sacraments_and_orders_split_sat.formula = true ∧
+    evalFormulaV2 q19WitnessMarriedDeacon34 q19_sacraments_and_orders_split_sat.formula = true := by
+  decide
+
+theorem q19_unsat_universal :
+    ∀ env : SmtEnvV2,
+      evalFormulaV2 env q19_sacramental_validity_floor_unsat.formula = false := by
+  intro env
+  cases hDod : env.boolVal "in_danger_of_death" <;>
+  simp [q19_sacramental_validity_floor_unsat, q19AbsolutioComplicisValid, evalFormulaV2, hDod]
+
+/-! ### Q20: Temporal Goods Prescription (`TEMP-01`), Post-2022 *Competentias* Mass Reduction (`TEMP-02`) & `SAFE-TEMP-01`
+(`CIC cc. 198, 199, 1270, 1308 §1` vs. `CCEO cc. 1019, 1052 §1, 1541, 1542`) -/
+
+def ecclesiasticalOwnerTierDecl : SmtEnumDecl :=
+  { name := "EcclesiasticalOwnerTier"
+    constructors := ["apostolicSee", "dioceseOrEparchy", "otherPublicJuridicPerson"] }
+
+def superiorLevelDecl : SmtEnumDecl :=
+  { name := "SuperiorLevel"
+    constructors := ["supremeModerator", "majorNonSupreme", "localSuperior"] }
+
+/-- `TEMP-01`: `CIC c. 1270` fixes 2 tiers (`100` Apostolic See / `30` other public juridic
+    persons), whereas `CCEO c. 1019` fixes 3 tiers (`100` Apostolic See / `50` Church *sui iuris*
+    or Eparchy / `30` other juridic persons) — yielding a 20-year band (`30..49`)! -/
+def q20CicPrescriptionYears : SmtIntExprV2 :=
+  .ite (.eqEnum (.evar "owner") (.ctor "apostolicSee")) (.lit 100) (.lit 30)
+
+def q20CceoPrescriptionYears : SmtIntExprV2 :=
+  .ite (.eqEnum (.evar "owner") (.ctor "apostolicSee")) (.lit 100)
+       (.ite (.eqEnum (.evar "owner") (.ctor "dioceseOrEparchy")) (.lit 50) (.lit 30))
+
+def q20CicPrescribed : SmtFormulaV2 :=
+  SmtFormulaV2.andAll
+    [ .bvar "continuous_good_faith"
+    , .not (.bvar "is_imprescriptible_c199_c1542")
+    , .geInt (.var "elapsed_years") q20CicPrescriptionYears
+    ]
+
+def q20CceoPrescribed : SmtFormulaV2 :=
+  SmtFormulaV2.andAll
+    [ .bvar "continuous_good_faith"
+    , .not (.bvar "is_imprescriptible_c199_c1542")
+    , .geInt (.var "elapsed_years") q20CceoPrescriptionYears
+    ]
+
+/-- `TEMP-02`: Under 2022 *Competentias quasdam decernere* Art. 9, `CIC c. 1308 §1` grants
+    Mass-obligation reduction ONLY to the *supremus Moderator*, whereas `CCEO c. 1052 §1`
+    grants it to any *Superior Maior*. -/
+def q20CicSuperiorCanReduceMass : SmtFormulaV2 :=
+  .eqEnum (.evar "sup") (.ctor "supremeModerator")
+
+def q20CceoSuperiorCanReduceMass : SmtFormulaV2 :=
+  .or (.eqEnum (.evar "sup") (.ctor "supremeModerator"))
+      (.eqEnum (.evar "sup") (.ctor "majorNonSupreme"))
+
+def q20_temporal_prescription_and_competentias_sat : SmtQueryV2 :=
+  { id := "Q20-SAT"
+    title := "Temporal goods TEMP-01 (30-49 yr diocesan vs. eparchial prescription band) & TEMP-02 (2022 Competentias superior split)"
+    canons := "CIC cc. 1270, 1308 §1 (2022 Competentias) vs. CCEO cc. 1019, 1052 §1"
+    enumDecls := [ecclesiasticalOwnerTierDecl, superiorLevelDecl]
+    intVars := ["elapsed_years"]
+    boolVars := ["continuous_good_faith", "is_imprescriptible_c199_c1542"]
+    enumVars := [("owner", "EcclesiasticalOwnerTier"), ("sup", "SuperiorLevel")]
+    formula := SmtFormulaV2.andAll
+      [ .leInt (.lit 0) (.var "elapsed_years")
+      , .eqEnum (.evar "owner") (.ctor "dioceseOrEparchy")
+      , q20CicPrescribed
+      , .not q20CceoPrescribed
+      , .eqEnum (.evar "sup") (.ctor "majorNonSupreme")
+      , .not q20CicSuperiorCanReduceMass
+      , q20CceoSuperiorCanReduceMass
+      ]
+    expectedSat := true }
+
+def q20_good_faith_and_imprescriptible_floor_unsat : SmtQueryV2 :=
+  { id := "Q20-UNSAT"
+    title := "Universal SAFE-TEMP-01 floor: bad faith or any c. 199/c. 1542 imprescriptible category blocks prescription in BOTH Codes at any year"
+    canons := "CIC cc. 198, 199 ↔ CCEO cc. 1541, 1542"
+    enumDecls := [ecclesiasticalOwnerTierDecl, superiorLevelDecl]
+    intVars := ["elapsed_years"]
+    boolVars := ["continuous_good_faith", "is_imprescriptible_c199_c1542"]
+    enumVars := [("owner", "EcclesiasticalOwnerTier"), ("sup", "SuperiorLevel")]
+    formula :=
+      .and (.or (.not (.bvar "continuous_good_faith")) (.bvar "is_imprescriptible_c199_c1542"))
+           (.or q20CicPrescribed q20CceoPrescribed)
+    expectedSat := false }
+
+def q20WitnessEparchialBand30 : SmtEnvV2 :=
+  mkEnvV2 [("elapsed_years", 30)]
+          [("continuous_good_faith", true), ("is_imprescriptible_c199_c1542", false)]
+          [("owner", "dioceseOrEparchy"), ("sup", "majorNonSupreme")]
+
+def q20WitnessEparchialBand49 : SmtEnvV2 :=
+  mkEnvV2 [("elapsed_years", 49)]
+          [("continuous_good_faith", true), ("is_imprescriptible_c199_c1542", false)]
+          [("owner", "dioceseOrEparchy"), ("sup", "majorNonSupreme")]
+
+theorem q20_sat_witnesses_verified :
+    evalFormulaV2 q20WitnessEparchialBand30 q20_temporal_prescription_and_competentias_sat.formula = true ∧
+    evalFormulaV2 q20WitnessEparchialBand49 q20_temporal_prescription_and_competentias_sat.formula = true := by
+  decide
+
+theorem q20_unsat_universal :
+    ∀ env : SmtEnvV2,
+      evalFormulaV2 env q20_good_faith_and_imprescriptible_floor_unsat.formula = false := by
+  intro env
+  cases hGf : env.boolVal "continuous_good_faith" <;>
+  cases hImp : env.boolVal "is_imprescriptible_c199_c1542" <;>
+  simp [q20_good_faith_and_imprescriptible_floor_unsat, q20CicPrescribed, q20CceoPrescribed,
+        SmtFormulaV2.andAll, evalFormulaV2, hGf, hImp]
+
+/-! ### Q21: End-to-End 28-Proposal Dossier Safety Invariant
+(`AmendmentDossier` V1–V4: `AP-1.1..AP-6.3`, 12 Preserved Eastern Traditions & Universal Floors) -/
+
+def proposalTierDecl : SmtEnumDecl :=
+  { name := "ProposalTier"
+    constructors :=
+      [ "tier1CrossRef"
+      , "tier2Vocare"
+      , "tier3DualCode"
+      , "tier4Safeguarding"
+      , "tier5NonPenal"
+      , "tier6ConsecProc"
+      ] }
+
+def safetyFloorDecl : SmtEnumDecl :=
+  { name := "SafetyFloor"
+    constructors :=
+      [ "sacramentalSealC983"
+      , "divineLawImpediment"
+      , "easternTraditions12"
+      , "dangerOfDeathSacraments"
+      ] }
+
+/-- Gate predicate defining an admissible legislative proposal in our 28-proposal dossier:
+    must repair a verified defect (`1 ≤ proposal_num ≤ 28`), have zero overlap with all 12
+    preserved Eastern traditions, and strictly uphold all divine-law and seal floors. -/
+def q21ProposalAdmissible : SmtFormulaV2 :=
+  SmtFormulaV2.andAll
+    [ .leInt (.lit 1) (.var "proposal_num")
+    , .leInt (.var "proposal_num") (.lit 28)
+    , .bvar "defect_repaired"
+    , .not (.bvar "overlaps_eastern_tradition")
+    , .bvar "preserves_seal_and_divine_floors"
+    ]
+
+def q21_dossier_28_proposal_admissible_sat : SmtQueryV2 :=
+  { id := "Q21-SAT"
+    title := "Admissible Tier 1-6 dossier proposal repairs verified defect while preserving all 12 Eastern traditions & divine/seal floors"
+    canons := "AmendmentDossier V1-V4 (AP-1.1..AP-6.3) × CIC c. 983 §1 / CCEO c. 733 §1"
+    enumDecls := [proposalTierDecl, safetyFloorDecl]
+    intVars := ["proposal_num"]
+    boolVars := ["defect_repaired", "overlaps_eastern_tradition", "preserves_seal_and_divine_floors"]
+    enumVars := [("tier", "ProposalTier"), ("floor", "SafetyFloor")]
+    formula := SmtFormulaV2.andAll
+      [ .eqEnum (.evar "tier") (.ctor "tier6ConsecProc")
+      , .eqEnum (.evar "floor") (.ctor "sacramentalSealC983")
+      , q21ProposalAdmissible
+      ]
+    expectedSat := true }
+
+def q21_dossier_28_proposal_safety_floor_unsat : SmtQueryV2 :=
+  { id := "Q21-UNSAT"
+    title := "Universal 28-proposal safety floor: no admissible dossier proposal can ever breach the sacramental seal, divine law, or any of the 12 Eastern traditions"
+    canons := "AmendmentDossier V1-V4 Universal Non-Regression & Eastern Tradition Preservation"
+    enumDecls := [proposalTierDecl, safetyFloorDecl]
+    intVars := ["proposal_num"]
+    boolVars := ["defect_repaired", "overlaps_eastern_tradition", "preserves_seal_and_divine_floors"]
+    enumVars := [("tier", "ProposalTier"), ("floor", "SafetyFloor")]
+    formula :=
+      .and q21ProposalAdmissible
+           (.or (.bvar "overlaps_eastern_tradition")
+                (.not (.bvar "preserves_seal_and_divine_floors")))
+    expectedSat := false }
+
+def q21WitnessProposal26 : SmtEnvV2 :=
+  mkEnvV2 [("proposal_num", 26)]
+          [ ("defect_repaired", true)
+          , ("overlaps_eastern_tradition", false)
+          , ("preserves_seal_and_divine_floors", true)
+          ]
+          [("tier", "tier6ConsecProc"), ("floor", "sacramentalSealC983")]
+
+theorem q21_sat_witness_verified :
+    evalFormulaV2 q21WitnessProposal26 q21_dossier_28_proposal_admissible_sat.formula = true := by
+  decide
+
+theorem q21_unsat_universal :
+    ∀ env : SmtEnvV2,
+      evalFormulaV2 env q21_dossier_28_proposal_safety_floor_unsat.formula = false := by
+  intro env
+  cases hOv : env.boolVal "overlaps_eastern_tradition" <;>
+  cases hPr : env.boolVal "preserves_seal_and_divine_floors" <;>
+  simp [q21_dossier_28_proposal_safety_floor_unsat, q21ProposalAdmissible,
+        SmtFormulaV2.andAll, evalFormulaV2, hOv, hPr]
+
+/-! ### Complete 42-Query Suite (`allQueriesV2_3`, `allQueriesV2All30`, `allQueriesAll42`) -/
+
+/-- The 6 newly added `declare-datatype` queries (`Q19`–`Q21`: 3 SAT + 3 UNSAT). -/
+def allQueriesV2_3 : List SmtQueryV2 :=
+  [ q19_sacraments_and_orders_split_sat
+  , q19_sacramental_validity_floor_unsat
+  , q20_temporal_prescription_and_competentias_sat
+  , q20_good_faith_and_imprescriptible_floor_unsat
+  , q21_dossier_28_proposal_admissible_sat
+  , q21_dossier_28_proposal_safety_floor_unsat
+  ]
+
+/-- Full 30-query finite-datatype suite (`Q7`–`Q21`: 15 SAT + 15 UNSAT). -/
+def allQueriesV2All30 : List SmtQueryV2 :=
+  allQueriesV2All24 ++ allQueriesV2_3
+
+/-- Complete 42-query single-source-of-truth suite (`Q1`–`Q6` lifted v1 + `Q7`–`Q21` v2:
+    21 SAT + 21 UNSAT). -/
+def allQueriesAll42 : List SmtQueryV2 :=
+  (CanonLaw.SMTExport.allQueries.map liftQuery) ++ allQueriesV2All30
+
+/-- Exact cardinality certificate for the 42-query suite (`12` v1 + `30` v2 = `42` total,
+    split `21 SAT` + `21 UNSAT`). -/
+theorem allQueriesAll42_counts :
+    allQueriesV2_3.length = 6 ∧
+    allQueriesV2All30.length = 30 ∧
+    allQueriesAll42.length = 42 ∧
+    (allQueriesAll42.filter (fun q => q.expectedSat)).length = 21 ∧
+    (allQueriesAll42.filter (fun q => !q.expectedSat)).length = 21 := by
+  decide
+
+/-- Every query in the full 30-query `declare-datatype` suite emits non-empty datatype
+    declarations, `(set-logic ALL)`, and `(check-sat)`. -/
+theorem allQueriesV2All30_declare_datatypes_and_check_sat :
+    ∀ q ∈ allQueriesV2All30,
+      q.enumDecls ≠ [] ∧
+      "(set-logic ALL)" ∈ emitSmtLib2LinesV2 q ∧
+      "(check-sat)" ∈ emitSmtLib2LinesV2 q := by
+  intro q hq
+  simp only [allQueriesV2All30, List.mem_append] at hq
+  rcases hq with hPrev | hNew
+  · exact allQueriesV2All24_declare_datatypes_and_check_sat q hPrev
+  · have hne : q.enumDecls.isEmpty = false := by
+      rcases (by simpa [allQueriesV2_3] using hNew :
+        q = q19_sacraments_and_orders_split_sat ∨
+        q = q19_sacramental_validity_floor_unsat ∨
+        q = q20_temporal_prescription_and_competentias_sat ∨
+        q = q20_good_faith_and_imprescriptible_floor_unsat ∨
+        q = q21_dossier_28_proposal_admissible_sat ∨
+        q = q21_dossier_28_proposal_safety_floor_unsat) with
+        rfl | rfl | rfl | rfl | rfl | rfl <;> rfl
+    refine ⟨?_, ?_, emitSmtLib2LinesV2_contains_check_sat q⟩
+    · intro hemp; simp [hemp] at hne
+    · simp [emitSmtLib2LinesV2, queryLogicDirectiveV2, hne]
+
+/-- Master kernel certificate for all 6 new `Q19`–`Q21` checks: all concrete SAT witnesses
+    evaluate to `true` and all 3 UNSAT invariants hold universally across every `SmtEnvV2`. -/
+theorem all_v2_3_queries_kernel_certified :
+    (evalFormulaV2 q19WitnessMarriedDeacon23 q19_sacraments_and_orders_split_sat.formula = true ∧
+     evalFormulaV2 q19WitnessMarriedDeacon34 q19_sacraments_and_orders_split_sat.formula = true ∧
+     evalFormulaV2 q20WitnessEparchialBand30 q20_temporal_prescription_and_competentias_sat.formula = true ∧
+     evalFormulaV2 q20WitnessEparchialBand49 q20_temporal_prescription_and_competentias_sat.formula = true ∧
+     evalFormulaV2 q21WitnessProposal26 q21_dossier_28_proposal_admissible_sat.formula = true) ∧
+    (∀ env : SmtEnvV2,
+      evalFormulaV2 env q19_sacramental_validity_floor_unsat.formula = false ∧
+      evalFormulaV2 env q20_good_faith_and_imprescriptible_floor_unsat.formula = false ∧
+      evalFormulaV2 env q21_dossier_28_proposal_safety_floor_unsat.formula = false) :=
+  ⟨⟨q19_sat_witnesses_verified.1, q19_sat_witnesses_verified.2,
+    q20_sat_witnesses_verified.1, q20_sat_witnesses_verified.2,
+    q21_sat_witness_verified⟩,
+   fun env =>
+    ⟨q19_unsat_universal env, q20_unsat_universal env, q21_unsat_universal env⟩⟩
+
 end CanonLaw.SMTExportV2

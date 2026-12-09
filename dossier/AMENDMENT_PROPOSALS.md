@@ -2,7 +2,7 @@
 
 ## Machine-Verified Legislative Drafts for the 1983 *Codex Iuris Canonici* (CIC) and 1990 *Codex Canonum Ecclesiarum Orientalium* (CCEO)
 
-> **Scope & Methodological Discipline:** Every proposal below is grounded in (1) verbatim official Vatican Latin primary texts (`vatican.va`, *Acta Apostolicae Sedis*), (2) machine-verified counterexample witnesses from Z3 5.3.0 SMT solving and full 3,298-canon citation-graph analysis, and (3) kernel-checked Lean 4 proofs (`CanonLaw.AmendmentDossier`, `CanonLaw.AmendmentDossierV2`, `CanonLaw.AmendmentDossierV3`, and sibling audit modules). Authentic Eastern Catholic canonical traditions are explicitly excluded from legislative harmonization and itemized in Section V; `vatican.va` HTML publication lags are strictly separated as non-legislative editorial maintenance in Part IV.
+> **Scope & Methodological Discipline:** Every proposal below is grounded in (1) verbatim official Vatican Latin primary texts (`vatican.va`, *Acta Apostolicae Sedis*), (2) machine-verified counterexample witnesses from Z3 5.3.0 SMT solving and full 3,298-canon citation-graph analysis, and (3) kernel-checked Lean 4 proofs (`CanonLaw.AmendmentDossier`, `CanonLaw.AmendmentDossierV2`, `CanonLaw.AmendmentDossierV3`, `CanonLaw.AmendmentDossierV4`, and sibling audit modules). Authentic Eastern Catholic canonical traditions are explicitly excluded from legislative harmonization and itemized in Section V; `vatican.va` HTML publication lags are strictly separated as non-legislative editorial maintenance in Part IV.
 
 ### Executive Summary Matrix
 
@@ -13,9 +13,10 @@
 | **Part III — Dual-Code Structural & *Lacuna* Proposals** | **4** | Gender reciprocity, *Ecclesia supplet*, *sede vacante* routing | `CanonLaw.CrossCodeHunter`, `CanonLaw.LacunaHunter`, `CanonLaw.BlindDiscoveryV2` |
 | **Tier 4 — Cross-Instrument Safeguarding & Penal Discretion (`#18–#21`)** | **4** | 2021 SST CSAM parity, CCEO c. 1440, CIC c. 1382 §1, VELM Art. 6 f) clock | `CanonLaw.AmendmentDossierV2`, `CanonLaw.NoveltyStressTests`, `CanonLaw.VosEstisLuxMundi` |
 | **Tier 5 — Non-Penal Governance & Dispensation Harmonization (`#22–#25`)** | **4** | Eparchial monastery vow *casus perplexus*, CIC c. 1048, CCEO cc. 763/767, taxation flip | `CanonLaw.AmendmentDossierV3`, `CanonLaw.NonPenalBlindAudit` |
-| **Total Legislative Amendment Proposals** | **25** | Formal legislative drafts (`Textus Vigens` -> `Textus Emendatus`) | `CanonLaw.AmendmentDossier`, `CanonLaw.AmendmentDossierV2`, `CanonLaw.AmendmentDossierV3` |
-| **Part IV — `vatican.va` Web Edition Sync Checklist** | **38 canons** (18 checkpoints) | **Non-legislative** HTML publishing maintenance only | `CanonLaw.FullCorpusAudit` |
-| **Section V — Preserved Eastern Traditions Excluded** | **12** | Explicitly protected against over-harmonization (0 overlap) | `CanonLaw.AmendmentDossier`, `CanonLaw.AmendmentDossierV2`, `CanonLaw.AmendmentDossierV3` |
+| **Tier 6 — Consecrated Life & Processual Harmonization (`#26–#28`)** | **3** | 2023 *Expedit* temporary-vow 30d recourse, CCEO c. 1315 §3 tolling, 2019 *Communis Vita* | `CanonLaw.AmendmentDossierV4`, `CanonLaw.ConsecratedAndProcessualAudit` |
+| **Total Legislative Amendment Proposals** | **28** | Formal legislative drafts (`Textus Vigens` -> `Textus Emendatus`) | `CanonLaw.AmendmentDossier`, `V2`, `V3`, `V4` |
+| **Part IV — `vatican.va` Web Edition Sync Checklist** | **38 unique canons** (18 checkpoints) | **Non-legislative** HTML publishing maintenance only (incl. 8 Consecrated Life canons) | `CanonLaw.FullCorpusAudit`, `CanonLaw.ConsecratedAndProcessualAudit` |
+| **Section V — Preserved Eastern Traditions Excluded** | **12** | Explicitly protected against over-harmonization (0 overlap) | `CanonLaw.AmendmentDossier`, `V2`, `V3`, `V4` |
 
 ---
 
@@ -524,11 +525,74 @@ Verbatim legislative drafts resolving four verified non-penal cross-code and int
 
 ---
 
-## Part IV — `vatican.va` Official Latin Web Edition Synchronization Checklist (38 Canons)
+## Tier 6 (Proposals #26–#28) — Consecrated Life & Processual Harmonization (3 Proposals)
 
-> **Editorial Notice:** STRICTLY NON-LEGISLATIVE WEB-PUBLISHING MAINTENANCE: All 38 canons below are already validly promulgated and in force in the Acta Apostolicae Sedis (2015 Mitis et Misericors Iesus; 2022 Competentias quasdam decernere). Only the HTML Latin text files published on vatican.va have not yet been synchronized with the promulgated motu proprio texts.
+Verbatim legislative drafts resolving three verified cross-code statutory asymmetries certified in CanonLaw.ConsecratedAndProcessualAudit: the 2023 Expedit ut iura temporary-vow dismissal recourse split (CCEO c. 552 §3, days 16..30), the appeal-prosecution withheld-copy tolling omission (CCEO c. 1315 §3 matching CIC c. 1634 §2), and the 2019 Communis Vita 12-month illegitimate-absence dismissal split (CCEO cc. 497 §§1, 3, 551, expressly excluding secular institutes and safeguarding Eastern monastic traditions and CCEO c. 547 §3).
 
-Verified against live `vatican.va` Latin code files (`CanonLaw.FullCorpusAudit.vatican_web_edition_lag_exact_counts`): **10 CIC canons** + **28 CCEO canons** = **38 canons** across **18 checkpoints**.
+### AP-6.1 (Proposal #26) — `CCEO c. 552 §3 (governing CCEO cc. 499, 562 §3)`: Close 2023 Expedit ut Iura Temporary-Vow Dismissal Recourse Split (15 Days -> 30 Days)
+
+- **Code:** `CCEO` | **Origin:** Expedit ut iura (Apr 2, 2023) amending CIC c. 700 & CCEO c. 501 §2 while leaving CCEO c. 552 §3 unamended
+- **Affected Reference:** `CCEO c. 552 §3 (incorporated by cc. 499, 562 §3)`: `silent on time limit (defaulting to CCEO c. 1001 §1's 15-day window instead of c. 501 §2's 30-day window)` -> `explicit 30-day suspensive recourse deadline ('intra triginta dies a recepta notificatione') with mandatory notice of recourse right, matching CIC c. 700 & CCEO c. 501 §2`
+
+**Textus Vigens (Official Latin):**
+
+> Can. 552 - § 3. Recursus contra decretum dimissionis effectum suspensivum habet. [cf. Can. 499: ... secundum can. 552, §§ 2 et 3 ...; Can. 562 - § 3: ... sodalis temporarie cooptatus vero dimittitur ad normam can. 552.]
+
+**Textus Emendatus Propositus:**
+
+> Can. 552 - § 3. Sodalis adversus decretum dimissionis intra triginta dies a recepta notificatione recursum cum effectu suspensivo interponere potest; decretum vero, ut valeat, ius recurrendi indicare debet. [Quae norma viget etiam pro cann. 499 et 562, § 3.]
+
+**Canonical Rationale:** On April 2, 2023, the motu proprio Expedit ut iura extended dismissal recourse from 10 and 15 days to a uniform 30-day suspensive period in CIC c. 700 (applying to both temporarily and perpetually professed religious) and CCEO c. 501 §2 (incorporated into orders/congregations by c. 553 and societies by c. 562 §3 for perpetually professed members). However, temporarily professed Eastern religious remain governed by CCEO c. 552 §3 (incorporated by c. 499 for monasteries and c. 562 §3 for societies), which specifies no deadline and therefore defaults to the 15-day rule of CCEO c. 1001 §1. Z3 optimization isolates the exact divergence band: days 16..30. Codifying the 30-day suspensive recourse period and mandatory notice clause directly in CCEO c. 552 §3 achieves universal 30-day parity across both Codes while leaving CCEO c. 501 §2's perpetual-vow judicial trial right and c. 547 §3 mental-incapacity bar intact.
+
+- **Lean 4 Witness Theorem(s):** `CanonLaw.ConsecratedAndProcessualAudit.consec02_witness_expedit_temp_vow_30d_vs_15d_split`, `CanonLaw.ConsecratedAndProcessualAudit.consec02_universal_temp_vow_divergence_band_16_to_30`
+- **Lean 4 Patch / Invariant Theorem(s):** `CanonLaw.AmendmentDossierV4.proposal26_repairs_temp_vow_expedit_days_16_to_30`, `CanonLaw.AmendmentDossierV4.proposal26_universal_30d_recourse_parity_and_zero_regression`
+- **Zero-Regression Verification:** Preserves 30-day perpetual-vow parity (CCEO c. 501 §2 / c. 553), preserves the Eastern perpetual-vow judicial penal trial option (c. 501 §2), and preserves temporary-vow mental-incapacity protection (c. 547 §3).
+
+### AP-6.2 (Proposal #27) — `CCEO c. 1315 (adding § 3)`: Insert Express Withheld-Sentence-Copy Appeal Prosecution Tolling Clause Matching CIC c. 1634 §2
+
+- **Code:** `CCEO` | **Origin:** 1990 CCEO c. 1315 omitting 1983 CIC c. 1634 §2 ('interim termini non decurrunt')
+- **Affected Reference:** `CCEO c. 1315 vs. CIC c. 1634 §2`: `CCEO c. 1315 §§1–2 omits any statutory tolling clause when the lower tribunal withholds the sentence copy` -> `CCEO c. 1315 §3 ('Quod si pars exemplar impugnatae sententiae intra utile tempus a tribunali a quo obtinere nequeat, interim termini non decurrunt ...')`
+
+**Textus Vigens (Official Latin):**
+
+> Can. 1315 - § 1. Ad prosequendam appellationem requiritur et sufficit, ut pars ministerium iudicis superioris invocet ad impugnatae sententiae emendationem adiuncto exemplari huius sententiae et indicatis appellationis rationibus. § 2. Interea iudex, a quo sententia lata est, debet actorum exemplar fide facta a notario de eius authenticitate ad tribunal superius mittere; si acta scripta sunt lingua tribunali appellationis ignota, vertantur in aliam eidem tribunali cognitam cautelis adhibitis, ut de fideli versione constet.
+
+**Textus Emendatus Propositus:**
+
+> Can. 1315 - § 1. Ad prosequendam appellationem requiritur et sufficit, ut pars ministerium iudicis superioris invocet ad impugnatae sententiae emendationem adiuncto exemplari huius sententiae et indicatis appellationis rationibus. § 2. Interea iudex, a quo sententia lata est, debet actorum exemplar fide facta a notario de eius authenticitate ad tribunal superius mittere; si acta scripta sunt lingua tribunali appellationis ignota, vertantur in aliam eidem tribunali cognitam cautelis adhibitis, ut de fideli versione constet. § 3. Quod si pars exemplar impugnatae sententiae intra utile tempus a tribunali a quo obtinere nequeat, interim termini non decurrunt, et impedimentum significandum est iudici appellationis, qui iudicem a quo praecepto obstringat officio suo quam primum satisfaciendi.
+
+**Canonical Rationale:** Automated 710-canon processual auditing isolated exact delta = 3 in tempus utile clauses across CIC Book VII (14 canons) and CCEO (11 canons): alongside the well-known administrative recourse differences (CIC cc. 1734, 1737 vs. CCEO cc. 999, 1001), CCEO c. 1315 omitted CIC c. 1634 §2's express statutory tolling rule when the tribunal a quo fails to deliver a copy of the impugned sentence within the 1-month prosecution window. Appending the exact CIC c. 1634 §2 safeguard as a new § 3 (leaving existing § 1 and § 2—including § 2's Eastern language-translation authenticity norm—unnumbered and untouched) eliminates day-31 forfeiture with zero pointer drift.
+
+- **Lean 4 Witness Theorem(s):** `CanonLaw.ConsecratedAndProcessualAudit.proc03_witness_appeal_prosecution_tolling_omission_c1315`, `CanonLaw.ConsecratedAndProcessualAudit.proc03_universal_cic_c1634_2_tolls_when_copy_withheld`
+- **Lean 4 Patch / Invariant Theorem(s):** `CanonLaw.AmendmentDossierV4.proposal27_repairs_appeal_prosecution_withheld_copy_tolling`, `CanonLaw.AmendmentDossierV4.proposal27_universal_prosecution_parity_and_zero_regression`
+- **Zero-Regression Verification:** Strictly preserves the 1-month prosecution peremptory bar whenever the sentence copy is timely furnished, preserves existing c. 1315 §2 numbering and translation-authenticity rules, and leaves 15-useful-day appeal interposition (c. 1311 §1) untouched.
+
+### AP-6.3 (Proposal #28) — `CCEO cc. 497 §§1, 3, 551`: Harmonize 2019 Communis Vita 12-Month Illegitimate-Absence Dismissal Ground Into CCEO While Safeguarding Secular Institutes and Eastern Monastic Traditions
+
+- **Code:** `CCEO` | **Origin:** Communis Vita (Mar 19, 2019) amending CIC cc. 694 §1 n. 3° & 729 without a parallel CCEO amendment
+- **Affected Reference:** `CCEO cc. 497 §§1, 3, 551 vs. CIC cc. 694 §1 n. 3°, 729`: `CCEO c. 497 §1 lists only nn. 1°–2° (omitting 12-month continuous illegitimate absence + irreperibility)` -> `CCEO c. 497 §1 n. 3° & §3 (with immediate-authority confirmation and express c. 568 secular-institute carve-out in c. 551)`
+
+**Textus Vigens (Official Latin):**
+
+> Can. 497 - § 1. Ipso iure dimissus a monasterio habendus est sodalis qui: 1° fidem catholicam publice abiecit; 2° matrimonium celebravit vel etiam civiliter tantum attentavit. § 2. His in casibus Superior monasterii sui iuris consulto suo consilio sine mora collectis probationibus declarationem facti emittat, ut iuridice constet de dimissione, atque quam primum de re auctoritatem, cui monasterium immediate subiectum est, certiorem faciat. [Can. 551 - Quae de dimissione vel de eiectione in cann. 497 et 498 praescribuntur, valent etiam de sodalibus ordinum vel congregationum; ...]
+
+**Textus Emendatus Propositus:**
+
+> Can. 497 - § 1. Ipso iure dimissus a monasterio habendus est sodalis qui: 1° fidem catholicam publice abiecit; 2° matrimonium celebravit vel etiam civiliter tantum attentavit; 3° a monasterio illegitime absens fuerit duodecim continuos menses, prae oculis habita eiusdem sodalis irreperibilitate. § 2. His in casibus Superior monasterii sui iuris consulto suo consilio sine mora collectis probationibus declarationem facti emittat, ut iuridice constet de dimissione, atque quam primum de re auctoritatem, cui monasterium immediate subiectum est, certiorem faciat. § 3. In casu de quo in § 1, n. 3, talis declaratio, ut iuridice constet, ab auctoritate, cui monasterium immediate subiectum est, confirmari debet, salvis praescriptis cann. 491, 493 et 547, § 3. [Can. 551 - Quae de dimissione vel de eiectione in cann. 497 et 498 praescribuntur, valent etiam de sodalibus ordinum vel congregationum, exclusis institutis saecularibus de quibus in can. 568; in casu can. 497, § 1, n. 3 declaratio confirmari debet ab auctoritate, cui ordo vel congregatio immediate subiectus est.]
+
+**Canonical Rationale:** In 2019, the motu proprio Communis Vita resolved a major pastoral difficulty for Latin religious institutes by adding CIC c. 694 §1 n. 3° (12 continuous months of illegitimate absence with irreperibility, confirmed by the Holy See or Diocesan Bishop per §3) while expressly excluding secular institutes under c. 729. No parallel enactment was issued for CCEO cc. 497 §1 and 551, leaving Eastern monasteries and religious institutes unable to resolve prolonged untraceable absences without a full formal dismissal proceeding. Adopting n. 3° with confirmation by the immediate Eastern authority (Eparchial Bishop, Patriarch, or Apostolic See per cc. 435–438, 505), expressly excluding secular institutes (c. 568), and preserving cc. 491, 493, and 547 §3 achieves full dual-code parity while honoring Eastern hierarchical autonomy and monastic traditions.
+
+- **Lean 4 Witness Theorem(s):** `CanonLaw.ConsecratedAndProcessualAudit.consec01_witness_communis_vita_12mo_split`, `CanonLaw.ConsecratedAndProcessualAudit.consec01_universal_communis_vita_non_secular_split`
+- **Lean 4 Patch / Invariant Theorem(s):** `CanonLaw.AmendmentDossierV4.proposal28_repairs_communis_vita_12mo_absence_split`, `CanonLaw.AmendmentDossierV4.proposal28_universal_communis_vita_parity_and_safeguards`
+- **Zero-Regression Verification:** Strictly excludes secular institutes (CCEO c. 568, matching CIC c. 729), preserves immediate Eastern authority confirmation (Eparchial Bishop / Patriarch / Apostolic See), preserves Eastern monastic traditions (CCEO cc. 491, 493), and preserves mental-incapacity protection (CCEO c. 547 §3).
+
+---
+
+## Part IV — `vatican.va` Official Latin Web Edition Synchronization Checklist (38 Unique Canons)
+
+> **Editorial Notice:** STRICTLY NON-LEGISLATIVE WEB-PUBLISHING MAINTENANCE: All 38 unique canons below are already validly promulgated and in force in the Acta Apostolicae Sedis (2015 Mitis et Misericors Iesus; 2022 Competentias quasdam decernere). Only the HTML Latin text files published on vatican.va have not yet been synchronized with the promulgated motu proprio texts. The 8 Consecrated Life canons (WL-06..WL-08 and WL-12..WL-16) are independently re-confirmed by CanonLaw.ConsecratedAndProcessualAudit and strictly deduplicated within the 38-canon total.
+
+Verified against live `vatican.va` Latin code files (`CanonLaw.FullCorpusAudit.vatican_web_edition_lag_exact_counts`): **10 CIC canons** + **28 CCEO canons** = **38 unique canons** across **18 checkpoints** (with the **8-canon** 2022 *Competentias* Arts. 5–7 Consecrated Life subset `WL-06..WL-08, WL-12..WL-16` independently re-confirmed by `CanonLaw.ConsecratedAndProcessualAudit.consec05_competentias_2022_eight_consecrated_web_lags`, strictly deduplicated).
 
 | ID | Code | Promulgated Enactment | Year | Canon Scope | Canons | Observed Live `vatican.va` Lag |
 | :--- | :--- | :--- | ---: | :--- | ---: | :--- |
@@ -537,17 +601,17 @@ Verified against live `vatican.va` Latin code files (`CanonLaw.FullCorpusAudit.v
 | `WL-03` | `CIC` | Competentias quasdam decernere (Art. 2) | 2022 | `c. 242 §1` | 1 | still displays approbanda instead of confirmanda |
 | `WL-04` | `CIC` | Competentias quasdam decernere (Art. 3) | 2022 | `c. 265` | 1 | still omits public clerical association with incardination faculty |
 | `WL-05` | `CIC` | Competentias quasdam decernere (Art. 4) | 2022 | `c. 604 §3` | 1 | still omits newly added § 3 on associations of consecrated virgins |
-| `WL-06` | `CIC` | Competentias quasdam decernere (Art. 5) | 2022 | `c. 686 §1` | 1 | still displays triennium instead of quinquennium (3 yr -> 5 yr) |
-| `WL-07` | `CIC` | Competentias quasdam decernere (Art. 6) | 2022 | `c. 688 §2` | 1 | still retains diocesan-bishop confirmation requirement for temporary-vow departure |
-| `WL-08` | `CIC` | Competentias quasdam decernere (Art. 7) | 2022 | `c. 699 §2` | 1 | still assigns autonomous-monastery dismissal to Episcopum dioecesanum |
+| `WL-06` | `CIC` | Competentias quasdam decernere (Art. 5) | 2022 | `c. 686 §1` | 1 | still displays triennium instead of quinquennium (3 yr -> 5 yr) *(re-confirmed in Consecrated Life audit)* |
+| `WL-07` | `CIC` | Competentias quasdam decernere (Art. 6) | 2022 | `c. 688 §2` | 1 | still retains diocesan-bishop confirmation requirement for temporary-vow departure *(re-confirmed in Consecrated Life audit)* |
+| `WL-08` | `CIC` | Competentias quasdam decernere (Art. 7) | 2022 | `c. 699 §2` | 1 | still assigns autonomous-monastery dismissal to Episcopum dioecesanum *(re-confirmed in Consecrated Life audit)* |
 | `WL-09` | `CIC` | Competentias quasdam decernere (Art. 8) | 2022 | `c. 775 §2` | 1 | still displays approbatione instead of confirmatione |
 | `WL-10` | `CIC` | Competentias quasdam decernere (Art. 9) | 2022 | `c. 1308 §1` | 1 | still reserves Mass-obligation reduction to Apostolic See instead of Diocesan Bishop |
 | `WL-11` | `CIC` | Competentias quasdam decernere (Art. 10) | 2022 | `c. 1310 §1` | 1 | still requires express founder grant for Ordinary modification of pious wills |
-| `WL-12` | `CCEO` | Competentias quasdam decernere (Art. 5) | 2022 | `CCEO c. 489 §2` | 1 | still displays triennium instead of quinquennium |
-| `WL-13` | `CCEO` | Competentias quasdam decernere (Art. 6) | 2022 | `CCEO c. 496` | 1 | still retains abrogated § 2 |
-| `WL-14` | `CCEO` | Competentias quasdam decernere (Art. 7) | 2022 | `CCEO c. 499` | 1 | still requires eparchial-bishop confirmation of temporary-vow dismissal |
-| `WL-15` | `CCEO` | Competentias quasdam decernere (Art. 6) | 2022 | `CCEO c. 546 §2` | 1 | still requires eparchial-bishop confirmation for temporary-vow departure |
-| `WL-16` | `CCEO` | Competentias quasdam decernere (Art. 7) | 2022 | `CCEO c. 552 §1` | 1 | still displays pre-2022 c. 552 §1 wording |
+| `WL-12` | `CCEO` | Competentias quasdam decernere (Art. 5) | 2022 | `CCEO c. 489 §2` | 1 | still displays triennium instead of quinquennium *(re-confirmed in Consecrated Life audit)* |
+| `WL-13` | `CCEO` | Competentias quasdam decernere (Art. 6) | 2022 | `CCEO c. 496` | 1 | still retains abrogated § 2 *(re-confirmed in Consecrated Life audit)* |
+| `WL-14` | `CCEO` | Competentias quasdam decernere (Art. 7) | 2022 | `CCEO c. 499` | 1 | still requires eparchial-bishop confirmation of temporary-vow dismissal *(re-confirmed in Consecrated Life audit)* |
+| `WL-15` | `CCEO` | Competentias quasdam decernere (Art. 6) | 2022 | `CCEO c. 546 §2` | 1 | still requires eparchial-bishop confirmation for temporary-vow departure *(re-confirmed in Consecrated Life audit)* |
+| `WL-16` | `CCEO` | Competentias quasdam decernere (Art. 7) | 2022 | `CCEO c. 552 §1` | 1 | still displays pre-2022 c. 552 §1 wording *(re-confirmed in Consecrated Life audit)* |
 | `WL-17` | `CCEO` | Competentias quasdam decernere (Art. 9) | 2022 | `CCEO c. 1052 §1` | 1 | still reserves Divine Liturgy reduction to Apostolic See |
 | `WL-18` | `CCEO` | Competentias quasdam decernere (Art. 10) | 2022 | `CCEO c. 1054 §1` | 1 | still requires express founder grant for Hierarch modification of pious wills |
 
@@ -555,7 +619,7 @@ Verified against live `vatican.va` Latin code files (`CanonLaw.FullCorpusAudit.v
 
 ## Section V — Explicit Non-Amendment Ledger: Preserved Intentional Eastern Canonical Traditions
 
-Consistent with Vatican II's *Orientalium Ecclesiarum* and the stated principles of the 1990 CCEO and 2023 *Vocare Peccatores*, the following twelve distinctive Eastern Catholic institutions are **intentionally excluded** from legislative harmonization. `CanonLaw.AmendmentDossier`, `CanonLaw.AmendmentDossierV2`, and `CanonLaw.AmendmentDossierV3` prove mechanically that zero proposals across all five tiers (Proposals `#1–#25`) modify any canon below.
+Consistent with Vatican II's *Orientalium Ecclesiarum* and the stated principles of the 1990 CCEO and 2023 *Vocare Peccatores*, the following twelve distinctive Eastern Catholic institutions are **intentionally excluded** from legislative harmonization. `CanonLaw.AmendmentDossier`, `CanonLaw.AmendmentDossierV2`, `CanonLaw.AmendmentDossierV3`, and `CanonLaw.AmendmentDossierV4` prove mechanically that zero proposals across all six tiers (Proposals `#1–#28`) modify any canon below.
 
 | ID | CCEO Canon(s) | Preserved Eastern Institution | Verified Lean Reference |
 | :--- | :--- | :--- | :--- |
