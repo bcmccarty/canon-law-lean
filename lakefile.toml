@@ -4,3 +4,11 @@ defaultTargets = ["CanonLaw"]
 
 [[lean_lib]]
 name = "CanonLaw"
+
+[[lean_exe]]
+name = "canon-smt"
+root = "MainSMT"
+
+[[lean_exe]]
+name = "canon-cli"
+root = "MainCLI"

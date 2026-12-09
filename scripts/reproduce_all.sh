@@ -64,7 +64,7 @@ echo
 # ------------------------------------------------------------------------------
 # Step 1: Re-run all 9 Python / Z3 empirical audit & certificate generators
 # ------------------------------------------------------------------------------
-echo "[1/4] Re-running Python / Z3 empirical audit & certificate scripts (9/9)..."
+echo "[1/5] Re-running Python / Z3 empirical audit & certificate scripts (9/9)..."
 PYTHON_BIN="$(find_z3_python || true)"
 if [[ -z "$PYTHON_BIN" ]]; then
   echo "ERROR: Could not locate a Python 3 interpreter with z3-solver installed." >&2
@@ -135,41 +135,89 @@ echo "            particular_law_report.json SHA-256: ${PARTLAW_JSON_AFTER:0:16}
 echo
 
 # ------------------------------------------------------------------------------
-# Step 2: Build the full 41-file Lean 4 library (0 errors, 0 warnings)
+# Step 2: Build the full 44-file Lean 4 library & native executables (0 warnings)
 # ------------------------------------------------------------------------------
 if [[ "$CLEAN_BUILD" -eq 1 ]]; then
-  echo "[2/4] Running clean Lean 4 build (lake clean && lake build)..."
+  echo "[2/5] Running clean Lean 4 build (lake clean && lake build && lake build canon-smt canon-cli)..."
   lake clean
 else
-  echo "[2/4] Running Lean 4 build (lake build)..."
+  echo "[2/5] Running Lean 4 build (lake build && lake build canon-smt canon-cli)..."
 fi
 
 BUILD_LOG="$(mktemp)"
 AXIOM_LOG="$(mktemp)"
-trap 'rm -f "$BUILD_LOG" "$AXIOM_LOG"' EXIT
-lake build 2>&1 | tee "$BUILD_LOG"
+SMT_TMP_JSON="$(mktemp)"
+trap 'rm -f "$BUILD_LOG" "$AXIOM_LOG" "$SMT_TMP_JSON"' EXIT
+{
+  lake build
+  lake build canon-smt canon-cli
+} 2>&1 | tee "$BUILD_LOG"
 
 WARN_COUNT="$(grep -cE '(^|: )warning:' "$BUILD_LOG" || true)"
 if [[ "$WARN_COUNT" -ne 0 ]]; then
   echo "ERROR: lake build emitted $WARN_COUNT warning(s)." >&2
   exit 1
 fi
-echo "      PASS: lake build succeeded with 0 errors and 0 warnings."
+echo "      PASS: lake build and native executables (canon-smt, canon-cli) succeeded with 0 errors and 0 warnings."
 echo
 
 # ------------------------------------------------------------------------------
-# Step 3: Static soundness scan across all 41 Lean files
+# Step 3: Run native Lean 4 executables (canon-smt 12/12 Z3 + canon-cli checks)
 # ------------------------------------------------------------------------------
-echo "[3/4] Running static soundness scan across all Lean files..."
+echo "[3/5] Running native Lean 4 executables (lake exe canon-smt & lake exe canon-cli)..."
+if ! command -v z3 >/dev/null 2>&1; then
+  echo "ERROR: z3 CLI binary not found in PATH (required by canon-smt)." >&2
+  exit 1
+fi
+Z3_CLI_VER="$(z3 --version)"
+SMT_EXPORT_BEFORE="$(sha256_file tools/lean_smt_export_report.json)"
+if [[ "$Z3_CLI_VER" == *"5.3.0"* ]]; then
+  lake exe canon-smt >/dev/null
+  SMT_EXPORT_AFTER="$(sha256_file tools/lean_smt_export_report.json)"
+  check_hash "tools/lean_smt_export_report.json" "$SMT_EXPORT_BEFORE" "$SMT_EXPORT_AFTER"
+  SMT_REPORT_USED="tools/lean_smt_export_report.json"
+  SMT_HASH_MSG="SHA-256 : ${SMT_EXPORT_AFTER:0:16}... (bit-for-bit match)"
+else
+  lake exe canon-smt --out "$SMT_TMP_JSON" >/dev/null
+  SMT_REPORT_USED="$SMT_TMP_JSON"
+  SMT_HASH_MSG="12/12 verified ($Z3_CLI_VER)"
+fi
+"$PYTHON_BIN" - "$SMT_REPORT_USED" <<'PYEOF'
+import json, sys
+rep = json.load(open(sys.argv[1], encoding="utf-8"))
+assert rep["total_queries"] == 12, rep["total_queries"]
+assert rep["passed_queries"] == 12, rep["passed_queries"]
+assert rep["all_passed"] is True, rep["all_passed"]
+PYEOF
+
+lake exe canon-cli lookup cic 1078 | grep -q "CanonLaw.Marriage"
+lake exe canon-cli lookup cceo 1380 | grep -q "CanonLaw.FullCorpusAudit"
+lake exe canon-cli dossier | grep -q "17"
+lake exe canon-cli conclave --age-at-vacancy 79 --ballots 35 --votes-for 80 --total-electors 120 --post2007 | grep -q "VALID ELECTION"
+lake exe canon-cli particular --jurisdiction germany --feast assumption --day monday --kirchenaustritt | grep -q "1117"
+lake exe canon-cli open-texture false open moral false | grep -q "KNOWN FALSE"
+lake exe canon-cli stats | grep -q "3298"
+
+echo "      PASS: lake exe canon-smt verified 12/12 QF_LIA queries ($SMT_HASH_MSG)."
+echo "      PASS: lake exe canon-cli passed 7/7 subcommand smoke checks."
+echo
+
+# ------------------------------------------------------------------------------
+# Step 4: Static soundness scan across all 46 Lean files (44 library + 2 exe)
+# ------------------------------------------------------------------------------
+echo "[4/5] Running static soundness scan across all Lean files (44 library + 2 exe)..."
 STATIC_SUMMARY="$("$PYTHON_BIN" - <<'PYEOF'
 import glob, re, sys
 
-files = sorted(["CanonLaw.lean"] + glob.glob("CanonLaw/*.lean"))
+lib_files = sorted(["CanonLaw.lean"] + glob.glob("CanonLaw/*.lean"))
+exe_files = sorted(["MainSMT.lean", "MainCLI.lean"])
+files = lib_files + exe_files
 forbidden = [
     "sorry", "admit", "axiom", "unsafe", "partial",
     "implemented_by", "extern", "native_decide", "opaque",
 ]
 
+lib_lines = 0
 total_lines = 0
 declared_thms = 0
 public_thms = 0
@@ -224,7 +272,10 @@ def strip_comments_and_strings(src: str) -> str:
 
 for path in files:
     raw = open(path, encoding="utf-8").read()
-    total_lines += len(raw.splitlines())
+    nlines = len(raw.splitlines())
+    total_lines += nlines
+    if path in lib_files:
+        lib_lines += nlines
     cleaned = strip_comments_and_strings(raw)
     declared_thms += len(re.findall(r"^(?:(?:private|protected|@\[[^\]]+\])\s+)*theorem\s+", cleaned, re.M))
     public_thms += len(re.findall(r"^(?:(?:protected|@\[[^\]]+\])\s+)*theorem\s+", cleaned, re.M))
@@ -238,16 +289,16 @@ if hits:
         print("FAIL:", h, file=sys.stderr)
     sys.exit(1)
 
-print(f"FILES={len(files)} LINES={total_lines} DECLARED_THMS={declared_thms} PUBLIC_THMS={public_thms} FORBIDDEN_HITS=0")
+print(f"LIB_FILES={len(lib_files)} LIB_LINES={lib_lines} TOTAL_FILES={len(files)} TOTAL_LINES={total_lines} DECLARED_THMS={declared_thms} PUBLIC_THMS={public_thms} FORBIDDEN_HITS=0")
 PYEOF
 )"
 echo "      PASS: $STATIC_SUMMARY"
 echo
 
 # ------------------------------------------------------------------------------
-# Step 4: Exhaustive Lean.collectAxioms kernel audit across all 41 files
+# Step 5: Exhaustive Lean.collectAxioms kernel audit across all 44 library files
 # ------------------------------------------------------------------------------
-echo "[4/4] Running exhaustive Lean.collectAxioms audit across all compiled constants..."
+echo "[5/5] Running exhaustive Lean.collectAxioms audit across all compiled constants..."
 lake env lean --stdin >"$AXIOM_LOG" <<'LEANEOF'
 import Lean
 import CanonLaw
@@ -309,7 +360,8 @@ echo "========================================================================"
 printf "  %-34s | %s\n" "Check" "Result"
 printf "  %-34s-+-%s\n" "----------------------------------" "------------------------------------"
 printf "  %-34s | %s\n" "Z3 SMT, Corpus & Dossier (9/9)" "PASS (Z3 $Z3_VER, deterministic)"
-printf "  %-34s | %s\n" "Lean 4 Build (v4.35.0)" "PASS (0 errors, 0 warnings)"
+printf "  %-34s | %s\n" "Lean 4 Build + Executables" "PASS (44 lib + 2 exe, 0 errors, 0 warnings)"
+printf "  %-34s | %s\n" "Native canon-smt & canon-cli" "PASS (12/12 QF_LIA Z3 + 7/7 CLI subcommands)"
 printf "  %-34s | %s\n" "Static Soundness Scan" "PASS ($STATIC_SUMMARY)"
 printf "  %-34s | %s\n" "Exhaustive Lean.collectAxioms" "PASS ($AUDITED_CONSTS consts, $AUDITED_THMINFO thmInfo, 0 bad)"
 printf "  %-34s | %s\n" "Kernel Axioms Used" "$USED_AXIOMS"

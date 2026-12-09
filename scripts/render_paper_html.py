@@ -333,6 +333,9 @@ MATH_SYMBOLS = [
     (r"\neg", "¬"),
     (r"\forall", "∀"),
     (r"\exists", "∃"),
+    (r"\top", "⊤"),
+    (r"\bot", "⊥"),
+    (r"\mid", "∣"),
     (r"\alpha", "α"),
     (r"\beta", "β"),
     (r"\gamma", "γ"),
@@ -452,7 +455,10 @@ def render_math(expr: str, display: bool = False) -> str:
 
     # Replace known math symbols before HTML escaping
     for latex_tok, uni in MATH_SYMBOLS:
-        s = re.sub(re.escape(latex_tok) + r"(?![A-Za-z])", uni, s)
+        if latex_tok[-1].isalpha():
+            s = re.sub(re.escape(latex_tok) + r"(?![A-Za-z])", uni, s)
+        else:
+            s = s.replace(latex_tok, uni)
 
     # Handle braced sub/superscripts
     while "_{" in s:
@@ -472,8 +478,8 @@ def render_math(expr: str, display: bool = False) -> str:
     # Italicize standalone single Latin math variables
     s = re.sub(r"(?<![A-Za-z0-9@])([A-Za-z])(?![A-Za-z0-9@])", r"<var>\1</var>", s)
 
-    for k, frag in enumerate(stashed):
-        s = s.replace(f"@@M{k}@@", frag)
+    for k in range(len(stashed) - 1, -1, -1):
+        s = s.replace(f"@@M{k}@@", stashed[k])
 
     if display:
         return f'<div class="math-display">{s}</div>'
@@ -1464,6 +1470,9 @@ def audit_html(html_text: str) -> List[str]:
         leaked.append(m.group(0))
     # Check for unresolved [sec:...] / [tab:...] / [lst:...] / [thm:...] refs
     for m in re.finditer(r"\[(?:sec|tab|lst|thm):[^\]]+\]", body_no_code):
+        leaked.append(m.group(0))
+    # Check for any unexpanded internal renderer placeholders (e.g. @@M1@@)
+    for m in re.finditer(r"@@[A-Z0-9_]+@@", body_no_code):
         leaked.append(m.group(0))
     return sorted(set(leaked))
 

@@ -13,13 +13,44 @@ const ENACTMENT_KIND_META: Record<string, { tag: string; tone: 'pass' | 'warn' |
   dicasterialNote: { tag: 'DICASTERIAL NOTE', tone: 'neutral' },
 }
 
+const LEAN_SMT_THEOREM_BY_ID: Record<string, string> = {
+  'Q1-SAT': 'q1_sat_witness_verified',
+  'Q1-UNSAT': 'q1_unsat_universal',
+  'Q2-SAT': 'q2_sat_witness_verified',
+  'Q2-UNSAT': 'q2_unsat_universal',
+  'Q3-SAT': 'q3_sat_witness_verified',
+  'Q3-UNSAT': 'q3_unsat_universal',
+  'Q4-SAT': 'q4_sat_witness_verified',
+  'Q4-UNSAT': 'q4_unsat_universal',
+  'Q5-SAT': 'q5_sat_witness_verified',
+  'Q5-UNSAT': 'q5_unsat_universal',
+  'Q6-SAT': 'q6_sat_witness_verified',
+  'Q6-UNSAT': 'q6_unsat_universal',
+}
+
+function renderBreakableIdent(ident: string) {
+  const parts = ident.split(/(_|\.)/)
+  return parts.map((part, idx) =>
+    part === '_' || part === '.' ? (
+      <React.Fragment key={idx}>
+        {part}
+        <wbr />
+      </React.Fragment>
+    ) : (
+      <React.Fragment key={idx}>{part}</React.Fragment>
+    )
+  )
+}
+
 export const SmtAndLatinView: React.FC<SmtAndLatinViewProps> = ({ data, onJumpToTheorem }) => {
   const smt = data.smtReport ?? null
+  const leanSmt = data.leanSmtExportReport ?? null
   const latin = data.latinCorpus ?? null
 
   const [anchorQuery, setAnchorQuery] = useState<string>('')
   const [bookFilter, setBookFilter] = useState<string>('ALL')
   const [copiedSmt, setCopiedSmt] = useState<boolean>(false)
+  const [copiedDirectSmt, setCopiedDirectSmt] = useState<boolean>(false)
 
   const enactmentTitleMap = useMemo(() => {
     const map = new Map<string, string>()
@@ -48,6 +79,16 @@ export const SmtAndLatinView: React.FC<SmtAndLatinViewProps> = ({ data, onJumpTo
     })
   }, [latin, anchorQuery, bookFilter])
 
+  const directSmtLeanCheckSnippet = `-- Terminal verification (emits QF_LIA directly from Lean 4 AST and pipes to Z3 5.3.0):
+--   lake exe canon-smt
+
+import CanonLaw.SMTExport
+open CanonLaw.SMTExport
+
+#check allQueries_counts
+#check allQueries_emit_valid_directives
+#check all_twelve_queries_kernel_certified`
+
   const smtLeanCheckSnippet = `import CanonLaw.SMTCertificates
 open CanonLaw.SMTCertificates
 
@@ -61,7 +102,169 @@ open CanonLaw.SMTCertificates
   return (
     <div className="space-y-10">
       {/* ═══════════════════════════════════════════════════════════════════ */}
-      {/* SECTION 1: Z3 SMT SYNTHESIS & LEAN 4 KERNEL CERTIFICATES           */}
+      {/* SECTION 1: DIRECT LEAN 4 -> SMT-LIB2 COMPILER (lake exe canon-smt) */}
+      {/* ═══════════════════════════════════════════════════════════════════ */}
+      {leanSmt && (
+        <section className="space-y-4">
+          <div className="border-b pb-2" style={{ borderColor: 'var(--ink)' }}>
+            <h3 className="text-[18px] font-bold" style={{ color: 'var(--ink)' }}>
+              Direct Lean 4 → SMT-LIB2 Export &amp; Native Z3 Verification
+            </h3>
+            <p className="text-[14px]" style={{ color: 'var(--ink-secondary)' }}>
+              Single-source deeply embedded <code className="font-mono-code text-[12.5px]">{leanSmt.logic}</code> AST
+              in <code className="font-mono-code text-[12.5px]">CanonLaw/SMTExport.lean</code> compiled directly to
+              SMT-LIB2 and verified by <code className="font-mono-code text-[12.5px]">lake exe canon-smt</code> against{' '}
+              {leanSmt.z3_version} ({leanSmt.passed_queries}/{leanSmt.total_queries} PASS:{' '}
+              {leanSmt.sat_queries} SAT witnesses and {leanSmt.unsat_queries} UNSAT invariants;{' '}
+              <code className="font-mono-code text-[12px]">smt.random_seed={leanSmt.smt_random_seed}</code>), closing the
+              Python/Lean dual-encoding gap.
+            </p>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table
+              className="w-full table-fixed border-collapse text-left text-[13.5px]"
+              style={{
+                borderTop: '2px solid var(--ink)',
+                borderBottom: '2px solid var(--ink)',
+                backgroundColor: 'var(--bg)',
+              }}
+            >
+              <thead>
+                <tr style={{ borderBottom: '1px solid var(--ink)', color: 'var(--ink-secondary)' }}>
+                  <th className="w-[10%] py-2 pr-3 font-bold">Query</th>
+                  <th className="w-[41%] py-2 pr-3 font-bold">Canonical Encoding &amp; Emitted SMT-LIB2</th>
+                  <th className="w-[27%] py-2 pr-3 font-bold">Native Z3 Output</th>
+                  <th className="w-[22%] py-2 font-bold">Lean 4 Kernel Proof</th>
+                </tr>
+              </thead>
+              <tbody>
+                {leanSmt.results.map((r, idx) => {
+                  const thm = LEAN_SMT_THEOREM_BY_ID[r.id]
+                  const isSat = r.actual.toLowerCase() === 'sat'
+                  return (
+                    <tr
+                      key={r.id}
+                      style={{
+                        borderBottom:
+                          idx === leanSmt.results.length - 1 ? undefined : '1px solid var(--rule-subtle)',
+                      }}
+                    >
+                      <td
+                        className="whitespace-nowrap py-2.5 pr-3 align-top font-mono-code font-bold"
+                        style={{ color: 'var(--accent)' }}
+                      >
+                        {r.id}
+                      </td>
+                      <td className="py-2.5 pr-3 align-top">
+                        <div className="font-bold" style={{ color: 'var(--ink)' }}>
+                          {r.title}
+                        </div>
+                        <div className="mt-0.5 font-mono-code text-[11.5px]" style={{ color: 'var(--ink-muted)' }}>
+                          {r.canons} · {r.int_vars.length} Int / {r.bool_vars.length} Bool
+                        </div>
+                        <details className="details-90s mt-1.5">
+                          <summary className="text-[12px]">
+                            <span className="details-caret font-mono-code">Emitted QF_LIA SMT-LIB2</span>
+                          </summary>
+                          <pre
+                            className="overflow-x-auto p-2 font-mono-code text-[11.5px] leading-snug"
+                            style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--ink)' }}
+                          >
+                            {r.smtlib2}
+                          </pre>
+                        </details>
+                      </td>
+                      <td className="py-2.5 pr-3 align-top">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className={`rect-tag ${isSat ? 'rect-tag-warn' : 'rect-tag-pass'}`}>
+                            {r.actual.toUpperCase()}
+                          </span>
+                          <span className={`rect-tag ${r.passed ? 'rect-tag-pass' : 'rect-tag-fail'}`}>
+                            {r.passed ? 'PASS' : 'FAIL'}
+                          </span>
+                        </div>
+                        <div
+                          className="mt-1 break-words font-mono-code text-[11.5px] leading-snug [overflow-wrap:anywhere]"
+                          style={{ color: 'var(--ink-secondary)' }}
+                        >
+                          {r.model_summary
+                            ? r.model_summary
+                            : 'Universal invariant proved across all integer & boolean environments.'}
+                        </div>
+                      </td>
+                      <td className="py-2.5 align-top">
+                        {thm ? (
+                          <button
+                            type="button"
+                            onClick={() => onJumpToTheorem(thm, 'SMTExport')}
+                            className="cursor-pointer break-words text-left font-mono-code text-[11.5px] leading-snug underline [overflow-wrap:anywhere]"
+                            style={{ color: 'var(--accent)' }}
+                          >
+                            {renderBreakableIdent(thm)}{'\u00A0'}↗
+                          </button>
+                        ) : (
+                          <span className="font-mono-code text-[11.5px]" style={{ color: 'var(--ink-muted)' }}>
+                            —
+                          </span>
+                        )}
+                      </td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px]">
+            <span className="font-bold" style={{ color: 'var(--ink-secondary)' }}>
+              Verified exporter theorems:
+            </span>
+            {[
+              'all_twelve_queries_kernel_certified',
+              'allQueries_counts',
+              'allQueries_emit_valid_directives',
+            ].map((thm) => (
+              <button
+                key={thm}
+                type="button"
+                onClick={() => onJumpToTheorem(thm, 'SMTExport')}
+                className="cursor-pointer font-mono-code text-[12px] underline"
+                style={{ color: 'var(--accent)' }}
+              >
+                {thm}{'\u00A0'}↗
+              </button>
+            ))}
+          </div>
+
+          <details className="details-90s">
+            <summary>
+              <span className="details-caret">
+                Lean 4 <code className="font-mono-code text-[12.5px]">lake exe canon-smt</code> &amp;{' '}
+                <code className="font-mono-code text-[12.5px]">#check</code>
+              </span>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.preventDefault()
+                  navigator.clipboard?.writeText(directSmtLeanCheckSnippet)
+                  setCopiedDirectSmt(true)
+                  setTimeout(() => setCopiedDirectSmt(false), 1400)
+                }}
+                className="btn-90s font-mono-code text-[11.5px]"
+              >
+                {copiedDirectSmt ? '✓ Copied' : 'Copy Lean'}
+              </button>
+            </summary>
+            <div className="p-2.5">
+              <LeanCodeBlock code={directSmtLeanCheckSnippet} />
+            </div>
+          </details>
+        </section>
+      )}
+
+      {/* ═══════════════════════════════════════════════════════════════════ */}
+      {/* SECTION 2: Z3 SMT SYNTHESIS & LEAN 4 KERNEL CERTIFICATES           */}
       {/* ═══════════════════════════════════════════════════════════════════ */}
       <section className="space-y-4">
         <div className="border-b pb-2" style={{ borderColor: 'var(--ink)' }}>
@@ -139,10 +342,10 @@ open CanonLaw.SMTCertificates
                               key={thm}
                               type="button"
                               onClick={() => onJumpToTheorem(thm, 'SMTCertificates')}
-                              className="cursor-pointer text-left font-mono-code text-[11.5px] underline"
+                              className="cursor-pointer break-words text-left font-mono-code text-[11.5px] leading-snug underline [overflow-wrap:anywhere]"
                               style={{ color: 'var(--accent)' }}
                             >
-                              {thm} ↗
+                              {renderBreakableIdent(thm)}{'\u00A0'}↗
                             </button>
                           ))}
                         </div>
@@ -266,10 +469,10 @@ open CanonLaw.SMTCertificates
                   key={thm}
                   type="button"
                   onClick={() => onJumpToTheorem(thm, 'LatinAnchors')}
-                  className="font-mono-code text-[12.5px] underline"
+                  className="cursor-pointer font-mono-code text-[12.5px] underline"
                   style={{ color: 'var(--accent)' }}
                 >
-                  {thm} ↗
+                  {thm}{'\u00A0'}↗
                 </button>
               ))}
             </div>
@@ -378,7 +581,7 @@ open CanonLaw.SMTCertificates
                           className="cursor-pointer break-words text-left font-mono-code text-[12px] leading-snug underline [overflow-wrap:anywhere]"
                           style={{ color: 'var(--accent)' }}
                         >
-                          {a.leanModule}.<wbr />{a.keyPredicate} ↗
+                          {a.leanModule}.<wbr />{renderBreakableIdent(a.keyPredicate)}{'\u00A0'}↗
                         </button>
                       </td>
                     </tr>

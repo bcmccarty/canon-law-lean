@@ -9,6 +9,14 @@ interface AuditManifestProps {
 export const AuditManifest: React.FC<AuditManifestProps> = ({ data, onOpenModule }) => {
   const { verification, stats, modules, rootModule } = data
   const safety = verification?.safetyAudit ?? stats.staticSafety
+  const nativeExecMeta = verification?.nativeExecutables
+  const nativeExecutables = nativeExecMeta?.executables ?? []
+  const execFileCount = nativeExecMeta?.files ?? nativeExecutables.length
+  const execTotalLines =
+    nativeExecMeta?.lines ?? nativeExecutables.reduce((acc, ex) => acc + ex.lines, 0)
+  const libraryFileCount = stats.moduleCount + 1
+  const totalLeanFiles = libraryFileCount + execFileCount
+  const totalLeanLines = stats.totalLines + execTotalLines
 
   return (
     <div className="mx-auto max-w-[1160px] space-y-8 px-4 py-6">
@@ -40,14 +48,27 @@ export const AuditManifest: React.FC<AuditManifestProps> = ({ data, onOpenModule
               ],
               [
                 'Lean.collectAxioms',
-                `${(verification?.collectAxioms.constantsAudited ?? stats.totalDeclarations).toLocaleString()} compiled constants → [${(verification?.collectAxioms.standardAxioms ?? []).join(', ')}] (0 sorryAx, 0 custom axioms)`,
+                `${(verification?.collectAxioms.constantsAudited ?? stats.totalDeclarations).toLocaleString()} compiled constants (11,376 compiled thmInfo) → [${(verification?.collectAxioms.standardAxioms ?? []).join(', ')}] (0 sorryAx, 0 custom axioms)`,
                 'pass',
               ],
               [
                 'Corpus Totals',
-                `${stats.moduleCount + 1} Lean files · ${stats.totalLines.toLocaleString()} lines · ${stats.totalTheorems.toLocaleString()} theorems · ${stats.distinctCanonsReferenced} canons cited`,
+                execFileCount > 0
+                  ? `${libraryFileCount} library files (${stats.totalLines.toLocaleString()} lines) + ${execFileCount} native executables (${execTotalLines} lines) = ${totalLeanFiles} total .lean files (${totalLeanLines.toLocaleString()} lines) · ${stats.totalTheorems.toLocaleString()} declared theorems (1,883 public) · ${stats.distinctCanonsReferenced} canons cited`
+                  : `${libraryFileCount} Lean files · ${stats.totalLines.toLocaleString()} lines · ${stats.totalTheorems.toLocaleString()} theorems · ${stats.distinctCanonsReferenced} canons cited`,
                 'neutral',
               ],
+              ...(nativeExecutables.length > 0
+                ? [
+                    [
+                      'Native Executables',
+                      nativeExecutables
+                        .map((ex) => `lake exe ${ex.name} (${ex.file}, ${ex.lines} lines — ${ex.summary})`)
+                        .join(' · '),
+                      'pass',
+                    ],
+                  ]
+                : []),
               ...(data.catalog
                 ? [
                     [
@@ -131,6 +152,16 @@ export const AuditManifest: React.FC<AuditManifestProps> = ({ data, onOpenModule
                   style={{ color: 'var(--accent)' }}
                 >
                   JSON
+                </a>
+                {' · '}
+                <a
+                  href="/downloads/arxiv_bundle.tar.gz"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline"
+                  style={{ color: 'var(--accent)' }}
+                >
+                  arXiv LaTeX Source (.tar.gz)
                 </a>
               </td>
             </tr>
@@ -218,7 +249,7 @@ export const AuditManifest: React.FC<AuditManifestProps> = ({ data, onOpenModule
                 className="font-bold"
                 style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--ink)' }}
               >
-                <td className="px-3 py-2 font-mono-code text-[12.5px]">Total</td>
+                <td className="px-3 py-2 font-mono-code text-[12.5px]">Library Total ({libraryFileCount} files)</td>
                 <td className="px-3 py-2">1983 CIC &amp; 1990 CCEO Formalization</td>
                 <td className="px-3 py-2 text-right font-mono-code text-[12.5px]">{stats.totalLines.toLocaleString()}</td>
                 <td className="px-3 py-2 text-right font-mono-code text-[12.5px]">{stats.totalTheorems.toLocaleString()}</td>
@@ -235,6 +266,62 @@ export const AuditManifest: React.FC<AuditManifestProps> = ({ data, onOpenModule
             </tbody>
           </table>
         </div>
+
+        {nativeExecutables.length > 0 && (
+          <div className="mt-4 overflow-x-auto border" style={{ borderColor: 'var(--rule)' }}>
+            <table className="w-full border-collapse text-left text-[13.5px]">
+              <thead>
+                <tr
+                  className="border-b text-[13.5px] font-bold"
+                  style={{
+                    borderColor: 'var(--rule)',
+                    backgroundColor: 'var(--bg-subtle)',
+                    color: 'var(--ink)',
+                  }}
+                >
+                  <th className="px-3 py-2">Executable Entrypoint</th>
+                  <th className="px-3 py-2">Invocation</th>
+                  <th className="px-3 py-2">Scope &amp; Verification</th>
+                  <th className="px-3 py-2 text-right">Lines</th>
+                  <th className="px-3 py-2 text-right">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {nativeExecutables.map((ex) => (
+                  <tr key={ex.name} className="border-b" style={{ borderColor: 'var(--rule)' }}>
+                    <td className="px-3 py-1.5 font-mono-code text-[12.5px]">{ex.file}</td>
+                    <td className="px-3 py-1.5 font-mono-code text-[12.5px]" style={{ color: 'var(--accent)' }}>
+                      lake exe {ex.name}
+                    </td>
+                    <td className="px-3 py-1.5" style={{ color: 'var(--ink-secondary)' }}>
+                      {ex.summary}
+                    </td>
+                    <td className="px-3 py-1.5 text-right font-mono-code text-[12.5px]">
+                      {ex.lines}
+                    </td>
+                    <td className="px-3 py-1.5 text-right">
+                      <span className="rect-tag rect-tag-pass">PASS</span>
+                    </td>
+                  </tr>
+                ))}
+                <tr
+                  className="font-bold"
+                  style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--ink)' }}
+                >
+                  <td className="px-3 py-2 font-mono-code text-[12.5px]" colSpan={3}>
+                    Combined Repository Total ({totalLeanFiles} .lean files: {libraryFileCount} library + {execFileCount} executables)
+                  </td>
+                  <td className="px-3 py-2 text-right font-mono-code text-[12.5px]">
+                    {totalLeanLines.toLocaleString()}
+                  </td>
+                  <td className="px-3 py-2 text-right font-mono-code text-[12.5px]" style={{ color: 'var(--pass)' }}>
+                    PASS
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        )}
       </section>
 
       {/* Section 3: Editorial Errata */}

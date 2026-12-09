@@ -37,16 +37,20 @@ import CanonLaw.DignitasAndRota
 import CanonLaw.AmendmentDossier
 import CanonLaw.CorpusModalityAudit
 import CanonLaw.ParticularLawMatrix
+import CanonLaw.SMTExport
+import CanonLaw.DeonticCTD
+import CanonLaw.CLI
 
 /-!
 # Cross-Book Canonical Case Studies & Integration Suite (`CanonLaw.Examples`)
 
 End-to-end machine-checked canonical case studies exercising the interactions
-across ALL THIRTY-NINE domain, catalog, formal-analysis, temporal, curial,
+across ALL FORTY-TWO domain, catalog, formal-analysis, temporal, curial,
 particular-law, comparative, defeasible-logic, open-texture, SMT-certificate,
-verbatim Latin-anchor, complete authentic-interpretation, dual-code catalog,
-deep Eastern-code, Rotal jurisprudence, amendment-dossier, full-corpus modality,
-multi-jurisdictional conference-law, & empirical discovery modules covering
+direct SMT-LIB2-export, dyadic-deontic-logic, native-CLI, verbatim Latin-anchor,
+complete authentic-interpretation, dual-code catalog, deep Eastern-code, Rotal
+jurisprudence, amendment-dossier, full-corpus modality, multi-jurisdictional
+conference-law, & empirical discovery modules covering
 **all seven Books** (Canons 1–1752) of the 1983 Code of Canon Law (*Codex Iuris
 Canonici*, CIC), its complete 1,546-canon counterpart the 1990 *Codex Canonum
 Ecclesiarum Orientalium* (CCEO, Preliminary Canons + Titles I–XXX = 3,298
@@ -153,6 +157,10 @@ and the Jan 23, 2025 Dicastery for Divine Worship Note (`Prot. n. 51/25`):
     (`CorpusModalityAudit`: All 3,298 Latin Canons, 14 Z3 Asymmetries & 6 Convergences)**
 43. **Multi-Jurisdictional Particular Law Matrix & 2012 DBK *Kirchenaustritt* Paradox
     (`ParticularLawMatrix`: Universal, USCCB, CCCB, CBCEW, DBK & 5 Universal Floor Invariants)**
+44. **Direct Lean 4 → SMT-LIB2 Single-Source-of-Truth Verification & Native CLI Integration
+    (`SMTExport` × `CLI`: 12 Certified `QF_LIA` Queries, Compiler Guarantees & Pure CLI Dispatch)**
+45. **Dyadic Deontic Logic, Chisholm's Paradox & Five Canonical Contrary-to-Duty Chains
+    (`DeonticCTD`: Monadic SDL Collapse, Carmo–Jones/Hansson Laws & 5 Verified Canonical CTDs)**
 -/
 
 namespace CanonLaw.Examples
@@ -3712,5 +3720,128 @@ theorem multi_jurisdictional_particular_law_and_kirchenaustritt_suite :
            fun j ex ap rep =>
              let h := ParticularLawMatrix.universal_floor_danger_of_death_and_c1117_inviolable j ex ap rep
              ⟨h.2.1, h.2.2⟩⟩⟩
+
+/-! ## Case Study 44: Direct Lean 4 → SMT-LIB2 Single-Source-of-Truth Verification & Native CLI (`SMTExport` × `CLI`) -/
+
+/-- **Cross-Book Theorem 44 (Direct Lean 4 → SMT-LIB2 Export & Native CLI Integration)**:
+Exercises `CanonLaw.SMTExport` and `CanonLaw.CLI` together end-to-end:
+1. **Single-Source-of-Truth `QF_LIA` Compiler (`SMTExport`):** Exact 12-query suite cardinality
+   (`6 SAT + 6 UNSAT`), universal compiler guarantees that every emitted SMT-LIB2 script declares
+   `(set-logic QF_LIA)` and `(check-sat)`, general AST algebraic soundness (double negation and
+   De Morgan), and the combined kernel certificate (`all_twelve_queries_kernel_certified`) verifying
+   all 6 concrete SAT witnesses and all 6 universal `∀ env : SmtEnv` UNSAT invariants across
+   conditioned marriage, mid-trial prescription collapse, lay minor abuse pre-majority, Patriarchal
+   double-maximum alienation, conclave age-80 interregnum, and 2012 DBK *Kirchenaustritt*;
+2. **Pure Native CLI Parsing & Dispatch (`CLI`):** Certifies total command parsing (`lookup cic 1078`,
+   `lookup cceo 1380`, `dossier`, `stats`) and non-empty terminal report dispatch across all query
+   engines (`lookup`, `dossier`, `stats`, `particular`, `conclave`, and `open-texture`). -/
+theorem lean_smt_single_source_and_cli_integration_suite :
+    (SMTExport.allQueries.length = 12 ∧
+     (SMTExport.allQueries.filter (fun q => q.expectedSat)).length = 6 ∧
+     (SMTExport.allQueries.filter (fun q => !q.expectedSat)).length = 6 ∧
+     (∀ q ∈ SMTExport.allQueries,
+        "(set-logic QF_LIA)" ∈ SMTExport.emitSmtLib2Lines q ∧
+        "(check-sat)" ∈ SMTExport.emitSmtLib2Lines q) ∧
+     (∀ env p q,
+        SMTExport.evalFormula env (.not (.not p)) = SMTExport.evalFormula env p ∧
+        SMTExport.evalFormula env (.not (.and p q)) =
+          SMTExport.evalFormula env (.or (.not p) (.not q)))) ∧
+    ((SMTExport.evalFormula SMTExport.q1Witness SMTExport.q1_dual_code_conditioned_marriage_sat.formula = true ∧
+      SMTExport.evalFormula SMTExport.q2Witness SMTExport.q2_mid_trial_prescription_collapse_sat.formula = true ∧
+      SMTExport.evalFormula SMTExport.q3Witness SMTExport.q3_lay_minor_abuse_pre_majority_sat.formula = true ∧
+      SMTExport.evalFormula SMTExport.q4Witness SMTExport.q4_patriarchal_double_maxsum_band_sat.formula = true ∧
+      SMTExport.evalFormula SMTExport.q5Witness SMTExport.q5_conclave_age80_interregnum_sat.formula = true ∧
+      SMTExport.evalFormula SMTExport.q6Witness SMTExport.q6_kirchenaustritt_dual_status_sat.formula = true) ∧
+     (∀ env : SMTExport.SmtEnv,
+       SMTExport.evalFormula env SMTExport.q1_dual_code_conditioned_marriage_unsat.formula = false ∧
+       SMTExport.evalFormula env SMTExport.q2_mid_trial_prescription_collapse_unsat.formula = false ∧
+       SMTExport.evalFormula env SMTExport.q3_lay_minor_abuse_pre_majority_unsat.formula = false ∧
+       SMTExport.evalFormula env SMTExport.q4_patriarchal_double_maxsum_band_unsat.formula = false ∧
+       SMTExport.evalFormula env SMTExport.q5_conclave_age80_interregnum_unsat.formula = false ∧
+       SMTExport.evalFormula env SMTExport.q6_kirchenaustritt_dual_status_unsat.formula = false)) ∧
+    (CLI.parseArgs ["lookup", "cic", "1078"] = .ok (.lookup .cic 1078) ∧
+     CLI.parseArgs ["lookup", "cceo", "1380"] = .ok (.lookup .cceo 1380) ∧
+     CLI.parseArgs ["dossier"] = .ok .dossier ∧
+     CLI.parseArgs ["stats"] = .ok .stats ∧
+     CLI.runCommand (.lookup .cic 1078) ≠ "" ∧
+     CLI.runCommand (.lookup .cceo 1380) ≠ "" ∧
+     CLI.runCommand .dossier ≠ "" ∧
+     CLI.runCommand .stats ≠ "" ∧
+     CLI.runCommand (.particular { jurisdiction := .dbkGermany, feast := .assumption,
+                                   day := .mon, kirchenaustritt := true }) ≠ "" ∧
+     CLI.runCommand (.conclave { ageAtVacancy := 79, ballots := 35, votesFor := 80,
+                                 totalElectors := 120, post2007 := true }) ≠ "" ∧
+     CLI.runCommand (.openTexture { priorBond := false, discretion := .openPrudential,
+                                    certitude := .moralCertitude, difficultyOnly := false }) ≠ "") := by
+  have hCounts := SMTExport.allQueries_counts
+  have hTwelve := SMTExport.all_twelve_queries_kernel_certified
+  have hDossierStats := CLI.runCommand_dossier_and_stats_nonempty
+  have hThree := CLI.runCommand_particular_conclave_openTexture_nonempty
+  exact ⟨⟨hCounts.1, hCounts.2.1, hCounts.2.2, SMTExport.allQueries_emit_valid_directives,
+          fun env p q => ⟨SMTExport.evalFormula_not_not env p,
+                          SMTExport.evalFormula_deMorgan_and env p q⟩⟩,
+         hTwelve,
+         ⟨CLI.parseArgs_lookup_cic, CLI.parseArgs_lookup_cceo, CLI.parseArgs_dossier,
+          CLI.parseArgs_stats, CLI.runCommand_lookup_cic_1078_nonempty.2,
+          CLI.runCommand_lookup_cceo_1380_nonempty.2, hDossierStats.1, hDossierStats.2,
+          hThree.1, hThree.2.1, hThree.2.2⟩⟩
+
+/-! ## Case Study 45: Dyadic Deontic Logic, Chisholm's Paradox & Five Canonical CTD Chains (`DeonticCTD`) -/
+
+/-- **Cross-Book Theorem 45 (Dyadic Deontic Logic, Chisholm Freedom & Five Canonical CTD Chains)**:
+Exercises `CanonLaw.DeonticCTD` end-to-end across meta-theory and canonical applications:
+1. **Chisholm's Paradox Separation:** Machine-checked proof that monadic Standard Deontic Logic
+   (`MonadicSDL`) collapses into `False` under Chisholm's four clauses, whereas preference-based
+   Dyadic Deontic Logic (`PreferenceModel`, `dyadicO`) models all four clauses consistently and
+   blocks unrestricted factual detachment / antecedent strengthening;
+2. **Universal Carmo–Jones / Hansson Meta-Theorems:** Global freedom from deontic explosion
+   (`¬ (O(B | A) ∧ O(¬B | A))`), Rational Monotony (System E / CJ), and Cautious Monotony over
+   arbitrary preference models;
+3. **Five Canonical Contrary-to-Duty Chains (`allCanonicalCTDBenchmarks.length = 5`):**
+   - **CTD-1 (`CIC cc. 976, 1357 §§1, 3`):** Danger-of-death reserved censure remission → 1-month recourse;
+   - **CTD-2 (`CIC cc. 1291–1292, 1296, 128`):** Invalid ecclesiastical alienation → restitutory action;
+   - **CTD-3 (`CIC c. 1211`):** Desecrated sacred place → mandatory penitential rite prior to Mass;
+   - **CTD-4 (`CIC cc. 1073, 1156–1165`):** Invalid marriage → convalidation or separation;
+   - **CTD-5 (`CIC c. 665 §2 × 2019 Communis Vita c. 694 §1 n. 3°`):** Illegitimate religious absence →
+     mandatory Superior pastoral search prior to *ipso facto* dismissal. -/
+theorem dyadic_deontic_chisholm_and_canonical_ctd_suite :
+    (∀ {P : Type} (sdl : DeonticCTD.MonadicSDL P) (a b : P),
+       sdl.oblig a → sdl.oblig (sdl.impP a b) →
+       (sdl.holds (sdl.notP a) → sdl.oblig (sdl.notP b)) →
+       sdl.holds (sdl.notP a) → False) ∧
+    (∃ (m : DeonticCTD.PreferenceModel DeonticCTD.ChisholmWorld)
+       (a b : DeonticCTD.ChisholmWorld → Bool),
+       DeonticCTD.dyadicO m DeonticCTD.topCond a ∧
+       DeonticCTD.dyadicO m a b ∧
+       DeonticCTD.dyadicO m (fun w => !a w) (fun w => !b w) ∧
+       ¬ DeonticCTD.dyadicO m (fun w => !a w) b) ∧
+    ((∀ {W : Type} (m : DeonticCTD.PreferenceModel W) (cond oblig : W → Bool),
+        ¬ (DeonticCTD.dyadicO m cond oblig ∧ DeonticCTD.dyadicO m cond (fun w => !oblig w))) ∧
+     (∀ {W : Type} (m : DeonticCTD.PreferenceModel W) (a b c : W → Bool),
+        DeonticCTD.dyadicO m a c → DeonticCTD.dyadicP m a b →
+        DeonticCTD.dyadicO m (fun w => a w && b w) c) ∧
+     (∀ {W : Type} (m : DeonticCTD.PreferenceModel W) (a b c : W → Bool),
+        DeonticCTD.dyadicO m a b → DeonticCTD.dyadicO m a c →
+        DeonticCTD.dyadicO m (fun w => a w && b w) c)) ∧
+    (DeonticCTD.allCanonicalCTDBenchmarks.length = 5 ∧
+     DeonticCTD.dyadicO DeonticCTD.chisholmModel
+       (fun w => !DeonticCTD.chisholmA w) (fun w => !DeonticCTD.chisholmB w) ∧
+     DeonticCTD.dyadicO DeonticCTD.ctd1CensureModel
+       (fun w => DeonticCTD.ctd1CommittedDelict w && DeonticCTD.ctd1Absolved w)
+       DeonticCTD.ctd1RecourseWithinMonth ∧
+     DeonticCTD.dyadicO DeonticCTD.ctd2AlienationModel
+       (fun w => !DeonticCTD.ctd2Permitted w) DeonticCTD.ctd2RestitutoryAction ∧
+     DeonticCTD.dyadicO DeonticCTD.ctd3SacredPlaceModel
+       DeonticCTD.ctd3Desecrated DeonticCTD.ctd3PenitentialRiteBeforeMass ∧
+     DeonticCTD.dyadicO DeonticCTD.ctd4MarriageModel
+       (fun w => !DeonticCTD.ctd4ValidMarriage w) DeonticCTD.ctd4ConvalidateOrSeparate ∧
+     DeonticCTD.dyadicO DeonticCTD.ctd5ReligiousAbsenceModel
+       DeonticCTD.ctd5Absent DeonticCTD.ctd5PastoralSearch) :=
+  ⟨fun {_} sdl a b h1 h2 h3 h4 => DeonticCTD.chisholm_monadic_sdl_explodes sdl a b h1 h2 h3 h4,
+   DeonticCTD.dyadicO_factual_detachment_blocked,
+   ⟨fun {_} m cond oblig => DeonticCTD.dyadic_no_deontic_explosion m cond oblig,
+    fun {_} m a b c hoc hpb => DeonticCTD.dyadicO_rational_monotony m a b c hoc hpb,
+    fun {_} m a b c hob hoc => DeonticCTD.dyadicO_cautious_monotony m a b c hob hoc⟩,
+   ⟨DeonticCTD.canonical_ctd_benchmark_count, DeonticCTD.all_five_canonical_ctd_chains_consistent⟩⟩
 
 end CanonLaw.Examples

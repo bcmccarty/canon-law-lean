@@ -1,9 +1,26 @@
-import React, { useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import type {
   CanonDataset,
+  CanonDeclaration,
   CoverageKind,
   EasternCoverageKind,
+  FullLatinCanonEntry,
+  FullLatinCorpusAsset,
 } from '../types/canon'
+
+let cachedLatinCorpusPromise: Promise<FullLatinCorpusAsset> | null = null
+
+function loadFullLatinCorpus(): Promise<FullLatinCorpusAsset> {
+  if (!cachedLatinCorpusPromise) {
+    cachedLatinCorpusPromise = fetch('/data/latin-corpus.json').then((res) => {
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status} loading /data/latin-corpus.json`)
+      }
+      return res.json() as Promise<FullLatinCorpusAsset>
+    })
+  }
+  return cachedLatinCorpusPromise
+}
 
 interface CatalogLookupProps {
   data: CanonDataset
@@ -74,8 +91,184 @@ const CCEO_COVERAGE_META: Record<
   },
 }
 
-const QUICK_CIC_CANONS: number[] = [144, 210, 694, 1141, 1362, 1550, 1752]
-const QUICK_CCEO_CANONS: number[] = [29, 694, 710, 795, 828, 1036, 1063, 1380, 1453]
+const QUICK_CIC_CANONS: number[] = [10, 144, 1078, 1141, 1362, 1550, 1752]
+const QUICK_CCEO_CANONS: number[] = [29, 694, 710, 795, 828, 1036, 1063, 1380, 1453, 1495]
+
+const INCOMING_PREVIEW_LIMIT = 16
+
+const EASTERN_PRIORITY_MODULES = new Set([
+  'EasternChurches',
+  'EasternCatalog',
+  'EasternPatriarchal',
+  'FullCorpusAudit',
+  'AmendmentDossier',
+  'ParticularLaw',
+  'LatinAnchors',
+  'Examples',
+])
+
+interface VerbatimLatinReaderProps {
+  code: CodeSelection
+  canonNum: number
+  entry: FullLatinCanonEntry | null
+  loading: boolean
+  error: string | null
+  onSelectCanon: (target: number) => void
+}
+
+const VerbatimLatinReader: React.FC<VerbatimLatinReaderProps> = ({
+  code,
+  canonNum,
+  entry,
+  loading,
+  error,
+  onSelectCanon,
+}) => {
+  const [showAllIncoming, setShowAllIncoming] = useState(false)
+
+  useEffect(() => {
+    setShowAllIncoming(false)
+  }, [code, canonNum])
+
+  const isMitisOverlay = code === 'cceo' && canonNum >= 1357 && canonNum <= 1377
+  const incomingList = entry?.inc ?? []
+  const visibleIncoming = showAllIncoming
+    ? incomingList
+    : incomingList.slice(0, INCOMING_PREVIEW_LIMIT)
+  const hiddenIncomingCount = Math.max(0, incomingList.length - visibleIncoming.length)
+
+  return (
+    <div
+      className="mt-3 px-3.5 py-3"
+      style={{
+        borderTop: '2px solid var(--ink)',
+        borderBottom: '2px solid var(--ink)',
+        backgroundColor: 'var(--bg)',
+      }}
+    >
+      <div
+        className="flex flex-wrap items-center justify-between gap-2 border-b pb-1.5"
+        style={{ borderColor: 'var(--rule-subtle)' }}
+      >
+        <div className="flex flex-wrap items-baseline gap-2">
+          <span className="text-[13.5px] font-bold" style={{ color: 'var(--ink)' }}>
+            Official Vatican Latin Text
+          </span>
+          <span className="font-mono-code text-[12px]" style={{ color: 'var(--ink-muted)' }}>
+            {code === 'cic' ? `CIC 1983 · Can. ${canonNum}` : `CCEO 1990 · Can. ${canonNum}`}
+          </span>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-1.5">
+          {entry?.inv && (
+            <span className="rect-tag rect-tag-fail">
+              {code === 'cic' ? 'EXPLICIT INVALIDITY · CIC c. 10' : 'EXPLICIT INVALIDITY · CCEO c. 1495'}
+            </span>
+          )}
+          {isMitisOverlay && (
+            <span className="rect-tag rect-tag-warn">2015 MITIS ET MISERICORS OVERLAY</span>
+          )}
+        </div>
+      </div>
+
+      <div className="mt-2.5">
+        {loading ? (
+          <p className="text-[14.5px] italic" style={{ color: 'var(--ink-muted)' }}>
+            Loading official Vatican Latin corpus (3,298 canons)…
+          </p>
+        ) : error ? (
+          <p className="text-[14px]" style={{ color: 'var(--accent)' }}>
+            Unable to load verbatim Latin corpus: {error}
+          </p>
+        ) : entry ? (
+          <p
+            className="text-[15.5px] italic leading-relaxed"
+            style={{ color: 'var(--ink)' }}
+          >
+            Can. {canonNum} — {entry.t}
+          </p>
+        ) : (
+          <p className="text-[14px] italic" style={{ color: 'var(--ink-muted)' }}>
+            No official Latin entry found for canon {canonNum}.
+          </p>
+        )}
+      </div>
+
+      {entry && (
+        <div
+          className="mt-2.5 space-y-1.5 border-t pt-2 text-[13px]"
+          style={{ borderColor: 'var(--rule-subtle)' }}
+        >
+          <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-1">
+            <span className="font-bold" style={{ color: 'var(--ink-secondary)' }}>
+              Cites:
+            </span>
+            {entry.out.length > 0 ? (
+              entry.out.map((target) => (
+                <button
+                  key={target}
+                  type="button"
+                  onClick={() => onSelectCanon(target)}
+                  className="cursor-pointer font-mono-code text-[12px] underline"
+                  style={{ color: 'var(--accent)' }}
+                >
+                  c. {target}
+                </button>
+              ))
+            ) : (
+              <span className="font-mono-code text-[12px]" style={{ color: 'var(--ink-muted)' }}>
+                none
+              </span>
+            )}
+          </div>
+
+          <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-1">
+            <span className="font-bold" style={{ color: 'var(--ink-secondary)' }}>
+              Cited by:
+            </span>
+            {incomingList.length > 0 ? (
+              <>
+                {visibleIncoming.map((src) => (
+                  <button
+                    key={src}
+                    type="button"
+                    onClick={() => onSelectCanon(src)}
+                    className="cursor-pointer font-mono-code text-[12px] underline"
+                    style={{ color: 'var(--accent)' }}
+                  >
+                    c. {src}
+                  </button>
+                ))}
+                {hiddenIncomingCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setShowAllIncoming(true)}
+                    className="btn-90s ml-1 font-mono-code text-[11px]"
+                  >
+                    Show all {incomingList.length}
+                  </button>
+                )}
+                {showAllIncoming && incomingList.length > INCOMING_PREVIEW_LIMIT && (
+                  <button
+                    type="button"
+                    onClick={() => setShowAllIncoming(false)}
+                    className="btn-90s ml-1 font-mono-code text-[11px]"
+                  >
+                    Show fewer
+                  </button>
+                )}
+              </>
+            ) : (
+              <span className="font-mono-code text-[12px]" style={{ color: 'var(--ink-muted)' }}>
+                none
+              </span>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
 
 function parseCanonInput(raw: string): number | null {
   const m = raw.trim().match(/^(?:cc?\.?\s*)?(\d{1,4})$/i)
@@ -102,6 +295,29 @@ export const CatalogLookup: React.FC<CatalogLookupProps> = ({
   const [code, setCode] = useState<CodeSelection>('cic')
   const [cicLookupInput, setCicLookupInput] = useState<string>('1141')
   const [cceoLookupInput, setCceoLookupInput] = useState<string>('710')
+  const [latinCorpus, setLatinCorpus] = useState<FullLatinCorpusAsset | null>(null)
+  const [latinLoading, setLatinLoading] = useState<boolean>(true)
+  const [latinError, setLatinError] = useState<string | null>(null)
+
+  useEffect(() => {
+    let active = true
+    loadFullLatinCorpus()
+      .then((asset) => {
+        if (active) {
+          setLatinCorpus(asset)
+          setLatinLoading(false)
+        }
+      })
+      .catch((err: unknown) => {
+        if (active) {
+          setLatinError(err instanceof Error ? err.message : String(err))
+          setLatinLoading(false)
+        }
+      })
+    return () => {
+      active = false
+    }
+  }, [])
 
   const [bookFilter, setBookFilter] = useState<number>(0) // 0 = all
   const [cicCoverageFilter, setCicCoverageFilter] = useState<
@@ -138,15 +354,41 @@ export const CatalogLookup: React.FC<CatalogLookupProps> = ({
     )
   }, [easternCatalog, parsedCceoCanon])
 
-  const citingCicDeclCount = useMemo(() => {
-    if (parsedCicCanon === null || parsedCicCanon < 1 || parsedCicCanon > 1752) return 0
-    return data.declarations.filter((d) => d.canonNumbers.includes(parsedCicCanon)).length
+  const citingCicDecls = useMemo<CanonDeclaration[]>(() => {
+    if (parsedCicCanon === null || parsedCicCanon < 1 || parsedCicCanon > 1752) return []
+    const hits = data.declarations.filter((d) => d.canonNumbers.includes(parsedCicCanon))
+    return [...hits].sort((a, b) => {
+      const aThm = a.kind === 'theorem' ? 0 : 1
+      const bThm = b.kind === 'theorem' ? 0 : 1
+      return aThm - bThm
+    })
   }, [data.declarations, parsedCicCanon])
 
-  const citingCceoDeclCount = useMemo(() => {
-    if (parsedCceoCanon === null || parsedCceoCanon < 1 || parsedCceoCanon > 1546) return 0
-    return data.declarations.filter((d) => d.canonNumbers.includes(parsedCceoCanon)).length
+  const citingCceoDecls = useMemo<CanonDeclaration[]>(() => {
+    if (parsedCceoCanon === null || parsedCceoCanon < 1 || parsedCceoCanon > 1546) return []
+    const hits = data.declarations.filter((d) => d.canonNumbers.includes(parsedCceoCanon))
+    return [...hits].sort((a, b) => {
+      const aEast = EASTERN_PRIORITY_MODULES.has(a.module) ? 0 : 1
+      const bEast = EASTERN_PRIORITY_MODULES.has(b.module) ? 0 : 1
+      if (aEast !== bEast) return aEast - bEast
+      const aThm = a.kind === 'theorem' ? 0 : 1
+      const bThm = b.kind === 'theorem' ? 0 : 1
+      return aThm - bThm
+    })
   }, [data.declarations, parsedCceoCanon])
+
+  const citingCicDeclCount = citingCicDecls.length
+  const citingCceoDeclCount = citingCceoDecls.length
+
+  const currentCicLatin = useMemo<FullLatinCanonEntry | null>(() => {
+    if (!latinCorpus || parsedCicCanon === null) return null
+    return latinCorpus.cic[String(parsedCicCanon)] ?? null
+  }, [latinCorpus, parsedCicCanon])
+
+  const currentCceoLatin = useMemo<FullLatinCanonEntry | null>(() => {
+    if (!latinCorpus || parsedCceoCanon === null) return null
+    return latinCorpus.cceo[String(parsedCceoCanon)] ?? null
+  }, [latinCorpus, parsedCceoCanon])
 
   const filteredCicSections = useMemo(() => {
     if (!catalog) return []
@@ -227,11 +469,12 @@ export const CatalogLookup: React.FC<CatalogLookupProps> = ({
       {/* Header */}
       <div className="border-b pb-3" style={{ borderColor: 'var(--rule)' }}>
         <h2 className="text-[22px] font-bold" style={{ color: 'var(--ink)' }}>
-          Dual-Code Canon Coverage
+          Dual-Code Canon Coverage &amp; Verbatim Latin Reader
         </h2>
         <p className="text-[14.5px]" style={{ color: 'var(--ink-secondary)' }}>
-          Machine-checked zero-gap partitions of all {combinedTotal.toLocaleString()} universal
-          canons of the Catholic Church parsed directly from{' '}
+          Official Vatican Latin text, cross-reference graph, and machine-checked zero-gap
+          partitions of all {combinedTotal.toLocaleString()} universal canons of the Catholic
+          Church parsed directly from{' '}
           <button
             type="button"
             onClick={() => onOpenModule('Catalog')}
@@ -249,7 +492,8 @@ export const CatalogLookup: React.FC<CatalogLookupProps> = ({
           >
             CanonLaw/EasternCatalog.lean
           </button>{' '}
-          (1990 CCEO, cc. 1–1546).
+          (1990 CCEO, cc. 1–1546, incorporating the 2015 <em>Mitis et Misericors Iesus</em>{' '}
+          overlay on cc. 1357–1377).
         </p>
       </div>
 
@@ -366,7 +610,16 @@ export const CatalogLookup: React.FC<CatalogLookupProps> = ({
                     </span>
                   </div>
 
-                  <div className="mt-2 space-y-1.5 text-[14.5px]">
+                  <VerbatimLatinReader
+                    code="cic"
+                    canonNum={parsedCicCanon}
+                    entry={currentCicLatin}
+                    loading={latinLoading}
+                    error={latinError}
+                    onSelectCanon={(target) => setCicLookupInput(String(target))}
+                  />
+
+                  <div className="mt-3 space-y-1.5 text-[14.5px]">
                     <div>
                       <span className="font-bold" style={{ color: 'var(--ink)' }}>
                         Section:{' '}
@@ -397,40 +650,61 @@ export const CatalogLookup: React.FC<CatalogLookupProps> = ({
                   </div>
 
                   <div
-                    className="mt-3 flex flex-wrap items-center gap-2 border-t pt-2.5"
+                    className="mt-3 space-y-2 border-t pt-2.5"
                     style={{ borderColor: 'var(--rule)' }}
                   >
-                    {matchedCicSection.module ? (
-                      <button
-                        type="button"
-                        onClick={() => onOpenModule(matchedCicSection.module!)}
-                        className="btn-90s"
-                      >
-                        Inspect CanonLaw/{matchedCicSection.module}.lean ↗
-                      </button>
-                    ) : (
-                      <span
-                        className="font-mono-code text-[12.5px]"
-                        style={{ color: 'var(--ink-muted)' }}
-                      >
-                        Primary Lean module: none (
-                        {matchedCicSection.coverageKind === 'pastoralOrExhortatory'
-                          ? 'pastoral / theological canon'
-                          : 'delegated to particular law'}
-                        )
-                      </span>
-                    )}
+                    <div className="flex flex-wrap items-center gap-2">
+                      {matchedCicSection.module ? (
+                        <button
+                          type="button"
+                          onClick={() => onOpenModule(matchedCicSection.module!)}
+                          className="btn-90s"
+                        >
+                          Inspect CanonLaw/{matchedCicSection.module}.lean{'\u00A0'}↗
+                        </button>
+                      ) : (
+                        <span
+                          className="font-mono-code text-[12.5px]"
+                          style={{ color: 'var(--ink-muted)' }}
+                        >
+                          Primary Lean module: none (
+                          {matchedCicSection.coverageKind === 'pastoralOrExhortatory'
+                            ? 'pastoral / theological canon'
+                            : 'delegated to particular law'}
+                          )
+                        </span>
+                      )}
 
-                    {citingCicDeclCount > 0 && (
-                      <button
-                        type="button"
-                        onClick={() => onSearchCanon(parsedCicCanon)}
-                        className="btn-90s"
-                      >
-                        View {citingCicDeclCount} Lean{' '}
-                        {citingCicDeclCount === 1 ? 'declaration' : 'declarations'} citing c.{' '}
-                        {parsedCicCanon} ↗
-                      </button>
+                      {citingCicDeclCount > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => onSearchCanon(parsedCicCanon)}
+                          className="btn-90s"
+                        >
+                          View {citingCicDeclCount} Lean{' '}
+                          {citingCicDeclCount === 1 ? 'declaration' : 'declarations'} citing c.{' '}
+                          {parsedCicCanon}{'\u00A0'}↗
+                        </button>
+                      )}
+                    </div>
+
+                    {onJumpToTheorem && citingCicDecls.length > 0 && (
+                      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[12.5px]">
+                        <span className="font-bold" style={{ color: 'var(--ink-secondary)' }}>
+                          Linked Lean 4 declarations:
+                        </span>
+                        {citingCicDecls.slice(0, 6).map((d) => (
+                          <button
+                            key={d.id}
+                            type="button"
+                            onClick={() => onJumpToTheorem(d.shortName, d.module)}
+                            className="cursor-pointer font-mono-code text-[12px] underline"
+                            style={{ color: 'var(--accent)' }}
+                          >
+                            {d.module}.{d.shortName}{'\u00A0'}↗
+                          </button>
+                        ))}
+                      </div>
                     )}
                   </div>
                 </div>
@@ -847,7 +1121,16 @@ export const CatalogLookup: React.FC<CatalogLookupProps> = ({
                     </span>
                   </div>
 
-                  <div className="mt-2 space-y-1.5 text-[14.5px]">
+                  <VerbatimLatinReader
+                    code="cceo"
+                    canonNum={parsedCceoCanon}
+                    entry={currentCceoLatin}
+                    loading={latinLoading}
+                    error={latinError}
+                    onSelectCanon={(target) => setCceoLookupInput(String(target))}
+                  />
+
+                  <div className="mt-3 space-y-1.5 text-[14.5px]">
                     <div>
                       <span className="font-bold" style={{ color: 'var(--ink)' }}>
                         Section:{' '}
@@ -880,37 +1163,58 @@ export const CatalogLookup: React.FC<CatalogLookupProps> = ({
                   </div>
 
                   <div
-                    className="mt-3 flex flex-wrap items-center gap-2 border-t pt-2.5"
+                    className="mt-3 space-y-2 border-t pt-2.5"
                     style={{ borderColor: 'var(--rule)' }}
                   >
-                    {matchedCceoSection.module ? (
-                      <button
-                        type="button"
-                        onClick={() => onOpenModule(matchedCceoSection.module!)}
-                        className="btn-90s"
-                      >
-                        Inspect CanonLaw/{matchedCceoSection.module}.lean ↗
-                      </button>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => onOpenModule('EasternCatalog')}
-                        className="btn-90s"
-                      >
-                        Inspect CanonLaw/EasternCatalog.lean ↗
-                      </button>
-                    )}
+                    <div className="flex flex-wrap items-center gap-2">
+                      {matchedCceoSection.module ? (
+                        <button
+                          type="button"
+                          onClick={() => onOpenModule(matchedCceoSection.module!)}
+                          className="btn-90s"
+                        >
+                          Inspect CanonLaw/{matchedCceoSection.module}.lean{'\u00A0'}↗
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => onOpenModule('EasternCatalog')}
+                          className="btn-90s"
+                        >
+                          Inspect CanonLaw/EasternCatalog.lean{'\u00A0'}↗
+                        </button>
+                      )}
 
-                    {citingCceoDeclCount > 0 && (
-                      <button
-                        type="button"
-                        onClick={() => onSearchCanon(parsedCceoCanon)}
-                        className="btn-90s"
-                      >
-                        View {citingCceoDeclCount} Lean{' '}
-                        {citingCceoDeclCount === 1 ? 'declaration' : 'declarations'} citing c.{' '}
-                        {parsedCceoCanon} ↗
-                      </button>
+                      {citingCceoDeclCount > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => onSearchCanon(parsedCceoCanon)}
+                          className="btn-90s"
+                        >
+                          View {citingCceoDeclCount} Lean{' '}
+                          {citingCceoDeclCount === 1 ? 'declaration' : 'declarations'} citing c.{' '}
+                          {parsedCceoCanon}{'\u00A0'}↗
+                        </button>
+                      )}
+                    </div>
+
+                    {onJumpToTheorem && citingCceoDecls.length > 0 && (
+                      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[12.5px]">
+                        <span className="font-bold" style={{ color: 'var(--ink-secondary)' }}>
+                          Linked Lean 4 declarations:
+                        </span>
+                        {citingCceoDecls.slice(0, 6).map((d) => (
+                          <button
+                            key={d.id}
+                            type="button"
+                            onClick={() => onJumpToTheorem(d.shortName, d.module)}
+                            className="cursor-pointer font-mono-code text-[12px] underline"
+                            style={{ color: 'var(--accent)' }}
+                          >
+                            {d.module}.{d.shortName}{'\u00A0'}↗
+                          </button>
+                        ))}
+                      </div>
                     )}
                   </div>
                 </div>

@@ -1,38 +1,41 @@
 # Codex Iuris Canonici (1983) & Codex Canonum Ecclesiarum Orientalium (1990) in Lean 4
 
-Machine-checked formalization of the complete **1983 Code of Canon Law (*Codex Iuris Canonici*, CIC)** and comparative **1990 *Codex Canonum Ecclesiarum Orientalium* (CCEO)** in pure Lean 4 (`leanprover/lean4:v4.35.0`, zero external or Mathlib dependencies), coupled with the complete 1984–2025 Authentic Interpretations corpus operationalized in defeasible logic, *Dignitas Connubii* & Roman Rota evidentiary jurisprudence bridged to $K_3$ open texture, **Z3 5.3.0** symbolic synthesis with Lean 4 kernel certificate replay, an empirical cross-reference audit of all **3,298** official Vatican Latin canons, and a JCD Canonist Amendment Proposal Dossier.
+Machine-checked formalization (`v1.0.0`) of the complete **1983 Code of Canon Law (*Codex Iuris Canonici*, CIC)** and comparative **1990 *Codex Canonum Ecclesiarum Orientalium* (CCEO)** in pure Lean 4 (`leanprover/lean4:v4.35.0`, zero external or Mathlib dependencies), featuring a single-source Lean 4 → SMT-LIB2 compiler (`canon-smt`), preference-based Dyadic Deontic Logic (`DeonticCTD`) benchmarked against Chisholm's Paradox, a native terminal CLI (`canon-cli`), the complete 1984–2025 Authentic Interpretations corpus in defeasible logic, *Dignitas Connubii* & Roman Rota jurisprudence bridged to $K_3$ open texture, **Z3 5.3.0** symbolic synthesis with kernel replay, an empirical cross-reference and modality audit of all **3,298** official Vatican Latin canons, and a JCD Canonist Amendment Proposal Dossier.
 
-- **Interactive Web Explorer:** [canon-law-lean-explorer.netlify.app](https://canon-law-lean-explorer.netlify.app)
-- **Research Paper Manuscript:** [`paper/main.tex`](paper/main.tex) | Typeset HTML: [`docs/paper.html`](docs/paper.html) | Printable PDF: [`docs/paper.pdf`](docs/paper.pdf)
+- **Interactive Web Explorer (incl. 3,298-Canon Verbatim Latin Reader):** [canon-law-lean-explorer.netlify.app](https://canon-law-lean-explorer.netlify.app)
+- **Research Paper Manuscript:** [`paper/main.tex`](paper/main.tex) | Typeset HTML: [`docs/paper.html`](docs/paper.html) | Printable PDF: [`docs/paper.pdf`](docs/paper.pdf) | arXiv Source: [`paper/arxiv_bundle.tar.gz`](paper/arxiv_bundle.tar.gz)
 - **Peer-Review Brief & Amendment Dossier:** [`dossier/REVIEW_BRIEF.md`](dossier/REVIEW_BRIEF.md) | [`dossier/AMENDMENT_PROPOSALS.md`](dossier/AMENDMENT_PROPOSALS.md) ([`dossier/amendment_proposals.json`](dossier/amendment_proposals.json))
 - **One-Command Reproducibility & CI:** [`./scripts/reproduce_all.sh`](scripts/reproduce_all.sh) | [`.github/workflows/verify.yml`](.github/workflows/verify.yml)
 
 ---
 
-## Verified Baseline Metrics
+## Verified Baseline Metrics (`v1.0.0`)
 
 | Metric | Verified Value |
 | :--- | :--- |
 | Lean 4 Toolchain | `leanprover/lean4:v4.35.0` (pure Lean 4 stdlib, zero Mathlib) |
-| Library Size | **41 Lean files** (40 submodules + root `CanonLaw.lean`), **51,271 lines** |
-| Machine-Checked Theorems | **1,822 declared theorems** (**1,811 public** + 11 private helpers) |
-| Exhaustive `Lean.collectAxioms` Audit | **30,992 compiled constants** (`10,881` compiled `thmInfo`), **0 disallowed axioms** |
+| Library Size | **44 Lean library files** (43 submodules + root `CanonLaw.lean`, **53,779 lines**) + **2 native executable entrypoints** (`MainSMT.lean`, `MainCLI.lean`, **257 lines**) = **46 `.lean` files (54,036 lines)** |
+| Machine-Checked Theorems | **1,894 declared theorems** (**1,883 public** + 11 private helpers) |
+| Exhaustive `Lean.collectAxioms` Audit | **32,250 compiled constants** (`11,376` compiled `thmInfo`), **0 disallowed axioms** |
 | Kernel Axioms Used | Strictly `[propext, Classical.choice, Quot.sound]` |
 | Static Soundness | **0** `sorry`, **0** `admit`, **0** custom `axiom`, **0** `unsafe`/`partial`/`native_decide`/`opaque` |
-| Clean Rebuild (`lake clean && lake build`) | Exit `0`, **43 jobs**, **0 errors**, **0 warnings** |
+| Clean Rebuild (`lake clean && lake build`) | Exit `0`, **46 library jobs** + **29 executable jobs** (`canon-smt`, `canon-cli`), **0 errors**, **0 warnings** |
+| Single-Source Lean → SMT-LIB2 (`canon-smt`) | **12/12** `QF_LIA` checks (`6` SAT + `6` UNSAT) compiled directly from Lean 4 AST, executed in Z3 `5.3.0`, and proved in Lean's kernel |
+| Dyadic Deontic Logic (`DeonticCTD.lean`) | **26** constructive theorems (Hansson / Carmo–Jones / LogiKEy meta-theory, monadic SDL Chisholm explosion vs. dyadic consistency, **5** canonical CTD chains) |
+| Native Terminal CLI (`lake exe canon-cli`) | **7** subcommands (`help`, `lookup`, `particular`, `conclave`, `open-texture`, `dossier`, `stats`) over all 3,298 canons |
 | Dual-Code Statutory Coverage | **3,298 / 3,298** universal canons partitioned cleanly (**1,752 CIC** + **1,546 CCEO**) |
 | Full-Corpus Modality & Numeric Scan | **382 / 3,298 (11.58%)** strict explicit-invalidity canons (`183` CIC / `199` CCEO; **0/87** in CIC Book III), **638 (19.35%)** threshold canons, **14** Z3-verified CIC↔CCEO asymmetries + **6** convergences |
 | Multi-Jurisdictional Particular Law | **5** jurisdictions (Universal CIC, USCCB, CCCB Canada, CBCEW England & Wales, DBK Germany + 2012 *Kirchenaustritt* General Decree), **10** SAT cross-border witnesses + **5** UNSAT universal-floor invariants |
 | Authentic Interpretations Corpus | **43** instruments (1984–2025: **30** *per modum legis* *AAS* *dubia* + **13** clarifications), **20** defeasible rule bases |
 | Tribunal Jurisprudence | *Dignitas Connubii* (2005) reconciled with 2015 *Mitis Iudex* + Pius XII / John Paul II Rota jurisprudence bridged to $K_3$ `OpenTexture` |
 | Amendment Proposal Dossier | **17** legislative drafts (`8` mechanical drifts + `5` *Vocare Peccatores* + `4` dual-code), **38** web lags, **12** preserved Eastern traditions (`81/81` Lean refs verified) |
-| Cross-Book Case Studies | **43** integrated case studies (`§1–§43` in `CanonLaw/Examples.lean`) |
+| Cross-Book Case Studies | **45** integrated case studies (`§1–§45` in `CanonLaw/Examples.lean`) |
 | Verbatim Latin Anchors | **54** official *Editio Typica* texts (`47 CIC + 7 CCEO`) across **12** enactments (1983–2025) |
-| Deterministic Python/Z3 Audit Suite | **9/9** scripts reproduced with bit-for-bit SHA-256 certificate verification |
+| Deterministic Python/Z3 Audit Suite | **9/9** scripts + native `canon-smt` reproduced with bit-for-bit SHA-256 certificate verification |
 
 ---
 
-## Complete 41-File Lean 4 Library
+## Complete 44-File Lean 4 Library (+ 2 Native Executable Entrypoints)
 
 ### Books I–VII of the 1983 Code of Canon Law (15 Modules)
 
@@ -70,14 +73,16 @@ Machine-checked formalization of the complete **1983 Code of Canon Law (*Codex I
 | [`CanonLaw/EasternCodeDivergences.lean`](CanonLaw/EasternCodeDivergences.lean) | Non-matrimonial CIC 1983 × CCEO 1990 structural divergences (zero *latae sententiae* in CCEO c. 1408, Chrismation minister, married presbyterate vs. universal episcopal celibacy, Patriarchal Synod vs. Episcopal Conference) | 750 | 19 [18] | 499 |
 | [`CanonLaw/EasternCodeCore.lean`](CanonLaw/EasternCodeCore.lean) | Deep institutional CCEO formalization & Z3 `5.3.0` replay (`tools/cceo_deep_smt.py`): unified initiation & infant Communion (cc. 675 §2, 696–697, 710), *ubique terrarum* marriage & 3-impediment Patriarchal dispensation advantage (c. 795 §2), Patriarchal Ordinary Tribunal 3rd-instance autonomy vs. diaspora (cc. 1059, 1063 §3, 1065), and Patriarchal `(maxSum, 2 * maxSum]` alienation autonomy (c. 1036 §§1–4) | 1,517 | 45 [45] | 940 |
 
-### Formal Legal Theory, Temporal Verification & SMT Certificate Replay (5 Modules)
+### Formal Legal Theory, Deontic Logic, Temporal Verification & SMT Compilation (7 Modules)
 
 | Module | Scope | Lines | Declared Theorems [Public] | Audited Constants |
 | :--- | :--- | ---: | ---: | ---: |
 | [`CanonLaw/TemporalStateMachine.lean`](CanonLaw/TemporalStateMachine.lean) | Multi-step canonical world transition system, unbounded-trace safety/liveness invariants, and sound & complete bounded shortest-witness model checking | 906 | 31 [31] | 454 |
 | [`CanonLaw/DefeasibleLogic.lean`](CanonLaw/DefeasibleLogic.lean) | General Catala-style Defeasible / Default-Logic Meta-Interpreter encoding CIC cc. 16 §2, 18, 20, 85–86 with exact `List.Perm` permutation invariance, divine-law indefeasibility, autonomous-code separation, and 4 canonical rule bases | 836 | 29 [28] | 405 |
+| [`CanonLaw/DeonticCTD.lean`](CanonLaw/DeonticCTD.lean) | Preference-based Dyadic Deontic Logic (`PreferenceModel`, Limit Assumption, Hansson / Carmo–Jones / LogiKEy meta-theory: D-axiom, RM, Rational & Cautious Monotony), constructive proof of monadic SDL Chisholm explosion vs. dyadic consistency blocking factual detachment, and **5** real canonical Contrary-to-Duty chains (`cc. 976/1357 §3`, `cc. 1291–1296/128`, `c. 1211`, `cc. 1073/1156–1165`, `c. 665 §2 × 2019 Communis Vita c. 694 §1 n. 3°`) | 777 | 26 [26] | 371 |
 | [`CanonLaw/OpenTexture.lean`](CanonLaw/OpenTexture.lean) | Strong Kleene ($K_3$) 3-valued bilattice (`TriVal`), classical-completion monotonicity soundness, generic `SensitivityModel` minimal decision-pivot engine, and statutory doubt tie-breakers across Matrimony, Book VI, and Book V | 1,454 | 82 [82] | 636 |
 | [`CanonLaw/SMTCertificates.lean`](CanonLaw/SMTCertificates.lean) | Lean 4 kernel-checked replay certificates for all 6 multi-canon Z3 5.3.0 queries (`tools/smt_hunter.py`): SAT witnesses, exhaustiveness/minimality bounds, and unbounded `Nat` UNSAT patch proofs | 873 | 26 [26] | 777 |
+| [`CanonLaw/SMTExport.lean`](CanonLaw/SMTExport.lean) | Single-source-of-truth deeply embedded `QF_LIA` AST, denotational evaluator, 11 algebraic laws, and pure Lean 4 → SMT-LIB2 2.6 compiler emitting **12** flagship canonical queries (`6` SAT + `6` universal `∀ env` UNSAT proofs) jointly verified by Lean's kernel and native Z3 (`canon-smt`) | 691 | 30 [30] | 496 |
 | [`CanonLaw/LatinAnchors.lean`](CanonLaw/LatinAnchors.lean) | Verbatim Latin *Editio Typica* statutory anchor table (54 verified canons across Books I–VII + CCEO) and 1983–2025 legislative amendment timeline CI (12 chronologically strictly ordered enactments) | 1,126 | 36 [29] | 251 |
 
 ### Empirical Full-Corpus, Blind Multi-Book Audits & Amendment Dossier (6 Modules)
@@ -91,14 +96,19 @@ Machine-checked formalization of the complete **1983 Code of Canon Law (*Codex I
 | [`CanonLaw/AmendmentDossier.lean`](CanonLaw/AmendmentDossier.lean) | Kernel-checked registry for the JCD Canonist Amendment Proposal Dossier (`tools/amendment_dossier.py`): **17** legislative drafts (`8` Part I + `5` Part II + `4` Part III), **38** non-legislative `vatican.va` web-lag canons, **12** preserved Eastern traditions, and `zero_overlap_with_preserved_eastern_traditions` | 404 | 11 [11] | 181 |
 | [`CanonLaw/CorpusModalityAudit.lean`](CanonLaw/CorpusModalityAudit.lean) | Blind 3,298-canon Latin modality (`CIC c. 10` / `CCEO c. 1495` explicit invalidity: `382/3,298 [11.58%]`, `0/87` in CIC Book III) & numeric/deadline scan (`638/3,298 [19.35%]`) + Z3 `5.3.0` replay (`tools/corpus_modality_audit.py`): **14** verbatim-verified CIC↔CCEO asymmetries + **6** converged equivalence invariants | 539 | 34 [34] | 188 |
 
-### Dual-Code Catalogs, Cross-Book Integration & Root Aggregator (4 Files)
+### Dual-Code Catalogs, Terminal CLI, Cross-Book Integration & Root Aggregator (5 Library Files + 2 Native Executables)
 
 | Module | Scope | Lines | Declared Theorems [Public] | Audited Constants |
 | :--- | :--- | ---: | ---: | ---: |
 | [`CanonLaw/Catalog.lean`](CanonLaw/Catalog.lean) | Machine-checked contiguous, zero-gap partition of all **1,752** canons of the 1983 CIC across Books I–VII and the 15 domain modules | 1,286 | 28 [28] | 330 |
 | [`CanonLaw/EasternCatalog.lean`](CanonLaw/EasternCatalog.lean) | Machine-checked contiguous, zero-gap partition of all **1,546** canons of the 1990 CCEO across all **31 official Titles** (Preliminary + Titles I–XXX) and **114 sections** (`419` dual-code formalized + `68` empirical audit + `541` parallel to CIC + `518` pastoral/particular = `1,546`), bridged to `Catalog.lean` (`1,752 + 1,546 = 3,298`) | 1,395 | 27 [27] | 324 |
-| [`CanonLaw/Examples.lean`](CanonLaw/Examples.lean) | **43** end-to-end cross-book case studies (`§1–§43`) exercising every module across Books I–VII, CCEO comparisons, Authentic Interpretations, *Dignitas Connubii* & Rota jurisprudence, meta-theory, SMT replay, empirical modality/particular-law audits, and the Amendment Dossier | 3,716 | 53 [53] | 91 |
-| [`CanonLaw.lean`](CanonLaw.lean) | Root aggregator importing all 40 library submodules | 286 | 0 [0] | 0 |
+| [`CanonLaw/CLI.lean`](CanonLaw/CLI.lean) | Pure, total terminal CLI parser and report engine (`help`, `lookup`, `particular`, `conclave`, `open-texture`, `dossier`, `stats`) querying compiled Lean 4 evaluators across all 3,298 canons | 884 | 14 [14] | 389 |
+| [`CanonLaw/Examples.lean`](CanonLaw/Examples.lean) | **45** end-to-end cross-book case studies (`§1–§45`) exercising every module across Books I–VII, CCEO comparisons, Authentic Interpretations, *Dignitas Connubii* & Rota jurisprudence, Dyadic Deontic CTD chains, direct Lean → SMT-LIB2 export, CLI dispatch, and the Amendment Dossier | 3,847 | 55 [55] | 93 |
+| [`CanonLaw.lean`](CanonLaw.lean) | Root aggregator importing all 43 library submodules | 311 | 0 [0] | 0 |
+
+**Native Executable Entrypoints (`lakefile.toml`):**
+- [`MainSMT.lean`](MainSMT.lean) (`239` lines, `[[lean_exe]] name = "canon-smt"`) — Compiles all 12 `CanonLaw.SMTExport` queries to SMT-LIB2, invokes `z3 -smt2 -in`, verifies `12/12` match, and writes deterministic `tools/lean_smt_export_report.json`.
+- [`MainCLI.lean`](MainCLI.lean) (`18` lines, `[[lean_exe]] name = "canon-cli"`) — Native terminal CLI entrypoint dispatching `CanonLaw.CLI`.
 
 ---
 
@@ -106,8 +116,9 @@ Machine-checked formalization of the complete **1983 Code of Canon Law (*Codex I
 
 1. **Order-Invariant Defeasible Legal Meta-Interpreter & Operationalized Interpretations (`DefeasibleLogic.lean`, `RefinedDefeasibleCorpus.lean`):** Replaces ad hoc `if`/`else` precedence with a general defeasible resolution engine parameterized over arbitrary state `S` and outcome `O`, encoding CIC Book I meta-rules (cc. 16 §2, 18, 20, 85–86). Proves `resolveDefeasible_verdict_perm` (invariance under arbitrary `List.Perm` reordering of input canons), `divine_rule_never_defeated_by_ecclesiastical`, and `cross_code_ecclesiastical_rules_never_auto_defeat`, and operationalizes all **18/18** refining Authentic Interpretations plus **2** landmark bonus rule bases (`20` rule bases total) with machine-checked two-way ID bijection.
 2. **Strong Kleene ($K_3$) Open-Texture Bilattice, Minimal Decision-Pivot Engine & Rota Jurisprudence (`OpenTexture.lean`, `DignitasAndRota.lean`):** Formalizes H.L.A. Hart's open texture for prudential canonical predicates (*grave defect of discretion of judgment* c. 1095 n. 2°, *grave fear* c. 1103 / c. 1323 n. 4°, *dolus* c. 1321, *just cause* c. 1293 §1) via a 3-valued bilattice (`knownFalse`, `openPrudential`, `knownTrue`) with information refinement (`⊑ₖ`) and truth (`≤ₜ`) partial orders. Proves classical-completion soundness (`determined_implies_invariant_under_all_completions`), `determined_implies_zero_pivots`, and `non_pivot_resolution_invariant`, and bridges 2005 *Dignitas Connubii* plus Pius XII (1942) and St. John Paul II (1987–1988) Papal Rota Allocutions directly into `OpenTexture` via `resolveOpenMarriageByRotaEvidence`.
-3. **Z3 5.3.0 Counterexample Synthesis with Lean 4 Kernel Replay (9 Deterministic Scripts):** Uses Z3 5.3.0 (`Optimize` and blocking-clause enumeration) across `tools/smt_hunter.py`, `tools/vocare_peccatores_smt.py`, `tools/blind_multibook_smt.py`, `tools/cceo_deep_smt.py`, `tools/blind_corpus_smt_v2.py`, `tools/corpus_modality_audit.py`, and `tools/particular_law_smt.py` (together with `tools/corpus_audit.py` and `tools/amendment_dossier.py`) to discover concrete canonical collisions, cross-code deadline/age/validity asymmetries, cross-border particular-law splits, minimal counterexamples, and UNSAT patch/universal-floor proofs across state spaces up to `120.69` billion configurations and unbounded integer arithmetic, then independently replays and proves every witness, minimality bound, and unbounded `Nat` invariant inside Lean 4's trusted kernel without trusting the external solver.
-4. **Dual-Code 3,298-Canon Partition, Verbatim Latin Anchors & JCD Amendment Dossier (`Catalog.lean`, `EasternCatalog.lean`, `LatinAnchors.lean`, `AmendmentDossier.lean`):** Partitions all **3,298** canons of the Latin and Eastern Codes with machine-checked contiguity (`1,752 CIC + 1,546 CCEO`), anchors **54** core canons verbatim to official `vatican.va` *Editio Typica* texts across **12** chronologically ordered enactments (1983–2025), and compiles a peer-review-ready **17-proposal JCD Amendment Dossier** with `81/81` verified Lean witness/patch theorem references and kernel-checked `zero_overlap_with_preserved_eastern_traditions`.
+3. **Single-Source Lean 4 → SMT-LIB2 Compiler (`SMTExport.lean`, `canon-smt`) & Z3 5.3.0 Kernel Replay (9 Deterministic Scripts):** Eliminates the Python/Lean dual-encoding gap via a deeply embedded `QF_LIA` AST (`CanonLaw/SMTExport.lean`) that simultaneously evaluates inside Lean 4's kernel and compiles directly to SMT-LIB2 piped into Z3 (`lake exe canon-smt`, `12/12` checks verified + universal `∀ env` UNSAT theorems), paired with 9 deterministic Python/Z3 audit and synthesis scripts across state spaces up to `120.69` billion configurations and unbounded integer arithmetic.
+4. **LogiKEy-Benchmarked Dyadic Deontic Logic & Contrary-to-Duty Obligations (`DeonticCTD.lean`):** Formalizes Hansson / Carmo–Jones preference-based dyadic deontic semantics (`PreferenceModel`, Limit Assumption, computable `dyadicOBool`/`dyadicPBool`, Rational & Cautious Monotony), proves constructively that monadic Standard Deontic Logic explodes on Chisholm's Paradox (`chisholm_monadic_sdl_explodes`) while dyadic preference models remain consistent by blocking factual detachment (`chisholm_dyadic_consistent`, `dyadicO_factual_detachment_blocked`), and verifies **5** canonical Contrary-to-Duty chains (`all_five_canonical_ctd_chains_consistent`).
+5. **Dual-Code 3,298-Canon Partition, Verbatim Latin Anchors & JCD Amendment Dossier (`Catalog.lean`, `EasternCatalog.lean`, `LatinAnchors.lean`, `AmendmentDossier.lean`):** Partitions all **3,298** canons of the Latin and Eastern Codes with machine-checked contiguity (`1,752 CIC + 1,546 CCEO`), anchors **54** core canons verbatim to official `vatican.va` *Editio Typica* texts across **12** chronologically ordered enactments (1983–2025), and compiles a peer-review-ready **17-proposal JCD Amendment Dossier** with `81/81` verified Lean witness/patch theorem references and kernel-checked `zero_overlap_with_preserved_eastern_traditions`.
 
 ---
 
@@ -147,22 +158,39 @@ All empirical findings below are derived from cached official `vatican.va` Latin
 ### Prerequisites
 
 - **Lean 4 (`elan`):** Automatically installs `leanprover/lean4:v4.35.0` from [`lean-toolchain`](lean-toolchain).
-- **Python 3 + Z3 (`z3-solver`):** Tested with Python 3 and Z3 `5.3.0` (`pip install z3-solver`).
+- **Z3 CLI & Python `z3-solver`:** Tested with Z3 `5.3.0` (`brew install z3` or `apt-get install z3`, plus `pip install z3-solver`).
 - **Google Chrome** *(optional, for re-rendering `docs/paper.pdf` via `scripts/render_paper_html.py --pdf`)*.
 - **Node.js 20+** *(optional, for building the `web/` explorer locally)*.
 
 ### One-Command Full Verification
 
 ```bash
-./scripts/reproduce_all.sh          # Re-run all 9 Z3/corpus/dossier scripts, lake build, static scan & collectAxioms
+./scripts/reproduce_all.sh          # Re-run all 9 Z3 scripts, build + run canon-smt/canon-cli, static scan & collectAxioms
 ./scripts/reproduce_all.sh --clean  # Same, starting from `lake clean`
 ```
 
 The script verifies:
 1. All **9** Python/Z3 audit & generator scripts (`tools/smt_hunter.py`, `tools/corpus_audit.py`, `tools/vocare_peccatores_smt.py`, `tools/blind_multibook_smt.py`, `tools/cceo_deep_smt.py`, `tools/blind_corpus_smt_v2.py`, `tools/amendment_dossier.py`, `tools/corpus_modality_audit.py`, `tools/particular_law_smt.py`) execute cleanly offline against cached `tools/corpus_data/` and regenerate `CanonLaw/SMTCertificates.lean`, `CanonLaw/FullCorpusAudit.lean`, `CanonLaw/AmendmentDossier.lean`, `CanonLaw/CorpusModalityAudit.lean`, `tools/blind_v2_report.json`, `tools/modality_audit_report.json`, `tools/particular_law_report.json`, `dossier/amendment_proposals.json`, and `dossier/AMENDMENT_PROPOSALS.md` **bit-for-bit identically** (verified via SHA-256).
-2. `lake build` compiles all **41** Lean files (`43` jobs) with **0 errors and 0 warnings**.
-3. Static soundness scanning confirms **0** occurrences of `sorry`, `admit`, `axiom`, `unsafe`, `partial`, `implemented_by`, `extern`, `native_decide`, or `opaque`.
-4. Exhaustive `Lean.collectAxioms` over every compiled `CanonLaw.*` constant confirms **`BAD_AXIOM_COUNT = 0`** across **30,992 compiled constants** (`10,881` `thmInfo`) and strictly standard Lean axioms `[propext, Classical.choice, Quot.sound]`.
+2. `lake build` and `lake build canon-smt canon-cli` compile all **44** Lean library files (`46` jobs) and **2** native executables (`29` jobs) with **0 errors and 0 warnings**.
+3. `lake exe canon-smt` compiles all **12** `QF_LIA` queries directly from `CanonLaw.SMTExport`, verifies `12/12` in Z3 (`tools/lean_smt_export_report.json`), and `lake exe canon-cli` passes **7/7** subcommand smoke checks.
+4. Static soundness scanning across all **46** `.lean` files (`54,036` lines) confirms **0** occurrences of `sorry`, `admit`, `axiom`, `unsafe`, `partial`, `implemented_by`, `extern`, `native_decide`, or `opaque`.
+5. Exhaustive `Lean.collectAxioms` over every compiled `CanonLaw.*` constant confirms **`BAD_AXIOM_COUNT = 0`** across **32,250 compiled constants** (`11,376` `thmInfo`) and strictly standard Lean axioms `[propext, Classical.choice, Quot.sound]`.
+
+### Native Lean 4 Executables (`canon-smt` & `canon-cli`)
+
+```bash
+# Single-source Lean 4 -> SMT-LIB2 compiler & native Z3 verification (12/12 QF_LIA checks)
+lake exe canon-smt
+
+# Native terminal CLI over all 3,298 CIC/CCEO canons, Particular Law, Conclave, Rota K3 & Dossier
+lake exe canon-cli lookup cic 1078
+lake exe canon-cli lookup cceo 1380
+lake exe canon-cli particular --jurisdiction germany --feast assumption --day monday --kirchenaustritt
+lake exe canon-cli conclave --age-at-vacancy 79 --ballots 35 --votes-for 80 --total-electors 120 --post2007
+lake exe canon-cli open-texture false open moral false
+lake exe canon-cli dossier
+lake exe canon-cli stats
+```
 
 ### Rendering the Paper & Running the Web Explorer Locally
 
@@ -181,18 +209,20 @@ cd web && npm install && npm run build && npm run dev
 ```text
 canon-law-lean/
 ├── .github/workflows/verify.yml  # GitHub Actions CI running Lean 4 + Z3 + reproduce_all.sh
-├── CanonLaw.lean                 # Root aggregator importing all 40 submodules
-├── CanonLaw/                     # 40 Lean 4 formalization, meta-theory, catalog & audit modules
+├── CanonLaw.lean                 # Root aggregator importing all 43 submodules
+├── CanonLaw/                     # 43 Lean 4 formalization, meta-theory, deontic, SMT, CLI & audit modules
+├── MainSMT.lean                  # Native executable entrypoint (`lake exe canon-smt`)
+├── MainCLI.lean                  # Native executable entrypoint (`lake exe canon-cli`)
 ├── tools/                        # 9 Z3 5.3.0 SMT, full-corpus & dossier scripts + JSON reports
 │   └── corpus_data/              # 18 cached official vatican.va Latin HTML source files
 ├── dossier/                      # Canonist Review Brief & JCD Amendment Proposal Dossier (MD + JSON)
 ├── scripts/
-│   ├── reproduce_all.sh          # One-command reproducible verification harness (9/9 scripts + Lean)
+│   ├── reproduce_all.sh          # One-command reproducible verification harness (9/9 scripts + Lean + exes)
 │   └── render_paper_html.py      # LaTeX + BibTeX -> standalone HTML & headless-Chrome PDF renderer
-├── paper/                        # LaTeX research manuscript (main.tex, references.bib)
+├── paper/                        # LaTeX manuscript (main.tex, references.bib, arxiv_bundle.tar.gz)
 ├── docs/                         # Rendered standalone paper.html and printable paper.pdf
-├── web/                          # Interactive TypeScript/React Explorer (Netlify)
-├── lakefile.toml                 # Pure Lean 4 Lake build configuration (zero deps)
+├── web/                          # Interactive TypeScript/React Explorer (Netlify, incl. 3,298-canon Latin reader)
+├── lakefile.toml                 # Pure Lean 4 Lake build & executable configuration (zero deps)
 └── lean-toolchain                # Pinned to leanprover/lean4:v4.35.0
 ```
 

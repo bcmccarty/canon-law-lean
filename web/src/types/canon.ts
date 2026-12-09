@@ -19,6 +19,16 @@ export interface VerificationReport {
     warnings: number
     errors: number
   }
+  nativeExecutables?: {
+    files: number
+    lines: number
+    executables: {
+      name: string
+      file: string
+      lines: number
+      summary: string
+    }[]
+  }
   safetyAudit: SafetyAudit
   collectAxioms: {
     constantsAudited: number
@@ -834,6 +844,52 @@ export interface ParticularLawMatrixReport {
   unsat_universal_invariants: ParticularLawUnsatInvariant[]
 }
 
+export interface LeanSmtExportQueryResult {
+  id: string
+  title: string
+  canons: string
+  expected: 'sat' | 'unsat' | string
+  actual: 'sat' | 'unsat' | string
+  passed: boolean
+  z3_exit_code: number
+  int_vars: string[]
+  bool_vars: string[]
+  model_summary: string
+  smtlib2: string
+}
+
+export interface LeanSmtExportReport {
+  schema_version: string
+  generator: string
+  logic: string
+  smt_random_seed: number
+  z3_version: string
+  total_queries: number
+  passed_queries: number
+  sat_queries: number
+  unsat_queries: number
+  all_passed: boolean
+  results: LeanSmtExportQueryResult[]
+}
+
+export interface FullLatinCanonEntry {
+  t: string
+  inv: boolean
+  out: number[]
+  inc: number[]
+}
+
+export interface FullLatinCorpusAsset {
+  generatedAt: string
+  cicTotal: number
+  cceoTotal: number
+  cicStrictInvalidity: number
+  cceoStrictInvalidity: number
+  cceoOverlay: string
+  cic: Record<string, FullLatinCanonEntry>
+  cceo: Record<string, FullLatinCanonEntry>
+}
+
 export interface CanonDataset {
   generatedAt: string
   toolchain: string
@@ -869,6 +925,7 @@ export interface CanonDataset {
   amendmentDossier?: AmendmentDossierData | null
   modalityAuditReport?: ModalityAuditReport | null
   particularLawReport?: ParticularLawMatrixReport | null
+  leanSmtExportReport?: LeanSmtExportReport | null
   modules: CanonModule[]
   declarations: CanonDeclaration[]
   caseStudies: CaseStudy[]

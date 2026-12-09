@@ -24,6 +24,9 @@ const BLIND_V2_REPORT_PATH = path.join(REPO_DIR, 'tools', 'blind_v2_report.json'
 const AMENDMENT_DOSSIER_PATH = path.join(REPO_DIR, 'dossier', 'amendment_proposals.json')
 const MODALITY_AUDIT_REPORT_PATH = path.join(REPO_DIR, 'tools', 'modality_audit_report.json')
 const PARTICULAR_LAW_REPORT_PATH = path.join(REPO_DIR, 'tools', 'particular_law_report.json')
+const LEAN_SMT_EXPORT_REPORT_PATH = path.join(REPO_DIR, 'tools', 'lean_smt_export_report.json')
+const CORPUS_DATA_DIR = path.join(REPO_DIR, 'tools', 'corpus_data')
+const LATIN_CORPUS_OUT_PATH = path.join(WEB_DIR, 'public', 'data', 'latin-corpus.json')
 
 const MODULE_META = {
   Basic: {
@@ -494,17 +497,53 @@ const MODULE_META = {
       'Five-jurisdiction comparative formalization (Universal CIC, USCCB, CCCB Canada, CBCEW England & Wales, DBK Germany) with 10 Z3 SAT cross-border witnesses and 5 Z3 UNSAT universal-floor invariants spanning Holy Days, Friday penance, c. 1083 marriage age liceity vs. validity, and the 2012 DBK Kirchenaustritt General Decree.',
     highlights: ['5 Canonical Jurisdictions', '2012 DBK Kirchenaustritt Decree', 'CCCB 2-Day & CBCEW 2017 Norms', '5 Universal-Floor Invariants'],
   },
-  Examples: {
+  SMTExport: {
     order: 39,
+    bookKey: 'formal_theory',
+    bookNumeral: 'SMT Exp.',
+    bookLabel: 'Direct SMT Compiler',
+    latinTitle: 'Compilatio Directa SMT-LIB2',
+    englishTitle: 'Lean 4 → SMT-LIB2 Compiler',
+    canonRange: 'Single-Source QF_LIA AST · 12 Native Z3 Checks · canon-smt',
+    summary:
+      'Deeply embedded QF_LIA legal expression AST inside Lean 4 that both evaluates in the kernel and compiles directly to SMT-LIB2 2.6 piped into Z3 5.3.0 via lake exe canon-smt, closing the Python/Lean dual-encoding gap across 6 SAT/UNSAT canonical query pairs.',
+    highlights: ['Single-Source QF_LIA AST', '12/12 Native Z3 Checks', 'Universal ∀ env UNSAT Proofs', 'lake exe canon-smt'],
+  },
+  DeonticCTD: {
+    order: 40,
+    bookKey: 'formal_theory',
+    bookNumeral: 'Deontic',
+    bookLabel: 'Dyadic Deontic Logic',
+    latinTitle: 'Logica Deontica Dyadica',
+    englishTitle: 'Dyadic Deontic & CTD Chains',
+    canonRange: 'Chisholm Paradox · Carmo–Jones / Hansson · 5 Canonical CTDs',
+    summary:
+      'Preference-based Dyadic Deontic Logic (PreferenceModel, computable dyadicOBool/dyadicPBool, Rational & Cautious Monotony) proving monadic SDL Chisholm explosion vs. dyadic consistency and certifying 5 canonical Contrary-to-Duty chains (cc. 976/1357, 1291–1296, 1211, 1073/1156–1165, 665/694).',
+    highlights: ['Monadic SDL Explosion Proof', 'Chisholm-Free Dyadic Model', '5 Canonical CTD Chains', 'Rational & Cautious Monotony'],
+  },
+  CLI: {
+    order: 41,
+    bookKey: 'formal_theory',
+    bookNumeral: 'CLI',
+    bookLabel: 'Native Terminal CLI',
+    latinTitle: 'Interfacies Terminalis',
+    englishTitle: 'Native Lean 4 CLI (canon-cli)',
+    canonRange: '7 Subcommands · 3,298 Canons · Particular, Conclave, Rota & Dossier',
+    summary:
+      'Pure, total argument parser and terminal report dispatcher powering lake exe canon-cli across 7 commands (help, lookup over all 3,298 CIC/CCEO canons, 5-jurisdiction particular law, conclave, Rota K3 open-texture, amendment dossier, and corpus stats).',
+    highlights: ['lake exe canon-cli', '3,298-Canon Terminal Lookup', '7 Pure Verified Subcommands', 'Zero External Dependencies'],
+  },
+  Examples: {
+    order: 42,
     bookKey: 'examples',
     bookNumeral: 'Ex.',
     bookLabel: 'Case Studies',
     latinTitle: 'Quaestiones Disputatae',
     englishTitle: 'Cross-Book Case Studies',
-    canonRange: 'Books I–VII, CCEO, UDG, Rota, Modality & Particular Law',
+    canonRange: 'Books I–VII, CCEO, UDG, Rota, Modality, SMTExport & DeonticCTD',
     summary:
-      'Machine-checked canonical scenarios bridging all seven Books of the 1983 Code, authentic interpretations, special laws, temporal traces, defeasible logic, open texture, Dignitas Connubii & Rota jurisprudence, SMT certificates, deep Eastern Code institutions, interregnum constitutional boundaries, legislative dossier, 3,298-canon modality asymmetries, and 5-conference particular law.',
-    highlights: ['43 Cross-Book Scenarios', 'CIC & CCEO Dual-Code', 'Rota K3 & Modality Audit', '5-Conference Matrix'],
+      'Machine-checked canonical scenarios bridging all seven Books of the 1983 Code, authentic interpretations, special laws, temporal traces, defeasible logic, open texture, Dignitas Connubii & Rota jurisprudence, SMT certificates, deep Eastern Code institutions, interregnum boundaries, legislative dossier, modality audit, particular law matrix, direct SMT-LIB2 export, and Dyadic Deontic CTD chains.',
+    highlights: ['45 Cross-Book Scenarios', 'CIC & CCEO Dual-Code', 'Direct SMT & Dyadic CTD', 'Native CLI & Dossier'],
   },
 }
 
@@ -1515,6 +1554,13 @@ function main() {
     particularLawReport = JSON.parse(fs.readFileSync(PARTICULAR_LAW_REPORT_PATH, 'utf8'))
   }
 
+  let leanSmtExportReport = null
+  if (fs.existsSync(LEAN_SMT_EXPORT_REPORT_PATH)) {
+    leanSmtExportReport = JSON.parse(fs.readFileSync(LEAN_SMT_EXPORT_REPORT_PATH, 'utf8'))
+  }
+
+  const latinCorpusSummary = buildFullLatinCorpusAsset()
+
   const examplesModule = modules.find((m) => m.module === 'Examples')
   const caseStudies = buildCaseStudies(examplesModule)
   const catalog = parseCatalogFile(path.join(CANON_DIR, 'Catalog.lean'))
@@ -1559,6 +1605,7 @@ function main() {
     amendmentDossier,
     modalityAuditReport,
     particularLawReport,
+    leanSmtExportReport,
     modules: modules.map(({ declarations, ...rest }) => ({
       ...rest,
       declarationCount: declarations.length,
@@ -1573,6 +1620,228 @@ function main() {
   console.log(
     `[extract-canon-data] Extracted ${modules.length} modules (+1 root = ${modules.length + 1} files), ${totalLines} lines, ${totalTheorems} theorems, ${allDeclarations.length} decls, ${caseStudies.length} case studies, ${catalog?.totals.totalCanons ?? 0} CIC + ${easternCatalog?.totals.totalCanons ?? 0} CCEO = ${(catalog?.totals.totalCanons ?? 0) + (easternCatalog?.totals.totalCanons ?? 0)} canons, ${authenticInterpretationsComplete?.totals.totalInstruments ?? 0} official AIs, ${amendmentDossier?.summary?.total_legislative_proposals ?? 0} dossier proposals -> ${path.relative(WEB_DIR, OUTPUT_PATH)}`
   )
+  if (latinCorpusSummary) {
+    console.log(
+      `[extract-canon-data] Emitted full verbatim Latin corpus (${latinCorpusSummary.cicTotal} CIC [${latinCorpusSummary.cicStrictInvalidity} c.10] + ${latinCorpusSummary.cceoTotal} CCEO [${latinCorpusSummary.cceoStrictInvalidity} c.1495] = ${latinCorpusSummary.cicTotal + latinCorpusSummary.cceoTotal} canons) -> ${path.relative(WEB_DIR, LATIN_CORPUS_OUT_PATH)}`
+    )
+  }
+}
+
+function decodeHtmlEntities(s) {
+  const named = {
+    nbsp: ' ',
+    amp: '&',
+    lt: '<',
+    gt: '>',
+    quot: '"',
+    apos: "'",
+    rsquo: '’',
+    lsquo: '‘',
+    rdquo: '”',
+    ldquo: '“',
+    ndash: '–',
+    mdash: '—',
+    sect: '§',
+    deg: '°',
+    ordm: 'º',
+    laquo: '«',
+    raquo: '»',
+    agrave: 'à',
+    aacute: 'á',
+    egrave: 'è',
+    eacute: 'é',
+    igrave: 'ì',
+    iacute: 'í',
+    ograve: 'ò',
+    oacute: 'ó',
+    ugrave: 'ù',
+    uacute: 'ú',
+    aelig: 'æ',
+    AElig: 'Æ',
+    oelig: 'œ',
+    OElig: 'Œ',
+    ccedil: 'ç',
+    uuml: 'ü',
+    ouml: 'ö',
+    auml: 'ä',
+  }
+  return s.replace(/&(#x?[0-9a-fA-F]+|[a-zA-Z]+);/g, (full, ent) => {
+    if (ent.startsWith('#x') || ent.startsWith('#X')) {
+      const cp = parseInt(ent.slice(2), 16)
+      return Number.isFinite(cp) ? String.fromCodePoint(cp) : full
+    }
+    if (ent.startsWith('#')) {
+      const cp = parseInt(ent.slice(1), 10)
+      return Number.isFinite(cp) ? String.fromCodePoint(cp) : full
+    }
+    return Object.prototype.hasOwnProperty.call(named, ent) ? named[ent] : full
+  })
+}
+
+function htmlToCorpusText(raw) {
+  let s = raw
+  s = s.replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, ' ')
+  s = s.replace(/<sup>\s*[o°º]\s*<\/sup>/gi, '°')
+  s = s.replace(/<sup[^>]*>[\s\S]*?<\/sup>/gi, ' ')
+  s = s.replace(/<a[^>]*href="#_ftn[^"]*"[^>]*>[\s\S]*?<\/a>/gi, ' ')
+  const ftnIdx = s.search(/<div[^>]+id=["']?ftn1["']?|<a[^>]+name=["']?_ftn1["']?/i)
+  if (ftnIdx !== -1) s = s.slice(0, ftnIdx)
+  s = s.replace(/<br\s*\/?>/gi, '\n')
+  s = s.replace(/<\/(p|div|li|tr|h\d)>/gi, '\n')
+  s = s.replace(/<[^>]+>/g, ' ')
+  return decodeHtmlEntities(s).replace(/\u00a0/g, ' ')
+}
+
+function parseCorpusHtmlFiles(files, expectedMax) {
+  const canons = {}
+  const pat = /\bCan[.:]\s*(\d{1,4})\s*(?:[a-z]\s*)?(?:[:.—–-]+|(?=\s*§))/g
+  for (const fname of files) {
+    const fp = path.join(CORPUS_DATA_DIR, fname)
+    if (!fs.existsSync(fp)) continue
+    let txt = htmlToCorpusText(fs.readFileSync(fp, 'utf8'))
+    const appIdx = txt.search(/\n\s*\(\s*:\s*Indica che il testo|\n\s*\*\s*\*\s*\*|\(\s*cann\.\s*1671-1691\s*\)\s*cf:/i)
+    if (appIdx !== -1) txt = txt.slice(0, appIdx)
+    const valid = []
+    let lastNum = 0
+    for (const m of txt.matchAll(pat)) {
+      const n = parseInt(m[1], 10)
+      if (n >= 1 && n <= expectedMax && n > lastNum && (lastNum === 0 || n <= lastNum + 5)) {
+        valid.push({ n, start: m.index, end: m.index + m[0].length })
+        lastNum = n
+      }
+    }
+    for (let i = 0; i < valid.length; i++) {
+      const { n, end } = valid[i]
+      const nextStart = i + 1 < valid.length ? valid[i + 1].start : txt.length
+      const slice = txt.slice(end, nextStart)
+      const bodyRaw = slice.split(/\n\s*(?:LIBER|PARS|SECTIO|TITULUS|CAPUT|ART\.|ARTICULUS)\s+[IVXLCDM0-9]+/)[0]
+      canons[n] = bodyRaw.replace(/\s+/g, ' ').trim()
+    }
+  }
+  return canons
+}
+
+function parseMitisEtMisericorsOverlay() {
+  const fp = path.join(CORPUS_DATA_DIR, 'mp_2015_mitis_et_misericors_la.html')
+  if (!fs.existsSync(fp)) return {}
+  const txt = htmlToCorpusText(fs.readFileSync(fp, 'utf8'))
+  const sIdx = txt.indexOf('Can. 1357')
+  const eIdx = txt.indexOf('Ratio procedendi', sIdx)
+  if (sIdx === -1 || eIdx === -1) return {}
+  const sub = txt.slice(sIdx, eIdx)
+  const pat = /\bCan\.\s*(\d{4})\s*(?:[.:—–-]+|(?=\s*§))/g
+  const ms = [...sub.matchAll(pat)]
+  const norm = {}
+  for (let i = 0; i < ms.length; i++) {
+    const n = parseInt(ms[i][1], 10)
+    const s = ms[i].index + ms[i][0].length
+    const e = i + 1 < ms.length ? ms[i + 1].index : sub.length
+    const bodyRaw = sub.slice(s, e).split(/\n\s*Art\.\s+\d+/)[0]
+    norm[n] = bodyRaw.replace(/\s+/g, ' ').trim()
+  }
+  return norm
+}
+
+const STRICT_INVALIDITY_PATTERNS = [
+  /\binvalid[a-z]*\b/i,
+  /\birrit[a-z]*\b/i,
+  /\bad\s+(?:[a-z]+\s+)?validitatem\b|\bad\s+valid(?:e|am|um|as|os)\b|\but\s+[^.;:]{0,65}?(?:\bvalide\b|\bvalid[a-z]+\s+sit\b)|\but\s+(?:(?:autem|vero|tamen|insuper|etiam|porro)\s+)?valea(?:t|nt)\b|\but\s+(?:[a-z]+\s+){0,3}[a-z]+(?<!re)(?<!ri)(?<!qui)(?<!frui)(?<!uti)(?<!loqui)(?<!sse)\s+valea(?:t|nt)\b/i,
+  /\bsub\s+poena\s+nullitatis\b/i,
+  /\bnullitat[a-z]*\b/i,
+  /\b(?:ipso\s+(?:iure|facto)\s+)?null(?:us|a|um|i|ae|o)\b(?=\s+(?:est|sunt|sit|sint|esse|habend|matrimoni|actu|decret|sententi|suffragi|electi|postulati|valet|reddit))|\b(?:actu[ms]?|decret[a-z]*|sententi[a-z]*|matrimoni[a-z]*|electi[a-z]*|postulati[a-z]*|suffragi[a-z]*|provisi[a-z]*|dispensati[a-z]*|concessi[a-z]*|collatio|alienati[a-z]*|votu[ms]?|pactu[ms]?|renuntiati[a-z]*|translatio|amoti[a-z]*|dimissi[a-z]*)\s+(?:[\w,]+\s+){0,4}?(?:ipso\s+(?:iure|facto)\s+)?null(?:us|a|um|i|ae)\b|\bnull(?:us|a|um|i|ae)\s+(?:est|sunt|sit|sint|esse|habetur|habentur)\b|\bnullius\s+momenti\b/i,
+  /\binhabil[a-z]*\b/i,
+  /\bincapac[a-z]*\b/i,
+  /\bvalide\b[^.;:]{0,80}\b(?:non\s+potest|non\s+possunt|nequit|nequeunt|non\s+valet|non\s+valent)\b|\b(?:non\s+potest|non\s+possunt|nequit|nequeunt|nec\s+[^.;:]{0,30}?possunt|nemini)\b[^.;:]{0,50}\bvalide\b|\bvalide\b[^.;:]{0,70}\b(?:tantum(?:modo)?|dumtaxat|solu[ms]|soli|solummodo|nonnisi|nisi)\b|\b(?:tantum(?:modo)?|dumtaxat|solu[ms]|soli|solummodo|nonnisi)\b[^.;:]{0,55}\bvalide\b|\bnon\s+valet\b|\bnon\s+valent\b|\bvalere\s+non\s+potest\b/i,
+  /\bdirim(?:it|unt|ens|ent[a-z]*)\b/i,
+]
+
+function extractPointCrossRefs(body, selfNum, maxCanon) {
+  const out = new Set()
+  const hdrPat = /\b(?:cann?\.|canon(?:is|i|em|e|es|um|ibus))\s*(?=\d)/gi
+  const tokPat = /\s*(?:§§\s*\d{1,2}\s*[-–—]\s*\d{1,2}|§§\s*\d{1,2}\s*(?:et|,)\s*\d{1,2}|§\s*\d{1,2}|nn?\.\s*\d{1,2}[°ºo]?\s*[-–—]\s*\d{1,2}[°ºo]?|nn\.\s*\d{1,2}[°ºo]?\s*(?:et|,)\s*\d{1,2}[°ºo]?|nn?\.\s*\d{1,2}[°ºo]?|(?<r1>\d{1,4})\s*[-–—]\s*(?<r2>\d{1,4})|(?<num>\d{1,4})|(?:,|et\b|ac\b|vel\b|atque\b))/iy
+  for (const m of body.matchAll(hdrPat)) {
+    let pos = m.index + m[0].length
+    while (pos < body.length && pos - m.index < 160) {
+      tokPat.lastIndex = pos
+      const tm = tokPat.exec(body)
+      if (!tm || tokPat.lastIndex === pos) break
+      pos = tokPat.lastIndex
+      if (tm.groups?.r1 && tm.groups?.r2) {
+        const a = parseInt(tm.groups.r1, 10)
+        const b = parseInt(tm.groups.r2, 10)
+        if (a >= 1 && a <= b && b <= maxCanon && b - a <= 200) {
+          for (let t = a; t <= b; t++) {
+            if (t !== selfNum) out.add(t)
+          }
+        }
+      } else if (tm.groups?.num) {
+        const t = parseInt(tm.groups.num, 10)
+        if (t >= 1 && t <= maxCanon && t !== selfNum) out.add(t)
+      }
+    }
+  }
+  return [...out].sort((a, b) => a - b)
+}
+
+function buildCodeLatinMap(rawMap, maxCanon) {
+  const incMap = new Map()
+  const result = {}
+  let strictCount = 0
+  for (let n = 1; n <= maxCanon; n++) {
+    const t = rawMap[n] ?? ''
+    const inv = STRICT_INVALIDITY_PATTERNS.some((re) => re.test(t))
+    if (inv) strictCount++
+    const out = extractPointCrossRefs(t, n, maxCanon)
+    for (const target of out) {
+      if (!incMap.has(target)) incMap.set(target, [])
+      incMap.get(target).push(n)
+    }
+    result[String(n)] = { t, inv, out, inc: [] }
+  }
+  for (const [target, list] of incMap.entries()) {
+    const entry = result[String(target)]
+    if (entry) entry.inc = list.sort((a, b) => a - b)
+  }
+  return { map: result, strictCount }
+}
+
+function buildFullLatinCorpusAsset() {
+  if (!fs.existsSync(CORPUS_DATA_DIR)) return null
+  const cicFiles = [
+    'cic_liberI_la.html',
+    'cic_liberII_la.html',
+    'cic_liberIII_la.html',
+    'cic_liberIV_la.html',
+    'cic_liberV_la.html',
+    'cic_liberVI_la.html',
+    'cic_liberVII_la.html',
+  ]
+  const cceoFiles = ['cceo_part1_la.html', 'cceo_part2_la.html', 'cceo_part3_la.html']
+  const cicRaw = parseCorpusHtmlFiles(cicFiles, 1752)
+  const cceoRaw = parseCorpusHtmlFiles(cceoFiles, 1546)
+  Object.assign(cceoRaw, parseMitisEtMisericorsOverlay())
+
+  const cicBuilt = buildCodeLatinMap(cicRaw, 1752)
+  const cceoBuilt = buildCodeLatinMap(cceoRaw, 1546)
+
+  const asset = {
+    generatedAt: new Date().toISOString(),
+    cicTotal: Object.keys(cicRaw).length,
+    cceoTotal: Object.keys(cceoRaw).length,
+    cicStrictInvalidity: cicBuilt.strictCount,
+    cceoStrictInvalidity: cceoBuilt.strictCount,
+    cceoOverlay: '2015 Mitis et Misericors Iesus (CCEO cc. 1357–1377)',
+    cic: cicBuilt.map,
+    cceo: cceoBuilt.map,
+  }
+  fs.mkdirSync(path.dirname(LATIN_CORPUS_OUT_PATH), { recursive: true })
+  fs.writeFileSync(LATIN_CORPUS_OUT_PATH, JSON.stringify(asset), 'utf8')
+  return {
+    cicTotal: asset.cicTotal,
+    cceoTotal: asset.cceoTotal,
+    cicStrictInvalidity: asset.cicStrictInvalidity,
+    cceoStrictInvalidity: asset.cceoStrictInvalidity,
+  }
 }
 
 main()

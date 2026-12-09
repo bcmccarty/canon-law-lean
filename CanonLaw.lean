@@ -37,37 +37,44 @@ import CanonLaw.DignitasAndRota
 import CanonLaw.AmendmentDossier
 import CanonLaw.CorpusModalityAudit
 import CanonLaw.ParticularLawMatrix
+import CanonLaw.SMTExport
+import CanonLaw.DeonticCTD
+import CanonLaw.CLI
 import CanonLaw.Examples
 
 /-!
 # Lean 4 Formalization of the Complete 1983 Code of Canon Law (*Codex Iuris Canonici*)
 
-Root library module aggregating all **40 Lean 4 submodules (41 Lean files total)**
-spanning all seven Books (Canons 1–1752) of the 1983 Code of Canon Law, the
-complete zero-gap 1,546-canon partition of its Eastern counterpart the 1990
-*Codex Canonum Ecclesiarum Orientalium* (CCEO, Preliminary Canons + Titles I–XXX
-= 3,298 dual-code canons), surrounding universal and multi-conference particular
-legislation, the complete official corpus of Authentic Interpretations (1984–2025)
-operationalized in permutation-invariant defeasible logic, *Dignitas Connubii*
-(2005) and Roman Rota jurisprudence bridged into 3-valued open-texture sensitivity
-analysis, multi-step temporal state machines, Z3-backed kernel-checked proof
-certificates, verbatim Latin *Editio Typica* anchors, empirical full-corpus
-citation-graph and modality/numeric-threshold audits, post-2023 *Vocare Peccatores*
-differential verification, deep Eastern-code comparative subsystems, multi-book
-atomic SMT discovery certificates, and a machine-readable JCD canonist amendment
-proposal dossier (incorporating 1942 Pius XII & 1987–1988 St. John Paul II Rota
-Allocutions, 1996 *Universi Dominici Gregis*, 1998 *Ad Tuendam Fidem*, 2005
-*Dignitas Connubii*, 2007 *De aliquibus mutationibus*, 2009 *Omnium in Mentem*,
-2012 DBK *Kirchenaustritt* General Decree, 2013 *Normas nonnullas*, 2015 *Mitis
-Iudex Dominus Iesus* & *Mitis et Misericors Iesus*, 2016 *De Concordia inter
-Codices*, 2019 *Communis Vita*, 2021 revised Book VI *Pascite Gregem Dei* &
-revised *Sacramentorum Sanctitatis Tutela*, 2022 *Competentias quasdam decernere*,
-*Recognitum Librum VI* & *Praedicate Evangelium*, 2023 *Expedit ut iura* & *Vocare
-Peccatores*, all 30 official *AAS* Authentic Interpretation *dubia* [1984–2016]
-and 13 official DLT Normative Clarifications [1997–2025, through April 7, 2025
-*AAS* 117 (2025) 409–411], USCCB / CCCB / CBCEW / DBK Complementary Norms,
-CICLSAL alienation thresholds, and the Jan 23, 2025 Dicastery for Divine Worship
-Note `Prot. n. 51/25`):
+Root library module aggregating all **43 Lean 4 submodules (44 library files,
+complemented by 2 native executable entrypoints `MainSMT.lean` and `MainCLI.lean`
+= 46 `.lean` files total)** spanning all seven Books (Canons 1–1752) of the 1983
+Code of Canon Law, the complete zero-gap 1,546-canon partition of its Eastern
+counterpart the 1990 *Codex Canonum Ecclesiarum Orientalium* (CCEO, Preliminary
+Canons + Titles I–XXX = 3,298 dual-code canons), surrounding universal and
+multi-conference particular legislation, the complete official corpus of Authentic
+Interpretations (1984–2025) operationalized in permutation-invariant defeasible
+logic, preference-based Dyadic Deontic Logic resolving Chisholm's Paradox across
+five canonical Contrary-to-Duty chains, *Dignitas Connubii* (2005) and Roman Rota
+jurisprudence bridged into 3-valued open-texture sensitivity analysis, multi-step
+temporal state machines, direct single-source-of-truth Lean 4 → SMT-LIB2 (`QF_LIA`)
+export and Z3-backed kernel-checked proof certificates, a pure native command-line
+interface (`canon-cli`), verbatim Latin *Editio Typica* anchors, empirical
+full-corpus citation-graph and modality/numeric-threshold audits, post-2023
+*Vocare Peccatores* differential verification, deep Eastern-code comparative
+subsystems, multi-book atomic SMT discovery certificates, and a machine-readable
+JCD canonist amendment proposal dossier (incorporating 1942 Pius XII & 1987–1988
+St. John Paul II Rota Allocutions, 1996 *Universi Dominici Gregis*, 1998 *Ad
+Tuendam Fidem*, 2005 *Dignitas Connubii*, 2007 *De aliquibus mutationibus*, 2009
+*Omnium in Mentem*, 2012 DBK *Kirchenaustritt* General Decree, 2013 *Normas
+nonnullas*, 2015 *Mitis Iudex Dominus Iesus* & *Mitis et Misericors Iesus*, 2016
+*De Concordia inter Codices*, 2019 *Communis Vita*, 2021 revised Book VI *Pascite
+Gregem Dei* & revised *Sacramentorum Sanctitatis Tutela*, 2022 *Competentias
+quasdam decernere*, *Recognitum Librum VI* & *Praedicate Evangelium*, 2023
+*Expedit ut iura* & *Vocare Peccatores*, all 30 official *AAS* Authentic
+Interpretation *dubia* [1984–2016] and 13 official DLT Normative Clarifications
+[1997–2025, through April 7, 2025 *AAS* 117 (2025) 409–411], USCCB / CCCB / CBCEW
+/ DBK Complementary Norms, CICLSAL alienation thresholds, and the Jan 23, 2025
+Dicastery for Divine Worship Note `Prot. n. 51/25`):
 
 - `CanonLaw.Basic` — Shared canonical foundations (`Person`, `BaptismStatus`,
   `ClericalState`, `AuthorityLevel`, `LawOrigin`, `ActOutcome`, `KinshipRelation`,
@@ -272,15 +279,33 @@ Note `Prot. n. 51/25`):
   penance & fasting, c. 1083 §§1–2 marriage age liceity vs. universal 16M/14F validity floor,
   the Sept 20, 2012 DBK *Kirchenaustritt* General Decree × 2009 *Omnium in Mentem* dual-status
   & cross-border relocation paradox, and 5 universal-floor UNSAT invariants).
+- `CanonLaw.SMTExport` — **Direct Lean 4 → SMT-LIB2 (`QF_LIA`) Single-Source-of-Truth Compiler**
+  (deeply embedded `QF_LIA` AST, algebraic evaluation laws, pure SMT-LIB2 2.6 script emitter
+  with universal directive proofs, and 6 canonical SAT/UNSAT query pairs [= 12 checks] whose
+  exact Lean ASTs are both kernel-certified in Lean 4 and executed live by Z3 via the `canon-smt`
+  executable `MainSMT.lean`, eliminating any manual Python-to-Lean transcription gap).
+- `CanonLaw.DeonticCTD` — **Dyadic Deontic Logic & Canonical Contrary-to-Duty (CTD) Reasoning**
+  (Hansson / Lewis / Carmo–Jones finite `PreferenceModel` semantics with Limit Assumption,
+  computable evaluators, constructive permission/prohibition duality, universal consistency,
+  Rational & Cautious Monotony, machine-checked proof of monadic SDL Chisholm collapse vs.
+  dyadic consistency blocking factual detachment, and five canonical CTD chains spanning
+  cc. 976/1357 §3, cc. 1291–1296/128, c. 1211, cc. 1073/1156–1165, and c. 665 §2 × 2019
+  *Communis Vita* c. 694 §1 n. 3°).
+- `CanonLaw.CLI` — **Native Command-Line Query Interface (`canon-cli`)** (pure, total argument
+  parser, structured terminal formatters, and kernel-checked parsing/dispatch theorems powering
+  `MainCLI.lean` across dual-code canon lookup [1,752 CIC + 1,546 CCEO], 5-jurisdiction particular
+  law, conclave constitutional evaluation, 3-valued open-texture sensitivity, the 17-proposal JCD
+  amendment dossier, and compiled corpus statistics).
 - `CanonLaw.Examples` — Cross-book canonical case studies and end-to-end
-  integration theorems (43 case studies) spanning all seven Books of the 1983 CIC,
+  integration theorems (45 case studies) spanning all seven Books of the 1983 CIC,
   the complete 1,752-canon CIC & 1,546-canon CCEO zero-gap catalogs (3,298 canons),
   surrounding universal & five-jurisdiction particular legislation, the complete
   1984–2025 authentic interpretations corpus & 20-rule-base defeasible layer,
-  *Dignitas Connubii* & Roman Rota jurisprudence, temporal state machines,
-  comparative & deep Eastern canon law, open-texture sensitivity, SMT proof
-  certificates, verbatim Latin anchors, empirical full-corpus cross-reference &
-  modality/numeric-threshold audits, post-2023 penal differential verification,
-  multi-book & constitutional interregnum discovery suites, and the JCD amendment
-  proposal dossier.
+  dyadic deontic contrary-to-duty chains, *Dignitas Connubii* & Roman Rota
+  jurisprudence, temporal state machines, comparative & deep Eastern canon law,
+  open-texture sensitivity, direct Lean 4 → SMT-LIB2 single-source verification &
+  SMT proof certificates, pure native CLI dispatch, verbatim Latin anchors,
+  empirical full-corpus cross-reference & modality/numeric-threshold audits,
+  post-2023 penal differential verification, multi-book & constitutional
+  interregnum discovery suites, and the JCD amendment proposal dossier.
 -/

@@ -4,11 +4,29 @@
   "toolchain": "leanprover/lean4:v4.35.0",
   "dependencies": "Pure Lean 4 standard library (zero external dependencies)",
   "lakeBuild": {
-    "command": "lake clean && lake build",
-    "summary": "Build completed successfully (43 jobs).",
+    "command": "lake clean && lake build && lake build canon-smt canon-cli",
+    "summary": "Build completed successfully (46 library jobs + 29 executable jobs).",
     "exitCode": 0,
     "warnings": 0,
     "errors": 0
+  },
+  "nativeExecutables": {
+    "files": 2,
+    "lines": 257,
+    "executables": [
+      {
+        "name": "canon-smt",
+        "file": "MainSMT.lean",
+        "lines": 239,
+        "summary": "12/12 PASS (6 SAT + 6 UNSAT) native Lean 4 -> SMT-LIB2 QF_LIA via Z3 5.3.0"
+      },
+      {
+        "name": "canon-cli",
+        "file": "MainCLI.lean",
+        "lines": 18,
+        "summary": "7/7 subcommands exit 0 (help, lookup 3,298 canons, particular, conclave, open-texture, dossier, stats)"
+      }
+    ]
   },
   "safetyAudit": {
     "sorryCount": 0,
@@ -19,7 +37,7 @@
     "partialCount": 0
   },
   "collectAxioms": {
-    "constantsAudited": 30992,
+    "constantsAudited": 32250,
     "standardAxioms": ["propext", "Classical.choice", "Quot.sound"],
     "customAxiomsDetected": [],
     "perModuleConstants": {
@@ -62,16 +80,19 @@
       "AmendmentDossier": 181,
       "CorpusModalityAudit": 188,
       "ParticularLawMatrix": 459,
-      "Examples": 91
+      "SMTExport": 496,
+      "DeonticCTD": 371,
+      "CLI": 389,
+      "Examples": 93
     },
-    "notes": "Exhaustive Lean.collectAxioms audit across all 30,992 compiled constants (10,881 compiled thmInfo entries) spanning 41 Lean files: 0 sorryAx, 0 Lean.ofReduceBool, 0 Lean.trustCompiler, 0 custom axioms."
+    "notes": "Exhaustive Lean.collectAxioms audit across all 32,250 compiled constants (11,376 compiled thmInfo entries) spanning 44 Lean library files (+ 2 native executables MainSMT.lean & MainCLI.lean = 46 total .lean files): 0 sorryAx, 0 Lean.ofReduceBool, 0 Lean.trustCompiler, 0 custom axioms."
   },
   "auditHighlights": [
-    "Blind 3,298-Canon Latin Modality, Invalidity (CIC c. 10 / CCEO c. 1495) & Numeric Threshold Audit (CanonLaw/CorpusModalityAudit.lean & tools/corpus_modality_audit.py): Audits all 1,752 CIC + 1,546 CCEO canons certifying 382 strict explicit-invalidity canons (183 CIC [10.45%] vs. 199 CCEO [12.87%]; CIC Book III 0/87 [0.00%] pure liceity), 638 numeric/deadline threshold canons, 14 Z3-synthesized verbatim-verified CIC–CCEO statutory asymmetries (administrative silence c. 57 vs. c. 1518, useful vs. continuous recourse, ordination ages 25/24, baptismal sponsor c. 874 vs. c. 685, vacant-see administrator majority, disjoint monastic novitiates 12–24 vs. 36 mo), and 6 converged cross-code invariants.",
-    "Five-Jurisdiction Particular Law Matrix & 2012 DBK Kirchenaustritt Decree (CanonLaw/ParticularLawMatrix.lean & tools/particular_law_smt.py): Formalizes Universal CIC, USCCB, CCCB Canada, CBCEW England & Wales, and DBK Germany with 10 Z3 SAT cross-border witnesses and 5 Z3 UNSAT universal-floor invariants covering Holy Days (CCCB 2-day norm, CBCEW 2017 restoration, DBK Partikularnorm Nr. 15, Jan 23, 2025 DDW Prot. n. 51/25), Friday penance, c. 1083 marriage age liceity vs. universal 16M/14F validity floor, and the Sept 20, 2012 DBK Kirchenaustritt General Decree × 2009 Omnium in Mentem (c. 1117) relocation paradox.",
-    "Refined Defeasible Rule Layer Closing 18/18 Authentic Interpretation Refinements (CanonLaw/RefinedDefeasibleCorpus.lean): Operationalizes all 18 library-refining official Authentic Interpretations & Normative Clarifications (plus 1990 c. 119 blank ballots and April 7, 2025 AAS 117 [2025] 409–411 c. 535 Baptismal Register non-erasure) across 20 DefeasibleLogic.resolveDefeasible rule bases with machine-checked two-way ID bijection and arbitrary List.Perm order-invariance proofs.",
-    "Dignitas Connubii (2005) Reconciled with 2015 Mitis Iudex & Roman Rota Jurisprudence Bridged to K3 OpenTexture (CanonLaw/DignitasAndRota.lean): Formalizes 6 verified DC article ranges (Arts. 10, 56, 203–213, 247, 264–268), Pius XII moral certitude (AAS 34, 338–343), St. John Paul II c. 1095 incapacity vs. mere difficulty (AAS 79, 1453–1459; AAS 80, 1178–1185), simulation & error redundans, and proves sound K3 evidentiary refinement preserving all black-letter determinations.",
-    "JCD Canonist Amendment Proposal Dossier (CanonLaw/AmendmentDossier.lean & dossier/AMENDMENT_PROPOSALS.md): Deterministic pipeline certifying 17 verbatim Latin Textus Vigens → Textus Emendatus legislative drafts (8 mechanical 2015 pointer restorations incl. CCEO c. 1380 → c. 1359 nn. 2–3, 5 post-2023 Vocare Peccatores harmonizations, 4 dual-code structural proposals), 38 strictly non-legislative vatican.va web-edition sync entries, and 12 preserved intentional Eastern traditions with kernel-proved zero overlap.",
-    "Complete Dual-Code 3,298-Canon Registry, Complete Official Authentic Interpretations Corpus 1984–2025, Deep CCEO Core & Interregnum Z3 Discovery (Catalog.lean, EasternCatalog.lean, AuthenticInterpretationsComplete.lean, EasternCodeCore.lean, BlindDiscoveryV2.lean, FullCorpusAudit.lean, VocarePeccatoresAudit.lean & MultiBookBlindHunter.lean): Constructively verified zero-gap partitions of all 3,298 canons alongside all 43 chronological interpretive instruments, 8 confirmed 2015 cross-reference drifts, 24 Vocare Peccatores findings, CCEO c. 710 / c. 1063 §3 / c. 1036 2× maxSum institutions, and UDG Conclave constitutional invariants."
+    "Single-Source Lean 4 -> SMT-LIB2 Compiler & Native Z3 Runner (CanonLaw/SMTExport.lean & MainSMT.lean -> lake exe canon-smt): Deeply embedded QF_LIA AST inside Lean 4 closing the Python/Lean dual-encoding gap across 6 flagship SAT/UNSAT pairs (12/12 native Z3 5.3.0 checks PASS; deterministic tools/lean_smt_export_report.json) with 11 algebraic AST laws and kernel-proved universal ∀ env UNSAT invariants.",
+    "Preference-Based Dyadic Deontic Logic & Chisholm-Free Canonical CTD Chains (CanonLaw/DeonticCTD.lean): Constructive Hansson / Carmo-Jones / LogiKEy-benchmarked PreferenceModel semantics proving monadic SDL Chisholm explosion (chisholm_monadic_sdl_explodes) vs. dyadic consistency blocking factual detachment, Rational & Cautious Monotony, and 5 real canonical Contrary-to-Duty chains (cc. 976/1357 §3, 1291-1296/128, 1211, 1073/1156-1165, 665 §2 x 2019 Communis Vita c. 694 §1 n. 3°).",
+    "Native Lean 4 Terminal CLI (CanonLaw/CLI.lean & MainCLI.lean -> lake exe canon-cli): Zero-dependency compiled executable exposing 7 pure subcommands over all 3,298 dual-code canons, 5-jurisdiction Particular Law & 2012 DBK Kirchenaustritt, Conclave supermajorities, Dignitas Connubii / Roman Rota K3 refinement, and the 17-proposal JCD Amendment Dossier.",
+    "Blind 3,298-Canon Latin Modality, Invalidity (CIC c. 10 / CCEO c. 1495) & Numeric Threshold Audit (CanonLaw/CorpusModalityAudit.lean): Audits all 1,752 CIC + 1,546 CCEO canons certifying 382 strict explicit-invalidity canons (183 CIC [10.45%] with Book III 0/87 vs. 199 CCEO [12.87%]), 638 threshold canons, 14 Z3-synthesized CIC-CCEO asymmetries, and 6 converged cross-code invariants.",
+    "Five-Jurisdiction Particular Law Matrix & 2012 DBK Kirchenaustritt Decree (CanonLaw/ParticularLawMatrix.lean): Universal CIC, USCCB, CCCB Canada, CBCEW England & Wales, and DBK Germany with 10 Z3 SAT cross-border witnesses and 5 Z3 UNSAT universal-floor invariants.",
+    "Refined Defeasible Corpus (20 Rule Bases), Dignitas Connubii & Roman Rota K3 Bridge, 17-Proposal JCD Amendment Dossier (0 Overlap w/ 12 Preserved Eastern Traditions), Complete 3,298-Canon Registry & 43 Official Authentic Interpretations (1984-2025)."
   ]
 }

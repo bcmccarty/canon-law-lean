@@ -34,6 +34,88 @@ const CODE_LABEL: Record<DefeasibleRuleJS['code'], string> = {
   particularLaw: 'Particular Law',
 }
 
+interface CanonicalCTDRow {
+  id: string
+  canons: string
+  primaryDuty: string
+  ctdTrigger: string
+  ctdObligation: string
+  note: string
+  theoremName: string
+}
+
+const CANONICAL_CTD_ROWS: CanonicalCTDRow[] = [
+  {
+    id: 'CTD-1',
+    canons: 'CIC cc. 976, 1357 §§1, 3',
+    primaryDuty: 'O(¬Delict | ⊤)',
+    ctdTrigger: 'Delict ∧ AbsolvedInDangerOfDeath',
+    ctdObligation: 'O(RecourseWithin1Month | Delict ∧ Absolved)',
+    note: 'Reserved censure remitted in danger of death or urgent case triggers mandatory 1-month recourse sub poena reincidentiae; unabsolved delict does not trigger premature recourse.',
+    theoremName: 'ctd1_censure_danger_of_death_recourse_consistent',
+  },
+  {
+    id: 'CTD-2',
+    canons: 'CIC cc. 1291–1292, 1296, 128',
+    primaryDuty: 'O(PermittedAlienation | ⊤)',
+    ctdTrigger: '¬PermittedAlienation',
+    ctdObligation: 'O(RestitutoryAction | ¬PermittedAlienation)',
+    note: 'Ecclesiastical property alienated without required canonical formalities yet civilly valid activates the competent authority’s duty to pursue restitutory action.',
+    theoremName: 'ctd2_invalid_alienation_restitution_consistent',
+  },
+  {
+    id: 'CTD-3',
+    canons: 'CIC c. 1211',
+    primaryDuty: 'O(¬Desecrated | ⊤)',
+    ctdTrigger: 'Desecrated',
+    ctdObligation: 'O(PenitentialRiteBeforeMass | Desecrated)',
+    note: 'Violated sacred place simultaneously prohibits unrepaired worship F(WorshipWithoutRepair | Desecrated) and mandates a penitential rite before resuming Mass.',
+    theoremName: 'ctd3_desecrated_church_penitential_repair_consistent',
+  },
+  {
+    id: 'CTD-4',
+    canons: 'CIC cc. 1073, 1156–1165',
+    primaryDuty: 'O(ValidMarriage | ⊤)',
+    ctdTrigger: '¬ValidMarriage',
+    ctdObligation: 'O(ConvalidateOrSeparate | ¬ValidMarriage)',
+    note: 'Discovered marital invalidity triggers the contrary-to-duty obligation to pursue simple convalidation, sanatio in radice, or separation/continence.',
+    theoremName: 'ctd4_invalid_marriage_convalidation_consistent',
+  },
+  {
+    id: 'CTD-5',
+    canons: 'CIC c. 665 §2 × 2019 Communis Vita c. 694 §1 n. 3°',
+    primaryDuty: 'O(CommonLife | ⊤)',
+    ctdTrigger: 'IllegitimateAbsence',
+    ctdObligation: 'O(SuperiorPastoralSearch | IllegitimateAbsence)',
+    note: 'Illegitimate absence from a religious house binds Superiors to seek out and assist the member before 12-month ipso facto dismissal.',
+    theoremName: 'ctd5_religious_absence_pastoral_search_consistent',
+  },
+]
+
+const CTD_LEAN_CHECK_SNIPPET = `import CanonLaw.DeonticCTD
+open CanonLaw.DeonticCTD
+
+#check chisholm_monadic_sdl_explodes
+#check chisholm_dyadic_consistent
+#check dyadicO_factual_detachment_blocked
+#check dyadicO_rational_monotony
+#check dyadicO_cautious_monotony
+#check all_five_canonical_ctd_chains_consistent`
+
+function renderBreakableIdent(ident: string) {
+  const parts = ident.split(/(_|\.)/)
+  return parts.map((part, idx) =>
+    part === '_' || part === '.' ? (
+      <React.Fragment key={idx}>
+        {part}
+        <wbr />
+      </React.Fragment>
+    ) : (
+      <React.Fragment key={idx}>{part}</React.Fragment>
+    )
+  )
+}
+
 export const DefeasibleResolverView: React.FC<DefeasibleResolverViewProps> = ({
   onJumpToTheorem,
 }) => {
@@ -49,6 +131,7 @@ export const DefeasibleResolverView: React.FC<DefeasibleResolverViewProps> = ({
   const [suppletCase, setSuppletCase] = useState<SuppliedFacultyKey>('layMarriageC1112')
   const [reversedOrder, setReversedOrder] = useState<boolean>(false)
   const [copied, setCopied] = useState<boolean>(false)
+  const [copiedCtd, setCopiedCtd] = useState<boolean>(false)
 
   const spec = useMemo(
     () => DEFEASIBLE_RULE_BASES.find((b) => b.id === selectedBaseId) ?? DEFEASIBLE_RULE_BASES[0],
@@ -373,7 +456,7 @@ export const DefeasibleResolverView: React.FC<DefeasibleResolverViewProps> = ({
                   className="font-mono-code text-[12.5px] underline"
                   style={{ color: 'var(--accent)' }}
                 >
-                  {t} ↗
+                  {t}{'\u00A0'}↗
                 </button>
               ))}
             </div>
@@ -397,6 +480,210 @@ export const DefeasibleResolverView: React.FC<DefeasibleResolverViewProps> = ({
             </details>
           </div>
         </div>
+      </section>
+      {/* ═══════════════════════════════════════════════════════════════════ */}
+      {/* SECTION 2: PREFERENCE-BASED DYADIC DEONTIC LOGIC & CTD CHAINS       */}
+      {/* ═══════════════════════════════════════════════════════════════════ */}
+      <section className="space-y-4">
+        <div className="border-b pb-2" style={{ borderColor: 'var(--ink)' }}>
+          <h3 className="text-[18px] font-bold" style={{ color: 'var(--ink)' }}>
+            Dyadic Deontic Logic &amp; Chisholm-Free Contrary-to-Duty Chains
+          </h3>
+          <p className="text-[14px]" style={{ color: 'var(--ink-secondary)' }}>
+            Constructive preference-based Dyadic Deontic Logic (Hansson 1969; Carmo–Jones 2002;
+            LogiKEy benchmark) in{' '}
+            <code className="font-mono-code text-[12.5px]">CanonLaw/DeonticCTD.lean</code>:
+            evaluates conditional obligations{' '}
+            <code className="font-mono-code text-[12.5px]">O(φ | ψ)</code> over the maximally
+            ideal <code className="font-mono-code text-[12.5px]">ψ</code>-worlds, proving monadic
+            Standard Deontic Logic explosion on Chisholm’s Paradox (1963) alongside dyadic
+            consistency across five canonical Contrary-to-Duty obligations.
+          </p>
+        </div>
+
+        {/* Chisholm Monadic vs Dyadic Contrast */}
+        <div className="grid gap-6 md:grid-cols-2">
+          <div
+            className="min-w-0 space-y-2 border p-4"
+            style={{ borderColor: 'var(--rule-strong)', backgroundColor: 'var(--bg)' }}
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h4 className="text-[15.5px] font-bold" style={{ color: 'var(--ink)' }}>
+                Monadic Standard Deontic Logic (SDL)
+              </h4>
+              <span className="rect-tag rect-tag-fail">CHISHOLM EXPLOSION</span>
+            </div>
+            <p className="text-[14px] leading-snug" style={{ color: 'var(--ink-secondary)' }}>
+              Given primary duty <code className="font-mono-code text-[12.5px]">O(A)</code>,
+              complying duty <code className="font-mono-code text-[12.5px]">O(A → B)</code>,
+              contrary-to-duty norm <code className="font-mono-code text-[12.5px]">¬A → O(¬B)</code>,
+              and factual violation <code className="font-mono-code text-[12.5px]">¬A</code>,
+              monadic SDL K-distribution derives{' '}
+              <code className="font-mono-code text-[12.5px]">O(B) ∧ O(¬B)</code>, refuting the
+              D-axiom consistency condition.
+            </p>
+            <div className="pt-1">
+              <button
+                type="button"
+                onClick={() => onJumpToTheorem('chisholm_monadic_sdl_explodes', 'DeonticCTD')}
+                className="cursor-pointer font-mono-code text-[12px] underline"
+                style={{ color: 'var(--accent)' }}
+              >
+                chisholm_monadic_sdl_explodes{'\u00A0'}↗
+              </button>
+            </div>
+          </div>
+
+          <div
+            className="min-w-0 space-y-2 border p-4"
+            style={{ borderColor: 'var(--rule-strong)', backgroundColor: 'var(--bg)' }}
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h4 className="text-[15.5px] font-bold" style={{ color: 'var(--ink)' }}>
+                Preference-Based Dyadic Semantics
+              </h4>
+              <span className="rect-tag rect-tag-pass">CONSISTENT · NO EXPLOSION</span>
+            </div>
+            <p className="text-[14px] leading-snug" style={{ color: 'var(--ink-secondary)' }}>
+              Evaluating <code className="font-mono-code text-[12.5px]">O(A | ⊤)</code>,{' '}
+              <code className="font-mono-code text-[12.5px]">O(B | A)</code>, and{' '}
+              <code className="font-mono-code text-[12.5px]">O(¬B | ¬A)</code> over ranked
+              preference worlds blocks unrestricted factual detachment (
+              <code className="font-mono-code text-[12.5px]">¬O(B | ¬A)</code>) while preserving
+              Rational Monotony and Cautious Monotony.
+            </p>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1">
+              {[
+                'chisholm_dyadic_consistent',
+                'dyadicO_factual_detachment_blocked',
+                'dyadicO_rational_monotony',
+                'dyadicO_cautious_monotony',
+                'dyadic_no_deontic_explosion',
+              ].map((thm) => (
+                <button
+                  key={thm}
+                  type="button"
+                  onClick={() => onJumpToTheorem(thm, 'DeonticCTD')}
+                  className="cursor-pointer font-mono-code text-[12px] underline"
+                  style={{ color: 'var(--accent)' }}
+                >
+                  {thm}{'\u00A0'}↗
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Five Canonical CTD Chains Booktabs Table */}
+        <div className="overflow-x-auto">
+          <table
+            className="w-full table-fixed border-collapse text-left text-[13.5px]"
+            style={{
+              borderTop: '2px solid var(--ink)',
+              borderBottom: '2px solid var(--ink)',
+              backgroundColor: 'var(--bg)',
+            }}
+          >
+            <thead>
+              <tr style={{ borderBottom: '1px solid var(--ink)', color: 'var(--ink-secondary)' }}>
+                <th className="w-[8%] py-2 pr-2 font-bold">ID</th>
+                <th className="w-[18%] py-2 pr-3 font-bold">Canons</th>
+                <th className="w-[18%] py-2 pr-3 font-bold">Primary Duty</th>
+                <th className="w-[33%] py-2 pr-3 font-bold">Trigger &amp; Contrary-to-Duty Obligation</th>
+                <th className="w-[23%] py-2 font-bold">Lean 4 Proof</th>
+              </tr>
+            </thead>
+            <tbody>
+              {CANONICAL_CTD_ROWS.map((row, idx) => (
+                <tr
+                  key={row.id}
+                  style={{
+                    borderBottom:
+                      idx === CANONICAL_CTD_ROWS.length - 1 ? undefined : '1px solid var(--rule-subtle)',
+                  }}
+                >
+                  <td
+                    className="whitespace-nowrap py-2.5 pr-2 align-top font-mono-code font-bold"
+                    style={{ color: 'var(--accent)' }}
+                  >
+                    {row.id}
+                  </td>
+                  <td className="py-2.5 pr-3 align-top font-mono-code text-[12px]" style={{ color: 'var(--ink)' }}>
+                    {row.canons}
+                  </td>
+                  <td className="py-2.5 pr-3 align-top font-mono-code text-[12px]" style={{ color: 'var(--ink-secondary)' }}>
+                    {row.primaryDuty}
+                  </td>
+                  <td className="py-2.5 pr-3 align-top">
+                    <div className="font-mono-code text-[12px]" style={{ color: 'var(--ink)' }}>
+                      <span className="rect-tag rect-tag-warn mr-1.5">TRIGGER</span>
+                      {row.ctdTrigger}
+                    </div>
+                    <div className="mt-1 font-mono-code text-[12px] font-bold" style={{ color: 'var(--pass)' }}>
+                      ⇒ {row.ctdObligation}
+                    </div>
+                    <div className="mt-1 text-[13px] leading-snug" style={{ color: 'var(--ink-secondary)' }}>
+                      {row.note}
+                    </div>
+                  </td>
+                  <td className="py-2.5 align-top">
+                    <button
+                      type="button"
+                      onClick={() => onJumpToTheorem(row.theoremName, 'DeonticCTD')}
+                      className="cursor-pointer break-words text-left font-mono-code text-[11.5px] leading-snug underline [overflow-wrap:anywhere]"
+                      style={{ color: 'var(--accent)' }}
+                    >
+                      {renderBreakableIdent(row.theoremName)}{'\u00A0'}↗
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px]">
+          <span className="font-bold" style={{ color: 'var(--ink-secondary)' }}>
+            Master benchmark theorems:
+          </span>
+          {[
+            'all_five_canonical_ctd_chains_consistent',
+            'canonical_ctd_benchmark_count',
+          ].map((thm) => (
+            <button
+              key={thm}
+              type="button"
+              onClick={() => onJumpToTheorem(thm, 'DeonticCTD')}
+              className="cursor-pointer font-mono-code text-[12px] underline"
+              style={{ color: 'var(--accent)' }}
+            >
+              {thm}{'\u00A0'}↗
+            </button>
+          ))}
+        </div>
+
+        <details className="details-90s">
+          <summary>
+            <span className="details-caret">
+              Lean 4 <code className="font-mono-code text-[12.5px]">#check</code> (Dyadic Deontic CTD Benchmarks)
+            </span>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.preventDefault()
+                navigator.clipboard?.writeText(CTD_LEAN_CHECK_SNIPPET)
+                setCopiedCtd(true)
+                setTimeout(() => setCopiedCtd(false), 1400)
+              }}
+              className="btn-90s font-mono-code text-[11.5px]"
+            >
+              {copiedCtd ? '✓ Copied' : 'Copy Lean'}
+            </button>
+          </summary>
+          <div className="p-2.5">
+            <LeanCodeBlock code={CTD_LEAN_CHECK_SNIPPET} />
+          </div>
+        </details>
       </section>
     </div>
   )
