@@ -129,6 +129,7 @@ export const EmpiricalAuditView: React.FC<EmpiricalAuditViewProps> = ({
   const particularMatrix = data.particularLawReport ?? null
   const stress = data.noveltyStressReport ?? null
   const nonpenal = data.nonpenalBlindReport ?? null
+  const consecrated = data.consecratedProcessualReport ?? null
 
   const [vocareFilter, setVocareFilter] = useState<VocareFilter>('all')
   const [nonpenalSuiteFilter, setNonpenalSuiteFilter] = useState<
@@ -171,7 +172,9 @@ import CanonLaw.BlindDiscoveryV2
 import CanonLaw.CorpusModalityAudit
 import CanonLaw.ParticularLawMatrix
 import CanonLaw.NonPenalBlindAudit
+import CanonLaw.ConsecratedAndProcessualAudit
 import CanonLaw.RotaSignaturaBenchmark
+import CanonLaw.JurisprudenceBenchmarkV2
 
 #check CanonLaw.FullCorpusAudit.confirmed_unpatched_drifts_exact_count
 #check CanonLaw.FullCorpusAudit.cceo_1380_sole_broken_structural_item_pointer
@@ -194,7 +197,8 @@ import CanonLaw.RotaSignaturaBenchmark
 #check CanonLaw.NonPenalBlindAudit.census_totals_exact_3298
 #check CanonLaw.NonPenalBlindAudit.gov01_taxation_orthogonal_two_way_validity_flip
 #check CanonLaw.NonPenalBlindAudit.disp05_eparchial_monastery_vow_casus_perplexus_deadlock
-#check CanonLaw.RotaSignaturaBenchmark.all_18_benchmark_cases_match_tribunal_holding`
+#check CanonLaw.ConsecratedAndProcessualAudit.consecrated_and_processual_master_certificate
+#check CanonLaw.JurisprudenceBenchmarkV2.combined_36_case_benchmark_100_percent_concordance`
 
   const multibookRows = useMemo(() => {
     if (!multibook) return []
@@ -2929,7 +2933,371 @@ import CanonLaw.RotaSignaturaBenchmark
       )}
 
       {/* ═══════════════════════════════════════════════════════════════════ */}
-      {/* SECTION 10: PUBLISHED ROMAN ROTA & APOSTOLIC SIGNATURA BENCHMARK   */}
+      {/* SECTION 10: CONSECRATED LIFE & PROCESSUAL DEADLINES AUDIT          */}
+      {/* ═══════════════════════════════════════════════════════════════════ */}
+      {consecrated && (
+        <section className="space-y-6">
+          <div className="border-b pb-2" style={{ borderColor: 'var(--ink)' }}>
+            <h3 className="text-[18px] font-bold" style={{ color: 'var(--ink)' }}>
+              Consecrated Life &amp; Processual Deadlines Audit
+            </h3>
+            <p className="text-[14px]" style={{ color: 'var(--ink-secondary)' }}>
+              Dual-code Z3 {consecrated.z3_version} audit ({consecrated.summary.total_z3_symbolic_variables} symbolic
+              variables) spanning all{' '}
+              <strong>{consecrated.summary.consecrated_canons_inspected} Consecrated Life separation canons</strong>{' '}
+              (2019 <em>Communis Vita</em>, 2022 <em>Competentias quasdam decernere</em>, 2023 <em>Expedit ut iura</em>)
+              and all{' '}
+              <strong>{consecrated.summary.processual_and_recourse_canons_scanned} Book VII &amp; Eastern procedural canons</strong>{' '}
+              ({consecrated.summary.explicit_timed_canons_total} explicit timed canons,{' '}
+              {consecrated.summary.cic_tempus_utile_canons} CIC vs. {consecrated.summary.cceo_tempus_utile_canons} CCEO{' '}
+              <em>tempus utile</em> canons, {consecrated.summary.verified_zero_defect_parity_items}/
+              {consecrated.summary.verified_zero_defect_parity_items} verified procedural parity ledger) certified in{' '}
+              <code className="font-mono-code text-[12.5px]">{consecrated.lean_kernel_module}</code>.
+            </p>
+          </div>
+
+          {/* 10A: Consecrated Life Dismissal, Exclaustration & Separation */}
+          <div className="space-y-2.5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h4 className="text-[15.5px] font-bold" style={{ color: 'var(--ink)' }}>
+                1. Consecrated Life Dismissal, Exclaustration &amp; Post-2019/2022/2023 Reforms
+              </h4>
+              <span className="font-mono-code text-[12px]" style={{ color: 'var(--ink-muted)' }}>
+                {consecrated.scans.scan_a_consecrated_life.cic_canons_inspected} CIC +{' '}
+                {consecrated.scans.scan_a_consecrated_life.cceo_canons_inspected} CCEO canons ·{' '}
+                {consecrated.summary.competentias_2022_consecrated_web_lags} 2022 web lags
+              </span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table
+                className="w-full table-fixed border-collapse text-left text-[13px]"
+                style={{
+                  borderTop: '2px solid var(--ink)',
+                  borderBottom: '2px solid var(--ink)',
+                  backgroundColor: 'var(--bg)',
+                }}
+              >
+                <thead>
+                  <tr style={{ borderBottom: '1px solid var(--ink)', color: 'var(--ink-secondary)' }}>
+                    <th className="w-[15%] py-2 pr-3 font-bold">Finding</th>
+                    <th className="w-[60%] py-2 pr-3 font-bold">Verified Statutory Asymmetry or Safety Floor</th>
+                    <th className="w-[25%] py-2 font-bold">Lean 4 Certificate</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    {
+                      id: 'CONSEC-01',
+                      tag: 'STATUTORY SPLIT',
+                      tone: 'warn' as const,
+                      title: '2019 Communis Vita 12-Month Absence Ipso Facto Split (With Secular Carve-Out)',
+                      canons: consecrated.scans.scan_a_consecrated_life.findings.CONSEC_01_communis_vita_12mo_ipso_facto_split?.canons.join(' · ') ?? '',
+                      summary: consecrated.scans.scan_a_consecrated_life.findings.CONSEC_01_communis_vita_12mo_ipso_facto_split?.summary ?? '',
+                      theorems: ['consec01_witness_communis_vita_12mo_split', 'consec01_universal_communis_vita_non_secular_split'],
+                    },
+                    {
+                      id: 'CONSEC-02',
+                      tag: '16–30D SPLIT',
+                      tone: 'fail' as const,
+                      title: '2023 Expedit ut iura Temporary-Vow Recourse Split (30d CIC c. 700 vs. 15d CCEO c. 552 §3 → c. 1001 §1)',
+                      canons: consecrated.scans.scan_a_consecrated_life.findings.CONSEC_02_expedit_2023_temp_vow_30d_vs_15d_split?.canons.join(' · ') ?? '',
+                      summary: consecrated.scans.scan_a_consecrated_life.findings.CONSEC_02_expedit_2023_temp_vow_30d_vs_15d_split?.summary ?? '',
+                      theorems: ['consec02_witness_expedit_temp_vow_30d_vs_15d_split', 'consec02_universal_temp_vow_divergence_band_16_to_30'],
+                    },
+                    {
+                      id: 'CONSEC-03',
+                      tag: 'STRUCTURAL',
+                      tone: 'neutral' as const,
+                      title: '4-Member vs. 5-Member Dismissal Council Quorum & CCEO c. 501 §2 Judicial Penal Trial Option',
+                      canons: consecrated.scans.scan_a_consecrated_life.findings.CONSEC_03_council_quorum_4_vs_5_and_judicial_trial?.canons.join(' · ') ?? '',
+                      summary: consecrated.scans.scan_a_consecrated_life.findings.CONSEC_03_council_quorum_4_vs_5_and_judicial_trial?.summary ?? '',
+                      theorems: ['consec03_witness_council_quorum_4_vs_5_and_judicial_trial'],
+                    },
+                    {
+                      id: 'CONSEC-04',
+                      tag: 'WEB LAG & TRADITION',
+                      tone: 'neutral' as const,
+                      title: '2022 Competentias Exclaustration 4–5 yr Web-Lag Band & Eastern Monastic Habit / Readmission Traditions',
+                      canons: consecrated.scans.scan_a_consecrated_life.findings.CONSEC_04_exclaustration_web_lag_4_5yr_and_habit_tradition?.canons.join(' · ') ?? '',
+                      summary: consecrated.scans.scan_a_consecrated_life.findings.CONSEC_04_exclaustration_web_lag_4_5yr_and_habit_tradition?.summary ?? '',
+                      theorems: ['consec04_witness_exclaustration_web_lag_and_habit_tradition', 'consec05_competentias_2022_eight_consecrated_web_lags'],
+                    },
+                    {
+                      id: 'CONSEC-SAFE',
+                      tag: '3 UNSAT FLOORS',
+                      tone: 'pass' as const,
+                      title: 'Universal Consecrated-Life Safety Invariants & Perpetual-Vow 30-Day Parity',
+                      canons: 'CIC cc. 689 §3, 700, 729 · CCEO cc. 501 §2, 547 §3, 553',
+                      summary:
+                        'Three universal UNSAT invariants verified: secular institutes are never subject to 12-month ipso facto absence dismissal (c. 729); mentally incapacitated temporary-vow members can never be dismissed in either Code; and perpetually professed religious enjoy 100% 30-day recourse parity post-2023 Expedit.',
+                      theorems: [
+                        'consec_unsat_1_secular_institutes_never_ipso_facto_absence',
+                        'consec_unsat_2_insane_temp_vow_non_dismissible_both_codes',
+                        'consec_unsat_3_perpetual_vow_expedit_30d_parity',
+                      ],
+                    },
+                  ].map((row, idx, arr) => (
+                    <tr
+                      key={row.id}
+                      style={{
+                        borderBottom: idx === arr.length - 1 ? undefined : '1px solid var(--rule-subtle)',
+                      }}
+                    >
+                      <td className="py-2 pr-3 align-top">
+                        <div className="font-mono-code text-[12px] font-bold" style={{ color: row.tone === 'pass' ? 'var(--pass)' : 'var(--accent)' }}>
+                          {row.id}
+                        </div>
+                        <div className="mt-1">
+                          <span className={`rect-tag rect-tag-${row.tone}`}>{row.tag}</span>
+                        </div>
+                      </td>
+                      <td className="py-2 pr-3 align-top">
+                        <div className="font-bold leading-snug" style={{ color: 'var(--ink)' }}>
+                          {row.title}
+                        </div>
+                        <div className="mt-0.5 font-mono-code text-[11px]" style={{ color: 'var(--ink-muted)' }}>
+                          {row.canons}
+                        </div>
+                        <div className="mt-1 text-[12.5px] leading-snug" style={{ color: 'var(--ink-secondary)' }}>
+                          {row.summary}
+                        </div>
+                      </td>
+                      <td className="py-2 align-top">
+                        <div className="flex flex-col items-start gap-1">
+                          {row.theorems.map((thm) => (
+                            <button
+                              key={thm}
+                              type="button"
+                              onClick={() => onJumpToTheorem(thm, 'ConsecratedAndProcessualAudit')}
+                              className="cursor-pointer break-words text-left font-mono-code text-[11.5px] leading-snug underline [overflow-wrap:anywhere]"
+                              style={{ color: row.tone === 'pass' ? 'var(--pass)' : 'var(--accent)' }}
+                            >
+                              {renderBreakableIdent(thm)}{'\u00A0'}↗
+                            </button>
+                          ))}
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* 10B: 710-Canon Book VII x CCEO Processual & Recourse Deadline Census */}
+          <div className="space-y-2.5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h4 className="text-[15.5px] font-bold" style={{ color: 'var(--ink)' }}>
+                2. 710-Canon Book VII × CCEO Processual &amp; Administrative-Recourse Deadline Census
+              </h4>
+              <span className="font-mono-code text-[12px]" style={{ color: 'var(--ink-muted)' }}>
+                {consecrated.scans.scan_b_processual_deadlines.cic_explicit_timed_canons_count} CIC +{' '}
+                {consecrated.scans.scan_b_processual_deadlines.cceo_explicit_timed_canons_count} CCEO timed ·{' '}
+                {consecrated.scans.scan_b_processual_deadlines.cic_tempus_utile_canons_count} vs.{' '}
+                {consecrated.scans.scan_b_processual_deadlines.cceo_tempus_utile_canons_count} tempus utile (Δ=
+                {consecrated.scans.scan_b_processual_deadlines.tempus_utile_delta_cic_minus_cceo})
+              </span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table
+                className="w-full table-fixed border-collapse text-left text-[13px]"
+                style={{
+                  borderTop: '2px solid var(--ink)',
+                  borderBottom: '2px solid var(--ink)',
+                  backgroundColor: 'var(--bg)',
+                }}
+              >
+                <thead>
+                  <tr style={{ borderBottom: '1px solid var(--ink)', color: 'var(--ink-secondary)' }}>
+                    <th className="w-[15%] py-2 pr-3 font-bold">Finding</th>
+                    <th className="w-[60%] py-2 pr-3 font-bold">Procedural Deadline Asymmetry or Invariant</th>
+                    <th className="w-[25%] py-2 font-bold">Lean 4 Certificate</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    {
+                      id: 'PROC-DEAD-01',
+                      tag: 'TEMPUS UTILE',
+                      tone: 'warn' as const,
+                      title: 'Administrative Recourse Useful Days (CIC cc. 1734 §2, 1737 §2) vs. Continuous Days (CCEO cc. 999 §1, 1001 §1)',
+                      canons: consecrated.scans.scan_b_processual_deadlines.findings.PROC_DEAD_01_recourse_useful_vs_continuous_split?.canons.join(' · ') ?? '',
+                      summary: consecrated.scans.scan_b_processual_deadlines.findings.PROC_DEAD_01_recourse_useful_vs_continuous_split?.summary ?? '',
+                      theorems: ['proc01_witness_recourse_useful_vs_continuous_split', 'proc_unsat_3_recourse_coincides_when_unimpeded'],
+                    },
+                    {
+                      id: 'PROC-DEAD-02',
+                      tag: 'SILENCE RULE',
+                      tone: 'warn' as const,
+                      title: 'Automatic 90-Day Presumed Negative (CIC c. 57) vs. Two-Step 60d + Reminder + 30d Rule (CCEO c. 1002)',
+                      canons: consecrated.scans.scan_b_processual_deadlines.findings.PROC_DEAD_02_superior_silence_two_step_reminder_split?.canons.join(' · ') ?? '',
+                      summary: consecrated.scans.scan_b_processual_deadlines.findings.PROC_DEAD_02_superior_silence_two_step_reminder_split?.summary ?? '',
+                      theorems: ['proc02_witness_superior_silence_two_step_reminder_split', 'proc02_universal_cceo_c1002_never_triggers_without_reminder'],
+                    },
+                    {
+                      id: 'PROC-DEAD-03',
+                      tag: 'TOLLING OMISSION',
+                      tone: 'fail' as const,
+                      title: 'Withheld Sentence Copy Appeal-Prosecution Tolling (CIC c. 1634 §2) Omitted in CCEO c. 1315',
+                      canons: consecrated.scans.scan_b_processual_deadlines.findings.PROC_DEAD_03_appeal_prosecution_tolling_omission_cceo_c1315?.canons.join(' · ') ?? '',
+                      summary: consecrated.scans.scan_b_processual_deadlines.findings.PROC_DEAD_03_appeal_prosecution_tolling_omission_cceo_c1315?.summary ?? '',
+                      theorems: ['proc03_witness_appeal_prosecution_tolling_omission_c1315', 'proc03_universal_cic_c1634_2_tolls_when_copy_withheld'],
+                    },
+                    {
+                      id: 'PROC-DEAD-04',
+                      tag: '5-YR QUINQUENNIUM',
+                      tone: 'warn' as const,
+                      title: 'Universal 5-Year Contentious Prescription (CCEO c. 1151) vs. Canonized Civil Law (CIC cc. 1492 §1, 197)',
+                      canons: consecrated.scans.scan_b_processual_deadlines.findings.PROC_DEAD_04_contentious_prescription_quinquennium_split?.canons.join(' · ') ?? '',
+                      summary: consecrated.scans.scan_b_processual_deadlines.findings.PROC_DEAD_04_contentious_prescription_quinquennium_split?.summary ?? '',
+                      theorems: ['proc04_witness_contentious_quinquennium_split', 'proc04_universal_contentious_quinquennium_band'],
+                    },
+                    {
+                      id: 'PROC-DEAD-05',
+                      tag: 'PEREMPTION',
+                      tone: 'neutral' as const,
+                      title: 'Particular-Law Peremption Override (CIC c. 1520) vs. Rigid 6-Month Abatement (CCEO c. 1201)',
+                      canons: consecrated.scans.scan_b_processual_deadlines.findings.PROC_DEAD_05_peremption_particular_law_override_split?.canons.join(' · ') ?? '',
+                      summary: consecrated.scans.scan_b_processual_deadlines.findings.PROC_DEAD_05_peremption_particular_law_override_split?.summary ?? '',
+                      theorems: ['proc05_witness_peremption_particular_law_override_split'],
+                    },
+                    {
+                      id: 'PROC-DEAD-06',
+                      tag: 'EASTERN CODIFIED',
+                      tone: 'neutral' as const,
+                      title: 'CCEO-Exclusive Codified Safeguards (10d Maintenance Cap c. 1163 §2, 1-mo Attentatum c. 1279, Arbitration cc. 1178–1182)',
+                      canons: 'CCEO cc. 1163 §2, 1178, 1181–1182, 1279',
+                      summary:
+                        'Intentional Eastern procedural elaborations: fixed 10-day cap on interim maintenance decrees, 1-month attentatum auto-sanation, and a complete codified canonical arbitration timeline absent from CIC Book VII.',
+                      theorems: ['proc_census_710_canons_exact_counts'],
+                    },
+                    {
+                      id: 'PROC-SAFE',
+                      tag: 'UNSAT FLOORS',
+                      tone: 'pass' as const,
+                      title: 'Universal Personal-Status Imprescriptibility & 15-Useful-Day Appeal Interposition Parity',
+                      canons: 'CIC cc. 1492 §1, 1630 §1 · CCEO cc. 1151, 1311 §1',
+                      summary:
+                        'Actions concerning personal status (including marriage nullity) never prescribe in either Code, and 15-useful-day appeal interposition is 100% identical across CIC and CCEO.',
+                      theorems: [
+                        'proc_unsat_1_personal_status_imprescriptible_both_codes',
+                        'proc_unsat_2_appeal_interposition_15_useful_days_parity',
+                        'consecrated_and_processual_master_certificate',
+                      ],
+                    },
+                  ].map((row, idx, arr) => (
+                    <tr
+                      key={row.id}
+                      style={{
+                        borderBottom: idx === arr.length - 1 ? undefined : '1px solid var(--rule-subtle)',
+                      }}
+                    >
+                      <td className="py-2 pr-3 align-top">
+                        <div className="font-mono-code text-[12px] font-bold" style={{ color: row.tone === 'pass' ? 'var(--pass)' : 'var(--accent)' }}>
+                          {row.id}
+                        </div>
+                        <div className="mt-1">
+                          <span className={`rect-tag rect-tag-${row.tone}`}>{row.tag}</span>
+                        </div>
+                      </td>
+                      <td className="py-2 pr-3 align-top">
+                        <div className="font-bold leading-snug" style={{ color: 'var(--ink)' }}>
+                          {row.title}
+                        </div>
+                        <div className="mt-0.5 font-mono-code text-[11px]" style={{ color: 'var(--ink-muted)' }}>
+                          {row.canons}
+                        </div>
+                        <div className="mt-1 text-[12.5px] leading-snug" style={{ color: 'var(--ink-secondary)' }}>
+                          {row.summary}
+                        </div>
+                      </td>
+                      <td className="py-2 align-top">
+                        <div className="flex flex-col items-start gap-1">
+                          {row.theorems.map((thm) => (
+                            <button
+                              key={thm}
+                              type="button"
+                              onClick={() => onJumpToTheorem(thm, 'ConsecratedAndProcessualAudit')}
+                              className="cursor-pointer break-words text-left font-mono-code text-[11.5px] leading-snug underline [overflow-wrap:anywhere]"
+                              style={{ color: row.tone === 'pass' ? 'var(--pass)' : 'var(--accent)' }}
+                            >
+                              {renderBreakableIdent(thm)}{'\u00A0'}↗
+                            </button>
+                          ))}
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Collapsible 14/14 Honest Zero-Defect Procedural Parity Ledger */}
+            <details className="details-90s">
+              <summary>
+                <span className="details-caret flex flex-wrap items-center gap-2">
+                  <span className="font-bold">
+                    Honest Zero-Defect Dual-Code Procedural Parity Ledger (CIC Book VII ↔ CCEO Titles XXIV–XXVI)
+                  </span>
+                  <span className="rect-tag rect-tag-pass">14 / 14 EXACT PARITY</span>
+                </span>
+                <span className="font-mono-code text-[12px]" style={{ color: 'var(--ink-muted)' }}>
+                  100% numeric &amp; procedural match
+                </span>
+              </summary>
+              <div className="overflow-x-auto p-3">
+                <table
+                  className="w-full border-collapse text-left text-[13px]"
+                  style={{
+                    borderTop: '2px solid var(--ink)',
+                    borderBottom: '2px solid var(--ink)',
+                    backgroundColor: 'var(--bg)',
+                  }}
+                >
+                  <thead>
+                    <tr style={{ borderBottom: '1px solid var(--ink)', color: 'var(--ink-secondary)' }}>
+                      <th className="py-1.5 pr-3 font-bold">ID</th>
+                      <th className="py-1.5 pr-3 font-bold">Verified Identical Procedural Deadline</th>
+                      <th className="py-1.5 pr-3 font-bold">CIC Book VII</th>
+                      <th className="py-1.5 font-bold">CCEO Parallel</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {consecrated.scans.scan_b_processual_deadlines.verified_zero_defect_parity_ledger.map(
+                      (p, idx, arr) => (
+                        <tr
+                          key={p.id}
+                          style={{
+                            borderBottom: idx === arr.length - 1 ? undefined : '1px solid var(--rule-subtle)',
+                          }}
+                        >
+                          <td className="whitespace-nowrap py-1.5 pr-3 font-mono-code text-[12px] font-bold" style={{ color: 'var(--pass)' }}>
+                            {p.id}
+                          </td>
+                          <td className="py-1.5 pr-3" style={{ color: 'var(--ink)' }}>
+                            {p.topic}
+                          </td>
+                          <td className="whitespace-nowrap py-1.5 pr-3 font-mono-code text-[12px]" style={{ color: 'var(--ink-secondary)' }}>
+                            {p.cic}
+                          </td>
+                          <td className="whitespace-nowrap py-1.5 font-mono-code text-[12px]" style={{ color: 'var(--ink-secondary)' }}>
+                            {p.cceo}
+                          </td>
+                        </tr>
+                      )
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          </div>
+        </section>
+      )}
+
+      {/* ═══════════════════════════════════════════════════════════════════ */}
+      {/* SECTION 11: PUBLISHED 36-CASE JURISPRUDENCE BENCHMARK & WHAT-IF    */}
       {/* ═══════════════════════════════════════════════════════════════════ */}
       <RotaSignaturaBenchmarkView onJumpToTheorem={onJumpToTheorem} />
     </div>

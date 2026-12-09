@@ -684,6 +684,7 @@ export interface AmendmentDossierData {
     tier2_vocare_harmonization_count: number
     tier3_dual_code_structural_count: number
     tier4_cross_instrument_safeguarding_discretion_count?: number
+    tier5_nonpenal_governance_dispensation_count?: number
     preserved_eastern_traditions_excluded: number
     vatican_web_edition_lag_checkpoints: number
     vatican_web_edition_lag_total_canons: number
@@ -1151,6 +1152,83 @@ export interface NonPenalBlindReport {
   }[]
 }
 
+export interface ConsecratedProcessualReport {
+  schema_version: string
+  z3_version: string
+  lean_kernel_module: string
+  deterministic_output: boolean
+  summary: {
+    total_z3_symbolic_variables: number
+    consecrated_canons_inspected: number
+    competentias_2022_consecrated_web_lags: number
+    processual_and_recourse_canons_scanned: number
+    explicit_timed_canons_total: number
+    cic_tempus_utile_canons: number
+    cceo_tempus_utile_canons: number
+    verified_consecrated_findings: number
+    verified_processual_findings: number
+    verified_zero_defect_parity_items: number
+    universal_unsat_safety_invariants: number
+  }
+  scans: {
+    scan_a_consecrated_life: {
+      name: string
+      symbolic_variable_count: number
+      cic_canons_inspected: number
+      cceo_canons_inspected: number
+      competentias_2022_vatican_web_lag_count: number
+      competentias_2022_vatican_web_lags: {
+        code: string
+        canon: number
+        amendment: string
+        lagging_on_vatican_va: boolean
+        evidence: string
+      }[]
+      findings: Record<
+        string,
+        {
+          z3_status: string
+          classification?: string
+          canons: string[]
+          divergence_band_days?: number[]
+          summary?: string
+          property?: string
+        }
+      >
+    }
+    scan_b_processual_deadlines: {
+      name: string
+      symbolic_variable_count: number
+      total_canons_scanned: number
+      cic_book_vii_canons: number
+      cceo_proc_and_recourse_canons: number
+      cic_explicit_timed_canons_count: number
+      cceo_explicit_timed_canons_count: number
+      cic_tempus_utile_canons_count: number
+      cceo_tempus_utile_canons_count: number
+      tempus_utile_delta_cic_minus_cceo: number
+      verified_zero_defect_parity_count: number
+      verified_zero_defect_parity_ledger: {
+        id: string
+        topic: string
+        cic: string
+        cceo: string
+      }[]
+      findings: Record<
+        string,
+        {
+          z3_status: string
+          classification?: string
+          canons: string[]
+          summary?: string
+          property?: string
+          safeguards?: { canon: string; rule: string }[]
+        }
+      >
+    }
+  }
+}
+
 export interface FullLatinCanonEntry {
   t: string
   inv: boolean
@@ -1207,6 +1285,7 @@ export interface CanonDataset {
   leanSmtExportReport?: LeanSmtExportReport | null
   noveltyStressReport?: NoveltyStressReport | null
   nonpenalBlindReport?: NonPenalBlindReport | null
+  consecratedProcessualReport?: ConsecratedProcessualReport | null
   modules: CanonModule[]
   declarations: CanonDeclaration[]
   caseStudies: CaseStudy[]

@@ -13,6 +13,7 @@ type TierFilter =
   | 'tier2_vocare_harmonization'
   | 'tier3_dual_code_structural'
   | 'tier4_cross_instrument_safeguarding_discretion'
+  | 'tier5_nonpenal_governance_dispensation'
 
 const TIER_META: Record<
   Exclude<TierFilter, 'all'>,
@@ -41,6 +42,12 @@ const TIER_META: Record<
     buttonLabel: 'Safeguarding & Discretion',
     sectionTitle: 'Part IV — Cross-Instrument Safeguarding & Penal Discretion Harmonization',
     shortTag: 'PART IV · SAFEGUARDING',
+  },
+  tier5_nonpenal_governance_dispensation: {
+    part: 'Part V',
+    buttonLabel: 'Non-Penal Governance & Dispensation',
+    sectionTitle: 'Part V — Non-Penal Governance & Dispensation Harmonization',
+    shortTag: 'PART V · NON-PENAL',
   },
 }
 
@@ -97,6 +104,7 @@ export const DraftAmendmentsView: React.FC<DraftAmendmentsViewProps> = ({
       'tier2_vocare_harmonization',
       'tier3_dual_code_structural',
       'tier4_cross_instrument_safeguarding_discretion',
+      'tier5_nonpenal_governance_dispensation',
     ]
     return order
       .filter((t) => tierFilter === 'all' || tierFilter === t)
@@ -136,21 +144,23 @@ export const DraftAmendmentsView: React.FC<DraftAmendmentsViewProps> = ({
 
   const dossierLeanSnippet = `import CanonLaw.AmendmentDossier
 import CanonLaw.AmendmentDossierV2
+import CanonLaw.AmendmentDossierV3
 
 #check @CanonLaw.AmendmentDossier.dossier_exact_tier_counts
-#check @CanonLaw.AmendmentDossier.tier1_exact_code_split
-#check @CanonLaw.AmendmentDossier.all_proposals_substantive_and_nonempty
-#check @CanonLaw.AmendmentDossier.sole_broken_structural_item_proposal
 #check @CanonLaw.AmendmentDossier.zero_overlap_with_preserved_eastern_traditions
 #check @CanonLaw.AmendmentDossier.web_edition_sync_exact_counts
 #check @CanonLaw.AmendmentDossierV2.dossier_v2_exact_inventory
-#check @CanonLaw.AmendmentDossierV2.dossier_v2_zero_overlap_with_preserved_eastern_traditions
 #check @CanonLaw.AmendmentDossierV2.v2_patches_preserve_all_universal_safety_floors
+#check @CanonLaw.AmendmentDossierV3.dossier_v3_exact_inventory
+#check @CanonLaw.AmendmentDossierV3.dossier_v3_zero_overlap_with_preserved_eastern_traditions
+#check @CanonLaw.AmendmentDossierV3.v3_patches_preserve_all_four_nonpenal_safety_floors
 
-#eval (CanonLaw.AmendmentDossier.allProposals.length + CanonLaw.AmendmentDossierV2.proposalsV2.length,
+#eval (CanonLaw.AmendmentDossier.allProposals.length +
+       CanonLaw.AmendmentDossierV2.proposalsV2.length +
+       CanonLaw.AmendmentDossierV3.proposalsV3.length,
        CanonLaw.AmendmentDossier.preservedEasternTraditions.length,
        CanonLaw.AmendmentDossier.webEditionSyncChecklist.length)
--- ⇒ (21, 12, 18)`
+-- ⇒ (25, 12, 18)`
 
   const handleCopyLean = (e: React.MouseEvent) => {
     e.preventDefault()
@@ -516,7 +526,7 @@ import CanonLaw.AmendmentDossierV2
                   {dossier.summary.total_legislative_proposals} drafts
                 </td>
                 <td className="py-2 pr-4" style={{ color: 'var(--ink-secondary)' }}>
-                  {dossier.summary.tier1_mechanical_crossref_count} Mechanical Cross-Ref ({dossier.summary.tier1_cic_count} CIC + {dossier.summary.tier1_cceo_count} CCEO) · {dossier.summary.tier2_vocare_harmonization_count} Vocare Peccatores · {dossier.summary.tier3_dual_code_structural_count} Dual-Code Structural · {dossier.summary.tier4_cross_instrument_safeguarding_discretion_count ?? 4} Safeguarding &amp; Discretion
+                  {dossier.summary.tier1_mechanical_crossref_count} Mechanical Cross-Ref ({dossier.summary.tier1_cic_count} CIC + {dossier.summary.tier1_cceo_count} CCEO) · {dossier.summary.tier2_vocare_harmonization_count} Vocare Peccatores · {dossier.summary.tier3_dual_code_structural_count} Dual-Code Structural · {dossier.summary.tier4_cross_instrument_safeguarding_discretion_count ?? 4} Safeguarding &amp; Discretion · {dossier.summary.tier5_nonpenal_governance_dispensation_count ?? 4} Non-Penal Governance
                 </td>
                 <td className="py-2">
                   <div className="flex flex-col items-start gap-1">
@@ -538,13 +548,21 @@ import CanonLaw.AmendmentDossierV2
                     </button>
                     <button
                       type="button"
+                      onClick={() => onJumpToTheorem('dossier_v3_exact_inventory', 'AmendmentDossierV3')}
+                      className="font-mono-code text-[12px] underline"
+                      style={{ color: 'var(--accent)' }}
+                    >
+                      dossier_v3_exact_inventory{'\u00A0'}↗
+                    </button>
+                    <button
+                      type="button"
                       onClick={() =>
-                        onJumpToTheorem('v2_patches_preserve_all_universal_safety_floors', 'AmendmentDossierV2')
+                        onJumpToTheorem('v3_patches_preserve_all_four_nonpenal_safety_floors', 'AmendmentDossierV3')
                       }
                       className="font-mono-code text-[12px] underline"
                       style={{ color: 'var(--pass)' }}
                     >
-                      v2_patches_preserve_all_universal_safety_floors{'\u00A0'}↗
+                      v3_patches_preserve_all_four_nonpenal_safety_floors{'\u00A0'}↗
                     </button>
                   </div>
                 </td>
@@ -605,6 +623,19 @@ import CanonLaw.AmendmentDossierV2
                     >
                       dossier_v2_zero_overlap_with_preserved_eastern_traditions{'\u00A0'}↗
                     </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onJumpToTheorem(
+                          'dossier_v3_zero_overlap_with_preserved_eastern_traditions',
+                          'AmendmentDossierV3'
+                        )
+                      }
+                      className="font-mono-code text-[12px] underline"
+                      style={{ color: 'var(--pass)' }}
+                    >
+                      dossier_v3_zero_overlap_with_preserved_eastern_traditions{'\u00A0'}↗
+                    </button>
                   </div>
                 </td>
               </tr>
@@ -631,6 +662,10 @@ import CanonLaw.AmendmentDossierV2
               [
                 'tier4_cross_instrument_safeguarding_discretion',
                 TIER_META.tier4_cross_instrument_safeguarding_discretion.buttonLabel,
+              ],
+              [
+                'tier5_nonpenal_governance_dispensation',
+                TIER_META.tier5_nonpenal_governance_dispensation.buttonLabel,
               ],
             ] as [TierFilter, string][]
           ).map(([id, label]) => (
@@ -678,12 +713,12 @@ import CanonLaw.AmendmentDossierV2
         </section>
       ))}
 
-      {/* Collapsible Part V: Non-Legislative Vatican Web Edition Synchronization Checklist */}
+      {/* Collapsible Part VI: Non-Legislative Vatican Web Edition Synchronization Checklist */}
       <details className="details-90s">
         <summary>
           <span className="details-caret flex flex-wrap items-center gap-2">
             <span className="font-bold">
-              Part V — Official vatican.va Latin Web Edition Synchronization Checklist
+              Part VI — Official vatican.va Latin Web Edition Synchronization Checklist
             </span>
             <span className="rect-tag rect-tag-neutral">NON-LEGISLATIVE WEB SYNC</span>
           </span>
@@ -779,12 +814,12 @@ import CanonLaw.AmendmentDossierV2
         </div>
       </details>
 
-      {/* Collapsible Part VI: Preserved Eastern Traditions Exclusion Ledger */}
+      {/* Collapsible Part VII: Preserved Eastern Traditions Exclusion Ledger */}
       <details className="details-90s">
         <summary>
           <span className="details-caret flex flex-wrap items-center gap-2">
             <span className="font-bold">
-              Part VI — Preserved Intentional Eastern Traditions Exclusion Ledger
+              Part VII — Preserved Intentional Eastern Traditions Exclusion Ledger
             </span>
             <span className="rect-tag rect-tag-pass">ZERO OVERLAP VERIFIED</span>
           </span>
@@ -875,7 +910,7 @@ import CanonLaw.AmendmentDossierV2
         <summary>
           <span className="details-caret">
             Lean 4 <code className="font-mono-code text-[12.5px]">#check</code> &amp;{' '}
-            <code className="font-mono-code text-[12.5px]">#eval</code> — CanonLaw.AmendmentDossier &amp; AmendmentDossierV2
+            <code className="font-mono-code text-[12.5px]">#eval</code> — CanonLaw.AmendmentDossier, V2 &amp; V3
           </span>
           <button
             type="button"

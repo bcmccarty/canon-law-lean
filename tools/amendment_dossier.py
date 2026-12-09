@@ -1,15 +1,18 @@
 #!/opt/homebrew/bin/python3
 """
-Deterministic Generator for the Machine-Readable JCD Canonist Amendment Proposal Dossier.
+Unified Single-Source Deterministic Generator for the Machine-Readable JCD Canonist
+Amendment Proposal Dossier (25 Legislative Proposals Across 5 Tiers).
 
 Emits bit-for-bit reproducible outputs (zero timestamps, fixed canonical ordering):
-  1. dossier/amendment_proposals.json
-  2. dossier/AMENDMENT_PROPOSALS.md
-  3. CanonLaw/AmendmentDossier.lean
+  1. dossier/amendment_proposals.json  (schema_version 1.3.0, 25 proposals)
+  2. dossier/AMENDMENT_PROPOSALS.md    (full 25-proposal Latin/English dossier)
 
-Before writing any artifact, this script cross-checks every cited Lean witness and
-patch theorem against the actual compiled Lean modules in `CanonLaw/` and reads the
-live `vatican.va` edition-lag ledger directly from `tools/crossref_audit_report.json`.
+This generator verifies—and NEVER overwrites—the three Lean 4 certificate modules
+(`CanonLaw/AmendmentDossier.lean`, `CanonLaw/AmendmentDossierV2.lean`, and
+`CanonLaw/AmendmentDossierV3.lean`). Before writing any artifact, it cross-checks
+100% of cited Lean witness, patch, and safety-floor theorems against the actual
+Lean modules in `CanonLaw/` and reads the live `vatican.va` edition-lag ledger
+directly from `tools/crossref_audit_report.json`.
 """
 
 import hashlib
@@ -26,7 +29,7 @@ TOOLS_DIR = os.path.join(REPO_ROOT, "tools")
 
 
 # =============================================================================
-# LEGISLATIVE AMENDMENT PROPOSALS (17 PROPOSALS ACROSS 3 TIERS)
+# LEGISLATIVE AMENDMENT PROPOSALS (25 PROPOSALS ACROSS 5 TIERS)
 # Every Textus Vigens verified verbatim against official Vatican Latin texts.
 # =============================================================================
 
@@ -884,6 +887,479 @@ PROPOSALS: List[Dict[str, Any]] = [
         ],
         "zero_regression_note": "Strictly preserves the rule that only a consecrated Diocesan Bishop renders a processus brevior sentence; zero expansion of presbyteral administrator authority.",
     },
+    # -------------------------------------------------------------------------
+    # TIER 4: CROSS-INSTRUMENT SAFEGUARDING & PENAL DISCRETION (4 PROPOSALS)
+    # Proposals #18–#21 certified in CanonLaw.AmendmentDossierV2
+    # -------------------------------------------------------------------------
+    {
+        "id": "AP-4.1",
+        "proposal_number": 18,
+        "tier": "tier4_cross_instrument_safeguarding_discretion",
+        "tier_label": "Tier 4 — Cross-Instrument Safeguarding & Penal Discretion Harmonization",
+        "code": "SST",
+        "canon_ref": "2021 SST Art. 6 n. 2° (Normae de delictis)",
+        "primary_canon_num": 6,
+        "secondary_canon_nums": [1398, 1453],
+        "title": "Close Non-Linear CSAM Inclusion Inversion by Extending DDF Reservation to Adults Habitually Having Imperfect Use of Reason",
+        "defect_kind": "four_instrument_csam_inclusion_inversion",
+        "origin_reform": "2021 SST Normae de delictis (Oct 11, 2021) vs. 2021 CIC c. 1398 §1 n. 3°, 2023 CCEO c. 1453 §5 n. 3° & 2023 VELM Art. 1 §1 a) ***",
+        "affected_crossrefs": [
+            {
+                "source": "2021 SST Art. 6 n. 2°",
+                "stale_target": "libidinis vel lucri causa, imaginum pornographicarum minorum infra aetatem duodeviginti annorum",
+                "restored_target": "contra bonos mores, imaginum pornographicarum minorum infra aetatem duodeviginti annorum vel personarum quae habitualiter rationis usum imperfectum habent",
+                "broken_structural_item": False,
+                "drift_effect": "Produces a non-linear cross-instrument inclusion inversion (SST ⊂ CCEO ⊂ CIC = VELM on CSAM vs. CCEO ⊂ SST = CIC ⊂ VELM on sexual delicts): clerical CSAM involving adults who habitually have imperfect—or even totally absent—use of reason falls outside DDF reservation under 2021 SST Art. 6 n. 2°.",
+            }
+        ],
+        "textus_vigens": (
+            "Art. 6 ... 2° comparatio, detentio, exhibitio vel divulgatio, libidinis vel lucri causa, "
+            "imaginum pornographicarum minorum infra aetatem duodeviginti annorum quovis modo et "
+            "quolibet instrumento a clerico patrata."
+        ),
+        "textus_emendatus": (
+            "Art. 6 ... 2° comparatio, detentio, exhibitio vel divulgatio, contra bonos mores, "
+            "imaginum pornographicarum minorum infra aetatem duodeviginti annorum vel personarum "
+            "quae habitualiter rationis usum imperfectum habent, quovis modo et quolibet instrumento "
+            "a clerico patrata."
+        ),
+        "jcd_rationale": (
+            "While 2021 SST Art. 6 n. 1° expressly extends DDF reservation for sixth-commandment "
+            "sexual delicts to adults who habitually have an imperfect use of reason ('vel cum eo, "
+            "qui habitualiter rationis usum imperfectum habet'), n. 2° (pornographic images) "
+            "remained restricted solely to minors under age eighteen ('minorum infra aetatem "
+            "duodeviginti annorum'). As a result, clerical CSAM involving adults with habitual "
+            "imperfect—or even totally absent—use of reason is covered by 2021 CIC c. 1398 §1 n. 3° "
+            "and 2023 VELM Art. 1 §1 a) *** (and, for total lack of reason, 2023 CCEO c. 1453 §5 "
+            "n. 3°), yet escapes DDF reservation and SST Art. 8 §3 prescription derogation. Adding "
+            "'vel personarum quae habitualiter rationis usum imperfectum habent' (and aligning "
+            "'libidinis vel lucri causa' to 'contra bonos mores') restores monotonic coherence across "
+            "all four papal safeguarding instruments."
+        ),
+        "witness_theorems": [
+            {"module": "CanonLaw.NoveltyStressTests", "name": "st1_witness_csam_habitual_imperfect_four_way_inversion"},
+            {"module": "CanonLaw.NoveltyStressTests", "name": "st1_witness_csam_total_lack_sst_exclusion"},
+            {"module": "CanonLaw.NoveltyStressTests", "name": "st1_sst_and_cceo_inclusion_inverts_across_offenses"},
+            {"module": "CanonLaw.NoveltyStressTests", "name": "st1_sst_2021_csam_never_covers_any_adult"},
+        ],
+        "patch_theorems": [
+            {"module": "CanonLaw.AmendmentDossierV2", "name": "proposal18_repairs_csam_habitual_imperfect_and_total_lack"},
+            {"module": "CanonLaw.AmendmentDossierV2", "name": "proposal18_eliminates_csam_inversion_with_zero_regression"},
+        ],
+        "zero_regression_note": "Strictly preserves cleric-only DDF reservation (SST Art. 1 §1), prior papal mandate for prelates (Art. 1 §2), sacramental seal inviolability (CIC c. 983 §1 / CCEO c. 733 §1), and leaves all non-CSAM delicts invariant.",
+    },
+    {
+        "id": "AP-4.2",
+        "proposal_number": 19,
+        "tier": "tier4_cross_instrument_safeguarding_discretion",
+        "tier_label": "Tier 4 — Cross-Instrument Safeguarding & Penal Discretion Harmonization",
+        "code": "CCEO",
+        "canon_ref": "CCEO c. 1440",
+        "primary_canon_num": 1440,
+        "secondary_canon_nums": [671],
+        "title": "Harmonize Sole Surviving Purely Facultative Specific Delict (Communicatio in Sacris) While Preserving CCEO c. 671",
+        "defect_kind": "sole_surviving_facultative_specific_delict_post_2023",
+        "origin_reform": "1990 CCEO c. 1440 (unamended by 2023 Vocare Peccatores) vs. 2021 CIC c. 1381 (Pascite Gregem Dei)",
+        "affected_crossrefs": [
+            {
+                "source": "CCEO c. 1440 vs. 2021 CIC c. 1381",
+                "stale_target": "congrua poena puniri potest",
+                "restored_target": "firmo praescripto can. 671, congrua poena puniatur",
+                "broken_structural_item": False,
+                "drift_effect": "Across all 68 post-reform delict canons (36 CIC + 32 CCEO), CCEO c. 1440 is the sole specific delict retaining purely facultative primary phrasing ('puniri potest') against mandatory 2021 CIC c. 1381 ('puniatur').",
+            }
+        ],
+        "textus_vigens": (
+            "Can. 1440 - Qui normas iuris de communicatione in sacris violat, congrua poena puniri potest."
+        ),
+        "textus_emendatus": (
+            "Can. 1440 - Qui normas iuris de communicatione in sacris violat, firmo praescripto "
+            "can. 671, congrua poena puniatur."
+        ),
+        "jcd_rationale": (
+            "Full-corpus empirical scanning of all 36 canons of 2021 CIC Book VI Part II "
+            "(cc. 1364–1399) and all 32 canons of post-2023 CCEO Title XXVII (cc. 1436–1467) proves "
+            "that 35/35 specific CIC delicts and 31/32 CCEO delicts carry a mandatory primary "
+            "sanction ('puniatur' / 'incurrit' / 'deponatur'), leaving CCEO c. 1440 as the lone "
+            "surviving purely facultative specific delict after Vocare Peccatores. Updating 'puniri "
+            "potest' to 'firmo praescripto can. 671, congrua poena puniatur' aligns mandatory penal "
+            "drafting with CIC c. 1381 while expressly protecting all Eastern ecumenical pastoral "
+            "sharing provisions of CCEO c. 671 §§2–5 and preserving CCEO c. 1408 (ferendae "
+            "sententiae) and c. 1409 §1 (judicial moderation)."
+        ),
+        "witness_theorems": [
+            {"module": "CanonLaw.NoveltyStressTests", "name": "st2_penal_discretion_exact_counts_68_canons"},
+            {"module": "CanonLaw.NoveltyStressTests", "name": "st2_communicatio_in_sacris_mandatory_vs_facultative_split"},
+        ],
+        "patch_theorems": [
+            {"module": "CanonLaw.AmendmentDossierV2", "name": "proposal19_eliminates_sole_facultative_cceo_delict"},
+            {"module": "CanonLaw.AmendmentDossierV2", "name": "proposal19_preserves_cceo_c671_and_other_canons"},
+        ],
+        "zero_regression_note": "Expressly safeguards lawful Eastern ecumenical sacramental sharing (CCEO c. 671 §§2–5), preserves ferendae sententiae discipline (CCEO c. 1408) and judicial moderation (c. 1409 §1), and leaves all other 31 CCEO Title XXVII canons untouched.",
+    },
+    {
+        "id": "AP-4.3",
+        "proposal_number": 20,
+        "tier": "tier4_cross_instrument_safeguarding_discretion",
+        "tier_label": "Tier 4 — Cross-Instrument Safeguarding & Penal Discretion Harmonization",
+        "code": "CIC",
+        "canon_ref": "2021 CIC c. 1382 §1",
+        "primary_canon_num": 1382,
+        "secondary_canon_nums": [1442],
+        "title": "Align Secondary Clerical Sanction on Eucharistic Profanation with Mandatory 2023 CCEO c. 1442 §1",
+        "defect_kind": "reversed_secondary_clerical_discretion_split",
+        "origin_reform": "2021 CIC c. 1382 §1 (Pascite Gregem Dei) vs. 2023 CCEO c. 1442 §1 (Vocare Peccatores Art. 12)",
+        "affected_crossrefs": [
+            {
+                "source": "2021 CIC c. 1382 §1 vs. 2023 CCEO c. 1442 §1",
+                "stale_target": "clericus praeterea alia poena, non exclusa dimissione e statu clericali, puniri potest",
+                "restored_target": "clericus praeterea, pro delicti gravitate, alia poena, non exclusa dimissione e statu clericali, puniatur",
+                "broken_structural_item": False,
+                "drift_effect": "Reverses the expected reform pattern: for a cleric who profanes consecrated Eucharistic species, 2023 CCEO c. 1442 §1 mandates additional clerical penalties under 'puniatur', whereas 2021 CIC c. 1382 §1 retains facultative 'puniri potest' (even while c. 1382 §2 uses mandatory 'pro gravitate delicti puniatur').",
+            }
+        ],
+        "textus_vigens": (
+            "Can. 1382 - § 1. Qui species consecratas abicit aut in sacrilegum finem abducit vel "
+            "retinet, in excommunicationem latae sententiae Sedi Apostolicae reservatam incurrit; "
+            "clericus praeterea alia poena, non exclusa dimissione e statu clericali, puniri potest."
+        ),
+        "textus_emendatus": (
+            "Can. 1382 - § 1. Qui species consecratas abicit aut in sacrilegum finem abducit vel "
+            "retinet, in excommunicationem latae sententiae Sedi Apostolicae reservatam incurrit; "
+            "clericus praeterea, pro delicti gravitate, alia poena, non exclusa dimissione e statu "
+            "clericali, puniatur."
+        ),
+        "jcd_rationale": (
+            "In 2023, Art. 12 of Vocare Peccatores drafted CCEO c. 1442 §1 with a single mandatory "
+            "governing verb ('excommunicatione maiore puniatur et, si clericus est, etiam aliis "
+            "poenis non exclusa depositione'), whereas 2021 CIC c. 1382 §1 retained pre-2021 "
+            "facultative 'puniri potest' for the secondary clerical sanction—contrasting both with "
+            "2023 CCEO c. 1442 §1 and with CIC c. 1382 §2 ('pro gravitate delicti puniatur'). "
+            "Replacing 'puniri potest' with 'pro delicti gravitate ... puniatur' harmonizes clerical "
+            "accountability for Eucharistic desecration across both Codes while leaving c. 1344 "
+            "judicial moderation fully intact."
+        ),
+        "witness_theorems": [
+            {"module": "CanonLaw.NoveltyStressTests", "name": "st2_eucharistic_profanation_reversed_clerical_addon_split"},
+            {"module": "CanonLaw.NoveltyStressTests", "name": "st2_penal_discretion_exact_counts_68_canons"},
+        ],
+        "patch_theorems": [
+            {"module": "CanonLaw.AmendmentDossierV2", "name": "proposal20_harmonizes_eucharistic_profanation_clerical_addon"},
+            {"module": "CanonLaw.AmendmentDossierV2", "name": "proposal20_leaves_other_cic_canons_unchanged"},
+        ],
+        "zero_regression_note": "Preserves Apostolic-See-reserved latae sententiae excommunication (c. 1382 §1), judicial proportionality (c. 1344), and leaves all other 35 CIC Book VI Part II canons completely unchanged.",
+    },
+    {
+        "id": "AP-4.4",
+        "proposal_number": 21,
+        "tier": "tier4_cross_instrument_safeguarding_discretion",
+        "tier_label": "Tier 4 — Cross-Instrument Safeguarding & Penal Discretion Harmonization",
+        "code": "BOTH",
+        "canon_ref": "2021 CIC c. 1362 §1 n. 2° & 2023 CCEO c. 1152 §2 n. 2° (bridged to 2023 VELM Art. 6 f) & SST Art. 8 §2)",
+        "primary_canon_num": 1362,
+        "secondary_canon_nums": [1152, 1398, 1453],
+        "title": "Close 2023 VELM Art. 6 f) Lay-Moderator & Non-Cleric Minor-Abuse Pre-Majority Prescription Trap",
+        "defect_kind": "velm_2023_lay_moderator_pre_majority_prescription_trap",
+        "origin_reform": "2023 Permanent Vos Estis Lux Mundi Art. 6 f) (Mar 25, 2023) colliding with 2021 CIC c. 1362 §1 n. 2° & 2023 CCEO c. 1152 §2 n. 2°",
+        "affected_crossrefs": [
+            {
+                "source": "CIC c. 1362 §1 n. 2° & CCEO c. 1152 §2 n. 2° (× 2023 VELM Art. 6 f) & SST Art. 8 §2)",
+                "stale_target": "c. 1398 §2 / c. 1453 §7 minor abuse under 7-year delict-date prescription (plus SST Art. 8 §2 stale pointer 'can. 1152 § 3 CCEO')",
+                "restored_target": "20-year prescription running from victim's 18th birthday for all minor-abuse actions under c. 1398 §2 / c. 1453 §7 including 2023 VELM Art. 6 f) lay moderators (and SST Art. 8 §2 updated to 'can. 1152 § 4 CCEO')",
+                "broken_structural_item": False,
+                "drift_effect": "Z3 Optimize proves that for every minor victim aged <= 10 abused by a 2023 VELM Art. 6 f) lay moderator or non-cleric religious (maximum witness: age 10 + 7 yr = 17 < 18), the penal action expires before legal adulthood while an identical clerical delict remains active until age 38.",
+            }
+        ],
+        "textus_vigens": (
+            "CIC c. 1362 § 1 n. 2°: firmo praescripto n. 1, de actione ob delicta de quibus in cann. "
+            "1376, 1377, 1378, 1393, § 1, 1394, 1395, 1397, 1398, § 2, quae septennio praescribitur, "
+            "vel de ea ob delicta de quibus in can. 1398, § 1, quae viginti annorum spatio "
+            "praescribitur; [CCEO c. 1152 § 2 n. 2°: ... de actione ob delicta, de quibus in cann. "
+            "1449, 1450, 1451 et 1453 §§ 1-4 et 6-7, 1463, 1464, 1466, quae praescriptione "
+            "exstinguitur septennio vel de ea ob delicta de quibus in can. 1453 § 5, quae viginti "
+            "annorum spatio praescribitur;]"
+        ),
+        "textus_emendatus": (
+            "CIC c. 1362 § 1 n. 2°: firmo praescripto n. 1, de actione ob delicta de quibus in cann. "
+            "1376, 1377, 1378, 1393, § 1, 1394, 1395, 1397 necnon in can. 1398, § 2 quoad delicta "
+            "cum adultis, quae septennio praescribitur; de actione vero ob delicta de quibus in "
+            "can. 1398, § 1 atque in can. 1398, § 2 cum minore commissa—inclusis Moderatoribus laicis "
+            "de quibus in Litteris Apostolicis 'Vos estis lux mundi' art. 6, f)—quae viginti annorum "
+            "spatio praescribitur, decurrente a die quo minor duodevicesimum aetatis annum explevit; "
+            "[CCEO c. 1152 § 2 n. 2°: mutatis mutandis pro can. 1453, § 7 quoad delicta cum minore "
+            "commissa, atque in Normis SST art. 8, § 2 pro 'can. 1152 § 3 CCEO' legatur 'can. 1152 § 4 CCEO']."
+        ),
+        "jcd_rationale": (
+            "On March 25, 2023, permanent Vos Estis Lux Mundi Art. 6 f) expanded Title II "
+            "accountability to lay faithful serving as Moderators of international associations of "
+            "the faithful recognized or erected by the Apostolic See. Yet because 2021 SST Art. 6 "
+            "and Art. 8 §2 govern clerics exclusively, substantiated minor abuse by a VELM Art. 6 f) "
+            "lay moderator (or non-clerical religious) falls into CIC c. 1398 §2 / CCEO c. 1453 §7 "
+            "with a 7-year clock running from the date of the delict. Z3 optimization proves the "
+            "exact boundary: for every victim aged 10 or younger (witness: age 10 -> expires at "
+            "age 17 < 18), criminal action prescribes prior to legal majority. Amending CIC c. 1362 "
+            "§1 n. 2° and CCEO c. 1152 §2 n. 2° directly (complementing AP-2.4 and updating SST "
+            "Art. 8 §2's shifted 'can. 1152 § 3 CCEO' citation to '§ 4' post-Vocare Art. 23) "
+            "guarantees every minor victim the same 20-year-from-age-18 window regardless of whether "
+            "the institutional leader is ordained or lay."
+        ),
+        "witness_theorems": [
+            {"module": "CanonLaw.NoveltyStressTests", "name": "st1_witness_lay_moderator_pre_majority_prescription_trap"},
+            {"module": "CanonLaw.NoveltyStressTests", "name": "st1_noncleric_seven_year_clock_expires_before_18"},
+            {"module": "CanonLaw.VosEstisLuxMundi", "name": "velm_2023_lay_moderator_accountability_and_prescription_gap"},
+            {"module": "CanonLaw.VosEstisLuxMundi", "name": "lay_moderator_minor_abuse_expires_before_adulthood_while_cleric_active"},
+        ],
+        "patch_theorems": [
+            {"module": "CanonLaw.AmendmentDossierV2", "name": "proposal21_repairs_lay_moderator_max_pre18_witness"},
+            {"module": "CanonLaw.AmendmentDossierV2", "name": "proposal21_universal_no_pre_majority_expiry_and_zero_regression"},
+        ],
+        "zero_regression_note": "Preserves absolute sacramental seal inviolability (VELM Art. 3 §1 / CIC c. 983 §1 / CCEO c. 733 §1), preserves clerical-only dismissal boundaries, and leaves adult-delict prescription windows strictly invariant.",
+    },
+    # -------------------------------------------------------------------------
+    # TIER 5: NON-PENAL GOVERNANCE & DISPENSATION HARMONIZATION (4 PROPOSALS)
+    # Proposals #22–#25 certified in CanonLaw.AmendmentDossierV3
+    # -------------------------------------------------------------------------
+    {
+        "id": "AP-5.1",
+        "proposal_number": 22,
+        "tier": "tier5_nonpenal_governance_dispensation",
+        "tier_label": "Tier 5 — Non-Penal Governance & Dispensation Harmonization",
+        "code": "CCEO",
+        "canon_ref": "CCEO cc. 795 §§1–2, 797 §1",
+        "primary_canon_num": 795,
+        "secondary_canon_nums": [797],
+        "title": "Close Eparchial-Right Monastery and Order Perpetual-Vow Casus Perplexus Deadlock",
+        "defect_kind": "eparchial_monastery_vow_casus_perplexus_deadlock",
+        "origin_reform": "1990 CCEO cc. 795 §1 n. 2°, 795 §2, 797 §1 vs. 1983 CIC cc. 1078 §§1–2, 1080 §1",
+        "affected_crossrefs": [
+            {
+                "source": "CCEO cc. 795 §1 n. 2°, 795 §2, 797 §1",
+                "stale_target": "nisi agitur de congregationibus iuris eparchialis (barring eparchial-right monasteries and orders across ordinary, Patriarchal, and casus perplexus channels)",
+                "restored_target": "nisi agitur de institutis religiosis iuris eparchialis (unlocking ordinary local, Patriarchal, and casus perplexus dispensation while keeping pontifical-right vows reserved)",
+                "broken_structural_item": False,
+                "drift_effect": "While CIC cc. 1078 §2 n. 1° and 1080 §1 reserve only pontifical-right religious vows, CCEO c. 795 §1 n. 2° carves out solely eparchial congregations—deadlocking an eparchial-right monastery or order perpetual vow across Local Hierarch, Patriarch (c. 795 §2), and casus perplexus (c. 797 §1).",
+            }
+        ],
+        "textus_vigens": (
+            "Can. 795 - § 1. ... 2° voti publici perpetui castitatis in instituto religioso emissi, "
+            "nisi agitur de congregationibus iuris eparchialis; ... § 2. Dispensatio ab his "
+            "impedimentis reservatur Sedi Apostolicae; Patriarcha vero dispensare potest ab "
+            "impedimentis coniugicidii et voti publici perpetui castitatis in congregationibus "
+            "cuiusvis condicionis iuridicae emissi. [Can. 797 - § 1. ... potestatem dispensandi "
+            "ab omnibus impedimentis, eis exceptis, de quibus in can. 795, § 1, nn. 1 et 2, habent "
+            "Hierarcha loci et, dummodo casus sit occultus, omnes, de quibus in can. 796, § 2, "
+            "servatis condicionibus ibidem praescriptis.]"
+        ),
+        "textus_emendatus": (
+            "Can. 795 - § 1. ... 2° voti publici perpetui castitatis in instituto religioso emissi, "
+            "nisi agitur de institutis religiosis iuris eparchialis; ... § 2. Dispensatio ab his "
+            "impedimentis reservatur Sedi Apostolicae; Patriarcha vero dispensare potest ab "
+            "impedimentis coniugicidii et voti publici perpetui castitatis in institutis religiosis "
+            "iuris eparchialis necnon in congregationibus cuiusvis condicionis iuridicae emissi. "
+            "[Can. 797 - § 1. ... potestatem dispensandi ab omnibus impedimentis, eis exceptis, "
+            "de quibus in can. 795, § 1, nn. 1 et 2—salva exceptione ibidem statuta pro institutis "
+            "religiosis iuris eparchialis—habent Hierarcha loci et, dummodo casus sit occultus, "
+            "omnes, de quibus in can. 796, § 2, servatis condicionibus ibidem praescriptis.]"
+        ),
+        "jcd_rationale": (
+            "Under CIC c. 1078 §2 n. 1° and c. 1080 §1, only a public perpetual vow of chastity "
+            "professed in a religious institute of pontifical right is reserved to the Apostolic See; "
+            "diocesan-right vows (whether monastic, order, or congregational) remain dispensable by "
+            "the Local Ordinary both ordinarily and in casus perplexus. By contrast, CCEO c. 795 §1 "
+            "n. 2° carved out exclusively 'congregationibus iuris eparchialis', while c. 795 §2 "
+            "limited Patriarchal dispensation to congregations and c. 797 §1 excluded all c. 795 §1 "
+            "nn. 1–2 vows. Consequently, a perpetual vow in an eparchial-right monastery or order is "
+            "deadlocked into Apostolic-See-only reservation even when wedding preparations are complete "
+            "and grave harm threatens. Replacing 'congregationibus iuris eparchialis' with 'institutis "
+            "religiosis iuris eparchialis' eliminates DISP-05 across all three channels while leaving "
+            "pontifical-right vows, Patriarchal congregation authority, and sacred-order / direct-line "
+            "consanguinity bars untouched."
+        ),
+        "witness_theorems": [
+            {"module": "CanonLaw.NonPenalBlindAudit", "name": "disp05_eparchial_monastery_vow_casus_perplexus_deadlock"},
+        ],
+        "patch_theorems": [
+            {"module": "CanonLaw.AmendmentDossierV3", "name": "proposal22_repairs_eparchial_monastery_vow_deadlock"},
+            {"module": "CanonLaw.AmendmentDossierV3", "name": "proposal22_universal_zero_regression_and_pontifical_reservation"},
+        ],
+        "zero_regression_note": "Strictly preserves Apostolic See reservation over pontifical-right monasteries/orders, preserves Patriarchal authority over patriarchal and pontifical congregations, and leaves sacred-order and consanguinity bars (CCEO cc. 795 §3, 796 §1) completely invariant.",
+    },
+    {
+        "id": "AP-5.2",
+        "proposal_number": 23,
+        "tier": "tier5_nonpenal_governance_dispensation",
+        "tier_label": "Tier 5 — Non-Penal Governance & Dispensation Harmonization",
+        "code": "CIC",
+        "canon_ref": "CIC c. 1048 (aligned with CIC c. 1047 §§3–4)",
+        "primary_canon_num": 1048,
+        "secondary_canon_nums": [1047, 1041],
+        "title": "Eliminate Internal CIC cc. 1047 §3 / 1048 Drafting Contradiction on Occult Attempted Marriage",
+        "defect_kind": "internal_cic_c1047_vs_c1048_penitentiary_routing_friction",
+        "origin_reform": "1983 CIC codification redaction discrepancy between c. 1047 §3 and c. 1048",
+        "affected_crossrefs": [
+            {
+                "source": "CIC c. 1048 vs. CIC c. 1047 §§3–4",
+                "stale_target": "de irregularitatibus agatur de quibus in can. 1041, nn. 3 et 4, Paenitentiaria",
+                "restored_target": "de irregularitate agatur de qua in can. 1041, n. 4, Paenitentiaria",
+                "broken_structural_item": False,
+                "drift_effect": "CIC c. 1047 §3 reserves c. 1041 n. 3° (attempted marriage) exercise irregularities to the Apostolic See 'in casibus publicis tantum' (assigning occult n. 3° to the Ordinary under §4), yet c. 1048 still routes occult 'nn. 3 et 4' to the Apostolic Penitentiary.",
+            }
+        ],
+        "textus_vigens": (
+            "Can. 1048 — In casibus occultis urgentioribus, si adiri nequeat Ordinarius aut cum de "
+            "irregularitatibus agatur de quibus in can. 1041, nn. 3 et 4, Paenitentiaria, et si "
+            "periculum immineat gravis damni aut infamiae, potest qui irregularitate ab ordine "
+            "exercendo impeditur eundem exercere, firmo tamen manente onere quam primum recurrendi "
+            "ad Ordinarium aut Paenitentiariam, reticito nomine et per confessarium."
+        ),
+        "textus_emendatus": (
+            "Can. 1048 — In casibus occultis urgentioribus, si adiri nequeat Ordinarius aut cum de "
+            "irregularitate agatur de qua in can. 1041, n. 4, Paenitentiaria, et si periculum "
+            "immineat gravis damni aut infamiae, potest qui irregularitate ab ordine exercendo "
+            "impeditur eundem exercere, firmo tamen manente onere quam primum recurrendi ad "
+            "Ordinarium aut Paenitentiariam, reticito nomine et per confessarium."
+        ),
+        "jcd_rationale": (
+            "During the 1983 CIC drafting revisions, c. 1047 §3 restricted Apostolic See reservation "
+            "of the exercise-of-orders irregularity for attempted marriage (c. 1041 n. 3°) to public "
+            "cases only ('in casibus publicis tantum'), leaving occult n. 3° cases within the "
+            "Ordinary's competence under c. 1047 §4 while keeping voluntary homicide and procured "
+            "abortion (n. 4°) reserved even in occult cases. However, c. 1048 retained the earlier "
+            "draft's 'nn. 3 et 4' pointer to the Apostolic Penitentiary, generating a direct intra-code "
+            "routing contradiction (DISP-03). Narrowing the Penitentiary clause in c. 1048 to "
+            "'de irregularitate ... de qua in can. 1041, n. 4' brings c. 1048 into 100% alignment "
+            "with c. 1047 §§3–4 across all six causes while preserving the urgent occult self-exercise "
+            "safety rule and mandatory recourse obligation."
+        ),
+        "witness_theorems": [
+            {"module": "CanonLaw.NonPenalBlindAudit", "name": "disp03_cic1047_vs_1048_friction_and_confessor_split"},
+        ],
+        "patch_theorems": [
+            {"module": "CanonLaw.AmendmentDossierV3", "name": "proposal23_repairs_cic1047_vs_1048_occult_attempted_marriage_friction"},
+            {"module": "CanonLaw.AmendmentDossierV3", "name": "proposal23_universal_penitentiary_alignment_and_zero_regression"},
+        ],
+        "zero_regression_note": "Strictly preserves Apostolic Penitentiary reservation over occult voluntary homicide and abortion (c. 1041 n. 4°), preserves urgent occult exercise protection against grave harm or infamy, and leaves c. 1049 homicide-omission invalidity rules untouched.",
+    },
+    {
+        "id": "AP-5.3",
+        "proposal_number": 24,
+        "tier": "tier5_nonpenal_governance_dispensation",
+        "tier_label": "Tier 5 — Non-Penal Governance & Dispensation Harmonization",
+        "code": "CCEO",
+        "canon_ref": "CCEO cc. 763 n. 2°, 767 §1 n. 2° (preserving c. 767 §2)",
+        "primary_canon_num": 767,
+        "secondary_canon_nums": [763],
+        "title": "Align Occult Apostasy/Heresy/Schism and Attempted-Marriage Ordination Impediments with CIC While Preserving CCEO c. 767 §2",
+        "defect_kind": "occult_ordination_reservation_and_exercise_asymmetry",
+        "origin_reform": "1990 CCEO cc. 763 n. 2°, 767 §1 n. 2° vs. 1983 CIC cc. 1044 §1 n. 2°, 1047 §§2–4",
+        "affected_crossrefs": [
+            {
+                "source": "CCEO cc. 763 n. 2°, 767 §1 n. 2°",
+                "stale_target": "unqualified nn. 2 - 6 (c. 763) and nn. 2 - 4 (c. 767 §1) without 'si delictum est publicum' on nn. 2–3",
+                "restored_target": "publicity qualification on n. 2° (c. 763) and nn. 2–3 (c. 767 §1), keeping n. 4° reserved even when occult and c. 767 §2 unchanged",
+                "broken_structural_item": False,
+                "drift_effect": "Without a public/occult distinction on nn. 2–3, occult apostasy/heresy/schism impedes exercise in CCEO (DISP-02) unlike CIC c. 1044 §1 n. 2°, and Eastern diaspora Eparchial Bishops must escalate occult nn. 2–3 cases to the Apostolic See (DISP-01) while neighboring Latin Ordinaries dispense locally under CIC c. 1047 §4.",
+            }
+        ],
+        "textus_vigens": (
+            "Can. 763 - Ab exercendis ordinibus sacris est impeditus: ... 2° qui delicta vel actus "
+            "commisit, de quibus in can. 762, § 1, nn. 2 - 6; ... [Can. 767 - § 1. Episcopus "
+            "eparchialis vel Hierarcha instituti vitae consecratae potest sibi subditos dispensare "
+            "ab impedimentis suscipiendi vel exercendi ordines sacros sequentibus exceptis: 1° si "
+            "factum, quo impedimentum innititur, ad forum iudiciale deductum est; 2° ab impedimentis, "
+            "de quibus in can. 762, § 1, nn. 2 - 4.]"
+        ),
+        "textus_emendatus": (
+            "Can. 763 - Ab exercendis ordinibus sacris est impeditus: ... 2° qui delictum commisit, "
+            "de quo in can. 762, § 1, n. 2, si delictum est publicum, necnon qui delicta vel actus "
+            "commisit, de quibus in can. 762, § 1, nn. 3 - 6; ... [Can. 767 - § 1. ... 2° ab "
+            "impedimentis, de quibus in can. 762, § 1, nn. 2 et 3, si delictum est publicum, atque "
+            "de quo in eodem canone, § 1, n. 4, etiam in casibus occultis. (§ 2 immutata manet.)]"
+        ),
+        "jcd_rationale": (
+            "Under CIC c. 1044 §1 n. 2° and c. 1047 §§2–4, occult apostasy, heresy, or schism does "
+            "not create an exercise irregularity, and both occult n. 2° and occult attempted marriage "
+            "(n. 3°) are dispensable locally by the Ordinary. Because CCEO c. 763 n. 2° and c. 767 "
+            "§1 n. 2° omitted the 'si delictum est publicum' qualification, Eastern clerics face an "
+            "occult exercise impediment (DISP-02) and Eastern Eparchial Bishops outside patriarchal "
+            "territory must escalate occult nn. 2–3 dispensations to the Apostolic See (DISP-01). "
+            "Inserting the publicity threshold into cc. 763 n. 2° and 767 §1 n. 2° achieves universal "
+            "24/24 diaspora parity with CIC c. 1047 while leaving CCEO c. 767 §2 completely untouched, "
+            "strictly preserving Patriarchal dispensation authority inside patriarchal territory over "
+            "public nn. 2–3, voluntary homicide/abortion (public or occult), and judicial-forum cases."
+        ),
+        "witness_theorems": [
+            {"module": "CanonLaw.NonPenalBlindAudit", "name": "disp01_occult_ordination_reservation_flip"},
+            {"module": "CanonLaw.NonPenalBlindAudit", "name": "disp02_occult_apostasy_exercise_asymmetry"},
+        ],
+        "patch_theorems": [
+            {"module": "CanonLaw.AmendmentDossierV3", "name": "proposal24_repairs_occult_ordination_reservation_and_exercise_asymmetry"},
+            {"module": "CanonLaw.AmendmentDossierV3", "name": "proposal24_universal_diaspora_parity_and_patriarchal_preservation"},
+        ],
+        "zero_regression_note": "Strictly preserves CCEO c. 767 §2 Patriarchal territorial dispensation power (including over homicide/abortion and judicial-forum facts), preserves CCEO c. 767 §3 confessor urgent dispensation, and leaves CCEO c. 768 homicide-omission invalidity invariant.",
+    },
+    {
+        "id": "AP-5.4",
+        "proposal_number": 25,
+        "tier": "tier5_nonpenal_governance_dispensation",
+        "tier_label": "Tier 5 — Non-Penal Governance & Dispensation Harmonization",
+        "code": "BOTH",
+        "canon_ref": "CIC c. 1263 & CCEO c. 1012 §1",
+        "primary_canon_num": 1263,
+        "secondary_canon_nums": [1012],
+        "title": "Harmonize Orthogonal Two-Way Diocesan/Eparchial Taxation Validity Flip While Preserving Stipend Immunity and CCEO c. 934",
+        "defect_kind": "orthogonal_two_way_taxation_validity_flip",
+        "origin_reform": "1983 CIC c. 1263 (consultative dual councils) vs. 1990 CCEO c. 1012 §1 (binding finance consent, omitting presbyteral council)",
+        "affected_crossrefs": [
+            {
+                "source": "CIC c. 1263 & CCEO c. 1012 §1",
+                "stale_target": "CIC 'auditis' dual councils without Mass-stipend bar vs. CCEO 'de consensu' finance council alone without presbyteral council",
+                "restored_target": "Binding finance-council consent ('de consensu consilii a rebus oeconomicis'), mandatory presbyteral-council hearing ('audito consilio presbyterali'), and categorical Mass / Divine Liturgy stipend immunity in BOTH Codes",
+                "broken_structural_item": False,
+                "drift_effect": "Produces a complete two-way orthogonal validity flip (GOV-01): a finance-council veto invalidates an eparchial tax in CCEO while remaining valid in CIC, whereas omitting the presbyteral council invalidates a diocesan tax in CIC while remaining valid in CCEO.",
+            }
+        ],
+        "textus_vigens": (
+            "CIC c. 1263: Ius est Episcopo dioecesano, auditis consilio a rebus oeconomicis et "
+            "consilio presbyterali, pro dioecesis necessitatibus, personis iuridicis publicis suo "
+            "regimini subiectis moderatum tributum, earum redditibus proportionatum, imponendi; ... "
+            "[CCEO c. 1012 § 1: Ius est Episcopo eparchiali, quatenus hoc necessarium est ad bonum "
+            "eparchiae, de consensu consilii a rebus oeconomicis imponendi personis iuridicis sibi "
+            "subditis tributa uniuscuiusque personae reditibus proportionata; nullum vero tributum "
+            "imponi potest super oblationibus receptis occasione celebrationis Divinae Liturgiae.]"
+        ),
+        "textus_emendatus": (
+            "CIC c. 1263: Ius est Episcopo dioecesano, de consensu consilii a rebus oeconomicis et "
+            "audito consilio presbyterali, pro dioecesis necessitatibus, personis iuridicis publicis "
+            "suo regimini subiectis moderatum tributum, earum redditibus proportionatum, imponendi; "
+            "nullum vero tributum imponi potest super stipibus occasione celebrationis Missae "
+            "oblatis; ... [CCEO c. 1012 § 1: Ius est Episcopo eparchiali, quatenus hoc necessarium "
+            "est ad bonum eparchiae, de consensu consilii a rebus oeconomicis et audito consilio "
+            "presbyterali, imponendi personis iuridicis sibi subditis tributa uniuscuiusque personae "
+            "reditibus proportionata; nullum vero tributum imponi potest super oblationibus receptis "
+            "occasione celebrationis Divinae Liturgiae.]"
+        ),
+        "jcd_rationale": (
+            "Comparative SMT auditing of non-penal governance validity rules proves that CIC c. 1263 "
+            "and CCEO c. 1012 §1 flip validity in BOTH directions (GOV-01): CIC requires only "
+            "consultation ('auditis') of both the finance council and presbyteral council, whereas "
+            "CCEO requires binding consent ('de consensu') of the finance council and protects Divine "
+            "Liturgy offerings yet omits the presbyteral council entirely. Harmonizing both canons "
+            "upward to adopt the strongest safeguard of each Code—binding finance-council consent, "
+            "mandatory presbyteral-council consultation, and categorical immunity of Eucharistic "
+            "offerings—eliminates both directions of the validity flip across all 16 Boolean states, "
+            "leaves CCEO c. 1012 §2 (particular-law governance of physical-person taxation) intact, "
+            "and preserves all Eastern synodal consultation protections of CCEO c. 934."
+        ),
+        "witness_theorems": [
+            {"module": "CanonLaw.NonPenalBlindAudit", "name": "gov01_taxation_orthogonal_two_way_validity_flip"},
+        ],
+        "patch_theorems": [
+            {"module": "CanonLaw.AmendmentDossierV3", "name": "proposal25_repairs_taxation_orthogonal_two_way_validity_flip"},
+            {"module": "CanonLaw.AmendmentDossierV3", "name": "proposal25_universal_dual_code_taxation_parity_and_safeguards"},
+        ],
+        "zero_regression_note": "Strictly preserves CCEO c. 1012 §1 Divine Liturgy offering immunity (extended reciprocally to Latin Mass stipends), preserves CCEO c. 1012 §2 particular-law autonomy, and leaves CCEO c. 934 synodal consultation safeguards and all four non-penal safety floors (SAFE-01 through SAFE-04) intact.",
+    },
 ]
 
 
@@ -992,9 +1468,10 @@ PRESERVED_EASTERN_TRADITIONS: List[Dict[str, Any]] = [
 ]
 
 
-def _verify_all_lean_theorems(include_self: bool = True) -> Dict[str, int]:
-    """Strictly assert that EVERY cited witness, patch, Eastern-tradition, and web-lag
-    theorem exists as a declared theorem in its named `CanonLaw/*.lean` module."""
+def _verify_all_lean_theorems() -> Dict[str, int]:
+    """Strictly assert that EVERY cited witness, patch, Eastern-tradition, web-lag, and
+    certificate-module theorem exists as a declared theorem in its named `CanonLaw/*.lean`
+    module (read-only verification; never overwrites any `.lean` file)."""
     module_theorems: Dict[str, set] = {}
     for fname in sorted(os.listdir(CANONLAW_DIR)):
         if not fname.endswith(".lean"):
@@ -1010,8 +1487,6 @@ def _verify_all_lean_theorems(include_self: bool = True) -> Dict[str, int]:
             for ref in p[group]:
                 mod = ref["module"]
                 name = ref["name"]
-                if not include_self and mod == "CanonLaw.AmendmentDossier":
-                    continue
                 assert mod in module_theorems, f"Missing Lean module {mod} referenced by {p['id']}"
                 assert name in module_theorems[mod], (
                     f"Missing theorem {mod}.{name} referenced by {p['id']}!"
@@ -1026,8 +1501,22 @@ def _verify_all_lean_theorems(include_self: bool = True) -> Dict[str, int]:
         assert name in module_theorems[mod], f"Missing Eastern tradition theorem {full}"
         verified_et += 1
 
-    # Also verify FullCorpusAudit web-edition lag theorem
+    # Also verify FullCorpusAudit web-edition lag theorem and dossier certificate invariants
     assert "vatican_web_edition_lag_exact_counts" in module_theorems["CanonLaw.FullCorpusAudit"]
+    for mod, thm in (
+        ("CanonLaw.AmendmentDossier", "dossier_exact_tier_counts"),
+        ("CanonLaw.AmendmentDossier", "zero_overlap_with_preserved_eastern_traditions"),
+        ("CanonLaw.AmendmentDossierV2", "dossier_v2_exact_inventory"),
+        ("CanonLaw.AmendmentDossierV2", "dossier_v2_zero_overlap_with_preserved_eastern_traditions"),
+        ("CanonLaw.AmendmentDossierV2", "v2_patches_preserve_all_universal_safety_floors"),
+        ("CanonLaw.AmendmentDossierV3", "dossier_v3_exact_inventory"),
+        ("CanonLaw.AmendmentDossierV3", "dossier_v3_all_substantive_and_nonempty"),
+        ("CanonLaw.AmendmentDossierV3", "dossier_v3_zero_overlap_with_preserved_eastern_traditions"),
+        ("CanonLaw.AmendmentDossierV3", "v3_patches_preserve_all_four_nonpenal_safety_floors"),
+    ):
+        assert mod in module_theorems and thm in module_theorems[mod], (
+            f"Missing certificate theorem {mod}.{thm}!"
+        )
 
     return {
         "proposal_theorem_refs_verified": checked_refs,
@@ -1071,12 +1560,14 @@ def _check_invariants(web_lags: List[Dict[str, Any]]) -> None:
     """Enforce strict JCD dossier invariants prior to emitting outputs."""
     ids = [p["id"] for p in PROPOSALS]
     assert len(ids) == len(set(ids)), "Duplicate proposal IDs!"
-    assert len(PROPOSALS) == 17
+    assert len(PROPOSALS) == 25, f"Expected 25 proposals, got {len(PROPOSALS)}"
 
     t1 = [p for p in PROPOSALS if p["tier"] == "tier1_mechanical_crossref"]
     t2 = [p for p in PROPOSALS if p["tier"] == "tier2_vocare_harmonization"]
     t3 = [p for p in PROPOSALS if p["tier"] == "tier3_dual_code_structural"]
-    assert len(t1) == 8 and len(t2) == 5 and len(t3) == 4
+    t4 = [p for p in PROPOSALS if p["tier"] == "tier4_cross_instrument_safeguarding_discretion"]
+    t5 = [p for p in PROPOSALS if p["tier"] == "tier5_nonpenal_governance_dispensation"]
+    assert len(t1) == 8 and len(t2) == 5 and len(t3) == 4 and len(t4) == 4 and len(t5) == 4
 
     et_canons = {et["cceo_canon_num"] for et in PRESERVED_EASTERN_TRADITIONS}
     for p in PROPOSALS:
@@ -1084,6 +1575,7 @@ def _check_invariants(web_lags: List[Dict[str, Any]]) -> None:
         assert p["textus_emendatus"].strip() != "", f"Empty textus_emendatus in {p['id']}"
         assert p["textus_vigens"] != p["textus_emendatus"], f"No-op amendment in {p['id']}"
         assert len(p["witness_theorems"]) >= 1, f"Missing witness theorem in {p['id']}"
+        assert len(p["patch_theorems"]) >= 1, f"Missing patch theorem in {p['id']}"
         # Ensure ZERO legislative proposal targets a preserved Eastern tradition canon!
         if p["code"] in ("CCEO", "BOTH"):
             touched = [p["primary_canon_num"]] + p["secondary_canon_nums"]
@@ -1096,11 +1588,15 @@ def _check_invariants(web_lags: List[Dict[str, Any]]) -> None:
 
 def _build_json_payload(web_lags: List[Dict[str, Any]], thm_stats: Dict[str, int]) -> Dict[str, Any]:
     return {
-        "schema_version": "1.0.0",
+        "schema_version": "1.3.0",
         "title": "JCD Canonist Amendment Proposal Dossier: CIC (1983/2021) & CCEO (1990/2023)",
         "prepared_for": "Dicastery for Legislative Texts & Canonical Scholarship Peer Review",
         "lean_certificate_module": "CanonLaw.AmendmentDossier",
         "lean_certificate_path": "CanonLaw/AmendmentDossier.lean",
+        "lean_certificate_module_v2": "CanonLaw.AmendmentDossierV2",
+        "lean_certificate_path_v2": "CanonLaw/AmendmentDossierV2.lean",
+        "lean_certificate_module_v3": "CanonLaw.AmendmentDossierV3",
+        "lean_certificate_path_v3": "CanonLaw/AmendmentDossierV3.lean",
         "markdown_dossier_path": "dossier/AMENDMENT_PROPOSALS.md",
         "summary": {
             "total_legislative_proposals": len(PROPOSALS),
@@ -1109,6 +1605,8 @@ def _build_json_payload(web_lags: List[Dict[str, Any]], thm_stats: Dict[str, int
             "tier1_cceo_count": sum(1 for p in PROPOSALS if p["tier"] == "tier1_mechanical_crossref" and p["code"] == "CCEO"),
             "tier2_vocare_harmonization_count": sum(1 for p in PROPOSALS if p["tier"] == "tier2_vocare_harmonization"),
             "tier3_dual_code_structural_count": sum(1 for p in PROPOSALS if p["tier"] == "tier3_dual_code_structural"),
+            "tier4_cross_instrument_safeguarding_discretion_count": sum(1 for p in PROPOSALS if p["tier"] == "tier4_cross_instrument_safeguarding_discretion"),
+            "tier5_nonpenal_governance_dispensation_count": sum(1 for p in PROPOSALS if p["tier"] == "tier5_nonpenal_governance_dispensation"),
             "preserved_eastern_traditions_excluded": len(PRESERVED_EASTERN_TRADITIONS),
             "vatican_web_edition_lag_checkpoints": len(web_lags),
             "vatican_web_edition_lag_total_canons": sum(x["canon_count"] for x in web_lags),
@@ -1146,6 +1644,33 @@ def _build_json_payload(web_lags: List[Dict[str, Any]], thm_stats: Dict[str, int
                     "CIC/CCEO validity collisions and Book I/VII statutory lacunae."
                 ),
             },
+            {
+                "id": "tier4_cross_instrument_safeguarding_discretion",
+                "part": "Tier 4 (Proposals #18–#21)",
+                "title": "Cross-Instrument Safeguarding & Penal Discretion Harmonization (4 Proposals)",
+                "description": (
+                    "Verbatim legislative drafts resolving the 4-instrument CSAM inclusion inversion "
+                    "(2021 SST Art. 6 n. 2°), the sole surviving purely facultative specific delict "
+                    "across both Codes (CCEO c. 1440), the reversed Eucharistic profanation secondary "
+                    "clerical discretion split (CIC c. 1382 §1), and the 2023 VELM Art. 6 f) "
+                    "lay-moderator pre-majority prescription trap."
+                ),
+            },
+            {
+                "id": "tier5_nonpenal_governance_dispensation",
+                "part": "Tier 5 (Proposals #22–#25)",
+                "title": "Non-Penal Governance & Dispensation Harmonization (4 Proposals)",
+                "description": (
+                    "Verbatim legislative drafts resolving four verified non-penal cross-code and "
+                    "intra-code defects certified in CanonLaw.NonPenalBlindAudit: the eparchial-right "
+                    "monastery/order perpetual-vow casus perplexus deadlock (CCEO cc. 795, 797), "
+                    "the internal Latin Code friction between CIC cc. 1047 §3 and 1048 on occult "
+                    "attempted marriage, the occult ordination impediment reservation and exercise "
+                    "asymmetry (CCEO cc. 763, 767, preserving c. 767 §2 Patriarchal territorial power), "
+                    "and the orthogonal two-way diocesan/eparchial taxation validity flip (CIC c. 1263 "
+                    "& CCEO c. 1012 §1, preserving Divine Liturgy offering immunity and CCEO c. 934)."
+                ),
+            },
         ],
         "proposals": PROPOSALS,
         "preserved_eastern_traditions": PRESERVED_EASTERN_TRADITIONS,
@@ -1176,9 +1701,10 @@ def _render_markdown(payload: Dict[str, Any]) -> str:
         "> **Scope & Methodological Discipline:** Every proposal below is grounded in (1) verbatim official "
         "Vatican Latin primary texts (`vatican.va`, *Acta Apostolicae Sedis*), (2) machine-verified counterexample "
         "witnesses from Z3 5.3.0 SMT solving and full 3,298-canon citation-graph analysis, and (3) kernel-checked "
-        "Lean 4 proofs (`CanonLaw.AmendmentDossier` and sibling audit modules). Authentic Eastern Catholic "
-        "canonical traditions are explicitly excluded from legislative harmonization and itemized in Section V; "
-        "`vatican.va` HTML publication lags are strictly separated as non-legislative editorial maintenance in Part IV.",
+        "Lean 4 proofs (`CanonLaw.AmendmentDossier`, `CanonLaw.AmendmentDossierV2`, `CanonLaw.AmendmentDossierV3`, "
+        "and sibling audit modules). Authentic Eastern Catholic canonical traditions are explicitly excluded from "
+        "legislative harmonization and itemized in Section V; `vatican.va` HTML publication lags are strictly "
+        "separated as non-legislative editorial maintenance in Part IV.",
         "",
         "### Executive Summary Matrix",
         "",
@@ -1187,14 +1713,16 @@ def _render_markdown(payload: Dict[str, Any]) -> str:
         f"| **Part I — Mechanical Cross-Reference Restorations** | **{s['tier1_mechanical_crossref_count']}** ({s['tier1_cic_count']} CIC, {s['tier1_cceo_count']} CCEO) | Surgical pointer restoration (2015 marriage reforms) | `CanonLaw.FullCorpusAudit` |",
         f"| **Part II — Post-2023 *Vocare Peccatores* Harmonizations** | **{s['tier2_vocare_harmonization_count']}** | Safeguarding, age-16 parity, prescription & tolling repair | `CanonLaw.VocarePeccatoresAudit`, `CanonLaw.AmendmentAuditor` |",
         f"| **Part III — Dual-Code Structural & *Lacuna* Proposals** | **{s['tier3_dual_code_structural_count']}** | Gender reciprocity, *Ecclesia supplet*, *sede vacante* routing | `CanonLaw.CrossCodeHunter`, `CanonLaw.LacunaHunter`, `CanonLaw.BlindDiscoveryV2` |",
-        f"| **Total Legislative Amendment Proposals** | **{s['total_legislative_proposals']}** | Formal legislative drafts (`Textus Vigens` -> `Textus Emendatus`) | `CanonLaw.AmendmentDossier` |",
+        f"| **Tier 4 — Cross-Instrument Safeguarding & Penal Discretion (`#18–#21`)** | **{s['tier4_cross_instrument_safeguarding_discretion_count']}** | 2021 SST CSAM parity, CCEO c. 1440, CIC c. 1382 §1, VELM Art. 6 f) clock | `CanonLaw.AmendmentDossierV2`, `CanonLaw.NoveltyStressTests`, `CanonLaw.VosEstisLuxMundi` |",
+        f"| **Tier 5 — Non-Penal Governance & Dispensation Harmonization (`#22–#25`)** | **{s['tier5_nonpenal_governance_dispensation_count']}** | Eparchial monastery vow *casus perplexus*, CIC c. 1048, CCEO cc. 763/767, taxation flip | `CanonLaw.AmendmentDossierV3`, `CanonLaw.NonPenalBlindAudit` |",
+        f"| **Total Legislative Amendment Proposals** | **{s['total_legislative_proposals']}** | Formal legislative drafts (`Textus Vigens` -> `Textus Emendatus`) | `CanonLaw.AmendmentDossier`, `CanonLaw.AmendmentDossierV2`, `CanonLaw.AmendmentDossierV3` |",
         f"| **Part IV — `vatican.va` Web Edition Sync Checklist** | **{s['vatican_web_edition_lag_total_canons']} canons** ({s['vatican_web_edition_lag_checkpoints']} checkpoints) | **Non-legislative** HTML publishing maintenance only | `CanonLaw.FullCorpusAudit` |",
-        f"| **Section V — Preserved Eastern Traditions Excluded** | **{s['preserved_eastern_traditions_excluded']}** | Explicitly protected against over-harmonization (0 overlap) | `CanonLaw.AmendmentDossier` |",
+        f"| **Section V — Preserved Eastern Traditions Excluded** | **{s['preserved_eastern_traditions_excluded']}** | Explicitly protected against over-harmonization (0 overlap) | `CanonLaw.AmendmentDossier`, `CanonLaw.AmendmentDossierV2`, `CanonLaw.AmendmentDossierV3` |",
         "",
     ]
 
     for tier in payload["tiers"]:
-        lines.append(f"---")
+        lines.append("---")
         lines.append("")
         lines.append(f"## {tier['part']} — {tier['title']}")
         lines.append("")
@@ -1203,7 +1731,8 @@ def _render_markdown(payload: Dict[str, Any]) -> str:
 
         tier_props = [p for p in payload["proposals"] if p["tier"] == tier["id"]]
         for p in tier_props:
-            lines.append(f"### {p['id']} — `{p['canon_ref']}`: {p['title']}")
+            num_tag = f" (Proposal #{p['proposal_number']})" if "proposal_number" in p else ""
+            lines.append(f"### {p['id']}{num_tag} — `{p['canon_ref']}`: {p['title']}")
             lines.append("")
             lines.append(f"- **Code:** `{p['code']}` | **Origin:** {p['origin_reform']}")
             for cr in p["affected_crossrefs"]:
@@ -1260,8 +1789,9 @@ def _render_markdown(payload: Dict[str, Any]) -> str:
         "",
         "Consistent with Vatican II's *Orientalium Ecclesiarum* and the stated principles of the 1990 CCEO "
         "and 2023 *Vocare Peccatores*, the following twelve distinctive Eastern Catholic institutions are "
-        "**intentionally excluded** from legislative harmonization. `CanonLaw.AmendmentDossier` proves "
-        "mechanically that zero proposals in Parts I–III modify any canon below.",
+        "**intentionally excluded** from legislative harmonization. `CanonLaw.AmendmentDossier`, "
+        "`CanonLaw.AmendmentDossierV2`, and `CanonLaw.AmendmentDossierV3` prove mechanically that zero "
+        "proposals across all five tiers (Proposals `#1–#25`) modify any canon below.",
         "",
         "| ID | CCEO Canon(s) | Preserved Eastern Institution | Verified Lean Reference |",
         "| :--- | :--- | :--- | :--- |",
@@ -1271,253 +1801,6 @@ def _render_markdown(payload: Dict[str, Any]) -> str:
             f"| `{et['id']}` | `{et['canon_ref']}` | {et['title']} | `{et['lean_theorem']}` |"
         )
     lines.append("")
-    return "\n".join(lines)
-
-
-def _lean_escape(s: str) -> str:
-    return s.replace("\\", "\\\\").replace('"', '\\"')
-
-
-def _render_lean(payload: Dict[str, Any]) -> str:
-    tier_ctor = {
-        "tier1_mechanical_crossref": ".mechanicalCrossrefRestoration",
-        "tier2_vocare_harmonization": ".vocarePeccatoresHarmonization",
-        "tier3_dual_code_structural": ".dualCodeStructuralLacuna",
-    }
-    code_ctor = {
-        "CIC": ".cic",
-        "CCEO": ".cceo",
-        "BOTH": ".bothCodes",
-    }
-
-    lines: List[str] = [
-        "import CanonLaw.Basic",
-        "",
-        "/-!",
-        "# Machine-Readable JCD Canonist Amendment Proposal Dossier (`CanonLaw.AmendmentDossier`)",
-        "",
-        "Kernel-checked specification of the 17 formal legislative amendment proposals across",
-        "three disciplined tiers, together with the non-legislative `vatican.va` web-edition",
-        "synchronization checklist (38 canons across 18 checkpoints) and the explicit 12-item",
-        "exclusion ledger of preserved Eastern Catholic canonical traditions.",
-        "",
-        "Generated deterministically by `tools/amendment_dossier.py` in lockstep with",
-        "`dossier/amendment_proposals.json` and `dossier/AMENDMENT_PROPOSALS.md`.",
-        "",
-        "Every theorem uses pure Lean 4 standard library types with zero `sorry`, zero custom",
-        "`axiom`s, and zero `native_decide`.",
-        "-/",
-        "",
-        "namespace CanonLaw.AmendmentDossier",
-        "",
-        "/-- Which canonical code(s) an amendment proposal or web-sync entry targets. -/",
-        "inductive TargetCode where",
-        "  | cic",
-        "  | cceo",
-        "  | bothCodes",
-        "  deriving DecidableEq, Repr",
-        "",
-        "/-- Legislative classification tier for formal amendment proposals. -/",
-        "inductive AmendmentTier where",
-        "  | mechanicalCrossrefRestoration",
-        "  | vocarePeccatoresHarmonization",
-        "  | dualCodeStructuralLacuna",
-        "  deriving DecidableEq, Repr",
-        "",
-        "/-- Structured machine-readable record of a single legislative amendment proposal. -/",
-        "structure AmendmentProposal where",
-        "  id : String",
-        "  tier : AmendmentTier",
-        "  code : TargetCode",
-        "  canonRef : String",
-        "  primaryCanonNum : Nat",
-        "  secondaryCanonNums : List Nat",
-        "  textusVigens : String",
-        "  textusEmendatus : String",
-        "  witnessTheoremCount : Nat",
-        "  patchTheoremCount : Nat",
-        "  hasBrokenStructuralItem : Bool",
-        "  deriving DecidableEq, Repr",
-        "",
-        "/-- Structured record of a non-legislative `vatican.va` HTML edition lag checkpoint. -/",
-        "structure WebEditionLagEntry where",
-        "  id : String",
-        "  code : TargetCode",
-        "  enactmentYear : Nat",
-        "  canonScope : String",
-        "  canonCount : Nat",
-        "  deriving DecidableEq, Repr",
-        "",
-        "/-- Structured record of a preserved intentional Eastern Catholic tradition excluded",
-        "from legislative harmonization. -/",
-        "structure PreservedEasternTradition where",
-        "  id : String",
-        "  cceoCanonNum : Nat",
-        "  canonRef : String",
-        "  deriving DecidableEq, Repr",
-        "",
-        "/-- Complete ledger of all 17 legislative amendment proposals across Parts I–III. -/",
-        "def allProposals : List AmendmentProposal := [",
-    ]
-
-    for idx, p in enumerate(payload["proposals"]):
-        broken = any(cr["broken_structural_item"] for cr in p["affected_crossrefs"])
-        sec_list = "[" + ", ".join(str(x) for x in p["secondary_canon_nums"]) + "]"
-        comma = "," if idx + 1 < len(payload["proposals"]) else ""
-        lines.extend([
-            "  { id := \"" + _lean_escape(p["id"]) + "\"",
-            "    tier := " + tier_ctor[p["tier"]],
-            "    code := " + code_ctor[p["code"]],
-            "    canonRef := \"" + _lean_escape(p["canon_ref"]) + "\"",
-            f"    primaryCanonNum := {p['primary_canon_num']}",
-            f"    secondaryCanonNums := {sec_list}",
-            "    textusVigens := \"" + _lean_escape(p["textus_vigens"]) + "\"",
-            "    textusEmendatus := \"" + _lean_escape(p["textus_emendatus"]) + "\"",
-            f"    witnessTheoremCount := {len(p['witness_theorems'])}",
-            f"    patchTheoremCount := {len(p['patch_theorems'])}",
-            f"    hasBrokenStructuralItem := {'true' if broken else 'false'} }}{comma}",
-        ])
-    lines.append("]")
-    lines.append("")
-
-    lines.append("/-- Complete non-legislative `vatican.va` web-edition synchronization checklist")
-    lines.append("(18 checkpoints totaling 38 canons: 10 CIC + 28 CCEO). -/")
-    lines.append("def webEditionSyncChecklist : List WebEditionLagEntry := [")
-    cps = payload["vatican_web_edition_sync_checklist"]["checkpoints"]
-    for idx, cp in enumerate(cps):
-        comma = "," if idx + 1 < len(cps) else ""
-        lines.append(
-            f"  ⟨\"{cp['id']}\", {code_ctor[cp['code']]}, {cp['enactment_year']}, "
-            f"\"{_lean_escape(cp['canon_scope'])}\", {cp['canon_count']}⟩{comma}"
-        )
-    lines.append("]")
-    lines.append("")
-
-    lines.append("/-- Explicit non-amendment exclusion ledger of 12 preserved Eastern Catholic traditions. -/")
-    lines.append("def preservedEasternTraditions : List PreservedEasternTradition := [")
-    ets = payload["preserved_eastern_traditions"]
-    for idx, et in enumerate(ets):
-        comma = "," if idx + 1 < len(ets) else ""
-        lines.append(
-            f"  ⟨\"{et['id']}\", {et['cceoCanonNum'] if 'cceoCanonNum' in et else et['cceo_canon_num']}, "
-            f"\"{_lean_escape(et['canon_ref'])}\"⟩{comma}"
-        )
-    lines.append("]")
-    lines.append("")
-
-    # Helper predicates & kernel theorems
-    lines.extend([
-        "/-- Checks whether a list of strings has pairwise distinct elements. -/",
-        "def allDistinct : List String → Bool",
-        "  | [] => true",
-        "  | x :: xs => !(xs.any (fun y => decide (x = y))) && allDistinct xs",
-        "",
-        "/-- All CCEO canon numbers touched by a proposal (empty if CIC-only). -/",
-        "def proposalTouchedCceoCanons (p : AmendmentProposal) : List Nat :=",
-        "  match p.code with",
-        "  | .cic => []",
-        "  | .cceo => p.primaryCanonNum :: p.secondaryCanonNums",
-        "  | .bothCodes => p.primaryCanonNum :: p.secondaryCanonNums",
-        "",
-        "/-- Exact count of all 17 legislative proposals and exact per-tier partition",
-        "(8 Mechanical Cross-Reference + 5 Post-2023 Vocare Peccatores + 4 Dual-Code Structural). -/",
-        "theorem dossier_exact_tier_counts :",
-        "    allProposals.length = 17 ∧",
-        "    (allProposals.filter (fun p => decide (p.tier = .mechanicalCrossrefRestoration))).length = 8 ∧",
-        "    (allProposals.filter (fun p => decide (p.tier = .vocarePeccatoresHarmonization))).length = 5 ∧",
-        "    (allProposals.filter (fun p => decide (p.tier = .dualCodeStructuralLacuna))).length = 4 := by",
-        "  decide",
-        "",
-        "/-- Exact code split inside Part I (5 CIC Book VII canons + 3 CCEO canons = 8). -/",
-        "theorem tier1_exact_code_split :",
-        "    (allProposals.filter (fun p => decide (p.tier = .mechanicalCrossrefRestoration ∧ p.code = .cic))).length = 5 ∧",
-        "    (allProposals.filter (fun p => decide (p.tier = .mechanicalCrossrefRestoration ∧ p.code = .cceo))).length = 3 := by",
-        "  decide",
-        "",
-        "/-- Every legislative proposal carries a unique identifier. -/",
-        "theorem all_proposal_ids_unique :",
-        "    allDistinct (allProposals.map (·.id)) = true := by",
-        "  decide",
-        "",
-        "/-- Every legislative proposal specifies non-empty Latin *Textus Vigens* and",
-        "*Textus Emendatus Propositus* strings that strictly differ (zero no-op drafts). -/",
-        "theorem all_proposals_substantive_and_nonempty :",
-        "    ∀ p ∈ allProposals,",
-        "      p.textusVigens ≠ \"\" ∧",
-        "      p.textusEmendatus ≠ \"\" ∧",
-        "      p.textusVigens ≠ p.textusEmendatus := by",
-        "  intro p hp",
-        "  simp only [allProposals, List.mem_cons, List.not_mem_nil, or_false] at hp",
-        "  rcases hp with " + " | ".join(["rfl"] * len(payload["proposals"])) + " <;>",
-        "    simp",
-        "",
-        "/-- Every legislative proposal cites at least one verified Lean 4 witness theorem",
-        "and at least one verified patch or invariant theorem. -/",
-        "theorem all_proposals_backed_by_lean_theorems :",
-        "    allProposals.all (fun p =>",
-        "      decide (p.witnessTheoremCount ≥ 1) && decide (p.patchTheoremCount ≥ 1)) = true := by",
-        "  decide",
-        "",
-        "/-- Exactly one legislative proposal (`AP-1.8`, CCEO c. 1380 -> can. 1359, nn. 2 et 3)",
-        "repairs a syntactically broken structural item pointer. -/",
-        "theorem sole_broken_structural_item_proposal :",
-        "    (allProposals.filter (·.hasBrokenStructuralItem)).map (·.id) = [\"AP-1.8\"] := by",
-        "  decide",
-        "",
-        "/-- Zero-Overreach Safeguard: NONE of the 17 legislative amendment proposals touches",
-        "any canon listed in the 12-item preserved Eastern Catholic traditions exclusion ledger. -/",
-        "theorem zero_overlap_with_preserved_eastern_traditions :",
-        "    preservedEasternTraditions.length = 12 ∧",
-        "    allProposals.all (fun p =>",
-        "      (proposalTouchedCceoCanons p).all (fun cn =>",
-        "        !(preservedEasternTraditions.any (fun et => decide (et.cceoCanonNum = cn))))) = true := by",
-        "  decide",
-        "",
-        "/-- Exact counts for the non-legislative Part IV `vatican.va` web-edition sync checklist:",
-        "18 checkpoints totaling 38 lagging canons (10 CIC + 28 CCEO, matching `FullCorpusAudit`). -/",
-        "theorem web_edition_sync_exact_counts :",
-        "    webEditionSyncChecklist.length = 18 ∧",
-        "    (webEditionSyncChecklist.foldl (fun acc e => acc + e.canonCount) 0) = 38 ∧",
-        "    ((webEditionSyncChecklist.filter (fun e => decide (e.code = .cic))).foldl",
-        "      (fun acc e => acc + e.canonCount) 0) = 10 ∧",
-        "    ((webEditionSyncChecklist.filter (fun e => decide (e.code = .cceo))).foldl",
-        "      (fun acc e => acc + e.canonCount) 0) = 28 := by",
-        "  decide",
-        "",
-        "/-- Every `vatican.va` web-edition lag entry stems solely from either the 2015",
-        "*Mitis et Misericors Iesus* reform (21 CCEO canons) or the 2022 *Competentias quasdam",
-        "decernere* reform (10 CIC + 7 CCEO = 17 canons). -/",
-        "theorem web_edition_lags_only_2015_and_2022 :",
-        "    webEditionSyncChecklist.all (fun e => decide (e.enactmentYear = 2015 ∨ e.enactmentYear = 2022)) = true ∧",
-        "    ((webEditionSyncChecklist.filter (fun e => decide (e.enactmentYear = 2015))).foldl",
-        "      (fun acc e => acc + e.canonCount) 0) = 21 ∧",
-        "    ((webEditionSyncChecklist.filter (fun e => decide (e.enactmentYear = 2022))).foldl",
-        "      (fun acc e => acc + e.canonCount) 0) = 17 := by",
-        "  decide",
-        "",
-        "/-- Patch verification for `AP-2.4`: under the harmonized 20-year prescription running",
-        "from the minor victim's 18th birthday (`CIC c. 1362 §2` / `CCEO c. 1152 §4` applied to",
-        "`c. 1398 §2` and `c. 1453 §7`), NO minor victim's penal action can ever expire prior to",
-        "legal adulthood (`age < 18`)—and indeed remains actionable until age 38. -/",
-        "theorem ap24_twenty_year_from_age18_eliminates_pre_adulthood_expiry",
-        "    (victimAgeAtDelict reportAge : Nat)",
-        "    (_hMinor : victimAgeAtDelict < 18)",
-        "    (hBeforeAdulthood : reportAge < 18) :",
-        "    ¬ (reportAge ≥ 18 + 20) := by",
-        "  omega",
-        "",
-        "/-- Total proposal count equals the exact sum of the three tiers (8 + 5 + 4 = 17),",
-        "strictly distinct from the 38 non-legislative web-edition synchronization canons. -/",
-        "theorem total_proposals_eq_tier_sum :",
-        "    (allProposals.filter (fun p => decide (p.tier = .mechanicalCrossrefRestoration))).length +",
-        "    (allProposals.filter (fun p => decide (p.tier = .vocarePeccatoresHarmonization))).length +",
-        "    (allProposals.filter (fun p => decide (p.tier = .dualCodeStructuralLacuna))).length =",
-        "    allProposals.length := by",
-        "  decide",
-        "",
-        "end CanonLaw.AmendmentDossier",
-        "",
-    ])
     return "\n".join(lines)
 
 
@@ -1532,26 +1815,13 @@ def main() -> None:
     os.makedirs(DOSSIER_DIR, exist_ok=True)
     web_lags = _load_web_edition_lags()
     _check_invariants(web_lags)
-    _verify_all_lean_theorems(include_self=False)
 
-    # Emit AmendmentDossier.lean first so full theorem self-check verifies every single ref including self
-    pre_stats = {
-        "proposal_theorem_refs_verified": sum(
-            len(p["witness_theorems"]) + len(p["patch_theorems"]) for p in PROPOSALS
-        ),
-        "preserved_eastern_refs_verified": len(PRESERVED_EASTERN_TRADITIONS),
-    }
-    payload = _build_json_payload(web_lags, pre_stats)
+    # Strictly verify 100% of ALL theorem refs across ALL Lean modules (read-only; NEVER overwrites .lean files)
+    thm_stats = _verify_all_lean_theorems()
+    payload = _build_json_payload(web_lags, thm_stats)
+
     json_path = os.path.join(DOSSIER_DIR, "amendment_proposals.json")
     md_path = os.path.join(DOSSIER_DIR, "AMENDMENT_PROPOSALS.md")
-    lean_path = os.path.join(CANONLAW_DIR, "AmendmentDossier.lean")
-
-    with open(lean_path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(_render_lean(payload))
-
-    # Now strictly verify 100% of ALL theorem refs across ALL modules including AmendmentDossier.lean
-    thm_stats = _verify_all_lean_theorems(include_self=True)
-    assert thm_stats == pre_stats
 
     with open(json_path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(payload, f, indent=2, ensure_ascii=False)
@@ -1561,12 +1831,14 @@ def main() -> None:
         f.write(_render_markdown(payload))
 
     s = payload["summary"]
-    print("JCD Canonist Amendment Proposal Dossier generated deterministically:")
+    print("JCD Canonist Amendment Proposal Dossier (v1.3.0) generated deterministically:")
     print(
         f"  Proposals: {s['total_legislative_proposals']} "
         f"(Part I: {s['tier1_mechanical_crossref_count']} [{s['tier1_cic_count']} CIC + {s['tier1_cceo_count']} CCEO], "
         f"Part II: {s['tier2_vocare_harmonization_count']}, "
-        f"Part III: {s['tier3_dual_code_structural_count']})"
+        f"Part III: {s['tier3_dual_code_structural_count']}, "
+        f"Tier 4: {s['tier4_cross_instrument_safeguarding_discretion_count']}, "
+        f"Tier 5: {s['tier5_nonpenal_governance_dispensation_count']})"
     )
     print(
         f"  Part IV Web-Edition Sync (Non-Legislative): {s['vatican_web_edition_lag_total_canons']} canons "
@@ -1578,7 +1850,7 @@ def main() -> None:
         f"  Verified Lean Theorem References: {s['verified_lean_theorem_refs']} proposal refs "
         f"+ {thm_stats['preserved_eastern_refs_verified']} Eastern tradition refs + 1 web-lag ref"
     )
-    for p in (json_path, md_path, lean_path):
+    for p in (json_path, md_path):
         rel = os.path.relpath(p, REPO_ROOT)
         print(f"  SHA-256 {rel}: {_sha256_file(p)}")
 

@@ -47,19 +47,24 @@ import CanonLaw.NoveltyStressTests
 import CanonLaw.AmendmentDossierV2
 import CanonLaw.NonPenalBlindAudit
 import CanonLaw.RotaSignaturaBenchmark
+import CanonLaw.AmendmentDossierV3
+import CanonLaw.ConsecratedAndProcessualAudit
+import CanonLaw.JurisprudenceBenchmarkV2
 
 /-!
 # Cross-Book Canonical Case Studies & Integration Suite (`CanonLaw.Examples`)
 
 End-to-end machine-checked canonical case studies exercising the interactions
-across ALL FORTY-NINE domain, catalog, formal-analysis, temporal, curial,
+across ALL FIFTY-TWO domain, catalog, formal-analysis, temporal, curial,
 safeguarding, liturgical-calendar, particular-law, comparative, defeasible-logic,
 open-texture, SMT-certificate, direct SMT-LIB2-export (v1 & v2 datatypes),
 dyadic-deontic-logic, native-CLI, verbatim Latin-anchor, complete
-authentic-interpretation, dual-code catalog, deep Eastern-code, Rotal &
-Signatura jurisprudence validation, amendment-dossier (Proposals #1–#21),
-full-corpus modality, non-penal governance & dispensation-deadlock,
-multi-jurisdictional conference-law, & empirical blind stress-test modules covering
+authentic-interpretation, dual-code catalog, deep Eastern-code, Rotal, Penal/DDF,
+Eastern & Signatura jurisprudence validation (36 published decisions + interactive
+What-If Evidence Toggle engine), amendment-dossier (Proposals #1–#25),
+full-corpus modality, non-penal governance & dispensation-deadlock, consecrated-life
+& processual-deadline, multi-jurisdictional conference-law, & empirical blind
+stress-test modules covering
 **all seven Books** (Canons 1–1752) of the 1983 Code of Canon Law (*Codex Iuris
 Canonici*, CIC), its complete 1,546-canon counterpart the 1990 *Codex Canonum
 Ecclesiarum Orientalium* (CCEO, Preliminary Canons + Titles I–XXX = 3,298
@@ -184,6 +189,12 @@ and the Jan 23, 2025 Dicastery for Divine Worship Note (`Prot. n. 51/25`):
     (`NonPenalBlindAudit` × `SMTExportV2`: 3,298-Canon Census, `CIC c. 127`/`CCEO c. 934`, `GOV-01..08`, `DISP-01..08`)**
 52. **Published Roman Rota & Apostolic Signatura Validation Benchmark (`RotaSignaturaBenchmark` × `SMTExportV2`:
     18/18 Tribunal Concordance, Determinate vs. $K_3$ Pivot Calibration & 30-Query Single-Source SMT Suite)**
+53. **Legislative Amendment Dossier Expansion — Proposals `#22–#25` (`AmendmentDossierV3`:
+    Eparchial-Right Monastery Vows, `CIC c. 1048` Alignment, `CCEO cc. 763/767` Parity & Dual-Code Taxation)**
+54. **Consecrated Life Dismissal & 710-Canon Processual Deadline Blind Audit (`ConsecratedAndProcessualAudit` × `SMTExportV2`:
+    2019 *Communis Vita*, 2023 *Expedit* Temp-Vow Split, `CIC c. 1634 §2` Tolling, `CCEO c. 1151` & `Q16`–`Q17`)**
+55. **36-Case Published Jurisprudence Benchmark, What-If Evidence Toggle Engine & 36-Query SMT Suite
+    (`JurisprudenceBenchmarkV2` × `SMTExportV2`: 36/36 Concordance, Live $K_3$ Pivot Flips & `Q18`)**
 -/
 
 namespace CanonLaw.Examples
@@ -4280,5 +4291,225 @@ theorem rota_signatura_18_case_benchmark_and_smt30_suite :
           hAs1.2, hAs34.2, hAs56.1⟩,
          ⟨hSmt30.2.2.1, hSmt30.2.2.2.1, hSmt30.2.2.2.2,
           SMTExportV2.all_v2_1_queries_kernel_certified.2⟩⟩
+
+/-! ## Case Study 53: Legislative Amendment Dossier Expansion — Proposals `#22–#25` (`AmendmentDossierV3`) -/
+
+/-- **Cross-Book Theorem 53 (Unified 25-Proposal Amendment Dossier, Tier 5 Repairs & Universal Non-Penal Safety Floors)**:
+Exercises `CanonLaw.AmendmentDossierV3` composing `CanonLaw.NonPenalBlindAudit`:
+1. **Exact 25-Proposal Inventory & Eastern Safeguard:** `4` Tier 5 non-penal legislative drafts
+   (`AP-5.1`..`AP-5.4`, Proposals `#22–#25`) extend the `21`-proposal dossier to **`25` total
+   proposals**, all substantive and non-empty, with `0` overlap against the `12` preserved Eastern
+   Catholic traditions;
+2. **All Four Non-Penal Repairs with Universal Zero-Regression:**
+   - **Proposal `#22` (`AP-5.1` — `CCEO cc. 795 §§1–2, 797 §1`):** Eliminates the eparchial-right
+     monastery/order perpetual-vow *casus perplexus* deadlock (`DISP-05`) while keeping pontifical-right
+     vows reserved to the Apostolic See and Patriarchal congregation powers intact;
+   - **Proposal `#23` (`AP-5.2` — `CIC c. 1048`):** Universally aligns urgent occult Penitentiary
+     routing with `CIC c. 1047 §3` across all `OrdinationCause`s while preserving urgent occult
+     self-exercise and `n. 4°` homicide/abortion Penitentiary reservation;
+   - **Proposal `#24` (`AP-5.3` — `CCEO cc. 763 n. 2°, 767 §1 n. 2°`):** Achieves universal diaspora
+     ordination-dispensation parity against `CIC c. 1047` and delictual exercise parity against
+     `CIC c. 1044 §1` while strictly preserving `CCEO c. 767 §2` Patriarchal territorial competence;
+   - **Proposal `#25` (`AP-5.4` — `CIC c. 1263` & `CCEO c. 1012 §1`):** Harmonizes both directions of
+     the `GOV-01` orthogonal two-way taxation validity flip across all `16` Boolean states while
+     protecting Divine Liturgy / Mass offerings in BOTH Codes;
+3. **Universal Preservation of All Four Non-Penal Safety Floors (`SAFE-01`..`SAFE-04`).** -/
+theorem amendment_dossier_v3_proposals_22_to_25_repair_suite :
+    (AmendmentDossierV3.proposalsV3.length = 4 ∧
+     AmendmentDossierV3.priorProposalCount + AmendmentDossierV3.proposalsV3.length = 25 ∧
+     AmendmentDossierV3.preservedEasternTraditionCanons.length = 12 ∧
+     AmendmentDossierV3.proposalsV3.all (fun p =>
+       p.touchedCceoCanons.all (fun cn =>
+         !(AmendmentDossierV3.preservedEasternTraditionCanons.any (fun et => decide (et = cn))))) = true) ∧
+    ((AmendmentDossierV3.cceoLocalHierarchCanDispenseVowPatched22 .eparchialMonasteryOrOrder = true ∧
+      AmendmentDossierV3.cceoPatriarchCanDispenseVowPatched22 true .eparchialMonasteryOrOrder = true ∧
+      AmendmentDossierV3.cceoCasusPerplexusCanDispenseVowPatched22 .eparchialMonasteryOrOrder = true) ∧
+     (∀ c : NonPenalBlindAudit.OrdinationCause,
+        AmendmentDossierV3.cic1048RoutesToPenitentiaryPatched23 c false =
+          NonPenalBlindAudit.cic1047s3ExerciseReservedToHolySee c false ∧
+        AmendmentDossierV3.cic1048RoutesToPenitentiaryPatched23 .homicideOrAbortion false = true) ∧
+     (∀ (c : NonPenalBlindAudit.OrdinationCause) (isPublic inJud : Bool),
+        AmendmentDossierV3.cceo767AuthorityPatched24 c isPublic inJud false =
+          NonPenalBlindAudit.cic1047Authority c isPublic inJud ∧
+        AmendmentDossierV3.cceo767AuthorityPatched24 .homicideOrAbortion isPublic inJud true = .patriarch) ∧
+     (∀ (fcHeard fcConsents pcHeard isLiturgyStipend : Bool),
+        AmendmentDossierV3.cic1263TaxValidPatched25 fcHeard fcConsents pcHeard isLiturgyStipend =
+          AmendmentDossierV3.cceo1012TaxValidPatched25 fcHeard fcConsents pcHeard isLiturgyStipend)) ∧
+    (∀ (s : NonPenalBlindAudit.ConsultationState) (_ : s.actuallyHeard = false)
+       (omittedInGeneral countExpressed : Bool)
+       (_ : omittedInGeneral = true ∨ countExpressed = false)
+       (isDirectOr2ndCollateral isPriesthoodOrder inDangerOfDeath : Bool)
+       (_ : isDirectOr2ndCollateral = true ∨ isPriesthoodOrder = true)
+       (res : NonPenalBlindAudit.ReservedAuthorityKind)
+       (isUrgentGraveHarm isCelibacy isConstitutive isProcOrPenal : Bool)
+       (_ : isCelibacy = true ∨ isConstitutive = true ∨ isProcOrPenal = true),
+       ((NonPenalBlindAudit.evalCIC127 s).valid = false ∧
+        (NonPenalBlindAudit.evalCCEO934 s).valid = false) ∧
+       NonPenalBlindAudit.homicideDispensationValid true omittedInGeneral countExpressed = false ∧
+       NonPenalBlindAudit.localMarriageDispAllowed isDirectOr2ndCollateral isPriesthoodOrder inDangerOfDeath = false ∧
+       (NonPenalBlindAudit.cic87s2UrgentBypassAllowed res isUrgentGraveHarm isCelibacy isConstitutive isProcOrPenal = false ∧
+        NonPenalBlindAudit.cceo1538s2UrgentBypassAllowed res isUrgentGraveHarm isCelibacy isConstitutive isProcOrPenal = false) ∧
+       AmendmentDossierV3.cceo767AuthorityPatched24 .homicideOrAbortion false false false = .apostolicSee ∧
+       AmendmentDossierV3.cic1048RoutesToPenitentiaryPatched23 .homicideOrAbortion false = true ∧
+       AmendmentDossierV3.cceo1012TaxValidPatched25 true true true true = false) := by
+  rcases AmendmentDossierV3.dossier_v3_exact_inventory with ⟨hLen, hTot, _, _⟩
+  rcases AmendmentDossierV3.dossier_v3_zero_overlap_with_preserved_eastern_traditions with ⟨hEastLen, hNoOverlap⟩
+  rcases AmendmentDossierV3.proposal22_repairs_eparchial_monastery_vow_deadlock with ⟨_, h22Loc, h22Pat, h22CP, _⟩
+  refine ⟨⟨hLen, hTot, hEastLen, hNoOverlap⟩,
+          ⟨⟨h22Loc, h22Pat, h22CP⟩,
+           fun c => ?_,
+           fun c isPublic inJud => ?_,
+           fun fcH fcC pcH stip => ?_⟩,
+          AmendmentDossierV3.v3_patches_preserve_all_four_nonpenal_safety_floors⟩
+  · rcases AmendmentDossierV3.proposal23_universal_penitentiary_alignment_and_zero_regression c with
+      ⟨hAlign, hHom, _, _⟩
+    exact ⟨hAlign, hHom⟩
+  · rcases AmendmentDossierV3.proposal24_universal_diaspora_parity_and_patriarchal_preservation c isPublic inJud with
+      ⟨hDiasp, _, hPatHom, _, _, _⟩
+    exact ⟨hDiasp, hPatHom⟩
+  · exact (AmendmentDossierV3.proposal25_universal_dual_code_taxation_parity_and_safeguards
+      fcH fcC pcH stip).1
+
+/-! ## Case Study 54: Consecrated Life & 710-Canon Processual Deadlines (`ConsecratedAndProcessualAudit` × `SMTExportV2`) -/
+
+/-- **Cross-Book Theorem 54 (Consecrated Life Separation & 710-Canon Processual Deadline Audit + `Q16`–`Q17`)**:
+Exercises `CanonLaw.ConsecratedAndProcessualAudit` jointly with `CanonLaw.SMTExportV2` (`Q16`–`Q17`):
+1. **Consecrated Life Blind Discoveries (`CONSEC-01`..`05`):**
+   - `CONSEC-01`: Universal non-secular 12-month *Communis Vita* *ipso facto* dismissal split
+     (`CIC c. 694 §1 n. 3°` vs. `CCEO cc. 497 §1, 551`) paired with the universal `CIC c. 729`
+     secular-institute carve-out (`CONSEC_UNSAT_1`);
+   - `CONSEC-02`: Universal `16..30`-day temporary-profession recourse divergence band (`CIC c. 700`
+     post-2023 *Expedit* 30d vs. `CCEO c. 552 §3` → `c. 1001 §1` 15d) paired with universal 30d
+     perpetual-vow parity (`CONSEC_UNSAT_3`) and `8`-canon 2022 *Competentias* web-lag census;
+2. **710-Canon Processual Deadline Census (`PROC-DEAD-01`..`06` & `14/14` Parity):**
+   - Exact census counts (`70` timed canons = `31` CIC + `39` CCEO; `14` vs. `11` `tempus utile`
+     exact `Δ = 3`; `14/14` verified procedural parity ledger);
+   - Universal `PROC-DEAD-02` (`CCEO c. 1002` two-step reminder limbo), `PROC-DEAD-03` (`CIC c. 1634 §2`
+     withheld-copy appeal-prosecution tolling omitted in `CCEO c. 1315`), `PROC-DEAD-04` (`5 ≤ y < civil`
+     `CCEO c. 1151` `quinquennium` band), and `PROC_UNSAT_1` universal personal-status imprescriptibility;
+3. **SMT-LIB2 v2.2 Universal UNSAT Certificates (`Q16` & `Q17`).** -/
+theorem consecrated_life_and_processual_deadlines_audit_suite :
+    ((∀ c : ConsecratedAndProcessualAudit.ConsecratedSeparationCase,
+        c.instKind ≠ .secularInstitute →
+        c.ground = .illegitimateAbsence12Months →
+        c.absenceMonths ≥ 12 →
+        c.irreperibilis = true →
+        ConsecratedAndProcessualAudit.cicIpsoFactoDismissal c = true ∧
+        ConsecratedAndProcessualAudit.cceoIpsoFactoDismissal c = false) ∧
+     (∀ c : ConsecratedAndProcessualAudit.ConsecratedSeparationCase,
+        c.isPerpetualVows = false →
+        16 ≤ c.daysSinceDismissalNotice →
+        c.daysSinceDismissalNotice ≤ 30 →
+        ConsecratedAndProcessualAudit.cicDismissalRecourseTimely c = true ∧
+        ConsecratedAndProcessualAudit.cceoDismissalRecourseTimely c = false) ∧
+     (∀ c : ConsecratedAndProcessualAudit.ConsecratedSeparationCase,
+        c.instKind = .secularInstitute →
+        c.ground = .illegitimateAbsence12Months →
+        ConsecratedAndProcessualAudit.cicIpsoFactoDismissal c = false ∧
+        ConsecratedAndProcessualAudit.cceoIpsoFactoDismissal c = false) ∧
+     ConsecratedAndProcessualAudit.competentias2022ConsecratedLags.length = 8) ∧
+    ((ConsecratedAndProcessualAudit.cicTimedCanons.length +
+        ConsecratedAndProcessualAudit.cceoTimedCanons.length = 70 ∧
+      ConsecratedAndProcessualAudit.cicTempusUtileCanons.length -
+        ConsecratedAndProcessualAudit.cceoTempusUtileCanons.length = 3 ∧
+      ConsecratedAndProcessualAudit.verifiedProceduralParityLedger.length = 14) ∧
+     (∀ p : ConsecratedAndProcessualAudit.ProcessualDeadlineCase,
+        p.lowerTribunalWithheldCopy = true →
+        p.appealProsecutionDays > 30 →
+        ConsecratedAndProcessualAudit.cicAppealProsecutionAlive p = true ∧
+        ConsecratedAndProcessualAudit.cceoAppealProsecutionAlive p = false) ∧
+     (∀ p : ConsecratedAndProcessualAudit.ProcessualDeadlineCase,
+        p.isPersonalStatusAction = false →
+        5 ≤ p.contentiousYearsElapsed →
+        p.contentiousYearsElapsed < p.civilPrescriptionYears →
+        ConsecratedAndProcessualAudit.cicContentiousAlive p = true ∧
+        ConsecratedAndProcessualAudit.cceoContentiousAlive p = false) ∧
+     (∀ p : ConsecratedAndProcessualAudit.ProcessualDeadlineCase,
+        p.isPersonalStatusAction = true →
+        ConsecratedAndProcessualAudit.cicContentiousAlive p = true ∧
+        ConsecratedAndProcessualAudit.cceoContentiousAlive p = true)) ∧
+    (∀ env : SMTExportV2.SmtEnvV2,
+       SMTExportV2.evalFormulaV2 env SMTExportV2.q16_consecrated_harmonized_and_secular_floor_unsat.formula = false ∧
+       SMTExportV2.evalFormulaV2 env SMTExportV2.q17_personal_status_and_appeal_parity_unsat.formula = false) := by
+  rcases ConsecratedAndProcessualAudit.consec05_competentias_2022_eight_consecrated_web_lags with ⟨hLagLen, _, _⟩
+  rcases ConsecratedAndProcessualAudit.proc_census_710_canons_exact_counts with
+    ⟨_, _, _, hTimed70, _, _, hDelta3, hPar14⟩
+  exact ⟨⟨ConsecratedAndProcessualAudit.consec01_universal_communis_vita_non_secular_split,
+          ConsecratedAndProcessualAudit.consec02_universal_temp_vow_divergence_band_16_to_30,
+          ConsecratedAndProcessualAudit.consec_unsat_1_secular_institutes_never_ipso_facto_absence,
+          hLagLen⟩,
+         ⟨⟨hTimed70, hDelta3, hPar14⟩,
+          ConsecratedAndProcessualAudit.proc03_universal_cic_c1634_2_tolls_when_copy_withheld,
+          ConsecratedAndProcessualAudit.proc04_universal_contentious_quinquennium_band,
+          ConsecratedAndProcessualAudit.proc_unsat_1_personal_status_imprescriptible_both_codes⟩,
+         fun env => ⟨SMTExportV2.q16_unsat_universal env, SMTExportV2.q17_unsat_universal env⟩⟩
+
+/-! ## Case Study 55: 36-Case Jurisprudence Benchmark, What-If Evidence Toggles & 36-Query SMT Suite (`JurisprudenceBenchmarkV2` × `SMTExportV2`) -/
+
+/-- **Cross-Book Theorem 55 (36-Case Published Jurisprudence Benchmark, Live What-If Evidence Toggle Engine & 36-Query SMT Suite)**:
+Exercises `CanonLaw.JurisprudenceBenchmarkV2` jointly with `CanonLaw.SMTExportV2` (`Q18` + full 36-query suite):
+1. **Combined 36-Case Empirical Concordance (`36/36`, `0` Mismatches):** Across all `36` unique
+   primary-source verified ecclesiastical decisions (`18` baseline Roman Rota & Signatura + `6`
+   Multi-Ground Rota `MG-01`–`MG-06` + `6` Penal/DDF `PD-01`–`PD-06` + `6` Eastern CCEO `EC-01`–`EC-06`),
+   compiled Lean 4 engines achieve exact `36/36` concordance (`20` TP, `16` TN, `0` FP, `0` FN;
+   exact `3 TP + 3 TN` in each V2 domain; `14/14` per-ground concordance on `MG-01`–`MG-06`);
+2. **Pure Lean 4 Interactive What-If Evidence Toggle Engine & Cross-Code Contrasts:**
+   Monotone Strong Kleene $K_3$ evidence refinement (`whatIf_evidence_refinement_monotone`),
+   exact pivot-flip and split-ground disjunction theorems on `MG-01`–`MG-06` (`6/6` published parity),
+   `EC-01` (`CCEO c. 828` vs. pre-2016 `CIC` deacon blessing), `EC-03` (PCLT 1999 *AAS* 91 p. 918
+   `CCEO c. 1442` *ferendae sententiae* vs. Latin *latae sententiae*), and `PD-01`–`PD-03`/`PD-05`;
+3. **Complete 36-Query Single-Source SMT Suite (`Q1`–`Q18`):** Exact cardinality (`36 = 18 SAT +
+   18 UNSAT`, `24` finite-datatype `declare-datatype` checks) plus universal kernel UNSAT proofs
+   across `Q16`–`Q18`. -/
+theorem jurisprudence_36_case_benchmark_whatif_and_smt36_suite :
+    (JurisprudenceBenchmarkV2.all36CombinedEntries.length = 36 ∧
+     JurisprudenceBenchmarkV2.all36CombinedEntries.all (·.matched) = true ∧
+     (JurisprudenceBenchmarkV2.all36CombinedEntries.filter (fun e => e.isPositive && e.matched)).length = 20 ∧
+     (JurisprudenceBenchmarkV2.all36CombinedEntries.filter (fun e => !e.isPositive && e.matched)).length = 16 ∧
+     (JurisprudenceBenchmarkV2.all36CombinedEntries.map (·.caseId)).Nodup ∧
+     ((JurisprudenceBenchmarkV2.all18NewBenchmarkV2Cases.filter (fun c =>
+         c.citation.category == .multiGroundRota)).map
+           (fun c => c.expectedPerGroundHoldings.length)).sum = 14) ∧
+    ((∀ (s : JurisprudenceBenchmarkV2.WhatIfToggleScenario) (idx : Nat)
+        (v : JurisprudenceBenchmarkV2.EvidenceToggleVal),
+        (∀ g, s.grounds[idx]? = some g → g.currentEvidence = .openUnsettled) →
+        (JurisprudenceBenchmarkV2.evaluateWhatIfMultiGround s).overallTriVal.refines
+          (JurisprudenceBenchmarkV2.evaluateWhatIfMultiGround
+            (JurisprudenceBenchmarkV2.toggleEvidenceAt s idx v)).overallTriVal = true) ∧
+     (JurisprudenceBenchmarkV2.all18NewBenchmarkV2Cases.filter (fun c =>
+        c.citation.category == .multiGroundRota)).all (fun c =>
+          let r := JurisprudenceBenchmarkV2.evaluateWhatIfMultiGround
+            (JurisprudenceBenchmarkV2.buildWhatIfScenario c).applyPublishedEvidence
+          (r.overallHolding == some c.citation.publishedHolding) && r.activePivots.isEmpty) = true ∧
+     JurisprudenceBenchmarkV2.predictV2FinalHolding JurisprudenceBenchmarkV2.caseEC01_CCEO828Deacon =
+       some .constareDeNullitate ∧
+     JurisprudenceBenchmarkV2.predictV2FinalHolding JurisprudenceBenchmarkV2.caseEC03_PCLT1999_CCEO1442 =
+       some .penalLiabilityConfirmed ∧
+     JurisprudenceBenchmarkV2.predictV2FinalHolding JurisprudenceBenchmarkV2.casePD01_Lefebvre1988 =
+       some .penalLiabilityConfirmed ∧
+     JurisprudenceBenchmarkV2.predictV2FinalHolding JurisprudenceBenchmarkV2.casePD05_Burke2006 =
+       some .recourseRejectedInLimine) ∧
+    (SMTExportV2.allQueriesV2All24.length = 24 ∧
+     SMTExportV2.allQueriesAll36.length = 36 ∧
+     (SMTExportV2.allQueriesAll36.filter (fun q => q.expectedSat)).length = 18 ∧
+     (SMTExportV2.allQueriesAll36.filter (fun q => !q.expectedSat)).length = 18 ∧
+     (∀ env : SMTExportV2.SmtEnvV2,
+        SMTExportV2.evalFormulaV2 env SMTExportV2.q16_consecrated_harmonized_and_secular_floor_unsat.formula = false ∧
+        SMTExportV2.evalFormulaV2 env SMTExportV2.q17_personal_status_and_appeal_parity_unsat.formula = false ∧
+        SMTExportV2.evalFormulaV2 env SMTExportV2.q18_k3_disjointness_and_eastern_priest_floor_unsat.formula = false)) := by
+  rcases JurisprudenceBenchmarkV2.combined_36_case_benchmark_100_percent_concordance with
+    ⟨h36, hAllMatch, hTP20, hTN16, _, hNodup⟩
+  rcases JurisprudenceBenchmarkV2.all_6_multi_ground_cases_match_per_ground_and_overall with
+    ⟨_, h14Grounds⟩
+  rcases JurisprudenceBenchmarkV2.ec01_deacon_blessing_cceo_invalid_vs_cic_valid with ⟨_, _, hEC01⟩
+  rcases JurisprudenceBenchmarkV2.ec03_pclt_1999_cceo_c1442_ferendae_vs_cic_latae with ⟨_, _, _, hEC03⟩
+  rcases JurisprudenceBenchmarkV2.pd01_pd02_pd03_penal_and_ddf_rulings_verified with ⟨hPD01, _, _, hPD05, _⟩
+  rcases SMTExportV2.allQueriesAll36_counts with ⟨_, hV2All24, hAll36, hSat18, hUnsat18⟩
+  exact ⟨⟨h36, hAllMatch, hTP20, hTN16, hNodup, h14Grounds⟩,
+         ⟨JurisprudenceBenchmarkV2.whatIf_evidence_refinement_monotone,
+          JurisprudenceBenchmarkV2.all_6_whatIf_scenarios_reproduce_published_holdings,
+          hEC01, hEC03, hPD01, hPD05⟩,
+         ⟨hV2All24, hAll36, hSat18, hUnsat18,
+          SMTExportV2.all_v2_2_queries_kernel_certified.2⟩⟩
 
 end CanonLaw.Examples

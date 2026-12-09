@@ -7,7 +7,7 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     sourcemap: false,
-    chunkSizeWarningLimit: 8000,
+    chunkSizeWarningLimit: 10000,
     rollupOptions: {
       output: {
         manualChunks: {

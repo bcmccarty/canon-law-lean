@@ -44,6 +44,12 @@ const LEAN_SMT_THEOREM_BY_ID: Record<string, { theorem: string; module: 'SMTExpo
   'Q14-UNSAT': { theorem: 'q14_unsat_universal', module: 'SMTExportV2' },
   'Q15-SAT': { theorem: 'q15_sat_witnesses_verified', module: 'SMTExportV2' },
   'Q15-UNSAT': { theorem: 'q15_unsat_universal', module: 'SMTExportV2' },
+  'Q16-SAT': { theorem: 'q16_sat_witnesses_verified', module: 'SMTExportV2' },
+  'Q16-UNSAT': { theorem: 'q16_unsat_universal', module: 'SMTExportV2' },
+  'Q17-SAT': { theorem: 'q17_sat_witnesses_verified', module: 'SMTExportV2' },
+  'Q17-UNSAT': { theorem: 'q17_unsat_universal', module: 'SMTExportV2' },
+  'Q18-SAT': { theorem: 'q18_sat_witness_verified', module: 'SMTExportV2' },
+  'Q18-UNSAT': { theorem: 'q18_unsat_universal', module: 'SMTExportV2' },
 }
 
 function renderBreakableIdent(ident: string) {
@@ -105,17 +111,18 @@ export const SmtAndLatinView: React.FC<SmtAndLatinViewProps> = ({ data, onJumpTo
   }, [latin, anchorQuery, bookFilter])
 
   const directSmtLeanCheckSnippet = `-- Terminal verification (emits QF_LIA + declare-datatype directly from Lean 4 AST,
--- runs Z3 5.3.0 across all 30 checks, and verifies all 15 SAT models inside Lean):
+-- runs Z3 5.3.0 across all 36 checks, and verifies all 18 SAT models inside Lean):
 --   lake exe canon-smt
 
 import CanonLaw.SMTExport
 import CanonLaw.SMTExportV2
 
 #check CanonLaw.SMTExport.all_twelve_queries_kernel_certified
-#check CanonLaw.SMTExportV2.allQueriesAll30_counts
-#check CanonLaw.SMTExportV2.allQueriesV2Extended_declare_datatypes_and_check_sat
+#check CanonLaw.SMTExportV2.allQueriesAll36_counts
+#check CanonLaw.SMTExportV2.allQueriesV2All24_declare_datatypes_and_check_sat
 #check CanonLaw.SMTExportV2.all_v2_queries_kernel_certified
 #check CanonLaw.SMTExportV2.all_v2_1_queries_kernel_certified
+#check CanonLaw.SMTExportV2.all_v2_2_queries_kernel_certified
 #check CanonLaw.SMTExportV2.parseSmtModelV2_roundtrip_q7_witness`
 
   const smtLeanCheckSnippet = `import CanonLaw.SMTCertificates
@@ -307,10 +314,10 @@ open CanonLaw.SMTCertificates
             {(
               [
                 ['all_twelve_queries_kernel_certified', 'SMTExport'],
-                ['allQueriesAll30_counts', 'SMTExportV2'],
-                ['allQueriesV2Extended_declare_datatypes_and_check_sat', 'SMTExportV2'],
-                ['all_v2_queries_kernel_certified', 'SMTExportV2'],
+                ['allQueriesAll36_counts', 'SMTExportV2'],
+                ['allQueriesV2All24_declare_datatypes_and_check_sat', 'SMTExportV2'],
                 ['all_v2_1_queries_kernel_certified', 'SMTExportV2'],
+                ['all_v2_2_queries_kernel_certified', 'SMTExportV2'],
                 ['parseSmtModelV2_roundtrip_q7_witness', 'SMTExportV2'],
               ] as const
             ).map(([thm, mod]) => (

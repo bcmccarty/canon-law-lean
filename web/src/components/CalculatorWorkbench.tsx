@@ -2695,7 +2695,7 @@ export const CalculatorWorkbench: React.FC<CalculatorWorkbenchProps> = ({
           </div>
           <span className="font-mono-code text-[12px]" style={{ color: 'var(--ink-muted)' }}>
             {openTextureViewMode === 'benchmark'
-              ? '18/18 verified decisions · 12 Roman Rota + 6 Apostolic Signatura'
+              ? '36/36 verified decisions · Multi-Ground Rota What-If Toggle · Penal/DDF · Eastern CCEO · Signatura'
               : 'Strong Kleene K₃ bilattice + Dignitas Connubii Rota dossier'}
           </span>
         </div>

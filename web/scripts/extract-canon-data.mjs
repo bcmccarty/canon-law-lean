@@ -27,6 +27,7 @@ const PARTICULAR_LAW_REPORT_PATH = path.join(REPO_DIR, 'tools', 'particular_law_
 const LEAN_SMT_EXPORT_REPORT_PATH = path.join(REPO_DIR, 'tools', 'lean_smt_export_report.json')
 const NOVELTY_STRESS_REPORT_PATH = path.join(REPO_DIR, 'tools', 'novelty_stress_report.json')
 const NONPENAL_BLIND_REPORT_PATH = path.join(REPO_DIR, 'tools', 'nonpenal_blind_report.json')
+const CONSECRATED_PROCESSUAL_REPORT_PATH = path.join(REPO_DIR, 'tools', 'consecrated_processual_report.json')
 const CORPUS_DATA_DIR = path.join(REPO_DIR, 'tools', 'corpus_data')
 const LATIN_CORPUS_OUT_PATH = path.join(WEB_DIR, 'public', 'data', 'latin-corpus.json')
 
@@ -619,17 +620,53 @@ const MODULE_META = {
       'Empirical validation benchmark executing compiled Lean 4 statutory, administrative, and Kleene K3 open-texture engines against 18 primary-source-verified Roman Rota and Apostolic Signatura decisions (11 TP + 7 TN, 100% concordance, 0-pivot determinate vs. singleton-pivot open-texture calibration).',
     highlights: ['18/18 Published Decisions', '12 Roman Rota + 6 Signatura', '11 TP / 7 TN · 0 FP / 0 FN', 'Determinate vs. K3 Calibration'],
   },
-  Examples: {
+  AmendmentDossierV3: {
     order: 49,
+    bookKey: 'empirical_audit',
+    bookNumeral: 'Dossier v3',
+    bookLabel: 'Amendment Dossier v3',
+    latinTitle: 'Emendationes Legislativae III',
+    englishTitle: 'Amendment Dossier Tier 5',
+    canonRange: 'Proposals #22–#25 · CCEO cc. 795/797, 763/767 · CIC cc. 1048, 1263/1012',
+    summary:
+      'Formalizes and proves zero-regression repair theorems for Tier 5 Non-Penal Proposals #22–#25 (extending the unified JCD dossier from 21 to 25 drafts): closing DISP-05, harmonizing CIC c. 1048, aligning CCEO cc. 763/767 diaspora parity while preserving Patriarchal c. 767 §2, and resolving GOV-01 taxation flip.',
+    highlights: ['Proposals #22–#25 (25 Total)', 'DISP-05 & GOV-01 Repair Proofs', 'Zero Eastern Tradition Overlap', 'All 4 Non-Penal Safety Floors'],
+  },
+  ConsecratedAndProcessualAudit: {
+    order: 50,
+    bookKey: 'empirical_audit',
+    bookNumeral: 'Consec./Proc.',
+    bookLabel: 'Consecrated Life & Processual Audit',
+    latinTitle: 'Auditus Vitae Consecratae et Terminorum',
+    englishTitle: 'Consecrated Life & Processual Deadlines',
+    canonRange: '47 Consecrated Canons + 710 Book VII/CCEO Timed Canons · 28 Z3 Vars',
+    summary:
+      'Kernel-certified third-wave blind audit covering 47 Consecrated Life canons (2019 Communis Vita, 2022 Competentias 8 web lags, 2023 Expedit temporary-vow 16–30d split) and 710 Book VII/CCEO procedural canons (70 timed canons, 14 vs. 11 tempus utile Δ=3, CIC c. 1634 §2 withheld-copy tolling omitted in CCEO c. 1315, CCEO c. 1151 5-yr quinquennium, 14/14 verified parity ledger).',
+    highlights: ['2023 Expedit Temp-Vow Split', '710-Canon Deadline Census', 'CCEO c. 1315 Tolling Omission', '14/14 Procedural Parity Ledger'],
+  },
+  JurisprudenceBenchmarkV2: {
+    order: 51,
+    bookKey: 'formal_theory',
+    bookNumeral: 'Bench v2',
+    bookLabel: '36-Case Jurisprudence & What-If',
+    latinTitle: 'Iurisprudentia Comparata XXXVI',
+    englishTitle: '36-Case Jurisprudence Benchmark & What-If',
+    canonRange: '36 Published Decisions (18 Baseline + 6 Multi-Ground + 6 Penal/DDF + 6 CCEO)',
+    summary:
+      'Scales the verified published jurisprudence benchmark from 18 to 36 real decisions (36/36 = 100%, 20 TP + 16 TN, 0 FP/FN) across Multi-Ground cumulative Roman Rota trials (MG-01..06), Penal/CDF-DDF/Signatura rulings (PD-01..06), and Eastern CCEO rulings (EC-01..06), plus a pure Lean 4 What-If Evidence Toggle engine with monotone K3 pivot-flip theorems.',
+    highlights: ['36/36 (100%) Concordance', 'Multi-Ground Split Disjunction', 'Pure Lean 4 What-If Toggle', 'Penal/DDF & Eastern CCEO'],
+  },
+  Examples: {
+    order: 52,
     bookKey: 'examples',
     bookNumeral: 'Ex.',
     bookLabel: 'Case Studies',
     latinTitle: 'Quaestiones Disputatae',
     englishTitle: 'Cross-Book Case Studies',
-    canonRange: 'Books I–VII, CCEO, VELM, Calendar, SMT v2.1, Non-Penal & Rota Benchmark',
+    canonRange: 'Books I–VII, CCEO, VELM, Calendar, SMT v2.2, Consecrated & 36-Case Bench',
     summary:
-      'Machine-checked canonical scenarios bridging all seven Books of the 1983 Code, authentic interpretations, special laws, temporal traces, defeasible logic, open texture, Dignitas Connubii & Rota jurisprudence, SMT certificates, deep Eastern Code institutions, interregnum boundaries, legislative dossier (#1–#21), modality audit, particular law matrix, direct SMT-LIB2 v2.1 export (30/30), Dyadic Deontic CTD chains, 2023 Vos Estis Lux Mundi, Gregorian Calendar computus, blind stress tests, non-penal governance/dispensation audit, and the 18-case Rota/Signatura benchmark.',
-    highlights: ['52 Cross-Book Scenarios', 'Proposals #18–#21 & Non-Penal', '18/18 Rota & Signatura Bench', 'SMT v2.1 30/30 Live Models'],
+      'Machine-checked canonical scenarios bridging all seven Books of the 1983 Code, authentic interpretations, special laws, temporal traces, defeasible logic, open texture, Dignitas Connubii & Rota jurisprudence, SMT certificates, deep Eastern Code institutions, interregnum boundaries, unified 25-proposal dossier (#1–#25), modality audit, particular law matrix, direct SMT-LIB2 v2.2 export (36/36), Dyadic Deontic CTD chains, 2023 Vos Estis Lux Mundi, Gregorian Calendar computus, blind stress tests, non-penal governance/dispensation audit, Consecrated Life & Processual deadline audit, and the 36-case jurisprudence benchmark + What-If toggles.',
+    highlights: ['55 Cross-Book Scenarios', 'Proposals #22–#25 & Consecrated', '36/36 Jurisprudence & What-If', 'SMT v2.2 36/36 Live Models'],
   },
 }
 
@@ -1668,6 +1705,11 @@ function main() {
     nonpenalBlindReport = JSON.parse(fs.readFileSync(NONPENAL_BLIND_REPORT_PATH, 'utf8'))
   }
 
+  let consecratedProcessualReport = null
+  if (fs.existsSync(CONSECRATED_PROCESSUAL_REPORT_PATH)) {
+    consecratedProcessualReport = JSON.parse(fs.readFileSync(CONSECRATED_PROCESSUAL_REPORT_PATH, 'utf8'))
+  }
+
   const latinCorpusSummary = buildFullLatinCorpusAsset()
 
   const examplesModule = modules.find((m) => m.module === 'Examples')
@@ -1717,6 +1759,7 @@ function main() {
     leanSmtExportReport,
     noveltyStressReport,
     nonpenalBlindReport,
+    consecratedProcessualReport,
     modules: modules.map(({ declarations, ...rest }) => ({
       ...rest,
       declarationCount: declarations.length,

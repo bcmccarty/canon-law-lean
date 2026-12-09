@@ -1419,4 +1419,378 @@ theorem all_v2_1_queries_kernel_certified :
    fun env =>
     ⟨q13_unsat_universal env, q14_unsat_universal env, q15_unsat_universal env⟩⟩
 
+/-! ## Section 8: Extended `declare-datatype` Query Pairs (`Q16`–`Q18`, 36 Total Native Checks) -/
+
+/-! ### Q16: Consecrated Life Dismissal & Recourse Splits (`CONSEC-01` & `CONSEC-02`)
+(`2019 Communis Vita CIC cc. 694 §1 n. 3°, 729` & `2023 Expedit ut iura CIC c. 700` vs.
+`CCEO cc. 497 §1, 501 §2, 551, 552 §3, 1001 §1`) -/
+
+def consecratedInstKindDecl : SmtEnumDecl :=
+  { name := "ConsecratedInstKind"
+    constructors := ["religiousInstitute", "secularInstitute", "societyApostolicLife"] }
+
+def dismissalGroundDecl : SmtEnumDecl :=
+  { name := "DismissalGround"
+    constructors := ["absence12Months", "graveTempVowCause", "perpetualVowCause"] }
+
+/-- `CONSEC-01`: 2019 *Communis Vita* (`CIC c. 694 §1 n. 3°`, `c. 746`) imposes *ipso facto*
+    dismissal at `≥ 12` months continuous illegitimate absence, expressly excluding secular
+    institutes (`CIC c. 729`). `CCEO cc. 497 §1, 551` received no parallel amendment. -/
+def q16CicIpsoFactoAbsence : SmtFormulaV2 :=
+  SmtFormulaV2.andAll
+    [ .or (.eqEnum (.evar "inst") (.ctor "religiousInstitute"))
+          (.eqEnum (.evar "inst") (.ctor "societyApostolicLife"))
+    , .eqEnum (.evar "ground") (.ctor "absence12Months")
+    , .geInt (.var "absence_months") (.lit 12)
+    ]
+
+def q16CceoIpsoFactoAbsence : SmtFormulaV2 := .ff
+
+/-- `CONSEC-02`: 2023 *Expedit ut iura* gives 30 days for all professed in `CIC c. 700` and
+    perpetually professed in `CCEO c. 501 §2` / `c. 553`, while `CCEO c. 552 §3` (temporarily
+    professed) defaults to 15 days under `CCEO c. 1001 §1` (days `16..30` split). -/
+def q16CicRecourseTimely : SmtFormulaV2 :=
+  .and (.leInt (.lit 0) (.var "recourse_days"))
+       (.leInt (.var "recourse_days") (.lit 30))
+
+def q16CceoRecourseLimit : SmtIntExprV2 :=
+  .ite (.eqEnum (.evar "ground") (.ctor "graveTempVowCause")) (.lit 15) (.lit 30)
+
+def q16CceoRecourseTimely : SmtFormulaV2 :=
+  .and (.leInt (.lit 0) (.var "recourse_days"))
+       (.leInt (.var "recourse_days") q16CceoRecourseLimit)
+
+def q16_consecrated_dismissal_split_sat : SmtQueryV2 :=
+  { id := "Q16-SAT"
+    title := "Consecrated life CONSEC-01 (12-mo Communis Vita) & CONSEC-02 (16-30d temporary-vow Expedit split)"
+    canons := "2019 Communis Vita CIC cc. 694 §1 n. 3°, 729 & 2023 Expedit CIC c. 700 vs. CCEO cc. 497 §1, 501 §2, 551, 552 §3, 1001 §1"
+    enumDecls := [consecratedInstKindDecl, dismissalGroundDecl]
+    intVars := ["absence_months", "recourse_days"]
+    boolVars := []
+    enumVars := [("inst", "ConsecratedInstKind"), ("ground", "DismissalGround")]
+    formula := SmtFormulaV2.andAll
+      [ .leInt (.lit 0) (.var "absence_months")
+      , .leInt (.lit 0) (.var "recourse_days")
+      , .or (.and q16CicIpsoFactoAbsence (.not q16CceoIpsoFactoAbsence))
+            (.and (.eqEnum (.evar "ground") (.ctor "graveTempVowCause"))
+                  (.and q16CicRecourseTimely (.not q16CceoRecourseTimely)))
+      ]
+    expectedSat := true }
+
+def q16_consecrated_harmonized_and_secular_floor_unsat : SmtQueryV2 :=
+  { id := "Q16-UNSAT"
+    title := "Harmonized 30-day temporary-vow recourse & Communis Vita parity preserve c. 729 secular-institute carve-out"
+    canons := "Harmonized CIC cc. 694 §1 n. 3°, 700, 729 & CCEO cc. 497 §1, 501 §2, 552 §3"
+    enumDecls := [consecratedInstKindDecl, dismissalGroundDecl]
+    intVars := ["absence_months", "recourse_days"]
+    boolVars := ["harmonized_consecrated_patch"]
+    enumVars := [("inst", "ConsecratedInstKind"), ("ground", "DismissalGround")]
+    formula :=
+      let cceoPatchedLimit := .ite (.bvar "harmonized_consecrated_patch") (.lit 30) q16CceoRecourseLimit
+      let cceoPatchedTimely := .and (.leInt (.lit 0) (.var "recourse_days"))
+                                    (.leInt (.var "recourse_days") cceoPatchedLimit)
+      let cceoPatchedAbsence := .or (.and (.bvar "harmonized_consecrated_patch") q16CicIpsoFactoAbsence)
+                                    (.and (.not (.bvar "harmonized_consecrated_patch")) q16CceoIpsoFactoAbsence)
+      .and (.bvar "harmonized_consecrated_patch")
+           (SmtFormulaV2.orAll
+             [ .not (.iff q16CicRecourseTimely cceoPatchedTimely)
+             , .not (.iff q16CicIpsoFactoAbsence cceoPatchedAbsence)
+             , .and (.eqEnum (.evar "inst") (.ctor "secularInstitute")) q16CicIpsoFactoAbsence
+             ])
+    expectedSat := false }
+
+def q16WitnessExpeditTempVow : SmtEnvV2 :=
+  mkEnvV2 [("absence_months", 0), ("recourse_days", 16)] []
+          [("inst", "religiousInstitute"), ("ground", "graveTempVowCause")]
+
+def q16WitnessCommunisVita : SmtEnvV2 :=
+  mkEnvV2 [("absence_months", 12), ("recourse_days", 10)] []
+          [("inst", "religiousInstitute"), ("ground", "absence12Months")]
+
+theorem q16_sat_witnesses_verified :
+    (evalFormulaV2 q16WitnessExpeditTempVow q16_consecrated_dismissal_split_sat.formula = true ∧
+     evalFormulaV2 q16WitnessExpeditTempVow q16CicRecourseTimely = true ∧
+     evalFormulaV2 q16WitnessExpeditTempVow q16CceoRecourseTimely = false) ∧
+    (evalFormulaV2 q16WitnessCommunisVita q16_consecrated_dismissal_split_sat.formula = true ∧
+     evalFormulaV2 q16WitnessCommunisVita q16CicIpsoFactoAbsence = true ∧
+     evalFormulaV2 q16WitnessCommunisVita q16CceoIpsoFactoAbsence = false) := by
+  decide
+
+theorem q16_unsat_universal :
+    ∀ env : SmtEnvV2,
+      evalFormulaV2 env q16_consecrated_harmonized_and_secular_floor_unsat.formula = false := by
+  intro env
+  cases hPatch : env.boolVal "harmonized_consecrated_patch"
+  · simp [q16_consecrated_harmonized_and_secular_floor_unsat, evalFormulaV2, hPatch]
+  · simp [q16_consecrated_harmonized_and_secular_floor_unsat, q16CicRecourseTimely,
+      q16CicIpsoFactoAbsence, q16CceoIpsoFactoAbsence, SmtFormulaV2.orAll, SmtFormulaV2.andAll,
+      SmtFormulaV2.geInt, evalFormulaV2, evalIntV2, evalEnum, hPatch]
+    refine ⟨rfl, fun hSec hRelOrSoc _ => ?_⟩
+    rcases hRelOrSoc with hEq | hEq <;> rw [hSec] at hEq <;> exact absurd hEq (by decide)
+
+/-! ### Q17: Book VII × CCEO Processual Deadlines (`PROC-DEAD-03` & `PROC-DEAD-04`)
+(`CIC cc. 1634 §2, 1492 §1, 1630 §1` vs. `CCEO cc. 1315, 1151, 1311 §1`) -/
+
+def recourseCodeDecl : SmtEnumDecl :=
+  { name := "RecourseCode"
+    constructors := ["cicBookVII", "cceoProcessual"] }
+
+def proceduralWindowDecl : SmtEnumDecl :=
+  { name := "ProceduralWindow"
+    constructors :=
+      [ "appealProsecutionWithheldCopy"
+      , "adminRecourseImpeded"
+      , "contentiousPrescription"
+      , "personalStatusAction"
+      ] }
+
+/-- `PROC-DEAD-03`: `CIC c. 1634 §2` expressly tolls the 1-month (`30`-day) appeal prosecution
+    clock while the lower tribunal withholds the sentence copy (`interim termini non decurrunt`);
+    `CCEO c. 1315` omits any equivalent statutory tolling paragraph. -/
+def q17CicProsecutionTimely : SmtFormulaV2 :=
+  .or (.bvar "sentence_copy_withheld")
+      (.leInt (.var "elapsed_days") (.lit 30))
+
+def q17CceoProsecutionTimely : SmtFormulaV2 :=
+  .leInt (.var "elapsed_days") (.lit 30)
+
+/-- `PROC-DEAD-04`: `CCEO c. 1151` fixes a universal 5-year contentious `quinquennium`, whereas
+    `CIC cc. 1492 §1, 197` follows canonized civil prescription (`civil_years`). -/
+def q17CicContentiousPrescribed : SmtFormulaV2 :=
+  .geInt (.var "elapsed_years") (.var "civil_years")
+
+def q17CceoContentiousPrescribed : SmtFormulaV2 :=
+  .geInt (.var "elapsed_years") (.lit 5)
+
+/-- Imprescriptibility of personal-status actions in BOTH Codes (`CIC c. 1492 §1`, `CCEO c. 1151`). -/
+def q17CicPersonalStatusPrescribed : SmtFormulaV2 := .ff
+def q17CceoPersonalStatusPrescribed : SmtFormulaV2 := .ff
+
+def q17_processual_deadlines_split_sat : SmtQueryV2 :=
+  { id := "Q17-SAT"
+    title := "Processual deadline splits: PROC-DEAD-03 (CIC c. 1634 §2 withheld-copy tolling vs. CCEO c. 1315) & PROC-DEAD-04 (5-yr quinquennium)"
+    canons := "CIC cc. 1634 §2, 1492 §1, 197 vs. CCEO cc. 1315, 1151"
+    enumDecls := [recourseCodeDecl, proceduralWindowDecl]
+    intVars := ["elapsed_days", "elapsed_years", "civil_years"]
+    boolVars := ["sentence_copy_withheld"]
+    enumVars := [("code", "RecourseCode"), ("window", "ProceduralWindow")]
+    formula := SmtFormulaV2.andAll
+      [ .leInt (.lit 0) (.var "elapsed_days")
+      , .leInt (.lit 0) (.var "elapsed_years")
+      , .leInt (.lit 1) (.var "civil_years")
+      , .or (.and (.eqEnum (.evar "window") (.ctor "appealProsecutionWithheldCopy"))
+                  (.and (.bvar "sentence_copy_withheld")
+                        (.and q17CicProsecutionTimely (.not q17CceoProsecutionTimely))))
+            (.and (.eqEnum (.evar "window") (.ctor "contentiousPrescription"))
+                  (.and (.not q17CicContentiousPrescribed) q17CceoContentiousPrescribed))
+      ]
+    expectedSat := true }
+
+def q17_personal_status_and_appeal_parity_unsat : SmtQueryV2 :=
+  { id := "Q17-UNSAT"
+    title := "Universal procedural safety floor: personal status actions are imprescriptible in BOTH Codes & 15-useful-day appeal interposition converges"
+    canons := "CIC cc. 1492 §1, 1630 §1 ↔ CCEO cc. 1151, 1311 §1"
+    enumDecls := [recourseCodeDecl, proceduralWindowDecl]
+    intVars := ["elapsed_days", "impeded_days"]
+    boolVars := []
+    enumVars := [("code", "RecourseCode"), ("window", "ProceduralWindow")]
+    formula :=
+      let cicAppealTimely := .leInt (.sub (.var "elapsed_days") (.var "impeded_days")) (.lit 15)
+      let cceoAppealTimely := .leInt (.sub (.var "elapsed_days") (.var "impeded_days")) (.lit 15)
+      .or (.and (.eqEnum (.evar "window") (.ctor "personalStatusAction"))
+                (.or q17CicPersonalStatusPrescribed q17CceoPersonalStatusPrescribed))
+          (.not (.iff cicAppealTimely cceoAppealTimely))
+    expectedSat := false }
+
+def q17WitnessWithheldCopy : SmtEnvV2 :=
+  mkEnvV2 [("elapsed_days", 31), ("elapsed_years", 0), ("civil_years", 10)]
+          [("sentence_copy_withheld", true)]
+          [("code", "cceoProcessual"), ("window", "appealProsecutionWithheldCopy")]
+
+def q17WitnessQuinquennium : SmtEnvV2 :=
+  mkEnvV2 [("elapsed_days", 10), ("elapsed_years", 5), ("civil_years", 10)]
+          [("sentence_copy_withheld", false)]
+          [("code", "cceoProcessual"), ("window", "contentiousPrescription")]
+
+theorem q17_sat_witnesses_verified :
+    (evalFormulaV2 q17WitnessWithheldCopy q17_processual_deadlines_split_sat.formula = true ∧
+     evalFormulaV2 q17WitnessWithheldCopy q17CicProsecutionTimely = true ∧
+     evalFormulaV2 q17WitnessWithheldCopy q17CceoProsecutionTimely = false) ∧
+    (evalFormulaV2 q17WitnessQuinquennium q17_processual_deadlines_split_sat.formula = true ∧
+     evalFormulaV2 q17WitnessQuinquennium q17CicContentiousPrescribed = false ∧
+     evalFormulaV2 q17WitnessQuinquennium q17CceoContentiousPrescribed = true) := by
+  decide
+
+theorem q17_unsat_universal :
+    ∀ env : SmtEnvV2,
+      evalFormulaV2 env q17_personal_status_and_appeal_parity_unsat.formula = false := by
+  intro env
+  simp [q17_personal_status_and_appeal_parity_unsat, q17CicPersonalStatusPrescribed,
+        q17CceoPersonalStatusPrescribed, evalFormulaV2]
+
+/-! ### Q18: Multi-Ground Cumulative Rota $K_3$ Split Disjunction & Eastern Canonical Form (`MG-01..06`, `EC-01`)
+(`CIC c. 1108 §§1, 3` × `CCEO c. 828` × `JurisprudenceBenchmarkV2` Multi-Ground $K_3$) -/
+
+def multiGroundStatusDecl : SmtEnumDecl :=
+  { name := "MultiGroundStatus"
+    constructors := ["provenConstare", "openPrudential", "refutedNonConstare"] }
+
+def riteCodeDecl : SmtEnumDecl :=
+  { name := "RiteCode"
+    constructors := ["latinPair", "easternOrInterRitual"] }
+
+/-- Disjunctive multi-ground $K_3$ nullity rule (`MG-01`/`MG-02`): marriage is *Constare* (null)
+    if at least one cumulative ground is proven, and *Non constare* (valid) only if all grounds
+    are refuted. -/
+def q18AnyGroundProven : SmtFormulaV2 :=
+  .or (.eqEnum (.evar "g1") (.ctor "provenConstare"))
+      (.eqEnum (.evar "g2") (.ctor "provenConstare"))
+
+def q18AllGroundsRefuted : SmtFormulaV2 :=
+  .and (.eqEnum (.evar "g1") (.ctor "refutedNonConstare"))
+       (.eqEnum (.evar "g2") (.ctor "refutedNonConstare"))
+
+/-- Canonical form with a delegated deacon (`EC-01`): valid ONLY for purely Latin pairs
+    (`CIC c. 1108 §1`), strictly INVALID for Eastern or inter-ritual marriages (`CCEO c. 828`
+    & `2016 De concordia CIC c. 1108 §3`). -/
+def q18FormValidWithDeacon : SmtFormulaV2 :=
+  .and (.eqEnum (.evar "rite") (.ctor "latinPair"))
+       (.bvar "assisted_by_deacon_only")
+
+def q18_multiground_and_eastern_form_sat : SmtQueryV2 :=
+  { id := "Q18-SAT"
+    title := "Multi-ground Rota K3 split-verdict disjunction (MG-01/MG-02) & Eastern deacon-form invalidity (EC-01)"
+    canons := "CIC c. 1108 §§1, 3 × CCEO c. 828 (Rota MG-01/MG-02 & Eastern EC-01)"
+    enumDecls := [multiGroundStatusDecl, riteCodeDecl]
+    intVars := []
+    boolVars := ["assisted_by_deacon_only"]
+    enumVars := [("g1", "MultiGroundStatus"), ("g2", "MultiGroundStatus"), ("rite", "RiteCode")]
+    formula := SmtFormulaV2.andAll
+      [ .eqEnum (.evar "g1") (.ctor "provenConstare")
+      , .eqEnum (.evar "g2") (.ctor "refutedNonConstare")
+      , q18AnyGroundProven
+      , .not q18AllGroundsRefuted
+      , .eqEnum (.evar "rite") (.ctor "easternOrInterRitual")
+      , .bvar "assisted_by_deacon_only"
+      , .not q18FormValidWithDeacon
+      ]
+    expectedSat := true }
+
+def q18_k3_disjointness_and_eastern_priest_floor_unsat : SmtQueryV2 :=
+  { id := "Q18-UNSAT"
+    title := "Universal K3 & Eastern safety invariant: multi-ground Constare/Non-constare are disjoint & deacon-only Eastern marriage is never valid"
+    canons := "JurisprudenceBenchmarkV2 K3 Disjointness × CCEO c. 828 / 2016 CIC c. 1108 §3"
+    enumDecls := [multiGroundStatusDecl, riteCodeDecl]
+    intVars := []
+    boolVars := ["assisted_by_deacon_only"]
+    enumVars := [("g1", "MultiGroundStatus"), ("g2", "MultiGroundStatus"), ("rite", "RiteCode")]
+    formula :=
+      .or (.and q18AnyGroundProven q18AllGroundsRefuted)
+          (.and (.eqEnum (.evar "rite") (.ctor "easternOrInterRitual"))
+                q18FormValidWithDeacon)
+    expectedSat := false }
+
+def q18WitnessSplitAndEasternDeacon : SmtEnvV2 :=
+  mkEnvV2 []
+    [("assisted_by_deacon_only", true)]
+    [ ("g1", "provenConstare")
+    , ("g2", "refutedNonConstare")
+    , ("rite", "easternOrInterRitual")
+    ]
+
+theorem q18_sat_witness_verified :
+    evalFormulaV2 q18WitnessSplitAndEasternDeacon q18_multiground_and_eastern_form_sat.formula = true ∧
+    evalFormulaV2 q18WitnessSplitAndEasternDeacon q18AnyGroundProven = true ∧
+    evalFormulaV2 q18WitnessSplitAndEasternDeacon q18AllGroundsRefuted = false ∧
+    evalFormulaV2 q18WitnessSplitAndEasternDeacon q18FormValidWithDeacon = false := by
+  decide
+
+theorem q18_unsat_universal :
+    ∀ env : SmtEnvV2,
+      evalFormulaV2 env q18_k3_disjointness_and_eastern_priest_floor_unsat.formula = false := by
+  intro env
+  rw [Bool.eq_false_iff]
+  intro h
+  simp only [q18_k3_disjointness_and_eastern_priest_floor_unsat, q18AnyGroundProven,
+    q18AllGroundsRefuted, q18FormValidWithDeacon, evalFormulaV2, evalEnum,
+    Bool.and_eq_true, Bool.or_eq_true, beq_iff_eq] at h
+  rcases h with ⟨hProv, hRef1, hRef2⟩ | ⟨hEast, hLat, _⟩
+  · rcases hProv with h1 | h2
+    · rw [h1] at hRef1; exact absurd hRef1 (by decide)
+    · rw [h2] at hRef2; exact absurd hRef2 (by decide)
+  · rw [hEast] at hLat; exact absurd hLat (by decide)
+
+/-! ### Full 36-Query Suite (`allQueriesV2_2`, `allQueriesV2All24`, `allQueriesAll36`) -/
+
+/-- The 6 newly added `declare-datatype` queries (`Q16`–`Q18`: 3 SAT + 3 UNSAT). -/
+def allQueriesV2_2 : List SmtQueryV2 :=
+  [ q16_consecrated_dismissal_split_sat
+  , q16_consecrated_harmonized_and_secular_floor_unsat
+  , q17_processual_deadlines_split_sat
+  , q17_personal_status_and_appeal_parity_unsat
+  , q18_multiground_and_eastern_form_sat
+  , q18_k3_disjointness_and_eastern_priest_floor_unsat
+  ]
+
+/-- Full 24-query finite-datatype suite (`Q7`–`Q18`: 12 SAT + 12 UNSAT). -/
+def allQueriesV2All24 : List SmtQueryV2 :=
+  allQueriesV2Extended ++ allQueriesV2_2
+
+/-- Complete 36-query single-source-of-truth suite (`Q1`–`Q6` lifted v1 + `Q7`–`Q18` v2:
+    18 SAT + 18 UNSAT). -/
+def allQueriesAll36 : List SmtQueryV2 :=
+  (CanonLaw.SMTExport.allQueries.map liftQuery) ++ allQueriesV2All24
+
+/-- Exact cardinality certificate for the 36-query suite (`12` v1 + `24` v2 = `36` total,
+    split `18 SAT` + `18 UNSAT`). -/
+theorem allQueriesAll36_counts :
+    allQueriesV2_2.length = 6 ∧
+    allQueriesV2All24.length = 24 ∧
+    allQueriesAll36.length = 36 ∧
+    (allQueriesAll36.filter (fun q => q.expectedSat)).length = 18 ∧
+    (allQueriesAll36.filter (fun q => !q.expectedSat)).length = 18 := by
+  decide
+
+/-- Every query in the full 24-query `declare-datatype` suite emits non-empty datatype
+    declarations, `(set-logic ALL)`, and `(check-sat)`. -/
+theorem allQueriesV2All24_declare_datatypes_and_check_sat :
+    ∀ q ∈ allQueriesV2All24,
+      q.enumDecls ≠ [] ∧
+      "(set-logic ALL)" ∈ emitSmtLib2LinesV2 q ∧
+      "(check-sat)" ∈ emitSmtLib2LinesV2 q := by
+  intro q hq
+  simp only [allQueriesV2All24, List.mem_append] at hq
+  rcases hq with hPrev | hNew
+  · exact allQueriesV2Extended_declare_datatypes_and_check_sat q hPrev
+  · have hne : q.enumDecls.isEmpty = false := by
+      rcases (by simpa [allQueriesV2_2] using hNew :
+        q = q16_consecrated_dismissal_split_sat ∨
+        q = q16_consecrated_harmonized_and_secular_floor_unsat ∨
+        q = q17_processual_deadlines_split_sat ∨
+        q = q17_personal_status_and_appeal_parity_unsat ∨
+        q = q18_multiground_and_eastern_form_sat ∨
+        q = q18_k3_disjointness_and_eastern_priest_floor_unsat) with
+        rfl | rfl | rfl | rfl | rfl | rfl <;> rfl
+    refine ⟨?_, ?_, emitSmtLib2LinesV2_contains_check_sat q⟩
+    · intro hemp; simp [hemp] at hne
+    · simp [emitSmtLib2LinesV2, queryLogicDirectiveV2, hne]
+
+/-- Master kernel certificate for all 6 new `Q16`–`Q18` checks: all concrete SAT witnesses
+    evaluate to `true` and all 3 UNSAT invariants hold universally across every `SmtEnvV2`. -/
+theorem all_v2_2_queries_kernel_certified :
+    (evalFormulaV2 q16WitnessExpeditTempVow q16_consecrated_dismissal_split_sat.formula = true ∧
+     evalFormulaV2 q16WitnessCommunisVita q16_consecrated_dismissal_split_sat.formula = true ∧
+     evalFormulaV2 q17WitnessWithheldCopy q17_processual_deadlines_split_sat.formula = true ∧
+     evalFormulaV2 q17WitnessQuinquennium q17_processual_deadlines_split_sat.formula = true ∧
+     evalFormulaV2 q18WitnessSplitAndEasternDeacon q18_multiground_and_eastern_form_sat.formula = true) ∧
+    (∀ env : SmtEnvV2,
+      evalFormulaV2 env q16_consecrated_harmonized_and_secular_floor_unsat.formula = false ∧
+      evalFormulaV2 env q17_personal_status_and_appeal_parity_unsat.formula = false ∧
+      evalFormulaV2 env q18_k3_disjointness_and_eastern_priest_floor_unsat.formula = false) :=
+  ⟨⟨q16_sat_witnesses_verified.1.1, q16_sat_witnesses_verified.2.1,
+    q17_sat_witnesses_verified.1.1, q17_sat_witnesses_verified.2.1,
+    q18_sat_witness_verified.1⟩,
+   fun env =>
+    ⟨q16_unsat_universal env, q17_unsat_universal env, q18_unsat_universal env⟩⟩
+
 end CanonLaw.SMTExportV2

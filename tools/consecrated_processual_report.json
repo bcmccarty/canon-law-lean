@@ -1,0 +1,524 @@
+{
+  "schema_version": "1.0.0",
+  "z3_version": "5.3.0",
+  "lean_kernel_module": "CanonLaw/ConsecratedAndProcessualAudit.lean",
+  "deterministic_output": true,
+  "summary": {
+    "total_z3_symbolic_variables": 28,
+    "consecrated_canons_inspected": 47,
+    "competentias_2022_consecrated_web_lags": 8,
+    "processual_and_recourse_canons_scanned": 710,
+    "explicit_timed_canons_total": 70,
+    "cic_tempus_utile_canons": 14,
+    "cceo_tempus_utile_canons": 11,
+    "verified_consecrated_findings": 4,
+    "verified_processual_findings": 6,
+    "verified_zero_defect_parity_items": 14,
+    "universal_unsat_safety_invariants": 6
+  },
+  "scans": {
+    "scan_a_consecrated_life": {
+      "name": "Blind Scan A: Consecrated Life Dismissal, Exclaustration & Separation",
+      "symbolic_variable_count": 14,
+      "cic_canons_inspected": 21,
+      "cceo_canons_inspected": 26,
+      "competentias_2022_vatican_web_lag_count": 8,
+      "competentias_2022_vatican_web_lags": [
+        {
+          "code": "CIC",
+          "canon": 686,
+          "amendment": "Art. 5 (Exclaustration 3 -> 5 yr)",
+          "lagging_on_vatican_va": true,
+          "evidence": "Cached vatican.va text still prints 'non tamen ultra triennium' instead of 2022 'quinquennium'."
+        },
+        {
+          "code": "CIC",
+          "canon": 688,
+          "amendment": "Art. 6 (Temporary departure confirmation)",
+          "lagging_on_vatican_va": true,
+          "evidence": "Cached vatican.va text still prints pre-2022 diocesan confirmation requirement on c. 688 §2."
+        },
+        {
+          "code": "CIC",
+          "canon": 699,
+          "amendment": "Art. 7 (Monastery c. 615 dismissal)",
+          "lagging_on_vatican_va": true,
+          "evidence": "Cached vatican.va text retains diocesan bishop competence (with Rescriptum annotation) rather than 2022 streamlined text."
+        },
+        {
+          "code": "CCEO",
+          "canon": 489,
+          "amendment": "Art. 5 (Monastic exclaustration 3 -> 5 yr)",
+          "lagging_on_vatican_va": true,
+          "evidence": "Cached vatican.va text still prints 'nonnisi ad triennium' instead of 2022 'quinquennium'."
+        },
+        {
+          "code": "CCEO",
+          "canon": 496,
+          "amendment": "Art. 6 (Temporary monastic departure)",
+          "lagging_on_vatican_va": true,
+          "evidence": "Cached vatican.va text retains pre-2022 eparchial bishop reservation on c. 496 §2."
+        },
+        {
+          "code": "CCEO",
+          "canon": 499,
+          "amendment": "Art. 7 (Temporary monastic dismissal)",
+          "lagging_on_vatican_va": true,
+          "evidence": "Cached vatican.va text still prints pre-2022 confirmation clause on c. 499."
+        },
+        {
+          "code": "CCEO",
+          "canon": 546,
+          "amendment": "Art. 6 (Temporary order/cong. departure)",
+          "lagging_on_vatican_va": true,
+          "evidence": "Cached vatican.va text still prints pre-2022 eparchial confirmation on c. 546 §2."
+        },
+        {
+          "code": "CCEO",
+          "canon": 552,
+          "amendment": "Art. 7 (Temporary order/cong. dismissal)",
+          "lagging_on_vatican_va": true,
+          "evidence": "Cached vatican.va text preserves pre-2022 c. 552 §1 wording."
+        }
+      ],
+      "verbatim_key_snippets": {
+        "cic_694_1_3": "§1. Ipso facto dimissus ab instituto habendus est sodalis qui: 1) a fide catholica notorie defecerit; 2) matrimonium contraxerit vel, etiam civiliter tantum, attentaverit; 3) a domo religiosa illegitime absens fuerit, secundum can. 665 § 2, duodecim continuos menses, prae oculis habita eiusdem sodalis irreperibilitate. §2. His in casibus Superior maior cum suo consilio, nulla mora interposita, collectis probationibus, declarationem facti emittat, ut iuridice constet de dimissione. §3. In casu de quo in § 1 n. 3, talis declaratio ut iuridice constet, a Sancta Sede confirmari debet; quod ad instituta iuris dioecesani attinet, confirmatio ad principis Sedis Episcopum spectat.",
+        "cceo_497": "§ 1. Ipso iure dimissus a monasterio habendus est sodalis qui: 1° fidem catholicam publice abiecit; 2° matrimonium celebravit vel etiam civiliter tantum attentavit. § 2. His in casibus Superior monasterii sui iuris consulto suo consilio sine mora collectis probationibus declarationem facti emittat, ut iuridice constet de dimissione, atque quam primum de re auctoritatem, cui monasterium immediate subiectum est, certiorem faciat.",
+        "cic_700": "Decretum dimissionis in sodalem professum latum vim habet simul ac ei, cuius interest, notificatur. Decretum vero, ut valeat, indicare debet ius, quo dimissus gaudet, recurrendi, absque petitione de qua in can. 1734, § 1, intra triginta dies a recepta notificatione ad auctoritatem competentem. Recursus effectum habet suspensivum.",
+        "cceo_501": "§ 1. Decretum dimissionis quam primum sodali, cuius interest, intimetur. § 2. Sodalis vero potest adversus decretum dimissionis intra triginta dies cum effectu suspensivo sive recursum interponere sive postulare, ut causa via iudiciali tractetur. § 3. De recursu adversus decretum dimissionis videt Sedes Apostolica vel, si de sodali agitur, qui domicilium intra fines territorii Ecclesiae patriarchalis habet, Patriarcha. § 4. Si vero causa via iudiciali tractanda est, de ea videt tribunal auctoritatis immediate superioris ei, qui decretum dimissionis confirmavit; Superior vero, qui decretum dimissionis tulit, acta in re collecta tradat eidem tribunali et procedatur secundum canones de iudicio poenali appellatione remota.",
+        "cceo_552": "§ 1. Sodalis a votis temporariis dimitti potest a Superiore generali de consensu sui consilii, nisi in statutis dimissio reservatur Episcopo eparchiali vel alii auctoritati, cui ordo vel congregatio subiectus est. § 2. Ad dimissionem decernendam praeter alias condiciones a statutis forte praescriptas serventur: 1° causae dimissionis debent esse graves et ex parte sodalis etiam externae et culpabiles; 2° defectus spiritus religiosi, qui aliis scandalo esse potest, est sufficiens dimissionis causa, si repetita monitio una cum salutari paenitentia in cassum cessit; 3° auctoritati dimittenti causae dimissionis certo innotescere debent, etsi necesse non est, ut eaedem formaliter comprobentur; sed sodali semper manifestari debent data ei plena opportunitate se defendendi, eiusque responsiones auctoritati dimittenti fideliter subiciantur. § 3. Recursus contra decretum dimissionis effectum suspensivum habet.",
+        "cic_687": "Sodalis exclaustratus exoneratus habetur ab obligationibus, quae cum nova suae vitae condicione componi nequeunt, itemque sub dependentia et cura manet suorum Superiorum et etiam Ordinarii loci, praesertim si de clerico agitur. Habitum instituti deferre potest, nisi aliud in indulto statuatur. Voce tamen activa et passiva caret.",
+        "cceo_491": "Sodalis exclaustratus manet votis ligatus atque ceteris obligationibus professionis monasticae, quae cum suo statu componi possunt, adhuc tenetur; habitum monasticum debet deponere; perdurante tempore exclanstrationis caret voce activa et passiva; Episcopo eparchiali loci, ubi commoratur, loco Superioris proprii monasterii subditus est etiam vi voti oboedientiae."
+      },
+      "findings": {
+        "CONSEC_01_communis_vita_12mo_ipso_facto_split": {
+          "z3_status": "sat_optimized",
+          "classification": "CONFIRMED_STATUTORY_ASYMMETRY",
+          "canons": [
+            "CIC c. 694 §1 n. 3° (2019 Communis Vita)",
+            "CIC c. 729",
+            "CCEO cc. 497 §1, 551"
+          ],
+          "witness": {
+            "institute_kind": "religiousInstitute",
+            "ground": "illegitimateAbsence12Months",
+            "absence_months": 12,
+            "irreperibilis": true,
+            "cic_ipso_facto": true,
+            "cceo_ipso_facto": false
+          },
+          "summary": "2019 Communis Vita added 12-month continuous illegitimate absence with irreperibility as an ipso facto dismissal ground in CIC c. 694 §1 n. 3° (explicitly excluded for secular institutes in CIC c. 729), whereas NO parallel amendment was ever promulgated for CCEO cc. 497 §1 or 551."
+        },
+        "CONSEC_02_expedit_2023_temp_vow_30d_vs_15d_split": {
+          "z3_status": "sat_optimized",
+          "classification": "CONFIRMED_NOVEL_STATUTORY_ASYMMETRY",
+          "canons": [
+            "CIC c. 700 (2023 Expedit)",
+            "CCEO c. 501 §2 (2023 Expedit)",
+            "CCEO cc. 499, 552 §3, 553, 562 §3, 1001 §1"
+          ],
+          "divergence_band_days": [
+            16,
+            30
+          ],
+          "witness": {
+            "institute_kind": "religiousInstitute",
+            "is_perpetual_vows": false,
+            "days_since_dismissal_notice": 16,
+            "cic_c700_recourse_timely": true,
+            "cceo_c552_c1001_recourse_timely": false
+          },
+          "summary": "2023 Expedit ut iura harmonized dismissal recourse to 30 days in CIC c. 700 (all professed) and CCEO c. 501 §2 (perpetually professed monks, inherited for perpetual orders/congregations via c. 553), yet CCEO c. 552 §3 (and c. 499 / c. 562 §3) for temporarily professed members does NOT cite c. 501 §2, leaving temporary-vow Eastern religious on the 15-day window of CCEO c. 1001 §1 (exact divergence window: days 16..30)."
+        },
+        "CONSEC_03_council_quorum_4_vs_5_and_judicial_trial_option": {
+          "z3_status": "sat",
+          "classification": "CONFIRMED_STRUCTURAL_ASYMMETRY",
+          "canons": [
+            "CIC cc. 697, 699 §1, 700",
+            "CCEO cc. 500 §§1-2, 501 §2"
+          ],
+          "witness": {
+            "council_size": 4,
+            "cic_quorum_valid": true,
+            "cceo_quorum_valid": false,
+            "days_since_dismissal_notice": 20,
+            "cic_judicial_trial_option": false,
+            "cceo_judicial_trial_option": true
+          },
+          "summary": "A 4-member council satisfies CIC c. 699 §1 yet fails CCEO c. 500 §1's 5-member quorum for validity; CIC c. 697 fixes a 15+15-day warning floor while CCEO c. 500 §2 n. 4° delegates post-warning time to the typicon; and CCEO c. 501 §2 uniquely grants perpetually professed members a right to demand a judicial penal trial rather than solely administrative recourse."
+        },
+        "CONSEC_04_exclaustration_web_lag_4_5yr_and_habit_tradition": {
+          "z3_status": "sat_optimized",
+          "classification": "WEB_EDITION_LAG_AND_INTENTIONAL_EASTERN_TRADITION",
+          "canons": [
+            "CIC cc. 686 §1 (2022 Competentias Art. 5), 687",
+            "CCEO cc. 489 §2 (2022 Competentias Art. 5), 491, 493 §2"
+          ],
+          "witness": {
+            "exclaustration_years": 4,
+            "valid_under_promulgated_2022_law": true,
+            "valid_under_stale_vatican_web_text": false,
+            "wears_habit_in_exclaustration": true,
+            "cic_c687_habit_permitted": true,
+            "cceo_c491_habit_permitted": false
+          },
+          "summary": "Years 4-5 of exclaustration are valid under 2022 Competentias Art. 5 yet falsely rejected by the lagging vatican.va HTML ('triennium' in both CIC c. 686 §1 and CCEO c. 489 §2). Separately, as an intentional Eastern monastic tradition, CCEO c. 491 mandates removing the habit during exclaustration (reversed from CIC c. 687) and CCEO c. 493 §2 requires repeating the novitiate upon monastic readmission (vs. CIC c. 690 §1)."
+        },
+        "CONSEC_UNSAT_1_secular_institutes_exempt_communis_vita": {
+          "z3_status": "unsat",
+          "canons": [
+            "CIC c. 729 (2019 Communis Vita Art. 2)"
+          ],
+          "property": "UNSAT: Secular institutes are never subject to ipso facto dismissal for 12-month absence."
+        },
+        "CONSEC_UNSAT_2_insane_temp_vow_non_dismissible_both_codes": {
+          "z3_status": "unsat",
+          "canons": [
+            "CIC c. 689 §3",
+            "CCEO c. 547 §3"
+          ],
+          "property": "UNSAT: A temporarily professed religious who becomes mentally incapacitated can never be dismissed in either CIC or CCEO."
+        },
+        "CONSEC_UNSAT_3_perpetual_vow_expedit_30d_parity": {
+          "z3_status": "unsat",
+          "canons": [
+            "CIC c. 700 (2023 Expedit Art. 1)",
+            "CCEO c. 501 §2 (2023 Expedit Art. 2)",
+            "CCEO c. 553"
+          ],
+          "property": "UNSAT: For perpetually professed religious, post-2023 Expedit establishes 100% 30-day recourse parity across CIC and CCEO."
+        }
+      }
+    },
+    "scan_b_processual_deadlines": {
+      "name": "Blind Scan B: 710-Canon Processual & Administrative-Recourse Deadline Census",
+      "symbolic_variable_count": 14,
+      "total_canons_scanned": 710,
+      "cic_book_vii_canons": 353,
+      "cceo_proc_and_recourse_canons": 357,
+      "cic_explicit_timed_canons_count": 31,
+      "cic_explicit_timed_canons": [
+        1451,
+        1453,
+        1460,
+        1463,
+        1505,
+        1506,
+        1507,
+        1513,
+        1520,
+        1610,
+        1621,
+        1623,
+        1630,
+        1633,
+        1637,
+        1644,
+        1646,
+        1649,
+        1655,
+        1659,
+        1661,
+        1668,
+        1676,
+        1681,
+        1685,
+        1686,
+        1734,
+        1735,
+        1736,
+        1737,
+        1742
+      ],
+      "cceo_explicit_timed_canons_count": 39,
+      "cceo_explicit_timed_canons": [
+        999,
+        1000,
+        1001,
+        1002,
+        1062,
+        1109,
+        1111,
+        1119,
+        1122,
+        1151,
+        1152,
+        1163,
+        1178,
+        1181,
+        1182,
+        1188,
+        1189,
+        1190,
+        1195,
+        1201,
+        1279,
+        1293,
+        1303,
+        1304,
+        1311,
+        1314,
+        1318,
+        1325,
+        1327,
+        1336,
+        1342,
+        1345,
+        1347,
+        1354,
+        1362,
+        1367,
+        1371,
+        1372,
+        1391
+      ],
+      "cic_tempus_utile_canons_count": 14,
+      "cic_tempus_utile_canons": [
+        1446,
+        1460,
+        1505,
+        1592,
+        1599,
+        1606,
+        1630,
+        1634,
+        1641,
+        1668,
+        1734,
+        1737,
+        1741,
+        1744
+      ],
+      "cceo_tempus_utile_canons_count": 11,
+      "cceo_tempus_utile_canons": [
+        1103,
+        1119,
+        1188,
+        1272,
+        1282,
+        1289,
+        1311,
+        1322,
+        1354,
+        1390,
+        1393
+      ],
+      "tempus_utile_delta_cic_minus_cceo": 3,
+      "verified_zero_defect_parity_count": 14,
+      "verified_zero_defect_parity_ledger": [
+        {
+          "id": "PAR-01",
+          "topic": "1st/2nd instance duration (1 yr / 6 mo)",
+          "cic": "c. 1453",
+          "cceo": "c. 1111"
+        },
+        {
+          "id": "PAR-02",
+          "topic": "Recusation act rescission (10d)",
+          "cic": "c. 1451 §2",
+          "cceo": "c. 1109 §2"
+        },
+        {
+          "id": "PAR-03",
+          "topic": "Relative incompetence appeal (15 useful days)",
+          "cic": "c. 1460 §3",
+          "cceo": "c. 1119 §3"
+        },
+        {
+          "id": "PAR-04",
+          "topic": "Counterclaim / actio reconventionalis (30d)",
+          "cic": "c. 1463 §1",
+          "cceo": "c. 1122 §1"
+        },
+        {
+          "id": "PAR-05",
+          "topic": "Libellus rejection recourse (10 useful days)",
+          "cic": "c. 1505 §4",
+          "cceo": "c. 1188 §4"
+        },
+        {
+          "id": "PAR-06",
+          "topic": "Libellus auto-admission (1 mo + 10d)",
+          "cic": "c. 1506",
+          "cceo": "c. 1189"
+        },
+        {
+          "id": "PAR-07",
+          "topic": "Citation / joinder of issue (20d / 10d)",
+          "cic": "cc. 1507, 1513 §3",
+          "cceo": "cc. 1190, 1195 §3"
+        },
+        {
+          "id": "PAR-08",
+          "topic": "Sentence publication (1 month)",
+          "cic": "c. 1610 §3",
+          "cceo": "c. 1293 §3"
+        },
+        {
+          "id": "PAR-09",
+          "topic": "Querela nullitatis (10 yr irremediable / 3 mo remediable)",
+          "cic": "cc. 1621, 1623",
+          "cceo": "cc. 1303 §2, 1304 §2"
+        },
+        {
+          "id": "PAR-10",
+          "topic": "Appeal interposition (15 useful d), prosecution (1 mo), incidental (15d)",
+          "cic": "cc. 1630 §1, 1633, 1637 §3",
+          "cceo": "cc. 1311 §1, 1314, 1318 §3"
+        },
+        {
+          "id": "PAR-11",
+          "topic": "Restitutio in integrum (3 mo) & Nova causae propositio (30d / 1 mo)",
+          "cic": "cc. 1644 §1, 1646",
+          "cceo": "cc. 1325 §1, 1327"
+        },
+        {
+          "id": "PAR-12",
+          "topic": "Oral / summary contentious process (3d / 15d / 30d / 5 useful d / 15d)",
+          "cic": "cc. 1659-1668",
+          "cceo": "cc. 1345-1354"
+        },
+        {
+          "id": "PAR-13",
+          "topic": "2015 Processus brevior (30d session / 15d observations)",
+          "cic": "cc. 1685-1686",
+          "cceo": "cc. 1371-1372"
+        },
+        {
+          "id": "PAR-14",
+          "topic": "Pastor removal & transfer (15d resign, 2 pastors, tempus utile extension, interim admin)",
+          "cic": "cc. 1742-1752",
+          "cceo": "cc. 1391-1400"
+        }
+      ],
+      "findings": {
+        "PROC_DEAD_01_recourse_useful_vs_continuous_split": {
+          "z3_status": "sat_optimized",
+          "classification": "CONFIRMED_STATUTORY_ASYMMETRY",
+          "canons": [
+            "CIC cc. 201 §2, 1734 §2, 1737 §2",
+            "CCEO cc. 999 §1, 1001 §1, 1544 §1"
+          ],
+          "witness": {
+            "calendar_days_remonstratio": 11,
+            "useful_days_remonstratio": 0,
+            "cic_remonstratio_timely": true,
+            "cceo_remonstratio_timely": false,
+            "calendar_days_recourse": 16,
+            "useful_days_recourse": 0,
+            "cic_recourse_timely": true,
+            "cceo_recourse_timely": false
+          },
+          "summary": "Out of 14 CIC vs. 11 CCEO procedural tempus utile canons, two of the three omissions are administrative recourse deadlines: CIC cc. 1734 §2 & 1737 §2 specify useful days (10 / 15), whereas CCEO cc. 999 §1 & 1001 §1 omit 'utilium'."
+        },
+        "PROC_DEAD_02_superior_silence_two_step_reminder_split": {
+          "z3_status": "sat_optimized",
+          "classification": "CONFIRMED_STATUTORY_ASYMMETRY",
+          "canons": [
+            "CIC c. 57 §§1-2",
+            "CCEO c. 1002"
+          ],
+          "witness": {
+            "superior_silence_days": 90,
+            "written_reminder_sent_day": -1,
+            "cic_c57_presumed_negative": true,
+            "cceo_c1002_presumed_negative": false
+          },
+          "summary": "At day 90 without a written follow-up reminder, CIC c. 57 §§1-2 triggers an automatic presumed negative reply enabling further recourse, whereas CCEO c. 1002 requires an affirmative written reminder after 60 days plus 30 additional days."
+        },
+        "PROC_DEAD_03_appeal_prosecution_tolling_omission_cceo_c1315": {
+          "z3_status": "sat_optimized",
+          "classification": "CONFIRMED_NOVEL_STATUTORY_ASYMMETRY",
+          "canons": [
+            "CIC cc. 1633, 1634 §2, 1635",
+            "CCEO cc. 1314, 1315, 1316"
+          ],
+          "witness": {
+            "appeal_prosecution_days": 31,
+            "lower_tribunal_withheld_sentence_copy": true,
+            "cic_c1634_2_prosecution_tolled_alive": true,
+            "cceo_c1315_express_statutory_tolling": false
+          },
+          "summary": "The third tempus utile omission discovered across all 710 procedural canons: CIC c. 1634 §2 expressly tolls the 1-month appeal prosecution period ('interim termini non decurrunt') when the lower tribunal fails to supply the sentence copy, whereas CCEO c. 1315 omits any corresponding statutory tolling paragraph."
+        },
+        "PROC_DEAD_04_contentious_prescription_quinquennium_split": {
+          "z3_status": "sat_optimized",
+          "classification": "CONFIRMED_NOVEL_STATUTORY_ASYMMETRY",
+          "canons": [
+            "CIC cc. 197, 1492 §1",
+            "CCEO c. 1151"
+          ],
+          "witness": {
+            "contentious_years_elapsed": 5,
+            "civil_prescription_years": 10,
+            "cic_c1492_action_alive": true,
+            "cceo_c1151_action_alive": false
+          },
+          "summary": "CCEO c. 1151 establishes an express 5-year universal canonical prescription ('quinquennio') for contentious actions, whereas CIC c. 1492 §1 defers to canonized civil prescription (c. 197), creating opposite outcomes at year 5 where civil statutes allow longer periods."
+        },
+        "PROC_DEAD_05_peremption_particular_law_override_split": {
+          "z3_status": "sat_optimized",
+          "classification": "CONFIRMED_STATUTORY_ASYMMETRY",
+          "canons": [
+            "CIC c. 1520",
+            "CCEO c. 1201"
+          ],
+          "witness": {
+            "particular_law_peremption_months": 12,
+            "inactivity_months": 6,
+            "cic_c1520_perempted": false,
+            "cceo_c1201_perempted": true
+          },
+          "summary": "Both Codes set a 6-month abatement default, but CIC c. 1520 expressly permits particular law to fix other peremption terms, whereas CCEO c. 1201 omits that empowering clause."
+        },
+        "PROC_DEAD_06_cceo_exclusive_codified_safeguards": {
+          "z3_status": "empirical_verified",
+          "classification": "INTENTIONAL_EASTERN_PROCEDURAL_ELABORATION",
+          "canons": [
+            "CCEO c. 1163 §2",
+            "CCEO cc. 1178, 1181-1182",
+            "CCEO c. 1279"
+          ],
+          "safeguards": [
+            {
+              "canon": "CCEO c. 1163 §2",
+              "rule": "10-day maximum cap ('numquam autem ultra decem dies') for interim maintenance decrees, with immediate recourse if ignored (no fixed cap in CIC cc. 1496-1499)."
+            },
+            {
+              "canon": "CCEO c. 1279",
+              "rule": "Procedural attentatum is ipso iure null yet auto-sanated if not raised within 1 month (no codified attentatum title in CIC Book VII)."
+            },
+            {
+              "canon": "CCEO cc. 1178, 1181-1182",
+              "rule": "Complete codified canonical arbitration schedule (6 mo award, 15d deposit, 5d confirmation, 1 mo + 5d silence recourse, 10d appeal; CIC cc. 1713-1716 defers to civil/conference law)."
+            }
+          ]
+        },
+        "PROC_UNSAT_1_personal_status_never_prescribes_both_codes": {
+          "z3_status": "unsat",
+          "canons": [
+            "CIC c. 1492 §1",
+            "CCEO c. 1151"
+          ],
+          "property": "UNSAT: Actions concerning the status of persons never prescribe in either Code."
+        },
+        "PROC_UNSAT_2_appeal_interposition_15_useful_days_parity": {
+          "z3_status": "unsat",
+          "canons": [
+            "CIC c. 1630 §1",
+            "CCEO c. 1311 §1"
+          ],
+          "property": "UNSAT: Appeal interposition (15 useful days) is 100% identical across CIC and CCEO."
+        },
+        "PROC_UNSAT_3_recourse_coincides_when_unimpeded": {
+          "z3_status": "unsat",
+          "canons": [
+            "CIC cc. 1734 §2, 1737 §2",
+            "CCEO cc. 999 §1, 1001 §1"
+          ],
+          "property": "UNSAT: Absent impediments separating useful from calendar days, recourse windows (10d / 15d) coincide."
+        }
+      }
+    }
+  }
+}

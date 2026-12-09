@@ -1,26 +1,29 @@
 {
-  "schema_version": "1.2.0",
-  "title": "JCD Canonist Amendment Proposal Dossier: CIC (1983/2021), CCEO (1990/2023), SST (2021) & VELM (2023)",
+  "schema_version": "1.3.0",
+  "title": "JCD Canonist Amendment Proposal Dossier: CIC (1983/2021) & CCEO (1990/2023)",
   "prepared_for": "Dicastery for Legislative Texts & Canonical Scholarship Peer Review",
   "lean_certificate_module": "CanonLaw.AmendmentDossier",
   "lean_certificate_path": "CanonLaw/AmendmentDossier.lean",
   "lean_certificate_module_v2": "CanonLaw.AmendmentDossierV2",
   "lean_certificate_path_v2": "CanonLaw/AmendmentDossierV2.lean",
+  "lean_certificate_module_v3": "CanonLaw.AmendmentDossierV3",
+  "lean_certificate_path_v3": "CanonLaw/AmendmentDossierV3.lean",
   "markdown_dossier_path": "dossier/AMENDMENT_PROPOSALS.md",
   "summary": {
-    "total_legislative_proposals": 21,
+    "total_legislative_proposals": 25,
     "tier1_mechanical_crossref_count": 8,
     "tier1_cic_count": 5,
     "tier1_cceo_count": 3,
     "tier2_vocare_harmonization_count": 5,
     "tier3_dual_code_structural_count": 4,
     "tier4_cross_instrument_safeguarding_discretion_count": 4,
+    "tier5_nonpenal_governance_dispensation_count": 4,
     "preserved_eastern_traditions_excluded": 12,
     "vatican_web_edition_lag_checkpoints": 18,
     "vatican_web_edition_lag_total_canons": 38,
     "vatican_web_edition_lag_cic_canons": 10,
     "vatican_web_edition_lag_cceo_canons": 28,
-    "verified_lean_theorem_refs": 88
+    "verified_lean_theorem_refs": 101
   },
   "tiers": [
     {
@@ -46,6 +49,12 @@
       "part": "Tier 4 (Proposals #18–#21)",
       "title": "Cross-Instrument Safeguarding & Penal Discretion Harmonization (4 Proposals)",
       "description": "Verbatim legislative drafts resolving the 4-instrument CSAM inclusion inversion (2021 SST Art. 6 n. 2°), the sole surviving purely facultative specific delict across both Codes (CCEO c. 1440), the reversed Eucharistic profanation secondary clerical discretion split (CIC c. 1382 §1), and the 2023 VELM Art. 6 f) lay-moderator pre-majority prescription trap."
+    },
+    {
+      "id": "tier5_nonpenal_governance_dispensation",
+      "part": "Tier 5 (Proposals #22–#25)",
+      "title": "Non-Penal Governance & Dispensation Harmonization (4 Proposals)",
+      "description": "Verbatim legislative drafts resolving four verified non-penal cross-code and intra-code defects certified in CanonLaw.NonPenalBlindAudit: the eparchial-right monastery/order perpetual-vow casus perplexus deadlock (CCEO cc. 795, 797), the internal Latin Code friction between CIC cc. 1047 §3 and 1048 on occult attempted marriage, the occult ordination impediment reservation and exercise asymmetry (CCEO cc. 763, 767, preserving c. 767 §2 Patriarchal territorial power), and the orthogonal two-way diocesan/eparchial taxation validity flip (CIC c. 1263 & CCEO c. 1012 §1, preserving Divine Liturgy offering immunity and CCEO c. 934)."
     }
   ],
   "proposals": [
@@ -1045,6 +1054,187 @@
         }
       ],
       "zero_regression_note": "Preserves absolute sacramental seal inviolability (VELM Art. 3 §1 / CIC c. 983 §1 / CCEO c. 733 §1), preserves clerical-only dismissal boundaries, and leaves adult-delict prescription windows strictly invariant."
+    },
+    {
+      "id": "AP-5.1",
+      "proposal_number": 22,
+      "tier": "tier5_nonpenal_governance_dispensation",
+      "tier_label": "Tier 5 — Non-Penal Governance & Dispensation Harmonization",
+      "code": "CCEO",
+      "canon_ref": "CCEO cc. 795 §§1–2, 797 §1",
+      "primary_canon_num": 795,
+      "secondary_canon_nums": [
+        797
+      ],
+      "title": "Close Eparchial-Right Monastery and Order Perpetual-Vow Casus Perplexus Deadlock",
+      "defect_kind": "eparchial_monastery_vow_casus_perplexus_deadlock",
+      "origin_reform": "1990 CCEO cc. 795 §1 n. 2°, 795 §2, 797 §1 vs. 1983 CIC cc. 1078 §§1–2, 1080 §1",
+      "affected_crossrefs": [
+        {
+          "source": "CCEO cc. 795 §1 n. 2°, 795 §2, 797 §1",
+          "stale_target": "nisi agitur de congregationibus iuris eparchialis (barring eparchial-right monasteries and orders across ordinary, Patriarchal, and casus perplexus channels)",
+          "restored_target": "nisi agitur de institutis religiosis iuris eparchialis (unlocking ordinary local, Patriarchal, and casus perplexus dispensation while keeping pontifical-right vows reserved)",
+          "broken_structural_item": false,
+          "drift_effect": "While CIC cc. 1078 §2 n. 1° and 1080 §1 reserve only pontifical-right religious vows, CCEO c. 795 §1 n. 2° carves out solely eparchial congregations—deadlocking an eparchial-right monastery or order perpetual vow across Local Hierarch, Patriarch (c. 795 §2), and casus perplexus (c. 797 §1)."
+        }
+      ],
+      "textus_vigens": "Can. 795 - § 1. ... 2° voti publici perpetui castitatis in instituto religioso emissi, nisi agitur de congregationibus iuris eparchialis; ... § 2. Dispensatio ab his impedimentis reservatur Sedi Apostolicae; Patriarcha vero dispensare potest ab impedimentis coniugicidii et voti publici perpetui castitatis in congregationibus cuiusvis condicionis iuridicae emissi. [Can. 797 - § 1. ... potestatem dispensandi ab omnibus impedimentis, eis exceptis, de quibus in can. 795, § 1, nn. 1 et 2, habent Hierarcha loci et, dummodo casus sit occultus, omnes, de quibus in can. 796, § 2, servatis condicionibus ibidem praescriptis.]",
+      "textus_emendatus": "Can. 795 - § 1. ... 2° voti publici perpetui castitatis in instituto religioso emissi, nisi agitur de institutis religiosis iuris eparchialis; ... § 2. Dispensatio ab his impedimentis reservatur Sedi Apostolicae; Patriarcha vero dispensare potest ab impedimentis coniugicidii et voti publici perpetui castitatis in institutis religiosis iuris eparchialis necnon in congregationibus cuiusvis condicionis iuridicae emissi. [Can. 797 - § 1. ... potestatem dispensandi ab omnibus impedimentis, eis exceptis, de quibus in can. 795, § 1, nn. 1 et 2—salva exceptione ibidem statuta pro institutis religiosis iuris eparchialis—habent Hierarcha loci et, dummodo casus sit occultus, omnes, de quibus in can. 796, § 2, servatis condicionibus ibidem praescriptis.]",
+      "jcd_rationale": "Under CIC c. 1078 §2 n. 1° and c. 1080 §1, only a public perpetual vow of chastity professed in a religious institute of pontifical right is reserved to the Apostolic See; diocesan-right vows (whether monastic, order, or congregational) remain dispensable by the Local Ordinary both ordinarily and in casus perplexus. By contrast, CCEO c. 795 §1 n. 2° carved out exclusively 'congregationibus iuris eparchialis', while c. 795 §2 limited Patriarchal dispensation to congregations and c. 797 §1 excluded all c. 795 §1 nn. 1–2 vows. Consequently, a perpetual vow in an eparchial-right monastery or order is deadlocked into Apostolic-See-only reservation even when wedding preparations are complete and grave harm threatens. Replacing 'congregationibus iuris eparchialis' with 'institutis religiosis iuris eparchialis' eliminates DISP-05 across all three channels while leaving pontifical-right vows, Patriarchal congregation authority, and sacred-order / direct-line consanguinity bars untouched.",
+      "witness_theorems": [
+        {
+          "module": "CanonLaw.NonPenalBlindAudit",
+          "name": "disp05_eparchial_monastery_vow_casus_perplexus_deadlock"
+        }
+      ],
+      "patch_theorems": [
+        {
+          "module": "CanonLaw.AmendmentDossierV3",
+          "name": "proposal22_repairs_eparchial_monastery_vow_deadlock"
+        },
+        {
+          "module": "CanonLaw.AmendmentDossierV3",
+          "name": "proposal22_universal_zero_regression_and_pontifical_reservation"
+        }
+      ],
+      "zero_regression_note": "Strictly preserves Apostolic See reservation over pontifical-right monasteries/orders, preserves Patriarchal authority over patriarchal and pontifical congregations, and leaves sacred-order and consanguinity bars (CCEO cc. 795 §3, 796 §1) completely invariant."
+    },
+    {
+      "id": "AP-5.2",
+      "proposal_number": 23,
+      "tier": "tier5_nonpenal_governance_dispensation",
+      "tier_label": "Tier 5 — Non-Penal Governance & Dispensation Harmonization",
+      "code": "CIC",
+      "canon_ref": "CIC c. 1048 (aligned with CIC c. 1047 §§3–4)",
+      "primary_canon_num": 1048,
+      "secondary_canon_nums": [
+        1047,
+        1041
+      ],
+      "title": "Eliminate Internal CIC cc. 1047 §3 / 1048 Drafting Contradiction on Occult Attempted Marriage",
+      "defect_kind": "internal_cic_c1047_vs_c1048_penitentiary_routing_friction",
+      "origin_reform": "1983 CIC codification redaction discrepancy between c. 1047 §3 and c. 1048",
+      "affected_crossrefs": [
+        {
+          "source": "CIC c. 1048 vs. CIC c. 1047 §§3–4",
+          "stale_target": "de irregularitatibus agatur de quibus in can. 1041, nn. 3 et 4, Paenitentiaria",
+          "restored_target": "de irregularitate agatur de qua in can. 1041, n. 4, Paenitentiaria",
+          "broken_structural_item": false,
+          "drift_effect": "CIC c. 1047 §3 reserves c. 1041 n. 3° (attempted marriage) exercise irregularities to the Apostolic See 'in casibus publicis tantum' (assigning occult n. 3° to the Ordinary under §4), yet c. 1048 still routes occult 'nn. 3 et 4' to the Apostolic Penitentiary."
+        }
+      ],
+      "textus_vigens": "Can. 1048 — In casibus occultis urgentioribus, si adiri nequeat Ordinarius aut cum de irregularitatibus agatur de quibus in can. 1041, nn. 3 et 4, Paenitentiaria, et si periculum immineat gravis damni aut infamiae, potest qui irregularitate ab ordine exercendo impeditur eundem exercere, firmo tamen manente onere quam primum recurrendi ad Ordinarium aut Paenitentiariam, reticito nomine et per confessarium.",
+      "textus_emendatus": "Can. 1048 — In casibus occultis urgentioribus, si adiri nequeat Ordinarius aut cum de irregularitate agatur de qua in can. 1041, n. 4, Paenitentiaria, et si periculum immineat gravis damni aut infamiae, potest qui irregularitate ab ordine exercendo impeditur eundem exercere, firmo tamen manente onere quam primum recurrendi ad Ordinarium aut Paenitentiariam, reticito nomine et per confessarium.",
+      "jcd_rationale": "During the 1983 CIC drafting revisions, c. 1047 §3 restricted Apostolic See reservation of the exercise-of-orders irregularity for attempted marriage (c. 1041 n. 3°) to public cases only ('in casibus publicis tantum'), leaving occult n. 3° cases within the Ordinary's competence under c. 1047 §4 while keeping voluntary homicide and procured abortion (n. 4°) reserved even in occult cases. However, c. 1048 retained the earlier draft's 'nn. 3 et 4' pointer to the Apostolic Penitentiary, generating a direct intra-code routing contradiction (DISP-03). Narrowing the Penitentiary clause in c. 1048 to 'de irregularitate ... de qua in can. 1041, n. 4' brings c. 1048 into 100% alignment with c. 1047 §§3–4 across all six causes while preserving the urgent occult self-exercise safety rule and mandatory recourse obligation.",
+      "witness_theorems": [
+        {
+          "module": "CanonLaw.NonPenalBlindAudit",
+          "name": "disp03_cic1047_vs_1048_friction_and_confessor_split"
+        }
+      ],
+      "patch_theorems": [
+        {
+          "module": "CanonLaw.AmendmentDossierV3",
+          "name": "proposal23_repairs_cic1047_vs_1048_occult_attempted_marriage_friction"
+        },
+        {
+          "module": "CanonLaw.AmendmentDossierV3",
+          "name": "proposal23_universal_penitentiary_alignment_and_zero_regression"
+        }
+      ],
+      "zero_regression_note": "Strictly preserves Apostolic Penitentiary reservation over occult voluntary homicide and abortion (c. 1041 n. 4°), preserves urgent occult exercise protection against grave harm or infamy, and leaves c. 1049 homicide-omission invalidity rules untouched."
+    },
+    {
+      "id": "AP-5.3",
+      "proposal_number": 24,
+      "tier": "tier5_nonpenal_governance_dispensation",
+      "tier_label": "Tier 5 — Non-Penal Governance & Dispensation Harmonization",
+      "code": "CCEO",
+      "canon_ref": "CCEO cc. 763 n. 2°, 767 §1 n. 2° (preserving c. 767 §2)",
+      "primary_canon_num": 767,
+      "secondary_canon_nums": [
+        763
+      ],
+      "title": "Align Occult Apostasy/Heresy/Schism and Attempted-Marriage Ordination Impediments with CIC While Preserving CCEO c. 767 §2",
+      "defect_kind": "occult_ordination_reservation_and_exercise_asymmetry",
+      "origin_reform": "1990 CCEO cc. 763 n. 2°, 767 §1 n. 2° vs. 1983 CIC cc. 1044 §1 n. 2°, 1047 §§2–4",
+      "affected_crossrefs": [
+        {
+          "source": "CCEO cc. 763 n. 2°, 767 §1 n. 2°",
+          "stale_target": "unqualified nn. 2 - 6 (c. 763) and nn. 2 - 4 (c. 767 §1) without 'si delictum est publicum' on nn. 2–3",
+          "restored_target": "publicity qualification on n. 2° (c. 763) and nn. 2–3 (c. 767 §1), keeping n. 4° reserved even when occult and c. 767 §2 unchanged",
+          "broken_structural_item": false,
+          "drift_effect": "Without a public/occult distinction on nn. 2–3, occult apostasy/heresy/schism impedes exercise in CCEO (DISP-02) unlike CIC c. 1044 §1 n. 2°, and Eastern diaspora Eparchial Bishops must escalate occult nn. 2–3 cases to the Apostolic See (DISP-01) while neighboring Latin Ordinaries dispense locally under CIC c. 1047 §4."
+        }
+      ],
+      "textus_vigens": "Can. 763 - Ab exercendis ordinibus sacris est impeditus: ... 2° qui delicta vel actus commisit, de quibus in can. 762, § 1, nn. 2 - 6; ... [Can. 767 - § 1. Episcopus eparchialis vel Hierarcha instituti vitae consecratae potest sibi subditos dispensare ab impedimentis suscipiendi vel exercendi ordines sacros sequentibus exceptis: 1° si factum, quo impedimentum innititur, ad forum iudiciale deductum est; 2° ab impedimentis, de quibus in can. 762, § 1, nn. 2 - 4.]",
+      "textus_emendatus": "Can. 763 - Ab exercendis ordinibus sacris est impeditus: ... 2° qui delictum commisit, de quo in can. 762, § 1, n. 2, si delictum est publicum, necnon qui delicta vel actus commisit, de quibus in can. 762, § 1, nn. 3 - 6; ... [Can. 767 - § 1. ... 2° ab impedimentis, de quibus in can. 762, § 1, nn. 2 et 3, si delictum est publicum, atque de quo in eodem canone, § 1, n. 4, etiam in casibus occultis. (§ 2 immutata manet.)]",
+      "jcd_rationale": "Under CIC c. 1044 §1 n. 2° and c. 1047 §§2–4, occult apostasy, heresy, or schism does not create an exercise irregularity, and both occult n. 2° and occult attempted marriage (n. 3°) are dispensable locally by the Ordinary. Because CCEO c. 763 n. 2° and c. 767 §1 n. 2° omitted the 'si delictum est publicum' qualification, Eastern clerics face an occult exercise impediment (DISP-02) and Eastern Eparchial Bishops outside patriarchal territory must escalate occult nn. 2–3 dispensations to the Apostolic See (DISP-01). Inserting the publicity threshold into cc. 763 n. 2° and 767 §1 n. 2° achieves universal 24/24 diaspora parity with CIC c. 1047 while leaving CCEO c. 767 §2 completely untouched, strictly preserving Patriarchal dispensation authority inside patriarchal territory over public nn. 2–3, voluntary homicide/abortion (public or occult), and judicial-forum cases.",
+      "witness_theorems": [
+        {
+          "module": "CanonLaw.NonPenalBlindAudit",
+          "name": "disp01_occult_ordination_reservation_flip"
+        },
+        {
+          "module": "CanonLaw.NonPenalBlindAudit",
+          "name": "disp02_occult_apostasy_exercise_asymmetry"
+        }
+      ],
+      "patch_theorems": [
+        {
+          "module": "CanonLaw.AmendmentDossierV3",
+          "name": "proposal24_repairs_occult_ordination_reservation_and_exercise_asymmetry"
+        },
+        {
+          "module": "CanonLaw.AmendmentDossierV3",
+          "name": "proposal24_universal_diaspora_parity_and_patriarchal_preservation"
+        }
+      ],
+      "zero_regression_note": "Strictly preserves CCEO c. 767 §2 Patriarchal territorial dispensation power (including over homicide/abortion and judicial-forum facts), preserves CCEO c. 767 §3 confessor urgent dispensation, and leaves CCEO c. 768 homicide-omission invalidity invariant."
+    },
+    {
+      "id": "AP-5.4",
+      "proposal_number": 25,
+      "tier": "tier5_nonpenal_governance_dispensation",
+      "tier_label": "Tier 5 — Non-Penal Governance & Dispensation Harmonization",
+      "code": "BOTH",
+      "canon_ref": "CIC c. 1263 & CCEO c. 1012 §1",
+      "primary_canon_num": 1263,
+      "secondary_canon_nums": [
+        1012
+      ],
+      "title": "Harmonize Orthogonal Two-Way Diocesan/Eparchial Taxation Validity Flip While Preserving Stipend Immunity and CCEO c. 934",
+      "defect_kind": "orthogonal_two_way_taxation_validity_flip",
+      "origin_reform": "1983 CIC c. 1263 (consultative dual councils) vs. 1990 CCEO c. 1012 §1 (binding finance consent, omitting presbyteral council)",
+      "affected_crossrefs": [
+        {
+          "source": "CIC c. 1263 & CCEO c. 1012 §1",
+          "stale_target": "CIC 'auditis' dual councils without Mass-stipend bar vs. CCEO 'de consensu' finance council alone without presbyteral council",
+          "restored_target": "Binding finance-council consent ('de consensu consilii a rebus oeconomicis'), mandatory presbyteral-council hearing ('audito consilio presbyterali'), and categorical Mass / Divine Liturgy stipend immunity in BOTH Codes",
+          "broken_structural_item": false,
+          "drift_effect": "Produces a complete two-way orthogonal validity flip (GOV-01): a finance-council veto invalidates an eparchial tax in CCEO while remaining valid in CIC, whereas omitting the presbyteral council invalidates a diocesan tax in CIC while remaining valid in CCEO."
+        }
+      ],
+      "textus_vigens": "CIC c. 1263: Ius est Episcopo dioecesano, auditis consilio a rebus oeconomicis et consilio presbyterali, pro dioecesis necessitatibus, personis iuridicis publicis suo regimini subiectis moderatum tributum, earum redditibus proportionatum, imponendi; ... [CCEO c. 1012 § 1: Ius est Episcopo eparchiali, quatenus hoc necessarium est ad bonum eparchiae, de consensu consilii a rebus oeconomicis imponendi personis iuridicis sibi subditis tributa uniuscuiusque personae reditibus proportionata; nullum vero tributum imponi potest super oblationibus receptis occasione celebrationis Divinae Liturgiae.]",
+      "textus_emendatus": "CIC c. 1263: Ius est Episcopo dioecesano, de consensu consilii a rebus oeconomicis et audito consilio presbyterali, pro dioecesis necessitatibus, personis iuridicis publicis suo regimini subiectis moderatum tributum, earum redditibus proportionatum, imponendi; nullum vero tributum imponi potest super stipibus occasione celebrationis Missae oblatis; ... [CCEO c. 1012 § 1: Ius est Episcopo eparchiali, quatenus hoc necessarium est ad bonum eparchiae, de consensu consilii a rebus oeconomicis et audito consilio presbyterali, imponendi personis iuridicis sibi subditis tributa uniuscuiusque personae reditibus proportionata; nullum vero tributum imponi potest super oblationibus receptis occasione celebrationis Divinae Liturgiae.]",
+      "jcd_rationale": "Comparative SMT auditing of non-penal governance validity rules proves that CIC c. 1263 and CCEO c. 1012 §1 flip validity in BOTH directions (GOV-01): CIC requires only consultation ('auditis') of both the finance council and presbyteral council, whereas CCEO requires binding consent ('de consensu') of the finance council and protects Divine Liturgy offerings yet omits the presbyteral council entirely. Harmonizing both canons upward to adopt the strongest safeguard of each Code—binding finance-council consent, mandatory presbyteral-council consultation, and categorical immunity of Eucharistic offerings—eliminates both directions of the validity flip across all 16 Boolean states, leaves CCEO c. 1012 §2 (particular-law governance of physical-person taxation) intact, and preserves all Eastern synodal consultation protections of CCEO c. 934.",
+      "witness_theorems": [
+        {
+          "module": "CanonLaw.NonPenalBlindAudit",
+          "name": "gov01_taxation_orthogonal_two_way_validity_flip"
+        }
+      ],
+      "patch_theorems": [
+        {
+          "module": "CanonLaw.AmendmentDossierV3",
+          "name": "proposal25_repairs_taxation_orthogonal_two_way_validity_flip"
+        },
+        {
+          "module": "CanonLaw.AmendmentDossierV3",
+          "name": "proposal25_universal_dual_code_taxation_parity_and_safeguards"
+        }
+      ],
+      "zero_regression_note": "Strictly preserves CCEO c. 1012 §1 Divine Liturgy offering immunity (extended reciprocally to Latin Mass stipends), preserves CCEO c. 1012 §2 particular-law autonomy, and leaves CCEO c. 934 synodal consultation safeguards and all four non-penal safety floors (SAFE-01 through SAFE-04) intact."
     }
   ],
   "preserved_eastern_traditions": [

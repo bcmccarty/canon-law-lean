@@ -2,7 +2,7 @@
 
 ## Machine-Verified Legislative Drafts for the 1983 *Codex Iuris Canonici* (CIC) and 1990 *Codex Canonum Ecclesiarum Orientalium* (CCEO)
 
-> **Scope & Methodological Discipline:** Every proposal below is grounded in (1) verbatim official Vatican Latin primary texts (`vatican.va`, *Acta Apostolicae Sedis*), (2) machine-verified counterexample witnesses from Z3 5.3.0 SMT solving and full 3,298-canon citation-graph analysis, and (3) kernel-checked Lean 4 proofs (`CanonLaw.AmendmentDossier` and sibling audit modules). Authentic Eastern Catholic canonical traditions are explicitly excluded from legislative harmonization and itemized in Section V; `vatican.va` HTML publication lags are strictly separated as non-legislative editorial maintenance in Part IV.
+> **Scope & Methodological Discipline:** Every proposal below is grounded in (1) verbatim official Vatican Latin primary texts (`vatican.va`, *Acta Apostolicae Sedis*), (2) machine-verified counterexample witnesses from Z3 5.3.0 SMT solving and full 3,298-canon citation-graph analysis, and (3) kernel-checked Lean 4 proofs (`CanonLaw.AmendmentDossier`, `CanonLaw.AmendmentDossierV2`, `CanonLaw.AmendmentDossierV3`, and sibling audit modules). Authentic Eastern Catholic canonical traditions are explicitly excluded from legislative harmonization and itemized in Section V; `vatican.va` HTML publication lags are strictly separated as non-legislative editorial maintenance in Part IV.
 
 ### Executive Summary Matrix
 
@@ -12,9 +12,10 @@
 | **Part II — Post-2023 *Vocare Peccatores* Harmonizations** | **5** | Safeguarding, age-16 parity, prescription & tolling repair | `CanonLaw.VocarePeccatoresAudit`, `CanonLaw.AmendmentAuditor` |
 | **Part III — Dual-Code Structural & *Lacuna* Proposals** | **4** | Gender reciprocity, *Ecclesia supplet*, *sede vacante* routing | `CanonLaw.CrossCodeHunter`, `CanonLaw.LacunaHunter`, `CanonLaw.BlindDiscoveryV2` |
 | **Tier 4 — Cross-Instrument Safeguarding & Penal Discretion (`#18–#21`)** | **4** | 2021 SST CSAM parity, CCEO c. 1440, CIC c. 1382 §1, VELM Art. 6 f) clock | `CanonLaw.AmendmentDossierV2`, `CanonLaw.NoveltyStressTests`, `CanonLaw.VosEstisLuxMundi` |
-| **Total Legislative Amendment Proposals** | **21** | Formal legislative drafts (`Textus Vigens` -> `Textus Emendatus`) | `CanonLaw.AmendmentDossier`, `CanonLaw.AmendmentDossierV2` |
+| **Tier 5 — Non-Penal Governance & Dispensation Harmonization (`#22–#25`)** | **4** | Eparchial monastery vow *casus perplexus*, CIC c. 1048, CCEO cc. 763/767, taxation flip | `CanonLaw.AmendmentDossierV3`, `CanonLaw.NonPenalBlindAudit` |
+| **Total Legislative Amendment Proposals** | **25** | Formal legislative drafts (`Textus Vigens` -> `Textus Emendatus`) | `CanonLaw.AmendmentDossier`, `CanonLaw.AmendmentDossierV2`, `CanonLaw.AmendmentDossierV3` |
 | **Part IV — `vatican.va` Web Edition Sync Checklist** | **38 canons** (18 checkpoints) | **Non-legislative** HTML publishing maintenance only | `CanonLaw.FullCorpusAudit` |
-| **Section V — Preserved Eastern Traditions Excluded** | **12** | Explicitly protected against over-harmonization (0 overlap) | `CanonLaw.AmendmentDossier` |
+| **Section V — Preserved Eastern Traditions Excluded** | **12** | Explicitly protected against over-harmonization (0 overlap) | `CanonLaw.AmendmentDossier`, `CanonLaw.AmendmentDossierV2`, `CanonLaw.AmendmentDossierV3` |
 
 ---
 
@@ -359,14 +360,14 @@ Focused inter-ritual reciprocity and procedural clarity drafts resolving verifie
 
 ---
 
-## Tier 4 — Cross-Instrument Safeguarding & Penal Discretion Harmonization (Proposals #18–#21)
+## Tier 4 (Proposals #18–#21) — Cross-Instrument Safeguarding & Penal Discretion Harmonization (4 Proposals)
 
-Verbatim legislative drafts resolving the verified four-instrument CSAM inclusion inversion (`2021 SST Art. 6 n. 2°`), the sole surviving purely facultative specific delict across all 68 post-reform delict canons (`CCEO c. 1440`), the reversed secondary clerical add-on discretion on Eucharistic profanation (`2021 CIC c. 1382 §1`), and the `2023 VELM Art. 6 f)` lay-moderator pre-majority prescription trap. Certified in `CanonLaw.AmendmentDossierV2`.
+Verbatim legislative drafts resolving the 4-instrument CSAM inclusion inversion (2021 SST Art. 6 n. 2°), the sole surviving purely facultative specific delict across both Codes (CCEO c. 1440), the reversed Eucharistic profanation secondary clerical discretion split (CIC c. 1382 §1), and the 2023 VELM Art. 6 f) lay-moderator pre-majority prescription trap.
 
-### AP-4.1 (Proposal #18) — `2021 SST Art. 6 n. 2°`: Close Non-Linear CSAM Inclusion Inversion by Extending DDF Reservation to Adults Habitually Having Imperfect Use of Reason
+### AP-4.1 (Proposal #18) — `2021 SST Art. 6 n. 2° (Normae de delictis)`: Close Non-Linear CSAM Inclusion Inversion by Extending DDF Reservation to Adults Habitually Having Imperfect Use of Reason
 
-- **Instrument:** `2021 SST` (*Normae de delictis Congregationi pro Doctrina Fidei reservatis*, Oct 11, 2021)
-- **Affected Clause:** `2021 SST Art. 6 n. 2°`: `libidinis vel lucri causa, imaginum pornographicarum minorum infra aetatem duodeviginti annorum` -> `contra bonos mores, imaginum pornographicarum minorum infra aetatem duodeviginti annorum vel personarum quae habitualiter rationis usum imperfectum habent`
+- **Code:** `SST` | **Origin:** 2021 SST Normae de delictis (Oct 11, 2021) vs. 2021 CIC c. 1398 §1 n. 3°, 2023 CCEO c. 1453 §5 n. 3° & 2023 VELM Art. 1 §1 a) ***
+- **Affected Reference:** `2021 SST Art. 6 n. 2°`: `libidinis vel lucri causa, imaginum pornographicarum minorum infra aetatem duodeviginti annorum` -> `contra bonos mores, imaginum pornographicarum minorum infra aetatem duodeviginti annorum vel personarum quae habitualiter rationis usum imperfectum habent`
 
 **Textus Vigens (Official Latin):**
 
@@ -376,16 +377,16 @@ Verbatim legislative drafts resolving the verified four-instrument CSAM inclusio
 
 > Art. 6 ... 2° comparatio, detentio, exhibitio vel divulgatio, contra bonos mores, imaginum pornographicarum minorum infra aetatem duodeviginti annorum vel personarum quae habitualiter rationis usum imperfectum habent, quovis modo et quolibet instrumento a clerico patrata.
 
-**Canonical Rationale:** While 2021 SST Art. 6 n. 1° expressly extends DDF reservation for sixth-commandment sexual delicts to adults who habitually have an imperfect use of reason (`vel cum eo, qui habitualiter rationis usum imperfectum habet`), n. 2° (pornographic images) remained restricted solely to minors under age eighteen (`minorum infra aetatem duodeviginti annorum`). This generates a non-linear cross-instrument inclusion inversion (`SST ⊂ CCEO ⊂ CIC = VELM` on CSAM vs. `CCEO ⊂ SST = CIC ⊂ VELM` on sexual delicts), excluding clerical CSAM of cognitively impaired adults from DDF reservation and Art. 8 §3 prescription derogation. Harmonizing n. 2° with `CIC c. 1398 §1 n. 3°` and `2023 VELM Art. 1 §1 a) ***` restores monotonic coherence across all four papal safeguarding instruments.
+**Canonical Rationale:** While 2021 SST Art. 6 n. 1° expressly extends DDF reservation for sixth-commandment sexual delicts to adults who habitually have an imperfect use of reason ('vel cum eo, qui habitualiter rationis usum imperfectum habet'), n. 2° (pornographic images) remained restricted solely to minors under age eighteen ('minorum infra aetatem duodeviginti annorum'). As a result, clerical CSAM involving adults with habitual imperfect—or even totally absent—use of reason is covered by 2021 CIC c. 1398 §1 n. 3° and 2023 VELM Art. 1 §1 a) *** (and, for total lack of reason, 2023 CCEO c. 1453 §5 n. 3°), yet escapes DDF reservation and SST Art. 8 §3 prescription derogation. Adding 'vel personarum quae habitualiter rationis usum imperfectum habent' (and aligning 'libidinis vel lucri causa' to 'contra bonos mores') restores monotonic coherence across all four papal safeguarding instruments.
 
 - **Lean 4 Witness Theorem(s):** `CanonLaw.NoveltyStressTests.st1_witness_csam_habitual_imperfect_four_way_inversion`, `CanonLaw.NoveltyStressTests.st1_witness_csam_total_lack_sst_exclusion`, `CanonLaw.NoveltyStressTests.st1_sst_and_cceo_inclusion_inverts_across_offenses`, `CanonLaw.NoveltyStressTests.st1_sst_2021_csam_never_covers_any_adult`
 - **Lean 4 Patch / Invariant Theorem(s):** `CanonLaw.AmendmentDossierV2.proposal18_repairs_csam_habitual_imperfect_and_total_lack`, `CanonLaw.AmendmentDossierV2.proposal18_eliminates_csam_inversion_with_zero_regression`
-- **Zero-Regression Verification:** Strictly preserves cleric-only DDF reservation (`SST Art. 1 §1`), prior papal mandate for prelates (`Art. 1 §2`), sacramental seal inviolability (`CIC c. 983 §1` / `CCEO c. 733 §1`), and leaves all non-CSAM delicts invariant.
+- **Zero-Regression Verification:** Strictly preserves cleric-only DDF reservation (SST Art. 1 §1), prior papal mandate for prelates (Art. 1 §2), sacramental seal inviolability (CIC c. 983 §1 / CCEO c. 733 §1), and leaves all non-CSAM delicts invariant.
 
-### AP-4.2 (Proposal #19) — `CCEO c. 1440`: Harmonize Sole Surviving Purely Facultative Specific Delict (*Communicatio in Sacris*) While Preserving `CCEO c. 671`
+### AP-4.2 (Proposal #19) — `CCEO c. 1440`: Harmonize Sole Surviving Purely Facultative Specific Delict (Communicatio in Sacris) While Preserving CCEO c. 671
 
-- **Code:** `CCEO` | **Origin:** 1990 CCEO c. 1440 (untouched by 2023 *Vocare peccatores*) vs. mandatory 2021 CIC c. 1381
-- **Affected Clause:** `CCEO c. 1440`: `congrua poena puniri potest` -> `firmo praescripto can. 671, congrua poena puniatur`
+- **Code:** `CCEO` | **Origin:** 1990 CCEO c. 1440 (unamended by 2023 Vocare Peccatores) vs. 2021 CIC c. 1381 (Pascite Gregem Dei)
+- **Affected Reference:** `CCEO c. 1440 vs. 2021 CIC c. 1381`: `congrua poena puniri potest` -> `firmo praescripto can. 671, congrua poena puniatur`
 
 **Textus Vigens (Official Latin):**
 
@@ -395,16 +396,16 @@ Verbatim legislative drafts resolving the verified four-instrument CSAM inclusio
 
 > Can. 1440 - Qui normas iuris de communicatione in sacris violat, firmo praescripto can. 671, congrua poena puniatur.
 
-**Canonical Rationale:** Empirical scanning of all 68 post-reform delict canons (`36` CIC Book VI Part II `cc. 1364–1399` and `32` post-2023 CCEO Title XXVII `cc. 1436–1467`) proves that `35/35` specific CIC delicts and `31/32` CCEO delicts impose mandatory primary sanctions, leaving `CCEO c. 1440` as the sole surviving purely facultative specific delict (`puniri potest`) against mandatory `2021 CIC c. 1381` (`puniatur`). Updating `puniri potest` to `firmo praescripto can. 671, congrua poena puniatur` completes mandatory penal harmonization while expressly safeguarding Eastern ecumenical sacramental sharing (`CCEO c. 671 §§2–5`), *ferendae sententiae* discipline (`CCEO c. 1408`), and judicial moderation (`CCEO c. 1409 §1`).
+**Canonical Rationale:** Full-corpus empirical scanning of all 36 canons of 2021 CIC Book VI Part II (cc. 1364–1399) and all 32 canons of post-2023 CCEO Title XXVII (cc. 1436–1467) proves that 35/35 specific CIC delicts and 31/32 CCEO delicts carry a mandatory primary sanction ('puniatur' / 'incurrit' / 'deponatur'), leaving CCEO c. 1440 as the lone surviving purely facultative specific delict after Vocare Peccatores. Updating 'puniri potest' to 'firmo praescripto can. 671, congrua poena puniatur' aligns mandatory penal drafting with CIC c. 1381 while expressly protecting all Eastern ecumenical pastoral sharing provisions of CCEO c. 671 §§2–5 and preserving CCEO c. 1408 (ferendae sententiae) and c. 1409 §1 (judicial moderation).
 
 - **Lean 4 Witness Theorem(s):** `CanonLaw.NoveltyStressTests.st2_penal_discretion_exact_counts_68_canons`, `CanonLaw.NoveltyStressTests.st2_communicatio_in_sacris_mandatory_vs_facultative_split`
 - **Lean 4 Patch / Invariant Theorem(s):** `CanonLaw.AmendmentDossierV2.proposal19_eliminates_sole_facultative_cceo_delict`, `CanonLaw.AmendmentDossierV2.proposal19_preserves_cceo_c671_and_other_canons`
-- **Zero-Regression Verification:** Expressly safeguards lawful Eastern ecumenical sacramental sharing (`CCEO c. 671 §§2–5`), preserves *ferendae sententiae* discipline (`CCEO c. 1408`) and judicial moderation (`c. 1409 §1`), and leaves all other 31 CCEO Title XXVII canons untouched.
+- **Zero-Regression Verification:** Expressly safeguards lawful Eastern ecumenical sacramental sharing (CCEO c. 671 §§2–5), preserves ferendae sententiae discipline (CCEO c. 1408) and judicial moderation (c. 1409 §1), and leaves all other 31 CCEO Title XXVII canons untouched.
 
-### AP-4.3 (Proposal #20) — `2021 CIC c. 1382 §1`: Align Secondary Clerical Sanction on Eucharistic Profanation with Mandatory `2023 CCEO c. 1442 §1`
+### AP-4.3 (Proposal #20) — `2021 CIC c. 1382 §1`: Align Secondary Clerical Sanction on Eucharistic Profanation with Mandatory 2023 CCEO c. 1442 §1
 
-- **Code:** `CIC` | **Origin:** 2021 CIC c. 1382 §1 (*Pascite gregem Dei*) vs. 2023 CCEO c. 1442 §1 (*Vocare peccatores* Art. 12)
-- **Affected Clause:** `CIC c. 1382 §1`: `clericus praeterea alia poena, non exclusa dimissione e statu clericali, puniri potest` -> `clericus praeterea, pro delicti gravitate, alia poena, non exclusa dimissione e statu clericali, puniatur`
+- **Code:** `CIC` | **Origin:** 2021 CIC c. 1382 §1 (Pascite Gregem Dei) vs. 2023 CCEO c. 1442 §1 (Vocare Peccatores Art. 12)
+- **Affected Reference:** `2021 CIC c. 1382 §1 vs. 2023 CCEO c. 1442 §1`: `clericus praeterea alia poena, non exclusa dimissione e statu clericali, puniri potest` -> `clericus praeterea, pro delicti gravitate, alia poena, non exclusa dimissione e statu clericali, puniatur`
 
 **Textus Vigens (Official Latin):**
 
@@ -414,16 +415,16 @@ Verbatim legislative drafts resolving the verified four-instrument CSAM inclusio
 
 > Can. 1382 - § 1. Qui species consecratas abicit aut in sacrilegum finem abducit vel retinet, in excommunicationem latae sententiae Sedi Apostolicae reservatam incurrit; clericus praeterea, pro delicti gravitate, alia poena, non exclusa dimissione e statu clericali, puniatur.
 
-**Canonical Rationale:** Art. 12 of 2023 *Vocare peccatores* drafted `CCEO c. 1442 §1` with a single mandatory governing verb covering both major excommunication and additional clerical sanctions (`excommunicatione maiore puniatur et, si clericus est, etiam aliis poenis non exclusa depositione`), whereas `2021 CIC c. 1382 §1` retained facultative `puniri potest` for the secondary clerical penalty—contrasting with both `2023 CCEO c. 1442 §1` and `CIC c. 1382 §2` (`pro gravitate delicti puniatur`). Adopting `pro delicti gravitate ... puniatur` restores dual-code parity while retaining `c. 1344` judicial proportionality.
+**Canonical Rationale:** In 2023, Art. 12 of Vocare Peccatores drafted CCEO c. 1442 §1 with a single mandatory governing verb ('excommunicatione maiore puniatur et, si clericus est, etiam aliis poenis non exclusa depositione'), whereas 2021 CIC c. 1382 §1 retained pre-2021 facultative 'puniri potest' for the secondary clerical sanction—contrasting both with 2023 CCEO c. 1442 §1 and with CIC c. 1382 §2 ('pro gravitate delicti puniatur'). Replacing 'puniri potest' with 'pro delicti gravitate ... puniatur' harmonizes clerical accountability for Eucharistic desecration across both Codes while leaving c. 1344 judicial moderation fully intact.
 
 - **Lean 4 Witness Theorem(s):** `CanonLaw.NoveltyStressTests.st2_eucharistic_profanation_reversed_clerical_addon_split`, `CanonLaw.NoveltyStressTests.st2_penal_discretion_exact_counts_68_canons`
 - **Lean 4 Patch / Invariant Theorem(s):** `CanonLaw.AmendmentDossierV2.proposal20_harmonizes_eucharistic_profanation_clerical_addon`, `CanonLaw.AmendmentDossierV2.proposal20_leaves_other_cic_canons_unchanged`
-- **Zero-Regression Verification:** Preserves Apostolic-See-reserved *latae sententiae* excommunication (`c. 1382 §1`), judicial proportionality (`c. 1344`), and leaves all other 35 CIC Book VI Part II canons unchanged.
+- **Zero-Regression Verification:** Preserves Apostolic-See-reserved latae sententiae excommunication (c. 1382 §1), judicial proportionality (c. 1344), and leaves all other 35 CIC Book VI Part II canons completely unchanged.
 
-### AP-4.4 (Proposal #21) — `2021 CIC c. 1362 §1 n. 2°` & `2023 CCEO c. 1152 §2 n. 2°`: Close `2023 VELM Art. 6 f)` Lay-Moderator & Non-Cleric Minor-Abuse Pre-Majority Prescription Trap
+### AP-4.4 (Proposal #21) — `2021 CIC c. 1362 §1 n. 2° & 2023 CCEO c. 1152 §2 n. 2° (bridged to 2023 VELM Art. 6 f) & SST Art. 8 §2)`: Close 2023 VELM Art. 6 f) Lay-Moderator & Non-Cleric Minor-Abuse Pre-Majority Prescription Trap
 
-- **Code:** `BOTH` (`CIC` + `CCEO`, bridged to `2023 VELM Art. 6 f)` & `2021 SST Art. 8 §2`)
-- **Affected Clause:** Moves minor-abuse delicts committed under `CIC c. 1398 §2` / `CCEO c. 1453 §7` (expressly including lay moderators of international associations under `2023 VELM Art. 6 f)`) from the 7-year delict-date tier to the 20-year tier running from victim age 18, and repairs `2021 SST Art. 8 §2`'s stale `can. 1152 § 3 CCEO` pointer to `can. 1152 § 4 CCEO`.
+- **Code:** `BOTH` | **Origin:** 2023 Permanent Vos Estis Lux Mundi Art. 6 f) (Mar 25, 2023) colliding with 2021 CIC c. 1362 §1 n. 2° & 2023 CCEO c. 1152 §2 n. 2°
+- **Affected Reference:** `CIC c. 1362 §1 n. 2° & CCEO c. 1152 §2 n. 2° (× 2023 VELM Art. 6 f) & SST Art. 8 §2)`: `c. 1398 §2 / c. 1453 §7 minor abuse under 7-year delict-date prescription (plus SST Art. 8 §2 stale pointer 'can. 1152 § 3 CCEO')` -> `20-year prescription running from victim's 18th birthday for all minor-abuse actions under c. 1398 §2 / c. 1453 §7 including 2023 VELM Art. 6 f) lay moderators (and SST Art. 8 §2 updated to 'can. 1152 § 4 CCEO')`
 
 **Textus Vigens (Official Latin):**
 
@@ -433,11 +434,93 @@ Verbatim legislative drafts resolving the verified four-instrument CSAM inclusio
 
 > CIC c. 1362 § 1 n. 2°: firmo praescripto n. 1, de actione ob delicta de quibus in cann. 1376, 1377, 1378, 1393, § 1, 1394, 1395, 1397 necnon in can. 1398, § 2 quoad delicta cum adultis, quae septennio praescribitur; de actione vero ob delicta de quibus in can. 1398, § 1 atque in can. 1398, § 2 cum minore commissa—inclusis Moderatoribus laicis de quibus in Litteris Apostolicis 'Vos estis lux mundi' art. 6, f)—quae viginti annorum spatio praescribitur, decurrente a die quo minor duodevicesimum aetatis annum explevit; [CCEO c. 1152 § 2 n. 2°: mutatis mutandis pro can. 1453, § 7 quoad delicta cum minore commissa, atque in Normis SST art. 8, § 2 pro 'can. 1152 § 3 CCEO' legatur 'can. 1152 § 4 CCEO'].
 
-**Canonical Rationale:** Permanent *Vos Estis Lux Mundi* (March 25, 2023) Art. 6 f) newly brought lay moderators of international associations of the faithful under Title II accountability. Because `2021 SST Art. 6` and `Art. 8 §2` apply strictly to clerics, substantiated minor abuse by a lay moderator or non-clerical religious remains governed by `CIC c. 1362 §1 n. 2°` (`c. 1398 §2`) and `CCEO c. 1152 §2 n. 2°` (`c. 1453 §7`)—a 7-year clock from the date of the delict. Z3 optimization proves the exact upper boundary: for every minor victim aged `≤ 10` (maximum witness: age 10 + 7 yr = age 17 < 18), the penal action expires prior to legal adulthood while an identical clerical delict remains active until age 38. Amending `CIC c. 1362 §1 n. 2°` and `CCEO c. 1152 §2 n. 2°` directly (complementing `AP-2.4` and updating `SST Art. 8 §2`'s shifted `can. 1152 § 3 CCEO` reference to `§ 4`) eliminates pre-majority prescription universally across all institutional roles.
+**Canonical Rationale:** On March 25, 2023, permanent Vos Estis Lux Mundi Art. 6 f) expanded Title II accountability to lay faithful serving as Moderators of international associations of the faithful recognized or erected by the Apostolic See. Yet because 2021 SST Art. 6 and Art. 8 §2 govern clerics exclusively, substantiated minor abuse by a VELM Art. 6 f) lay moderator (or non-clerical religious) falls into CIC c. 1398 §2 / CCEO c. 1453 §7 with a 7-year clock running from the date of the delict. Z3 optimization proves the exact boundary: for every victim aged 10 or younger (witness: age 10 -> expires at age 17 < 18), criminal action prescribes prior to legal majority. Amending CIC c. 1362 §1 n. 2° and CCEO c. 1152 §2 n. 2° directly (complementing AP-2.4 and updating SST Art. 8 §2's shifted 'can. 1152 § 3 CCEO' citation to '§ 4' post-Vocare Art. 23) guarantees every minor victim the same 20-year-from-age-18 window regardless of whether the institutional leader is ordained or lay.
 
 - **Lean 4 Witness Theorem(s):** `CanonLaw.NoveltyStressTests.st1_witness_lay_moderator_pre_majority_prescription_trap`, `CanonLaw.NoveltyStressTests.st1_noncleric_seven_year_clock_expires_before_18`, `CanonLaw.VosEstisLuxMundi.velm_2023_lay_moderator_accountability_and_prescription_gap`, `CanonLaw.VosEstisLuxMundi.lay_moderator_minor_abuse_expires_before_adulthood_while_cleric_active`
 - **Lean 4 Patch / Invariant Theorem(s):** `CanonLaw.AmendmentDossierV2.proposal21_repairs_lay_moderator_max_pre18_witness`, `CanonLaw.AmendmentDossierV2.proposal21_universal_no_pre_majority_expiry_and_zero_regression`
-- **Zero-Regression Verification:** Preserves absolute sacramental seal inviolability (`VELM Art. 3 §1` / `CIC c. 983 §1` / `CCEO c. 733 §1`), clerical-only dismissal boundaries, and adult-delict prescription windows (`v2_patches_preserve_all_universal_safety_floors`).
+- **Zero-Regression Verification:** Preserves absolute sacramental seal inviolability (VELM Art. 3 §1 / CIC c. 983 §1 / CCEO c. 733 §1), preserves clerical-only dismissal boundaries, and leaves adult-delict prescription windows strictly invariant.
+
+---
+
+## Tier 5 (Proposals #22–#25) — Non-Penal Governance & Dispensation Harmonization (4 Proposals)
+
+Verbatim legislative drafts resolving four verified non-penal cross-code and intra-code defects certified in CanonLaw.NonPenalBlindAudit: the eparchial-right monastery/order perpetual-vow casus perplexus deadlock (CCEO cc. 795, 797), the internal Latin Code friction between CIC cc. 1047 §3 and 1048 on occult attempted marriage, the occult ordination impediment reservation and exercise asymmetry (CCEO cc. 763, 767, preserving c. 767 §2 Patriarchal territorial power), and the orthogonal two-way diocesan/eparchial taxation validity flip (CIC c. 1263 & CCEO c. 1012 §1, preserving Divine Liturgy offering immunity and CCEO c. 934).
+
+### AP-5.1 (Proposal #22) — `CCEO cc. 795 §§1–2, 797 §1`: Close Eparchial-Right Monastery and Order Perpetual-Vow Casus Perplexus Deadlock
+
+- **Code:** `CCEO` | **Origin:** 1990 CCEO cc. 795 §1 n. 2°, 795 §2, 797 §1 vs. 1983 CIC cc. 1078 §§1–2, 1080 §1
+- **Affected Reference:** `CCEO cc. 795 §1 n. 2°, 795 §2, 797 §1`: `nisi agitur de congregationibus iuris eparchialis (barring eparchial-right monasteries and orders across ordinary, Patriarchal, and casus perplexus channels)` -> `nisi agitur de institutis religiosis iuris eparchialis (unlocking ordinary local, Patriarchal, and casus perplexus dispensation while keeping pontifical-right vows reserved)`
+
+**Textus Vigens (Official Latin):**
+
+> Can. 795 - § 1. ... 2° voti publici perpetui castitatis in instituto religioso emissi, nisi agitur de congregationibus iuris eparchialis; ... § 2. Dispensatio ab his impedimentis reservatur Sedi Apostolicae; Patriarcha vero dispensare potest ab impedimentis coniugicidii et voti publici perpetui castitatis in congregationibus cuiusvis condicionis iuridicae emissi. [Can. 797 - § 1. ... potestatem dispensandi ab omnibus impedimentis, eis exceptis, de quibus in can. 795, § 1, nn. 1 et 2, habent Hierarcha loci et, dummodo casus sit occultus, omnes, de quibus in can. 796, § 2, servatis condicionibus ibidem praescriptis.]
+
+**Textus Emendatus Propositus:**
+
+> Can. 795 - § 1. ... 2° voti publici perpetui castitatis in instituto religioso emissi, nisi agitur de institutis religiosis iuris eparchialis; ... § 2. Dispensatio ab his impedimentis reservatur Sedi Apostolicae; Patriarcha vero dispensare potest ab impedimentis coniugicidii et voti publici perpetui castitatis in institutis religiosis iuris eparchialis necnon in congregationibus cuiusvis condicionis iuridicae emissi. [Can. 797 - § 1. ... potestatem dispensandi ab omnibus impedimentis, eis exceptis, de quibus in can. 795, § 1, nn. 1 et 2—salva exceptione ibidem statuta pro institutis religiosis iuris eparchialis—habent Hierarcha loci et, dummodo casus sit occultus, omnes, de quibus in can. 796, § 2, servatis condicionibus ibidem praescriptis.]
+
+**Canonical Rationale:** Under CIC c. 1078 §2 n. 1° and c. 1080 §1, only a public perpetual vow of chastity professed in a religious institute of pontifical right is reserved to the Apostolic See; diocesan-right vows (whether monastic, order, or congregational) remain dispensable by the Local Ordinary both ordinarily and in casus perplexus. By contrast, CCEO c. 795 §1 n. 2° carved out exclusively 'congregationibus iuris eparchialis', while c. 795 §2 limited Patriarchal dispensation to congregations and c. 797 §1 excluded all c. 795 §1 nn. 1–2 vows. Consequently, a perpetual vow in an eparchial-right monastery or order is deadlocked into Apostolic-See-only reservation even when wedding preparations are complete and grave harm threatens. Replacing 'congregationibus iuris eparchialis' with 'institutis religiosis iuris eparchialis' eliminates DISP-05 across all three channels while leaving pontifical-right vows, Patriarchal congregation authority, and sacred-order / direct-line consanguinity bars untouched.
+
+- **Lean 4 Witness Theorem(s):** `CanonLaw.NonPenalBlindAudit.disp05_eparchial_monastery_vow_casus_perplexus_deadlock`
+- **Lean 4 Patch / Invariant Theorem(s):** `CanonLaw.AmendmentDossierV3.proposal22_repairs_eparchial_monastery_vow_deadlock`, `CanonLaw.AmendmentDossierV3.proposal22_universal_zero_regression_and_pontifical_reservation`
+- **Zero-Regression Verification:** Strictly preserves Apostolic See reservation over pontifical-right monasteries/orders, preserves Patriarchal authority over patriarchal and pontifical congregations, and leaves sacred-order and consanguinity bars (CCEO cc. 795 §3, 796 §1) completely invariant.
+
+### AP-5.2 (Proposal #23) — `CIC c. 1048 (aligned with CIC c. 1047 §§3–4)`: Eliminate Internal CIC cc. 1047 §3 / 1048 Drafting Contradiction on Occult Attempted Marriage
+
+- **Code:** `CIC` | **Origin:** 1983 CIC codification redaction discrepancy between c. 1047 §3 and c. 1048
+- **Affected Reference:** `CIC c. 1048 vs. CIC c. 1047 §§3–4`: `de irregularitatibus agatur de quibus in can. 1041, nn. 3 et 4, Paenitentiaria` -> `de irregularitate agatur de qua in can. 1041, n. 4, Paenitentiaria`
+
+**Textus Vigens (Official Latin):**
+
+> Can. 1048 — In casibus occultis urgentioribus, si adiri nequeat Ordinarius aut cum de irregularitatibus agatur de quibus in can. 1041, nn. 3 et 4, Paenitentiaria, et si periculum immineat gravis damni aut infamiae, potest qui irregularitate ab ordine exercendo impeditur eundem exercere, firmo tamen manente onere quam primum recurrendi ad Ordinarium aut Paenitentiariam, reticito nomine et per confessarium.
+
+**Textus Emendatus Propositus:**
+
+> Can. 1048 — In casibus occultis urgentioribus, si adiri nequeat Ordinarius aut cum de irregularitate agatur de qua in can. 1041, n. 4, Paenitentiaria, et si periculum immineat gravis damni aut infamiae, potest qui irregularitate ab ordine exercendo impeditur eundem exercere, firmo tamen manente onere quam primum recurrendi ad Ordinarium aut Paenitentiariam, reticito nomine et per confessarium.
+
+**Canonical Rationale:** During the 1983 CIC drafting revisions, c. 1047 §3 restricted Apostolic See reservation of the exercise-of-orders irregularity for attempted marriage (c. 1041 n. 3°) to public cases only ('in casibus publicis tantum'), leaving occult n. 3° cases within the Ordinary's competence under c. 1047 §4 while keeping voluntary homicide and procured abortion (n. 4°) reserved even in occult cases. However, c. 1048 retained the earlier draft's 'nn. 3 et 4' pointer to the Apostolic Penitentiary, generating a direct intra-code routing contradiction (DISP-03). Narrowing the Penitentiary clause in c. 1048 to 'de irregularitate ... de qua in can. 1041, n. 4' brings c. 1048 into 100% alignment with c. 1047 §§3–4 across all six causes while preserving the urgent occult self-exercise safety rule and mandatory recourse obligation.
+
+- **Lean 4 Witness Theorem(s):** `CanonLaw.NonPenalBlindAudit.disp03_cic1047_vs_1048_friction_and_confessor_split`
+- **Lean 4 Patch / Invariant Theorem(s):** `CanonLaw.AmendmentDossierV3.proposal23_repairs_cic1047_vs_1048_occult_attempted_marriage_friction`, `CanonLaw.AmendmentDossierV3.proposal23_universal_penitentiary_alignment_and_zero_regression`
+- **Zero-Regression Verification:** Strictly preserves Apostolic Penitentiary reservation over occult voluntary homicide and abortion (c. 1041 n. 4°), preserves urgent occult exercise protection against grave harm or infamy, and leaves c. 1049 homicide-omission invalidity rules untouched.
+
+### AP-5.3 (Proposal #24) — `CCEO cc. 763 n. 2°, 767 §1 n. 2° (preserving c. 767 §2)`: Align Occult Apostasy/Heresy/Schism and Attempted-Marriage Ordination Impediments with CIC While Preserving CCEO c. 767 §2
+
+- **Code:** `CCEO` | **Origin:** 1990 CCEO cc. 763 n. 2°, 767 §1 n. 2° vs. 1983 CIC cc. 1044 §1 n. 2°, 1047 §§2–4
+- **Affected Reference:** `CCEO cc. 763 n. 2°, 767 §1 n. 2°`: `unqualified nn. 2 - 6 (c. 763) and nn. 2 - 4 (c. 767 §1) without 'si delictum est publicum' on nn. 2–3` -> `publicity qualification on n. 2° (c. 763) and nn. 2–3 (c. 767 §1), keeping n. 4° reserved even when occult and c. 767 §2 unchanged`
+
+**Textus Vigens (Official Latin):**
+
+> Can. 763 - Ab exercendis ordinibus sacris est impeditus: ... 2° qui delicta vel actus commisit, de quibus in can. 762, § 1, nn. 2 - 6; ... [Can. 767 - § 1. Episcopus eparchialis vel Hierarcha instituti vitae consecratae potest sibi subditos dispensare ab impedimentis suscipiendi vel exercendi ordines sacros sequentibus exceptis: 1° si factum, quo impedimentum innititur, ad forum iudiciale deductum est; 2° ab impedimentis, de quibus in can. 762, § 1, nn. 2 - 4.]
+
+**Textus Emendatus Propositus:**
+
+> Can. 763 - Ab exercendis ordinibus sacris est impeditus: ... 2° qui delictum commisit, de quo in can. 762, § 1, n. 2, si delictum est publicum, necnon qui delicta vel actus commisit, de quibus in can. 762, § 1, nn. 3 - 6; ... [Can. 767 - § 1. ... 2° ab impedimentis, de quibus in can. 762, § 1, nn. 2 et 3, si delictum est publicum, atque de quo in eodem canone, § 1, n. 4, etiam in casibus occultis. (§ 2 immutata manet.)]
+
+**Canonical Rationale:** Under CIC c. 1044 §1 n. 2° and c. 1047 §§2–4, occult apostasy, heresy, or schism does not create an exercise irregularity, and both occult n. 2° and occult attempted marriage (n. 3°) are dispensable locally by the Ordinary. Because CCEO c. 763 n. 2° and c. 767 §1 n. 2° omitted the 'si delictum est publicum' qualification, Eastern clerics face an occult exercise impediment (DISP-02) and Eastern Eparchial Bishops outside patriarchal territory must escalate occult nn. 2–3 dispensations to the Apostolic See (DISP-01). Inserting the publicity threshold into cc. 763 n. 2° and 767 §1 n. 2° achieves universal 24/24 diaspora parity with CIC c. 1047 while leaving CCEO c. 767 §2 completely untouched, strictly preserving Patriarchal dispensation authority inside patriarchal territory over public nn. 2–3, voluntary homicide/abortion (public or occult), and judicial-forum cases.
+
+- **Lean 4 Witness Theorem(s):** `CanonLaw.NonPenalBlindAudit.disp01_occult_ordination_reservation_flip`, `CanonLaw.NonPenalBlindAudit.disp02_occult_apostasy_exercise_asymmetry`
+- **Lean 4 Patch / Invariant Theorem(s):** `CanonLaw.AmendmentDossierV3.proposal24_repairs_occult_ordination_reservation_and_exercise_asymmetry`, `CanonLaw.AmendmentDossierV3.proposal24_universal_diaspora_parity_and_patriarchal_preservation`
+- **Zero-Regression Verification:** Strictly preserves CCEO c. 767 §2 Patriarchal territorial dispensation power (including over homicide/abortion and judicial-forum facts), preserves CCEO c. 767 §3 confessor urgent dispensation, and leaves CCEO c. 768 homicide-omission invalidity invariant.
+
+### AP-5.4 (Proposal #25) — `CIC c. 1263 & CCEO c. 1012 §1`: Harmonize Orthogonal Two-Way Diocesan/Eparchial Taxation Validity Flip While Preserving Stipend Immunity and CCEO c. 934
+
+- **Code:** `BOTH` | **Origin:** 1983 CIC c. 1263 (consultative dual councils) vs. 1990 CCEO c. 1012 §1 (binding finance consent, omitting presbyteral council)
+- **Affected Reference:** `CIC c. 1263 & CCEO c. 1012 §1`: `CIC 'auditis' dual councils without Mass-stipend bar vs. CCEO 'de consensu' finance council alone without presbyteral council` -> `Binding finance-council consent ('de consensu consilii a rebus oeconomicis'), mandatory presbyteral-council hearing ('audito consilio presbyterali'), and categorical Mass / Divine Liturgy stipend immunity in BOTH Codes`
+
+**Textus Vigens (Official Latin):**
+
+> CIC c. 1263: Ius est Episcopo dioecesano, auditis consilio a rebus oeconomicis et consilio presbyterali, pro dioecesis necessitatibus, personis iuridicis publicis suo regimini subiectis moderatum tributum, earum redditibus proportionatum, imponendi; ... [CCEO c. 1012 § 1: Ius est Episcopo eparchiali, quatenus hoc necessarium est ad bonum eparchiae, de consensu consilii a rebus oeconomicis imponendi personis iuridicis sibi subditis tributa uniuscuiusque personae reditibus proportionata; nullum vero tributum imponi potest super oblationibus receptis occasione celebrationis Divinae Liturgiae.]
+
+**Textus Emendatus Propositus:**
+
+> CIC c. 1263: Ius est Episcopo dioecesano, de consensu consilii a rebus oeconomicis et audito consilio presbyterali, pro dioecesis necessitatibus, personis iuridicis publicis suo regimini subiectis moderatum tributum, earum redditibus proportionatum, imponendi; nullum vero tributum imponi potest super stipibus occasione celebrationis Missae oblatis; ... [CCEO c. 1012 § 1: Ius est Episcopo eparchiali, quatenus hoc necessarium est ad bonum eparchiae, de consensu consilii a rebus oeconomicis et audito consilio presbyterali, imponendi personis iuridicis sibi subditis tributa uniuscuiusque personae reditibus proportionata; nullum vero tributum imponi potest super oblationibus receptis occasione celebrationis Divinae Liturgiae.]
+
+**Canonical Rationale:** Comparative SMT auditing of non-penal governance validity rules proves that CIC c. 1263 and CCEO c. 1012 §1 flip validity in BOTH directions (GOV-01): CIC requires only consultation ('auditis') of both the finance council and presbyteral council, whereas CCEO requires binding consent ('de consensu') of the finance council and protects Divine Liturgy offerings yet omits the presbyteral council entirely. Harmonizing both canons upward to adopt the strongest safeguard of each Code—binding finance-council consent, mandatory presbyteral-council consultation, and categorical immunity of Eucharistic offerings—eliminates both directions of the validity flip across all 16 Boolean states, leaves CCEO c. 1012 §2 (particular-law governance of physical-person taxation) intact, and preserves all Eastern synodal consultation protections of CCEO c. 934.
+
+- **Lean 4 Witness Theorem(s):** `CanonLaw.NonPenalBlindAudit.gov01_taxation_orthogonal_two_way_validity_flip`
+- **Lean 4 Patch / Invariant Theorem(s):** `CanonLaw.AmendmentDossierV3.proposal25_repairs_taxation_orthogonal_two_way_validity_flip`, `CanonLaw.AmendmentDossierV3.proposal25_universal_dual_code_taxation_parity_and_safeguards`
+- **Zero-Regression Verification:** Strictly preserves CCEO c. 1012 §1 Divine Liturgy offering immunity (extended reciprocally to Latin Mass stipends), preserves CCEO c. 1012 §2 particular-law autonomy, and leaves CCEO c. 934 synodal consultation safeguards and all four non-penal safety floors (SAFE-01 through SAFE-04) intact.
 
 ---
 
@@ -472,7 +555,7 @@ Verified against live `vatican.va` Latin code files (`CanonLaw.FullCorpusAudit.v
 
 ## Section V — Explicit Non-Amendment Ledger: Preserved Intentional Eastern Canonical Traditions
 
-Consistent with Vatican II's *Orientalium Ecclesiarum* and the stated principles of the 1990 CCEO and 2023 *Vocare Peccatores*, the following twelve distinctive Eastern Catholic institutions are **intentionally excluded** from legislative harmonization. `CanonLaw.AmendmentDossier` proves mechanically that zero proposals in Parts I–III modify any canon below.
+Consistent with Vatican II's *Orientalium Ecclesiarum* and the stated principles of the 1990 CCEO and 2023 *Vocare Peccatores*, the following twelve distinctive Eastern Catholic institutions are **intentionally excluded** from legislative harmonization. `CanonLaw.AmendmentDossier`, `CanonLaw.AmendmentDossierV2`, and `CanonLaw.AmendmentDossierV3` prove mechanically that zero proposals across all five tiers (Proposals `#1–#25`) modify any canon below.
 
 | ID | CCEO Canon(s) | Preserved Eastern Institution | Verified Lean Reference |
 | :--- | :--- | :--- | :--- |
