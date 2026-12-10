@@ -1,19 +1,20 @@
 #!/opt/homebrew/bin/python3
 """
 Unified Single-Source Deterministic Generator for the Machine-Readable JCD Canonist
-Amendment Proposal Dossier (28 Legislative Proposals Across 6 Tiers).
+Amendment Proposal Dossier (30 Legislative Proposals Across 7 Tiers).
 
 Emits bit-for-bit reproducible outputs (zero timestamps, fixed canonical ordering):
-  1. dossier/amendment_proposals.json  (schema_version 1.4.0, 28 proposals)
-  2. dossier/AMENDMENT_PROPOSALS.md    (full 28-proposal Latin/English dossier)
+  1. dossier/amendment_proposals.json  (schema_version 1.5.0, 30 proposals, 39 web lags)
+  2. dossier/AMENDMENT_PROPOSALS.md    (full 30-proposal Latin/English dossier)
 
-This generator verifies—and NEVER overwrites—the four Lean 4 certificate modules
+This generator verifies—and NEVER overwrites—the five Lean 4 certificate modules
 (`CanonLaw/AmendmentDossier.lean`, `CanonLaw/AmendmentDossierV2.lean`,
-`CanonLaw/AmendmentDossierV3.lean`, and `CanonLaw/AmendmentDossierV4.lean`).
-Before writing any artifact, it cross-checks 100% of cited Lean witness, patch,
-and safety-floor theorems against the actual Lean modules in `CanonLaw/` and reads
-the live deduplicated `vatican.va` edition-lag ledger (38 unique canons across 18
-checkpoints) directly from `tools/crossref_audit_report.json`.
+`CanonLaw/AmendmentDossierV3.lean`, `CanonLaw/AmendmentDossierV4.lean`, and
+`CanonLaw/AmendmentDossierV5.lean`). Before writing any artifact, it cross-checks
+100% of cited Lean witness, patch, and safety-floor theorems against the actual
+Lean modules in `CanonLaw/` and reads the live deduplicated `vatican.va` edition-lag
+ledger (39 unique canons across 19 checkpoints) directly from
+`tools/crossref_audit_report.json` and `tools/sacraments_teaching_temporal_report.json`.
 """
 
 import hashlib
@@ -30,7 +31,7 @@ TOOLS_DIR = os.path.join(REPO_ROOT, "tools")
 
 
 # =============================================================================
-# LEGISLATIVE AMENDMENT PROPOSALS (28 PROPOSALS ACROSS 6 TIERS)
+# LEGISLATIVE AMENDMENT PROPOSALS (30 PROPOSALS ACROSS 7 TIERS)
 # Every Textus Vigens verified verbatim against official Vatican Latin texts.
 # =============================================================================
 
@@ -1548,6 +1549,123 @@ PROPOSALS: List[Dict[str, Any]] = [
         ],
         "zero_regression_note": "Strictly excludes secular institutes (CCEO c. 568, matching CIC c. 729), preserves immediate Eastern authority confirmation (Eparchial Bishop / Patriarch / Apostolic See), preserves Eastern monastic traditions (CCEO cc. 491, 493), and preserves mental-incapacity protection (CCEO c. 547 §3).",
     },
+    # -------------------------------------------------------------------------
+    # TIER 7: SACRAMENTS & TEMPORAL GOODS FINAL HARMONIZATION (2 PROPOSALS)
+    # Proposals #29–#30 certified in CanonLaw.AmendmentDossierV5
+    # -------------------------------------------------------------------------
+    {
+        "id": "AP-7.1",
+        "proposal_number": 29,
+        "tier": "tier7_sacraments_temporal_final",
+        "tier_label": "Tier 7 — Sacraments & Temporal Goods Final Harmonization",
+        "code": "CIC",
+        "canon_ref": "2022 CIC c. 1308 §§1, 4 (aligned with 2022 CCEO c. 1052 §§1, 6)",
+        "primary_canon_num": 1308,
+        "secondary_canon_nums": [1052],
+        "title": "Harmonize Post-2022 Competentias Art. 9 Clerical Religious Superior Mass-Reduction Competence With Anti-Subdelegation Guard",
+        "defect_kind": "post_2022_competentias_art9_religious_superior_split",
+        "origin_reform": "Competentias quasdam decernere Art. 9 (Feb 11, 2022) revising CIC c. 1308 §§1, 4 vs. CCEO c. 1052 §§1, 6",
+        "affected_crossrefs": [
+            {
+                "source": "2022 CIC c. 1308 §§1, 4 vs. 2022 CCEO c. 1052 §§1, 6",
+                "stale_target": "supremo Moderatori instituti vitae consecratae vel societatis vitae apostolicae clericalium (barring provincial Major Superiors)",
+                "restored_target": "Superiori maiori instituti vitae consecratae vel societatis vitae apostolicae clericalium, omni subdelegatione exclusa (matching 2022 CCEO c. 1052 §§1, 6)",
+                "broken_structural_item": False,
+                "drift_effect": "Following 2022 Competentias quasdam decernere Art. 9, a provincial Major Superior of an Eastern clerical institute may reduce Divine Liturgy obligations (2022 CCEO c. 1052 §1), whereas a Latin provincial Major Superior cannot reduce Mass obligations (2022 CIC c. 1308 §§1, 4 restricts reduction to the Supreme Moderator alone).",
+            }
+        ],
+        "textus_vigens": (
+            "Can. 1308 — § 1. Reductio onerum Missarum, ex iusta tantum et necessaria causa "
+            "facienda, reservatur Episcopo dioecesano et supremo Moderatori instituti vitae "
+            "consecratae vel societatis vitae apostolicae clericalium. ... § 4. Iisdem "
+            "facultatibus, de quibus in §§ 2 et 3, gaudet supremus Moderator instituti vitae "
+            "consecratae vel societatis vitae apostolicae clericalium."
+        ),
+        "textus_emendatus": (
+            "Can. 1308 — § 1. Reductio onerum Missarum, ex iusta tantum et necessaria causa "
+            "facienda, reservatur Episcopo dioecesano et Superiori maiori instituti vitae "
+            "consecratae vel societatis vitae apostolicae clericalium, omni subdelegatione "
+            "exclusa. ... § 4. Iisdem facultatibus, de quibus in §§ 2 et 3, gaudet Superior "
+            "maior instituti vitae consecratae vel societatis vitae apostolicae clericalium, "
+            "omni subdelegatione exclusa."
+        ),
+        "jcd_rationale": (
+            "Article 9 of the 2022 motu proprio Competentias quasdam decernere decentralized the "
+            "reduction of Mass and Divine Liturgy obligations from the Apostolic See to local "
+            "bishops and religious superiors across both Codes. Yet the twin promulgated texts "
+            "diverged on superior rank (TEMP-02): 2022 CIC c. 1308 §§1, 4 empowered strictly the "
+            "'supremus Moderator' (excluding provincial Major Superiors of large international "
+            "clerical institutes), whereas 2022 CCEO c. 1052 §1 empowered any 'Superior Maior' "
+            "paired with c. 1052 §6's explicit anti-subdelegation guard ('omni subdelegatione "
+            "exclusa'). Harmonizing CIC c. 1308 §§1, 4 to 'Superiori maiori ..., omni "
+            "subdelegatione exclusa' removes the post-2022 decentralization asymmetry while "
+            "preserving Diocesan Bishop authority, the mandatory 'ex iusta tantum et necessaria "
+            "causa' requirement, local-superior exclusion, and the imprescriptibility of Mass "
+            "obligations (CIC c. 199 n. 5° / CCEO c. 1542 n. 5°)."
+        ),
+        "witness_theorems": [
+            {"module": "CanonLaw.FinalBooksBlindAudit", "name": "temp02_competentias_2022_mass_reduction_superior_split"},
+        ],
+        "patch_theorems": [
+            {"module": "CanonLaw.AmendmentDossierV5", "name": "proposal29_repairs_competentias_2022_superior_split"},
+            {"module": "CanonLaw.AmendmentDossierV5", "name": "proposal29_universal_mass_reduction_parity_and_safeguards"},
+        ],
+        "zero_regression_note": "Strictly preserves Diocesan/Eparchial Bishop reduction authority, preserves local-superior exclusion and mandatory 'ex iusta tantum et necessaria causa', adopts CCEO c. 1052 §6's anti-subdelegation guard, and leaves SAFE-TEMP-01/02 completely invariant.",
+    },
+    {
+        "id": "AP-7.2",
+        "proposal_number": 30,
+        "tier": "tier7_sacraments_temporal_final",
+        "tier_label": "Tier 7 — Sacraments & Temporal Goods Final Harmonization",
+        "code": "CCEO",
+        "canon_ref": "CCEO c. 721 §1 (aligned with CIC c. 962 §1 & CCEO c. 1495)",
+        "primary_canon_num": 721,
+        "secondary_canon_nums": [1495],
+        "title": "Insert Express Validity Term ('valide') in CCEO c. 721 §1 General Absolution Prerequisite Matching CIC c. 962 §1",
+        "defect_kind": "general_absolution_explicit_valide_omission_c1495",
+        "origin_reform": "1990 CCEO c. 721 §1 ('frui possit') vs. 1983 CIC c. 962 §1 ('valide fruatur')",
+        "affected_crossrefs": [
+            {
+                "source": "CCEO c. 721 §1 vs. CIC c. 962 §1",
+                "stale_target": "absolutione una simul pluribus data frui possit (omitting express 'valide' required by CCEO c. 1495)",
+                "restored_target": "absolutione una simul pluribus data valide frui possit (matching CIC c. 962 §1 'valide fruatur')",
+                "broken_structural_item": False,
+                "drift_effect": "Because CCEO c. 1495 (like CIC c. 10) construes invalidating laws strictly to canons that expressly state nullity or incapacity, omitting 'valide' from CCEO c. 721 §1 creates an explicit-invalidity asymmetry against CIC c. 962 §1 for general absolution lacking a resolution to confess grave sins individually.",
+            }
+        ],
+        "textus_vigens": (
+            "Can. 721 - § 1. Ut christifidelis sacramentali absolutione una simul pluribus data "
+            "frui possit, requiritur non solum, ut sit rite dispositus, sed etiam ut simul sibi "
+            "proponat singillatim debito tempore confiteri peccata gravia, quae in praesens ita "
+            "confiteri non potest."
+        ),
+        "textus_emendatus": (
+            "Can. 721 - § 1. Ut christifidelis sacramentali absolutione una simul pluribus data "
+            "valide frui possit, requiritur non solum, ut sit rite dispositus, sed etiam ut simul "
+            "sibi proponat singillatim debito tempore confiteri peccata gravia, quae in praesens "
+            "ita confiteri non potest."
+        ),
+        "jcd_rationale": (
+            "Both Codes teach identically that valid reception of general sacramental absolution "
+            "requires both proper disposition and the resolution to confess grave sins individually "
+            "in due time. Yet while CIC c. 962 §1 expresses that condition with the explicit c. 10 "
+            "invalidating adverb ('valide fruatur'), CCEO c. 721 §1 wrote only 'frui possit', "
+            "omitting the express validity marker required by CCEO c. 1495 (SAC-02). Inserting the "
+            "single word 'valide' ('valide frui possit') restores exact statutory validity parity "
+            "with CIC c. 962 §1 without touching any authentic Eastern sacramental tradition "
+            "(SAC-04: priest-only ordinary Baptism c. 677 §1, Eastern presbyteral Chrismation "
+            "cc. 694–696, ordinary priestly blessing of the Oil of the Sick c. 741, reserved sins "
+            "cc. 727–729, and personal-law Eucharistic fast c. 713 §2)."
+        ),
+        "witness_theorems": [
+            {"module": "CanonLaw.FinalBooksBlindAudit", "name": "sac02_penance_general_absolution_and_worldwide_liceity_split"},
+        ],
+        "patch_theorems": [
+            {"module": "CanonLaw.AmendmentDossierV5", "name": "proposal30_repairs_general_absolution_valide_omission"},
+            {"module": "CanonLaw.AmendmentDossierV5", "name": "proposal30_universal_general_absolution_parity_and_eastern_preservation"},
+        ],
+        "zero_regression_note": "Strictly preserves all quarantined Eastern sacramental traditions (SAC-04: CCEO cc. 677 §1, 694–696, 713 §2, 727–729, 738, 741), all 12 preserved Eastern traditions (0 overlap), and universal Penance/Anointing/Orders validity floors (SAFE-SAC-01/02).",
+    },
 ]
 
 
@@ -1689,10 +1807,16 @@ def _verify_all_lean_theorems() -> Dict[str, int]:
         assert name in module_theorems[mod], f"Missing Eastern tradition theorem {full}"
         verified_et += 1
 
-    # Also verify FullCorpusAudit & ConsecratedAndProcessualAudit web-lag theorems and V1-V4 dossier certificates
+    # Also verify FullCorpusAudit, ConsecratedAndProcessualAudit, & FinalBooksBlindAudit web-lag theorems and V1-V5 certificates
     assert "vatican_web_edition_lag_exact_counts" in module_theorems["CanonLaw.FullCorpusAudit"]
     assert "consec05_competentias_2022_eight_consecrated_web_lags" in module_theorems[
         "CanonLaw.ConsecratedAndProcessualAudit"
+    ]
+    assert "web_edition_currency_new_1998_lag_and_deduplicated_2022_lags" in module_theorems[
+        "CanonLaw.FinalBooksBlindAudit"
+    ]
+    assert "teach03_deacon_homily_and_ad_tuendam_fidem_lag" in module_theorems[
+        "CanonLaw.FinalBooksBlindAudit"
     ]
     for mod, thm in (
         ("CanonLaw.AmendmentDossier", "dossier_exact_tier_counts"),
@@ -1708,6 +1832,10 @@ def _verify_all_lean_theorems() -> Dict[str, int]:
         ("CanonLaw.AmendmentDossierV4", "dossier_v4_all_substantive_and_nonempty"),
         ("CanonLaw.AmendmentDossierV4", "dossier_v4_zero_overlap_with_preserved_eastern_traditions"),
         ("CanonLaw.AmendmentDossierV4", "v4_patches_preserve_all_six_consecrated_and_processual_safety_floors"),
+        ("CanonLaw.AmendmentDossierV5", "dossier_v5_exact_inventory"),
+        ("CanonLaw.AmendmentDossierV5", "dossier_v5_all_substantive_and_nonempty"),
+        ("CanonLaw.AmendmentDossierV5", "dossier_v5_zero_overlap_with_preserved_eastern_traditions"),
+        ("CanonLaw.AmendmentDossierV5", "v5_patches_preserve_sac04_and_all_sacramental_temporal_safety_floors"),
     ):
         assert mod in module_theorems and thm in module_theorems[mod], (
             f"Missing certificate theorem {mod}.{thm}!"
@@ -1722,22 +1850,34 @@ def _verify_all_lean_theorems() -> Dict[str, int]:
 CONSECRATED_LIFE_WEB_LAG_IDS = {
     "WL-06", "WL-07", "WL-08", "WL-12", "WL-13", "WL-14", "WL-15", "WL-16"
 }
+FINAL_BOOKS_COMPETENTIAS_WEB_LAG_IDS = {
+    "WL-09", "WL-10", "WL-11", "WL-17", "WL-18"
+}
 
 
 def _load_web_edition_lags() -> List[Dict[str, Any]]:
-    """Read the 18 verified deduplicated vatican.va web edition lag checkpoints (38 unique
-    canons) directly from tools/crossref_audit_report.json, annotating the 8-canon
-    2022 Competentias Arts. 5-7 Consecrated Life subset independently re-confirmed by
-    CanonLaw.ConsecratedAndProcessualAudit (zero double-counting)."""
+    """Read the 19 verified deduplicated vatican.va web edition lag checkpoints (39 unique
+    canons: 10 CIC + 29 CCEO) directly from tools/crossref_audit_report.json (38 baseline
+    canons across WL-01..WL-18) plus tools/sacraments_teaching_temporal_report.json (1 newly
+    discovered 1998 Ad Tuendam Fidem Art. 3 lag on CCEO c. 598 §2 as WL-19), annotating
+    independently re-confirmed subsets with zero double-counting."""
     report_path = os.path.join(TOOLS_DIR, "crossref_audit_report.json")
     with open(report_path, encoding="utf-8") as f:
         cr = json.load(f)
 
+    final_books_path = os.path.join(TOOLS_DIR, "sacraments_teaching_temporal_report.json")
+    with open(final_books_path, encoding="utf-8") as f:
+        fb = json.load(f)
+
     lags = []
+    seen_scopes = set()
     idx = 1
     for cp in cr["detector_c_edition_currency"]["checkpoints"]:
         if not cp.get("is_current_on_vatican_va", True):
             wl_id = f"WL-{idx:02d}"
+            scope_key = (cp["code"], cp["canon_scope"])
+            assert scope_key not in seen_scopes, f"Duplicate web lag scope {scope_key}!"
+            seen_scopes.add(scope_key)
             entry: Dict[str, Any] = {
                 "id": wl_id,
                 "code": cp["code"],
@@ -1752,17 +1892,52 @@ def _load_web_edition_lags() -> List[Dict[str, Any]]:
                 entry["consecrated_life_cross_check_theorem"] = (
                     "CanonLaw.ConsecratedAndProcessualAudit.consec05_competentias_2022_eight_consecrated_web_lags"
                 )
+            if wl_id in FINAL_BOOKS_COMPETENTIAS_WEB_LAG_IDS:
+                entry["final_books_cross_check_theorem"] = (
+                    "CanonLaw.FinalBooksBlindAudit.web_edition_currency_new_1998_lag_and_deduplicated_2022_lags"
+                )
             lags.append(entry)
             idx += 1
+
+    # Fold newly discovered non-duplicate lags from FinalBooksBlindAudit (WL-19: CCEO c. 598 §2)
+    new_lags = fb["web_edition_currency"]["newly_discovered_non_duplicate_lags"]
+    assert len(new_lags) == 1, f"Expected 1 newly discovered non-duplicate lag, got {len(new_lags)}"
+    for nl in new_lags:
+        wl_id = f"WL-{idx:02d}"
+        canon_scope = f"CCEO c. {nl['canon']} §2" if nl["code"] == "CCEO" and nl["canon"] == 598 else f"{nl['code']} c. {nl['canon']}"
+        scope_key = (nl["code"], canon_scope)
+        assert scope_key not in seen_scopes, f"Duplicate newly discovered web lag {scope_key}!"
+        seen_scopes.add(scope_key)
+        lags.append({
+            "id": wl_id,
+            "code": nl["code"],
+            "enactment_year": 1998,
+            "enactment": "Ad Tuendam Fidem (Art. 3)",
+            "canon_scope": canon_scope,
+            "canon_count": 1,
+            "maintenance_category": "vatican_web_publishing_sync_only",
+            "evidence_note": (
+                "cceo_part2_la.html completely omits CCEO c. 598 §2 ('Firmiter etiam amplectenda "
+                "ac retinenda sunt...') added by 1998 Ad Tuendam Fidem Art. 3 (27-year lag while "
+                "CIC c. 750 §2 and CCEO c. 1436 §2 were updated)"
+            ),
+            "source_lag_id": nl["id"],
+            "final_books_cross_check_theorem": (
+                "CanonLaw.FinalBooksBlindAudit.web_edition_currency_new_1998_lag_and_deduplicated_2022_lags"
+            ),
+        })
+        idx += 1
 
     total_canons = sum(x["canon_count"] for x in lags)
     cic_canons = sum(x["canon_count"] for x in lags if x["code"] == "CIC")
     cceo_canons = sum(x["canon_count"] for x in lags if x["code"] == "CCEO")
     consec_subset = sum(x["canon_count"] for x in lags if x["id"] in CONSECRATED_LIFE_WEB_LAG_IDS)
-    assert len(lags) == 18, f"Expected 18 lagging checkpoints, got {len(lags)}"
-    assert total_canons == 38, f"Expected 38 deduplicated lagging canons, got {total_canons}"
-    assert cic_canons == 10 and cceo_canons == 28
+    fb_subset = sum(x["canon_count"] for x in lags if x["id"] in FINAL_BOOKS_COMPETENTIAS_WEB_LAG_IDS)
+    assert len(lags) == 19, f"Expected 19 lagging checkpoints, got {len(lags)}"
+    assert total_canons == 39, f"Expected 39 deduplicated lagging canons, got {total_canons}"
+    assert cic_canons == 10 and cceo_canons == 29
     assert consec_subset == 8, f"Expected 8 Consecrated Life cross-checked canons, got {consec_subset}"
+    assert fb_subset == 5, f"Expected 5 Final Books deduplicated 2022 canons, got {fb_subset}"
     return lags
 
 
@@ -1770,7 +1945,7 @@ def _check_invariants(web_lags: List[Dict[str, Any]]) -> None:
     """Enforce strict JCD dossier invariants prior to emitting outputs."""
     ids = [p["id"] for p in PROPOSALS]
     assert len(ids) == len(set(ids)), "Duplicate proposal IDs!"
-    assert len(PROPOSALS) == 28, f"Expected 28 proposals, got {len(PROPOSALS)}"
+    assert len(PROPOSALS) == 30, f"Expected 30 proposals, got {len(PROPOSALS)}"
 
     t1 = [p for p in PROPOSALS if p["tier"] == "tier1_mechanical_crossref"]
     t2 = [p for p in PROPOSALS if p["tier"] == "tier2_vocare_harmonization"]
@@ -1778,6 +1953,7 @@ def _check_invariants(web_lags: List[Dict[str, Any]]) -> None:
     t4 = [p for p in PROPOSALS if p["tier"] == "tier4_cross_instrument_safeguarding_discretion"]
     t5 = [p for p in PROPOSALS if p["tier"] == "tier5_nonpenal_governance_dispensation"]
     t6 = [p for p in PROPOSALS if p["tier"] == "tier6_consecrated_processual"]
+    t7 = [p for p in PROPOSALS if p["tier"] == "tier7_sacraments_temporal_final"]
     assert (
         len(t1) == 8
         and len(t2) == 5
@@ -1785,6 +1961,7 @@ def _check_invariants(web_lags: List[Dict[str, Any]]) -> None:
         and len(t4) == 4
         and len(t5) == 4
         and len(t6) == 3
+        and len(t7) == 2
     )
 
     et_canons = {et["cceo_canon_num"] for et in PRESERVED_EASTERN_TRADITIONS}
@@ -1801,12 +1978,12 @@ def _check_invariants(web_lags: List[Dict[str, Any]]) -> None:
                 assert cn not in et_canons, (
                     f"Proposal {p['id']} overlaps preserved Eastern tradition CCEO c. {cn}!"
                 )
-    assert sum(x["canon_count"] for x in web_lags) == 38
+    assert sum(x["canon_count"] for x in web_lags) == 39
 
 
 def _build_json_payload(web_lags: List[Dict[str, Any]], thm_stats: Dict[str, int]) -> Dict[str, Any]:
     return {
-        "schema_version": "1.4.0",
+        "schema_version": "1.5.0",
         "title": "JCD Canonist Amendment Proposal Dossier: CIC (1983/2021) & CCEO (1990/2023)",
         "prepared_for": "Dicastery for Legislative Texts & Canonical Scholarship Peer Review",
         "lean_certificate_module": "CanonLaw.AmendmentDossier",
@@ -1817,6 +1994,8 @@ def _build_json_payload(web_lags: List[Dict[str, Any]], thm_stats: Dict[str, int
         "lean_certificate_path_v3": "CanonLaw/AmendmentDossierV3.lean",
         "lean_certificate_module_v4": "CanonLaw.AmendmentDossierV4",
         "lean_certificate_path_v4": "CanonLaw/AmendmentDossierV4.lean",
+        "lean_certificate_module_v5": "CanonLaw.AmendmentDossierV5",
+        "lean_certificate_path_v5": "CanonLaw/AmendmentDossierV5.lean",
         "markdown_dossier_path": "dossier/AMENDMENT_PROPOSALS.md",
         "summary": {
             "total_legislative_proposals": len(PROPOSALS),
@@ -1828,6 +2007,7 @@ def _build_json_payload(web_lags: List[Dict[str, Any]], thm_stats: Dict[str, int
             "tier4_cross_instrument_safeguarding_discretion_count": sum(1 for p in PROPOSALS if p["tier"] == "tier4_cross_instrument_safeguarding_discretion"),
             "tier5_nonpenal_governance_dispensation_count": sum(1 for p in PROPOSALS if p["tier"] == "tier5_nonpenal_governance_dispensation"),
             "tier6_consecrated_processual_count": sum(1 for p in PROPOSALS if p["tier"] == "tier6_consecrated_processual"),
+            "tier7_sacraments_temporal_final_count": sum(1 for p in PROPOSALS if p["tier"] == "tier7_sacraments_temporal_final"),
             "preserved_eastern_traditions_excluded": len(PRESERVED_EASTERN_TRADITIONS),
             "vatican_web_edition_lag_checkpoints": len(web_lags),
             "vatican_web_edition_lag_total_canons": sum(x["canon_count"] for x in web_lags),
@@ -1835,6 +2015,12 @@ def _build_json_payload(web_lags: List[Dict[str, Any]], thm_stats: Dict[str, int
             "vatican_web_edition_lag_cceo_canons": sum(x["canon_count"] for x in web_lags if x["code"] == "CCEO"),
             "vatican_web_edition_lag_consecrated_subset_canons": sum(
                 x["canon_count"] for x in web_lags if x["id"] in CONSECRATED_LIFE_WEB_LAG_IDS
+            ),
+            "vatican_web_edition_lag_final_books_competentias_subset_canons": sum(
+                x["canon_count"] for x in web_lags if x["id"] in FINAL_BOOKS_COMPETENTIAS_WEB_LAG_IDS
+            ),
+            "vatican_web_edition_lag_ad_tuendam_fidem_1998_canons": sum(
+                x["canon_count"] for x in web_lags if x["enactment_year"] == 1998
             ),
             "verified_lean_theorem_refs": thm_stats["proposal_theorem_refs_verified"],
         },
@@ -1909,18 +2095,33 @@ def _build_json_payload(web_lags: List[Dict[str, Any]], thm_stats: Dict[str, int
                     "institutes and safeguarding Eastern monastic traditions and CCEO c. 547 §3)."
                 ),
             },
+            {
+                "id": "tier7_sacraments_temporal_final",
+                "part": "Tier 7 (Proposals #29–#30)",
+                "title": "Sacraments & Temporal Goods Final Harmonization (2 Proposals)",
+                "description": (
+                    "Verbatim legislative drafts resolving two final verified defects certified in "
+                    "CanonLaw.FinalBooksBlindAudit: the post-2022 Competentias quasdam decernere "
+                    "Art. 9 religious-superior Mass-reduction split (2022 CIC c. 1308 §§1, 4 aligned "
+                    "with 2022 CCEO c. 1052 §§1, 6, adding omni subdelegatione exclusa) and the "
+                    "CCEO c. 721 §1 explicit 'valide' omission on general absolution (aligned with "
+                    "CIC c. 962 §1 while strictly preserving all quarantined Eastern sacramental "
+                    "traditions in SAC-04 and SAFE-SAC-01/02 / SAFE-TEMP-01/02)."
+                ),
+            },
         ],
         "proposals": PROPOSALS,
         "preserved_eastern_traditions": PRESERVED_EASTERN_TRADITIONS,
         "vatican_web_edition_sync_checklist": {
             "maintenance_notice": (
-                "STRICTLY NON-LEGISLATIVE WEB-PUBLISHING MAINTENANCE: All 38 unique canons below "
-                "are already validly promulgated and in force in the Acta Apostolicae Sedis (2015 "
-                "Mitis et Misericors Iesus; 2022 Competentias quasdam decernere). Only the HTML "
-                "Latin text files published on vatican.va have not yet been synchronized with the "
-                "promulgated motu proprio texts. The 8 Consecrated Life canons (WL-06..WL-08 and "
-                "WL-12..WL-16) are independently re-confirmed by CanonLaw.ConsecratedAndProcessualAudit "
-                "and strictly deduplicated within the 38-canon total."
+                "STRICTLY NON-LEGISLATIVE WEB-PUBLISHING MAINTENANCE: All 39 unique canons below "
+                "are already validly promulgated and in force in the Acta Apostolicae Sedis (1998 "
+                "Ad Tuendam Fidem Art. 3; 2015 Mitis et Misericors Iesus; 2022 Competentias quasdam "
+                "decernere). Only the HTML Latin text files published on vatican.va have not yet "
+                "been synchronized with the promulgated motu proprio texts. The 8 Consecrated Life "
+                "canons (WL-06..WL-08, WL-12..WL-16) and 5 Teaching/Temporal Goods canons "
+                "(WL-09..WL-11, WL-17..WL-18) are strictly deduplicated within the 39-canon total, "
+                "alongside newly detected WL-19 (CCEO c. 598 §2, 1998 Ad Tuendam Fidem Art. 3)."
             ),
             "total_checkpoints": len(web_lags),
             "total_lagging_canons": sum(x["canon_count"] for x in web_lags),
@@ -1930,9 +2131,17 @@ def _build_json_payload(web_lags: List[Dict[str, Any]], thm_stats: Dict[str, int
                 x["canon_count"] for x in web_lags if x["id"] in CONSECRATED_LIFE_WEB_LAG_IDS
             ),
             "consecrated_life_subset_ids": sorted(CONSECRATED_LIFE_WEB_LAG_IDS),
+            "final_books_competentias_subset_canons": sum(
+                x["canon_count"] for x in web_lags if x["id"] in FINAL_BOOKS_COMPETENTIAS_WEB_LAG_IDS
+            ),
+            "final_books_competentias_subset_ids": sorted(FINAL_BOOKS_COMPETENTIAS_WEB_LAG_IDS),
+            "newly_folded_ad_tuendam_fidem_ids": ["WL-19"],
             "lean_verification_theorem": "CanonLaw.FullCorpusAudit.vatican_web_edition_lag_exact_counts",
             "consecrated_life_cross_check_theorem": (
                 "CanonLaw.ConsecratedAndProcessualAudit.consec05_competentias_2022_eight_consecrated_web_lags"
+            ),
+            "final_books_cross_check_theorem": (
+                "CanonLaw.FinalBooksBlindAudit.web_edition_currency_new_1998_lag_and_deduplicated_2022_lags"
             ),
             "checkpoints": web_lags,
         },
@@ -1949,10 +2158,10 @@ def _render_markdown(payload: Dict[str, Any]) -> str:
         "> **Scope & Methodological Discipline:** Every proposal below is grounded in (1) verbatim official "
         "Vatican Latin primary texts (`vatican.va`, *Acta Apostolicae Sedis*), (2) machine-verified counterexample "
         "witnesses from Z3 5.3.0 SMT solving and full 3,298-canon citation-graph analysis, and (3) kernel-checked "
-        "Lean 4 proofs (`CanonLaw.AmendmentDossier`, `CanonLaw.AmendmentDossierV2`, `CanonLaw.AmendmentDossierV3`, "
-        "`CanonLaw.AmendmentDossierV4`, and sibling audit modules). Authentic Eastern Catholic canonical traditions "
-        "are explicitly excluded from legislative harmonization and itemized in Section V; `vatican.va` HTML "
-        "publication lags are strictly separated as non-legislative editorial maintenance in Part IV.",
+        "Lean 4 proofs (`CanonLaw.AmendmentDossier`, `V2`, `V3`, `V4`, `V5`, and sibling audit modules). Authentic "
+        "Eastern Catholic canonical traditions are explicitly excluded from legislative harmonization and itemized "
+        "in Section V; `vatican.va` HTML publication lags are strictly separated as non-legislative editorial "
+        "maintenance in Part IV.",
         "",
         "### Executive Summary Matrix",
         "",
@@ -1964,9 +2173,10 @@ def _render_markdown(payload: Dict[str, Any]) -> str:
         f"| **Tier 4 — Cross-Instrument Safeguarding & Penal Discretion (`#18–#21`)** | **{s['tier4_cross_instrument_safeguarding_discretion_count']}** | 2021 SST CSAM parity, CCEO c. 1440, CIC c. 1382 §1, VELM Art. 6 f) clock | `CanonLaw.AmendmentDossierV2`, `CanonLaw.NoveltyStressTests`, `CanonLaw.VosEstisLuxMundi` |",
         f"| **Tier 5 — Non-Penal Governance & Dispensation Harmonization (`#22–#25`)** | **{s['tier5_nonpenal_governance_dispensation_count']}** | Eparchial monastery vow *casus perplexus*, CIC c. 1048, CCEO cc. 763/767, taxation flip | `CanonLaw.AmendmentDossierV3`, `CanonLaw.NonPenalBlindAudit` |",
         f"| **Tier 6 — Consecrated Life & Processual Harmonization (`#26–#28`)** | **{s['tier6_consecrated_processual_count']}** | 2023 *Expedit* temporary-vow 30d recourse, CCEO c. 1315 §3 tolling, 2019 *Communis Vita* | `CanonLaw.AmendmentDossierV4`, `CanonLaw.ConsecratedAndProcessualAudit` |",
-        f"| **Total Legislative Amendment Proposals** | **{s['total_legislative_proposals']}** | Formal legislative drafts (`Textus Vigens` -> `Textus Emendatus`) | `CanonLaw.AmendmentDossier`, `V2`, `V3`, `V4` |",
-        f"| **Part IV — `vatican.va` Web Edition Sync Checklist** | **{s['vatican_web_edition_lag_total_canons']} unique canons** ({s['vatican_web_edition_lag_checkpoints']} checkpoints) | **Non-legislative** HTML publishing maintenance only (incl. 8 Consecrated Life canons) | `CanonLaw.FullCorpusAudit`, `CanonLaw.ConsecratedAndProcessualAudit` |",
-        f"| **Section V — Preserved Eastern Traditions Excluded** | **{s['preserved_eastern_traditions_excluded']}** | Explicitly protected against over-harmonization (0 overlap) | `CanonLaw.AmendmentDossier`, `V2`, `V3`, `V4` |",
+        f"| **Tier 7 — Sacraments & Temporal Goods Final Harmonization (`#29–#30`)** | **{s['tier7_sacraments_temporal_final_count']}** | 2022 *Competentias* Art. 9 superior parity (CIC c. 1308), CCEO c. 721 §1 explicit `valide` | `CanonLaw.AmendmentDossierV5`, `CanonLaw.FinalBooksBlindAudit` |",
+        f"| **Total Legislative Amendment Proposals** | **{s['total_legislative_proposals']}** | Formal legislative drafts (`Textus Vigens` -> `Textus Emendatus`) | `CanonLaw.AmendmentDossier`, `V2`, `V3`, `V4`, `V5` |",
+        f"| **Part IV — `vatican.va` Web Edition Sync Checklist** | **{s['vatican_web_edition_lag_total_canons']} unique canons** ({s['vatican_web_edition_lag_checkpoints']} checkpoints) | **Non-legislative** HTML publishing maintenance only (incl. `WL-19` `CCEO c. 598 §2`) | `CanonLaw.FullCorpusAudit`, `ConsecratedAndProcessualAudit`, `FinalBooksBlindAudit` |",
+        f"| **Section V — Preserved Eastern Traditions Excluded** | **{s['preserved_eastern_traditions_excluded']}** | Explicitly protected against over-harmonization (0 overlap) | `CanonLaw.AmendmentDossier`, `V2`, `V3`, `V4`, `V5` |",
         "",
     ]
 
@@ -2016,21 +2226,30 @@ def _render_markdown(payload: Dict[str, Any]) -> str:
         "",
         f"> **Editorial Notice:** {sync['maintenance_notice']}",
         "",
-        f"Verified against live `vatican.va` Latin code files (`{sync['lean_verification_theorem']}`): "
-        f"**{sync['cic_lagging_canons']} CIC canons** + **{sync['cceo_lagging_canons']} CCEO canons** = "
-        f"**{sync['total_lagging_canons']} unique canons** across **{sync['total_checkpoints']} checkpoints** "
-        f"(with the **{sync['consecrated_life_subset_canons']}-canon** 2022 *Competentias* Arts. 5–7 "
-        f"Consecrated Life subset `WL-06..WL-08, WL-12..WL-16` independently re-confirmed by "
-        f"`{sync['consecrated_life_cross_check_theorem']}`, strictly deduplicated).",
+        f"Verified against live `vatican.va` Latin code files (`{sync['lean_verification_theorem']}` + "
+        f"`{sync['final_books_cross_check_theorem']}`): **{sync['cic_lagging_canons']} CIC canons** + "
+        f"**{sync['cceo_lagging_canons']} CCEO canons** = **{sync['total_lagging_canons']} unique canons** "
+        f"across **{sync['total_checkpoints']} checkpoints** (strictly deduplicated: `WL-06..WL-08, "
+        f"WL-12..WL-16` re-confirmed by `{sync['consecrated_life_cross_check_theorem']}`; "
+        f"`WL-09..WL-11, WL-17..WL-18` re-confirmed and `WL-19` [`CCEO c. 598 §2`, 1998 *Ad Tuendam "
+        f"Fidem* Art. 3] newly folded from `CanonLaw.FinalBooksBlindAudit`).",
         "",
         "| ID | Code | Promulgated Enactment | Year | Canon Scope | Canons | Observed Live `vatican.va` Lag |",
         "| :--- | :--- | :--- | ---: | :--- | ---: | :--- |",
     ])
     for cp in sync["checkpoints"]:
-        consec_note = " *(re-confirmed in Consecrated Life audit)*" if "consecrated_life_cross_check_theorem" in cp else ""
+        notes = []
+        if "consecrated_life_cross_check_theorem" in cp:
+            notes.append("re-confirmed in Consecrated Life audit")
+        if "final_books_cross_check_theorem" in cp:
+            if cp["id"] == "WL-19":
+                notes.append("newly detected in Final Books audit")
+            else:
+                notes.append("re-confirmed in Final Books audit")
+        note_str = f" *({'; '.join(notes)})*" if notes else ""
         lines.append(
             f"| `{cp['id']}` | `{cp['code']}` | {cp['enactment']} | {cp['enactment_year']} | "
-            f"`{cp['canon_scope']}` | {cp['canon_count']} | {cp['evidence_note']}{consec_note} |"
+            f"`{cp['canon_scope']}` | {cp['canon_count']} | {cp['evidence_note']}{note_str} |"
         )
     lines.append("")
 
@@ -2043,8 +2262,9 @@ def _render_markdown(payload: Dict[str, Any]) -> str:
         "Consistent with Vatican II's *Orientalium Ecclesiarum* and the stated principles of the 1990 CCEO "
         "and 2023 *Vocare Peccatores*, the following twelve distinctive Eastern Catholic institutions are "
         "**intentionally excluded** from legislative harmonization. `CanonLaw.AmendmentDossier`, "
-        "`CanonLaw.AmendmentDossierV2`, `CanonLaw.AmendmentDossierV3`, and `CanonLaw.AmendmentDossierV4` "
-        "prove mechanically that zero proposals across all six tiers (Proposals `#1–#28`) modify any canon below.",
+        "`CanonLaw.AmendmentDossierV2`, `CanonLaw.AmendmentDossierV3`, `CanonLaw.AmendmentDossierV4`, "
+        "and `CanonLaw.AmendmentDossierV5` prove mechanically that zero proposals across all seven tiers "
+        "(Proposals `#1–#30`) modify any canon below.",
         "",
         "| ID | CCEO Canon(s) | Preserved Eastern Institution | Verified Lean Reference |",
         "| :--- | :--- | :--- | :--- |",
@@ -2084,7 +2304,7 @@ def main() -> None:
         f.write(_render_markdown(payload))
 
     s = payload["summary"]
-    print("JCD Canonist Amendment Proposal Dossier (v1.4.0) generated deterministically:")
+    print("JCD Canonist Amendment Proposal Dossier (v1.5.0) generated deterministically:")
     print(
         f"  Proposals: {s['total_legislative_proposals']} "
         f"(Part I: {s['tier1_mechanical_crossref_count']} [{s['tier1_cic_count']} CIC + {s['tier1_cceo_count']} CCEO], "
@@ -2092,18 +2312,18 @@ def main() -> None:
         f"Part III: {s['tier3_dual_code_structural_count']}, "
         f"Tier 4: {s['tier4_cross_instrument_safeguarding_discretion_count']}, "
         f"Tier 5: {s['tier5_nonpenal_governance_dispensation_count']}, "
-        f"Tier 6: {s['tier6_consecrated_processual_count']})"
+        f"Tier 6: {s['tier6_consecrated_processual_count']}, "
+        f"Tier 7: {s['tier7_sacraments_temporal_final_count']})"
     )
     print(
         f"  Part IV Web-Edition Sync (Non-Legislative): {s['vatican_web_edition_lag_total_canons']} unique canons "
         f"({s['vatican_web_edition_lag_cic_canons']} CIC + {s['vatican_web_edition_lag_cceo_canons']} CCEO "
-        f"across {s['vatican_web_edition_lag_checkpoints']} checkpoints; "
-        f"{s['vatican_web_edition_lag_consecrated_subset_canons']} Consecrated Life canons independently re-confirmed)"
+        f"across {s['vatican_web_edition_lag_checkpoints']} checkpoints; incl. WL-19 CCEO c. 598 §2)"
     )
     print(f"  Preserved Eastern Traditions Excluded: {s['preserved_eastern_traditions_excluded']} (0 overlap)")
     print(
         f"  Verified Lean Theorem References: {s['verified_lean_theorem_refs']} proposal refs "
-        f"+ {thm_stats['preserved_eastern_refs_verified']} Eastern tradition refs + 2 web-lag refs"
+        f"+ {thm_stats['preserved_eastern_refs_verified']} Eastern tradition refs + 3 web-lag refs"
     )
     for p in (json_path, md_path):
         rel = os.path.relpath(p, REPO_ROOT)

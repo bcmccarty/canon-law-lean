@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   verify:
-    name: Lean 4.35.0 Build, Native Executables, Axiom Audit & 13/13 Z3 Scripts
+    name: Lean 4.35.0 Build, Native Executables, Axiom Audit & 14/14 Z3 Scripts
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository

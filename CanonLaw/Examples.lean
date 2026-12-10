@@ -53,19 +53,23 @@ import CanonLaw.JurisprudenceBenchmarkV2
 import CanonLaw.AmendmentDossierV4
 import CanonLaw.FinalBooksBlindAudit
 import CanonLaw.DossierCertificateBridge
+import CanonLaw.AmendmentDossierV5
+import CanonLaw.CitationGraphAudit
 
 /-!
 # Cross-Book Canonical Case Studies & Integration Suite (`CanonLaw.Examples`)
 
 End-to-end machine-checked canonical case studies exercising the interactions
-across ALL FIFTY-FIVE domain, catalog, formal-analysis, temporal, curial,
+across ALL FIFTY-SEVEN domain, catalog, formal-analysis, temporal, curial,
 safeguarding, liturgical-calendar, particular-law, comparative, defeasible-logic,
 open-texture, SMT-certificate, direct SMT-LIB2-export (v1 & v2 datatypes),
-proof-carrying dossier certificate bridge, dyadic-deontic-logic, 10-subcommand
-native-CLI, verbatim Latin-anchor, complete authentic-interpretation, dual-code
-catalog, deep Eastern-code, Rotal, Penal/DDF, Eastern & Signatura jurisprudence
-validation (36 published decisions + interactive What-If Evidence Toggle engine),
-amendment-dossier (Proposals #1–#28), full-corpus modality, non-penal governance
+30/30 proof-carrying dossier certificate bridge, complete 3,298-canon directed
+citation-graph topology audit, dyadic-deontic-logic, 11-subcommand native-CLI
+(incl. compiled-kernel `audit`), verbatim Latin-anchor, complete
+authentic-interpretation, dual-code catalog, deep Eastern-code, Rotal, Penal/DDF,
+Eastern & Signatura jurisprudence validation (36 published decisions + interactive
+What-If Evidence Toggle engine), consolidated amendment-dossier (Proposals
+#1–#30 + 39 deduplicated web lags), full-corpus modality, non-penal governance
 & dispensation-deadlock, consecrated-life & processual-deadline, final-books
 (Sacraments, Teaching Office & Temporal Goods) 100% book-level blind audit,
 multi-jurisdictional conference-law, & empirical blind stress-test modules covering
@@ -205,6 +209,12 @@ and the Jan 23, 2025 Dicastery for Divine Worship Note (`Prot. n. 51/25`):
     (`FinalBooksBlindAudit` × `SMTExportV2`: 594 Canons, `0/159` Teaching Invalidity, 1998 `CCEO c. 598 §2` Lag & `Q19`–`Q20`)**
 58. **Complete 100% Book-Level Dual-Code Synthesis, 42-Query SMT v2.3 Suite & 10-Subcommand Native CLI
     (`DossierCertificateBridge` × `SMTExportV2` × `CLI`: `21/21` UNSAT Kernel Proofs, `Q21` & Live CLI Dispatch)**
+59. **Consolidated 30-Proposal Dossier — Tier 7 (`#29–#30`) & 30/30 Proof-Carrying Certificate Bridge
+    (`AmendmentDossierV5` × `DossierCertificateBridge`: `TEMP-02` & `SAC-02` Repairs, `39` Web Lags & `AP-1.1..7.2` Bridge)**
+60. **Complete 3,298-Canon Directed Citation Graph Topology, Hub Census & Universal Handshaking
+    (`CitationGraphAudit`: `881` Point / `1,514` All Edges, `0` Self-Loops/Dangling, `8` Drifts, `5` SCCs & `39` Lags)**
+61. **Capstone Verification Synthesis — `44`-Check SMT v2.4 (`Q22`), `30/30` Bridge & `11`-Subcommand `CLI audit`
+    (`DossierCertificateBridge` × `SMTExportV2` × `CLI`: `22/22` UNSAT Kernel Proofs & `6/6` Live Kernel Audit)**
 -/
 
 namespace CanonLaw.Examples
@@ -4677,5 +4687,153 @@ theorem complete_dual_code_synthesis_smt42_and_cli10_suite :
   exact ⟨⟨hV2All30, hAll42, hSat21, hUnsat21, SMTExportV2.all_v2_3_queries_kernel_certified.2⟩,
          ⟨⟨hCli28, hCli38, hCli36⟩, ⟨hCalParse, hVelmParse, hBenchParse⟩⟩,
          ⟨hCalRun, hVelmRun, hBenchRun⟩⟩
+
+/-! ## Case Study 59: Consolidated 30-Proposal Dossier (`#29–#30`) & 30/30 Certificate Bridge (`AmendmentDossierV5` × `DossierCertificateBridge`) -/
+
+/-- **Cross-Book Theorem 59 (Tier 7 Proposals `#29–#30`, 39 Deduplicated Web Lags & Complete 30/30 Certificate Bridge)**:
+Exercises `CanonLaw.AmendmentDossierV5` jointly with `CanonLaw.DossierCertificateBridge`:
+1. **Consolidated 30-Proposal & 39-Web-Lag Inventory:** `2` Tier 7 legislative drafts (`AP-7.1`
+   `2022 CIC c. 1308 §§1, 4` aligned with `2022 CCEO c. 1052 §§1, 6`; `AP-7.2` `CCEO c. 721 §1`
+   explicit `valide` aligned with `CIC c. 962 §1`) extend the dossier from `28` → **`30` total
+   proposals**, incorporating `WL-19` (`CCEO c. 598 §2`) for **`39` unique deduplicated `vatican.va`
+   web lags**, with `0` overlap against all `12` preserved Eastern traditions;
+2. **Universal Tier 7 Repairs & Safety-Floor Preservation:** Universally repairs `TEMP-02`
+   (post-2022 *Competentias* Art. 9 provincial Major Superior Mass-reduction split) and `SAC-02`
+   (general absolution explicit `valide` asymmetry) while preserving quarantined Eastern
+   sacramental traditions (`SAC-04`) and `SAFE-SAC-01/02`, `SAFE-TEMP-01/02`;
+3. **Complete 30/30 Proof-Carrying Certificate Bridge:** Exact 7-tier partition (`8 + 5 + 4 + 4 + 4 +
+   3 + 2 = 30`), ordered 1-to-1 bijection with all V1–V5 proposal IDs, `30/30` verified live repair
+   witnesses, and `30/30` valid SAT+UNSAT mappings into `SMTExportV2.allQueriesAll44`. -/
+theorem amendment_dossier_v5_and_30_proposal_certificate_bridge_suite :
+    (AmendmentDossierV5.proposalsV5.length = 2 ∧
+     AmendmentDossierV5.priorProposalCount + AmendmentDossierV5.proposalsV5.length = 30 ∧
+     AmendmentDossierV5.deduplicatedWebLagCount = 39 ∧
+     AmendmentDossierV5.preservedEasternTraditionCanons.length = 12) ∧
+    ((∀ (code : FinalBooksBlindAudit.AuditCode) (level : FinalBooksBlindAudit.ReligiousSuperiorLevel)
+        (hasCause : Bool),
+        AmendmentDossierV5.competentias2022ClericalReductionAuthorizedPatched29 .cic1983 level hasCause =
+          AmendmentDossierV5.competentias2022ClericalReductionAuthorizedPatched29 .cceo1990 level hasCause ∧
+        AmendmentDossierV5.competentias2022ClericalReductionAuthorizedPatched29 code .localSuperior hasCause = false) ∧
+     (∀ hasResolution : Bool,
+        AmendmentDossierV5.cceo721GeneralAbsolutionExplicitInvalidPatched30 hasResolution =
+          FinalBooksBlindAudit.cic962GeneralAbsolutionExplicitInvalid hasResolution)) ∧
+    (DossierCertificateBridge.dossierCertificateLedger30.length = 30 ∧
+     (DossierCertificateBridge.dossierCertificateLedger30.map (·.proposalId)) =
+       DossierCertificateBridge.allRegisteredProposalIds30 ∧
+     DossierCertificateBridge.dossierCertificateLedger30.all (fun e =>
+       e.repairWitnessVerified &&
+       DossierCertificateBridge.hasRegisteredSmtQuery44 e.smtSatQueryId true &&
+       DossierCertificateBridge.hasRegisteredSmtQuery44 e.smtUnsatQueryId false) = true) := by
+  rcases AmendmentDossierV5.dossier_v5_exact_inventory with ⟨hLen2, hTot, h30, hWL39, _, _, _⟩
+  rcases AmendmentDossierV5.dossier_v5_zero_overlap_with_preserved_eastern_traditions with ⟨hEast12, _⟩
+  rcases DossierCertificateBridge.all_30_proposals_have_verified_certificate_entries with
+    ⟨hBr30, hIds30, _, _⟩
+  exact ⟨⟨hLen2, hTot.trans h30, hWL39, hEast12⟩,
+         ⟨fun code level hasCause =>
+            let h29 := AmendmentDossierV5.proposal29_universal_mass_reduction_parity_and_safeguards
+              code level hasCause
+            ⟨h29.1, h29.2.2.1⟩,
+          fun hr =>
+            (AmendmentDossierV5.proposal30_universal_general_absolution_parity_and_eastern_preservation hr).1⟩,
+         ⟨hBr30, hIds30, by decide⟩⟩
+
+/-! ## Case Study 60: Complete 3,298-Canon Directed Citation Graph Topology (`CitationGraphAudit`) -/
+
+/-- **Cross-Book Theorem 60 (3,298-Canon Directed Citation Graph Topology, Hub Census & Universal Handshaking)**:
+Exercises `CanonLaw.CitationGraphAudit` across the entire 3,298-canon dual-code statutory corpus:
+1. **Exact Topology & Zero Defects:** `3,298` nodes (`1,752` CIC + `1,546` CCEO), `881` unique
+   point edges (`489` CIC + `392` CCEO), `1,514` unique range-expanded edges (`737` CIC + `777`
+   CCEO), `1,981` isolated canons in the full graph, `0` self-loops, `0` dangling canon IDs;
+2. **Anomalies, Hubs & Modality Overlays:** Exact `5` primary size-2 Tarjan SCCs (`4` CIC + `1`
+   CCEO; `10` extended point SCCs), `8` post-2015 drifted pointers (`5` CIC + `3` CCEO, isolating
+   `CCEO c. 1380 → 1359` as the sole literal broken item target), `39` strictly deduplicated
+   `vatican.va` web lags (`10` CIC + `29` CCEO across `19` checkpoints `WL-01..WL-19`), Top-10
+   ordered hubs peaking at `CIC c. 1336` (`19` incoming) & `CCEO c. 149` (`5` incoming), and
+   exact overlay parity (`382` strict invalidity, `183` consensus, `129` consilium, `638` thresholds);
+3. **Universal Directed-Graph Handshaking Theorem (`∑ outdeg = ∑ indeg = |E|`).** -/
+theorem citation_graph_3298_topology_and_handshaking_suite :
+    (CitationGraphAudit.totalNodeCount = 3298 ∧
+     CitationGraphAudit.totalPointEdgeCount = 881 ∧
+     CitationGraphAudit.totalAllEdgeCount = 1514 ∧
+     CitationGraphAudit.totalIsolatedAllCount = 1981 ∧
+     CitationGraphAudit.cicTopology.selfLoops = 0 ∧
+     CitationGraphAudit.cceoTopology.selfLoops = 0 ∧
+     CitationGraphAudit.cicTopology.danglingTargets = 0 ∧
+     CitationGraphAudit.cceoTopology.danglingTargets = 0) ∧
+    (CitationGraphAudit.primaryFiveSCCs.length = 5 ∧
+     CitationGraphAudit.allEightDrifts.length = 8 ∧
+     CitationGraphAudit.all39WebLags.length = 39 ∧
+     (CitationGraphAudit.all39WebLags.map (fun w => (w.code, w.canon))).Nodup ∧
+     CitationGraphAudit.hubsValidForCode .cic CitationGraphAudit.top10CICHubs = true ∧
+     CitationGraphAudit.hubsValidForCode .cceo CitationGraphAudit.top10CCEOHubs = true ∧
+     CitationGraphAudit.modalityOverlay.strictInvalidityCIC +
+       CitationGraphAudit.modalityOverlay.strictInvalidityCCEO = 382 ∧
+     CitationGraphAudit.modalityOverlay.numericThresholdsCIC +
+       CitationGraphAudit.modalityOverlay.numericThresholdsCCEO = 638) ∧
+    (CitationGraphAudit.citationGraphIntegrityCheck = true ∧
+     ∀ (edges : List (Nat × Nat)) (nodes : List Nat),
+       nodes.Nodup →
+       (∀ e ∈ edges, e.1 ∈ nodes ∧ e.2 ∈ nodes) →
+       CitationGraphAudit.sumOutDegrees edges nodes = CitationGraphAudit.sumInDegrees edges nodes ∧
+       CitationGraphAudit.sumOutDegrees edges nodes = edges.length) := by
+  rcases CitationGraphAudit.citation_graph_exact_node_and_edge_totals with
+    ⟨_, _, hNodes, _, _, hPtE, _, _, hAllE, _, _, _, _, _, _, _, _, hIso⟩
+  rcases CitationGraphAudit.citation_graph_zero_self_loops_and_zero_dangling_canons with
+    ⟨hSL1, hSL2, hDT1, hDT2, _, _, _⟩
+  rcases CitationGraphAudit.citation_graph_exact_five_size2_sccs_and_eight_drifts with
+    ⟨hScc5, _, _, _, _, _, hDr8, _, _, _, _, _⟩
+  rcases CitationGraphAudit.citation_graph_exact_39_deduplicated_web_lags with
+    ⟨hWL39, _, _, _, _, hWLNodup, _, _⟩
+  rcases CitationGraphAudit.citation_graph_top_hubs_in_bounds_and_ordered with
+    ⟨_, _, hHubCic, hHubCceo, _, _⟩
+  rcases CitationGraphAudit.citation_graph_modality_overlay_exact_parity with
+    ⟨_, _, hStrict382, _, _, _, _, _, _, _, _, hThresh638⟩
+  exact ⟨⟨hNodes, hPtE, hAllE, hIso, hSL1, hSL2, hDT1, hDT2⟩,
+         ⟨hScc5, hDr8, hWL39, hWLNodup, hHubCic, hHubCceo, hStrict382, hThresh638⟩,
+         ⟨CitationGraphAudit.citation_graph_integrity_check_verified,
+          CitationGraphAudit.directed_handshaking_universal⟩⟩
+
+/-! ## Case Study 61: Capstone Synthesis — 44-Query SMT v2.4 (`Q22`), 30/30 Bridge & 11-Subcommand `CLI audit` -/
+
+/-- **Cross-Book Theorem 61 (Capstone Dual-Code Formalization Synthesis: `44`-Check SMT v2.4, `30/30` Bridge & `11`-Subcommand `CLI audit`)**:
+Certifies the complete end-to-end capstone stack across `SMTExportV2`, `DossierCertificateBridge`,
+`CitationGraphAudit`, and `CLI`:
+1. **Complete 44-Query Single-Source SMT-LIB2 v2.4 Suite (`Q1`–`Q22`):** Exact cardinality
+   (`44 = 22 SAT + 22 UNSAT`, `32` finite-datatype `declare-datatype` checks) + kernel-verified
+   `Q22-SAT` witness and `Q22-UNSAT` universal capstone safety floor;
+2. **Master 30/30 Proof-Carrying Soundness Certificate:** Composes all `30` proposals, `39` web
+   lags, the `3,298`-node citation graph integrity check, and ALL `22` universal UNSAT kernel
+   theorems (`Q1`–`Q22`);
+3. **11-Subcommand Native CLI & Live Compiled-Kernel `audit` (`AUDIT-01..06`):** Verifies pure
+   `audit` parsing, all `6/6` dynamically computed integrity checks evaluating to `true`, and
+   `runCommandWithStatus .audit` guaranteeing exit code `0` with non-empty output. -/
+theorem capstone_v150_smt44_bridge30_and_cli11_audit_suite :
+    (SMTExportV2.allQueriesV2All32.length = 32 ∧
+     SMTExportV2.allQueriesAll44.length = 44 ∧
+     (SMTExportV2.allQueriesAll44.filter (fun q => q.expectedSat)).length = 22 ∧
+     (SMTExportV2.allQueriesAll44.filter (fun q => !q.expectedSat)).length = 22 ∧
+     SMTExportV2.evalFormulaV2 SMTExportV2.q22WitnessCapstoneAP72
+       SMTExportV2.q22_capstone_tier7_and_graph_sat.formula = true ∧
+     (∀ env : SMTExportV2.SmtEnvV2,
+        SMTExportV2.evalFormulaV2 env
+          SMTExportV2.q22_capstone_30_proposal_and_graph_floor_unsat.formula = false)) ∧
+    (DossierCertificateBridge.dossierCertificateLedger30.length = 30 ∧
+     AmendmentDossierV5.deduplicatedWebLagCount = 39 ∧
+     CitationGraphAudit.totalNodeCount = 3298 ∧
+     CitationGraphAudit.citationGraphIntegrityCheck = true) ∧
+    (CLI.parseArgs ["audit"] = .ok .audit ∧
+     CLI.runKernelAuditSuite.length = 6 ∧
+     CLI.auditAllPassed = true ∧
+     (CLI.runCommandWithStatus .audit).2 = true ∧
+     (CLI.runCommandWithStatus .audit).1 ≠ "") := by
+  rcases SMTExportV2.allQueriesAll44_counts with ⟨_, hV2All32, hAll44, hSat22, hUnsat22⟩
+  rcases SMTExportV2.all_v2_4_queries_kernel_certified with ⟨hQ22Sat, hQ22Unsat⟩
+  rcases DossierCertificateBridge.dossier_bridge_universal_soundness_certificate_v5 with
+    ⟨⟨h30, hWL39, hNodes3298, hGraphOk, _, _, _⟩, _, _⟩
+  rcases CLI.cli_audit_suite_all_6_checks_pass with ⟨hLen6, hAuditPass⟩
+  rcases CLI.runCommandWithStatus_audit_ok with ⟨hStatusOk, hOutNe, _⟩
+  exact ⟨⟨hV2All32, hAll44, hSat22, hUnsat22, hQ22Sat, hQ22Unsat⟩,
+         ⟨h30, hWL39, hNodes3298, hGraphOk⟩,
+         ⟨CLI.parseArgs_audit, hLen6, hAuditPass, hStatusOk, hOutNe⟩⟩
 
 end CanonLaw.Examples

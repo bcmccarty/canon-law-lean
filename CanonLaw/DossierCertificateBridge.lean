@@ -3,24 +3,25 @@ import CanonLaw.AmendmentDossier
 import CanonLaw.AmendmentDossierV2
 import CanonLaw.AmendmentDossierV3
 import CanonLaw.AmendmentDossierV4
+import CanonLaw.AmendmentDossierV5
+import CanonLaw.CitationGraphAudit
 import CanonLaw.SMTExport
 import CanonLaw.SMTExportV2
 
 /-!
-# Proof-Carrying 28-Proposal Dossier Certificate Bridge (`CanonLaw.DossierCertificateBridge`)
+# Proof-Carrying 30-Proposal Dossier Certificate Bridge (`CanonLaw.DossierCertificateBridge`)
 
-Constructively unifies all **28** formal legislative amendment proposals across the
-four canonical dossier modules (`AmendmentDossier` `#1–#17`, `AmendmentDossierV2`
-`#18–#21`, `AmendmentDossierV3` `#22–#25`, `AmendmentDossierV4` `#26–#28`) with
-the **42** native single-source Lean 4 → SMT-LIB2 verification checks
-(`SMTExport` `Q1`–`Q6` + `SMTExportV2` `Q7`–`Q21`).
+Constructively unifies all **30** formal legislative amendment proposals across the
+five canonical dossier modules (`AmendmentDossier` `#1–#17`, `AmendmentDossierV2`
+`#18–#21`, `AmendmentDossierV3` `#22–#25`, `AmendmentDossierV4` `#26–#28`,
+`AmendmentDossierV5` `#29–#30`), the 3,298-canon directed citation graph audit
+(`CitationGraphAudit`), and the **44** native single-source Lean 4 → SMT-LIB2
+verification checks (`SMTExport` `Q1`–`Q6` + `SMTExportV2` `Q7`–`Q22`).
 
-Every entry in `dossierCertificateLedger` maps one of the 28 proposals (`AP-1.1`
-through `AP-6.3`) to:
-1. Its exact canonical target(s) and classification tier (`Tier 1`–`Tier 6`);
-2. Its verified Lean 4 kernel repair theorem and executable boolean repair witness;
-3. Its paired native `SMTExport` / `SMTExportV2` `SAT` counterexample query and
-   `UNSAT` universal patch/safety invariant (`Q1`–`Q21`).
+Preserves the `v1.4.0` 28-entry ledger (`dossierCertificateLedger`) and theorems
+verbatim for full backward compatibility while extending the complete capstone
+ledger (`dossierCertificateLedger30`, `AP-1.1` through `AP-7.2`) and proving
+end-to-end 30/30 soundness across all 22 universal kernel UNSAT invariants.
 
 Pure Lean 4 standard library; zero `sorry`, zero `admit`, zero custom axioms,
 zero `native_decide`, zero `unsafe`, zero non-terminating definitions.
@@ -33,12 +34,14 @@ open CanonLaw.AmendmentDossier
 open CanonLaw.AmendmentDossierV2
 open CanonLaw.AmendmentDossierV3
 open CanonLaw.AmendmentDossierV4
+open CanonLaw.AmendmentDossierV5
+open CanonLaw.CitationGraphAudit
 open CanonLaw.SMTExport
 open CanonLaw.SMTExportV2
 
-/-! ## Section 1: Unified 6-Tier Certificate Ledger Schema -/
+/-! ## Section 1: Unified 7-Tier Certificate Ledger Schema -/
 
-/-- Six-tier classification spanning all 28 proposals (`AP-1.1` through `AP-6.3`). -/
+/-- Seven-tier classification spanning all 30 proposals (`AP-1.1` through `AP-7.2`). -/
 inductive DossierTier where
   | tier1MechanicalCrossref
   | tier2VocareHarmonization
@@ -46,6 +49,7 @@ inductive DossierTier where
   | tier4SafeguardingDiscretion
   | tier5NonPenalGovernance
   | tier6ConsecratedProcessual
+  | tier7SacramentsTemporal
   deriving DecidableEq, Repr
 
 /-- Proof-carrying bridge record connecting one legislative amendment proposal to its
@@ -445,5 +449,163 @@ theorem dossier_bridge_universal_soundness_certificate :
          hv21.1, hv21.2.1, hv21.2.2,
          hv22.1, hv22.2.1, hv22.2.2,
          hv23.1, hv23.2.1, hv23.2.2⟩
+
+/-! ## Section 4: Capstone 30/30 Certificate Ledger & Citation-Graph Bridge (`v1.5.0`) -/
+
+/-- Tier 7 additions (`AP-7.1` `#29` & `AP-7.2` `#30`) invoking live `AmendmentDossierV5`
+    patched predicates and paired with `Q20` / `Q22` native SMT queries. -/
+def dossierCertificateLedgerV5Additions : List DossierCertEntry :=
+  [ { proposalNumber := 29
+      proposalId := "AP-7.1"
+      tier := .tier7SacramentsTemporal
+      targetCanons := "2022 CIC c. 1308 §§1, 4 (aligned with 2022 CCEO c. 1052 §§1, 6)"
+      leanRepairTheorem := "AmendmentDossierV5.proposal29_repairs_competentias_2022_superior_split"
+      repairWitnessVerified :=
+        AmendmentDossierV5.competentias2022ClericalReductionAuthorizedPatched29
+          .cic1983 .provincialMajorSuperior true
+      smtSatQueryId := "Q20-SAT"
+      smtUnsatQueryId := "Q20-UNSAT" }
+  , { proposalNumber := 30
+      proposalId := "AP-7.2"
+      tier := .tier7SacramentsTemporal
+      targetCanons := "CCEO c. 721 §1 (aligned with CIC c. 962 §1 & CCEO c. 1495)"
+      leanRepairTheorem := "AmendmentDossierV5.proposal30_repairs_general_absolution_valide_omission"
+      repairWitnessVerified :=
+        AmendmentDossierV5.cceo721GeneralAbsolutionExplicitInvalidPatched30 false
+      smtSatQueryId := "Q22-SAT"
+      smtUnsatQueryId := "Q22-UNSAT" }
+  ]
+
+/-- Exhaustive 30-entry consolidated certificate ledger (`AP-1.1` through `AP-7.2`). -/
+def dossierCertificateLedger30 : List DossierCertEntry :=
+  dossierCertificateLedger ++ dossierCertificateLedgerV5Additions
+
+/-- Authoritative ordered list of all 30 proposal IDs extracted directly from V1–V5
+    (`17 + 4 + 4 + 3 + 2 = 30`). -/
+def allRegisteredProposalIds30 : List String :=
+  allRegisteredProposalIds ++ (AmendmentDossierV5.proposalsV5.map (fun p => p.id))
+
+/-- Authoritative list of all 44 native single-source SMT query IDs (`Q1`–`Q22`). -/
+def allRegisteredSmtQueryIds44 : List String :=
+  SMTExportV2.allQueriesAll44.map (fun q => q.id)
+
+/-- Lookup whether a query ID exists in `SMTExportV2.allQueriesAll44` with the required
+    satisfiability expectation (`expectedSat`). -/
+def hasRegisteredSmtQuery44 (qid : String) (expectedSat : Bool) : Bool :=
+  SMTExportV2.allQueriesAll44.any (fun q => q.id == qid && q.expectedSat == expectedSat)
+
+/-- Exact 7-tier partition counts (`8 + 5 + 4 + 4 + 4 + 3 + 2 = 30`). -/
+theorem dossier_tier_counts_exact_30 :
+    (dossierCertificateLedger30.filter (fun e => e.tier == .tier1MechanicalCrossref)).length = 8 ∧
+    (dossierCertificateLedger30.filter (fun e => e.tier == .tier2VocareHarmonization)).length = 5 ∧
+    (dossierCertificateLedger30.filter (fun e => e.tier == .tier3DualCodeStructural)).length = 4 ∧
+    (dossierCertificateLedger30.filter (fun e => e.tier == .tier4SafeguardingDiscretion)).length = 4 ∧
+    (dossierCertificateLedger30.filter (fun e => e.tier == .tier5NonPenalGovernance)).length = 4 ∧
+    (dossierCertificateLedger30.filter (fun e => e.tier == .tier6ConsecratedProcessual)).length = 3 ∧
+    (dossierCertificateLedger30.filter (fun e => e.tier == .tier7SacramentsTemporal)).length = 2 ∧
+    dossierCertificateLedger30.length = 30 := by
+  decide
+
+/-- Capstone Certificate 1: All 30 proposals across `AmendmentDossier` V1–V5 have exact
+    ordered 1-to-1 certificate entries with non-empty Lean repair theorems and verified
+    boolean repair witnesses (`30/30`). -/
+theorem all_30_proposals_have_verified_certificate_entries :
+    dossierCertificateLedger30.length = 30 ∧
+    (dossierCertificateLedger30.map (fun e => e.proposalId)) = allRegisteredProposalIds30 ∧
+    (dossierCertificateLedger30.map (fun e => e.proposalNumber)) = List.range' 1 30 ∧
+    dossierCertificateLedger30.all (fun e =>
+      e.repairWitnessVerified && !e.targetCanons.isEmpty && !e.leanRepairTheorem.isEmpty) = true := by
+  decide
+
+/-- Capstone Certificate 2: Every single one of the 30 proposals maps to BOTH a registered
+    `SAT` counterexample query and a registered `UNSAT` safety/patch query in
+    `SMTExportV2.allQueriesAll44` (`30/30` valid SMT query pairs across `44` queries). -/
+theorem all_30_proposals_mapped_to_valid_smt_query_ids :
+    SMTExportV2.allQueriesAll44.length = 44 ∧
+    dossierCertificateLedger30.all (fun e =>
+      hasRegisteredSmtQuery44 e.smtSatQueryId true &&
+      hasRegisteredSmtQuery44 e.smtUnsatQueryId false) = true := by
+  decide
+
+/-- Capstone Certificate 3: Across ALL five dossier modules (`#1–#30`), zero proposals
+    encroach on any of the 12 preserved intentional Eastern Catholic traditions. -/
+theorem all_30_proposals_zero_overlap_with_12_eastern_traditions :
+    (AmendmentDossier.preservedEasternTraditions.length = 12 ∧
+     AmendmentDossier.allProposals.all (fun p =>
+       (AmendmentDossier.proposalTouchedCceoCanons p).all (fun cn =>
+         !(AmendmentDossier.preservedEasternTraditions.any (fun et => decide (et.cceoCanonNum = cn))))) = true) ∧
+    (AmendmentDossierV2.preservedEasternTraditionCanons.length = 12 ∧
+     AmendmentDossierV2.proposalsV2.all (fun p =>
+       p.touchedCceoCanons.all (fun cn =>
+         !(AmendmentDossierV2.preservedEasternTraditionCanons.any (fun et => decide (et = cn))))) = true) ∧
+    (AmendmentDossierV3.preservedEasternTraditionCanons.length = 12 ∧
+     AmendmentDossierV3.proposalsV3.all (fun p =>
+       p.touchedCceoCanons.all (fun cn =>
+         !(AmendmentDossierV3.preservedEasternTraditionCanons.any (fun et => decide (et = cn))))) = true) ∧
+    (AmendmentDossierV4.preservedEasternTraditionCanons.length = 12 ∧
+     AmendmentDossierV4.proposalsV4.all (fun p =>
+       p.touchedCceoCanons.all (fun cn =>
+         !(AmendmentDossierV4.preservedEasternTraditionCanons.any (fun et => decide (et = cn))))) = true) ∧
+    (AmendmentDossierV5.preservedEasternTraditionCanons.length = 12 ∧
+     AmendmentDossierV5.proposalsV5.all (fun p =>
+       p.touchedCceoCanons.all (fun cn =>
+         !(AmendmentDossierV5.preservedEasternTraditionCanons.any (fun et => decide (et = cn))))) = true) :=
+  ⟨all_28_proposals_zero_overlap_with_12_eastern_traditions.1,
+   all_28_proposals_zero_overlap_with_12_eastern_traditions.2.1,
+   all_28_proposals_zero_overlap_with_12_eastern_traditions.2.2.1,
+   all_28_proposals_zero_overlap_with_12_eastern_traditions.2.2.2,
+   AmendmentDossierV5.dossier_v5_zero_overlap_with_preserved_eastern_traditions⟩
+
+/-- Capstone Certificate 4: End-to-end `v1.5.0` proof-carrying soundness certificate
+    unifying all **30** proposal certificate entries, **39** deduplicated `vatican.va`
+    web lags, the **3,298-canon** directed `CitationGraphAudit` integrity check, and ALL
+    **22** universal kernel UNSAT proofs (`Q1`–`Q22`) across `SMTExport` + `SMTExportV2`. -/
+theorem dossier_bridge_universal_soundness_certificate_v5 :
+    (dossierCertificateLedger30.length = 30 ∧
+     AmendmentDossierV5.deduplicatedWebLagCount = 39 ∧
+     CitationGraphAudit.totalNodeCount = 3298 ∧
+     CitationGraphAudit.citationGraphIntegrityCheck = true ∧
+     SMTExportV2.allQueriesAll44.length = 44 ∧
+     (SMTExportV2.allQueriesAll44.filter (fun q => q.expectedSat)).length = 22 ∧
+     (SMTExportV2.allQueriesAll44.filter (fun q => !q.expectedSat)).length = 22) ∧
+    (∀ env : SMTExport.SmtEnv,
+      evalFormula env q1_dual_code_conditioned_marriage_unsat.formula = false ∧
+      evalFormula env q2_mid_trial_prescription_collapse_unsat.formula = false ∧
+      evalFormula env q3_lay_minor_abuse_pre_majority_unsat.formula = false ∧
+      evalFormula env q4_patriarchal_double_maxsum_band_unsat.formula = false ∧
+      evalFormula env q5_conclave_age80_interregnum_unsat.formula = false ∧
+      evalFormula env q6_kirchenaustritt_dual_status_unsat.formula = false) ∧
+    (∀ env : SMTExportV2.SmtEnvV2,
+      evalFormulaV2 env q7_vulnerable_adult_fragmentation_unsat.formula = false ∧
+      evalFormulaV2 env q8_vocare_peccatores_split_unsat.formula = false ∧
+      evalFormulaV2 env q9_religious_usccb_alienation_unsat.formula = false ∧
+      evalFormulaV2 env q10_sanatio_papal_only_safety_unsat.formula = false ∧
+      evalFormulaV2 env q11_modality_and_silence_unsat.formula = false ∧
+      evalFormulaV2 env q12_ddw2025_non_transfer_floor_unsat.formula = false ∧
+      evalFormulaV2 env q13_proposals_19_20_harmonization_unsat.formula = false ∧
+      evalFormulaV2 env q14_nonpenal_c127_c934_and_divine_floor_unsat.formula = false ∧
+      evalFormulaV2 env q15_signatura_all_prerequisites_valid_unsat.formula = false ∧
+      evalFormulaV2 env q16_consecrated_harmonized_and_secular_floor_unsat.formula = false ∧
+      evalFormulaV2 env q17_personal_status_and_appeal_parity_unsat.formula = false ∧
+      evalFormulaV2 env q18_k3_disjointness_and_eastern_priest_floor_unsat.formula = false ∧
+      evalFormulaV2 env q19_sacramental_validity_floor_unsat.formula = false ∧
+      evalFormulaV2 env q20_good_faith_and_imprescriptible_floor_unsat.formula = false ∧
+      evalFormulaV2 env q21_dossier_28_proposal_safety_floor_unsat.formula = false ∧
+      evalFormulaV2 env q22_capstone_30_proposal_and_graph_floor_unsat.formula = false) := by
+  have h44 := SMTExportV2.allQueriesAll44_counts
+  have hBase := dossier_bridge_universal_soundness_certificate
+  refine ⟨⟨all_30_proposals_have_verified_certificate_entries.1,
+           rfl, rfl,
+           CitationGraphAudit.citation_graph_integrity_check_verified,
+           h44.2.2.1, h44.2.2.2.1, h44.2.2.2.2⟩,
+          hBase.2.1,
+          fun env => ?_⟩
+  have h15 := hBase.2.2.1 env
+  exact ⟨h15.1, h15.2.1, h15.2.2.1, h15.2.2.2.1, h15.2.2.2.2.1,
+         h15.2.2.2.2.2.1, h15.2.2.2.2.2.2.1, h15.2.2.2.2.2.2.2.1,
+         h15.2.2.2.2.2.2.2.2.1, h15.2.2.2.2.2.2.2.2.2.1, h15.2.2.2.2.2.2.2.2.2.2.1,
+         h15.2.2.2.2.2.2.2.2.2.2.2.1, h15.2.2.2.2.2.2.2.2.2.2.2.2.1,
+         h15.2.2.2.2.2.2.2.2.2.2.2.2.2.1, h15.2.2.2.2.2.2.2.2.2.2.2.2.2.2,
+         SMTExportV2.q22_unsat_universal env⟩
 
 end CanonLaw.DossierCertificateBridge

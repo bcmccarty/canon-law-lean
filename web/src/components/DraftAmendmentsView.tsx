@@ -15,6 +15,7 @@ type TierFilter =
   | 'tier4_cross_instrument_safeguarding_discretion'
   | 'tier5_nonpenal_governance_dispensation'
   | 'tier6_consecrated_processual'
+  | 'tier7_sacraments_temporal_final'
 
 const TIER_META: Record<
   Exclude<TierFilter, 'all'>,
@@ -56,6 +57,12 @@ const TIER_META: Record<
     sectionTitle: 'Part VI — Consecrated Life & Processual Harmonization',
     shortTag: 'PART VI · CONSECRATED',
   },
+  tier7_sacraments_temporal_final: {
+    part: 'Part VII',
+    buttonLabel: 'Sacraments & Temporal Goods',
+    sectionTitle: 'Part VII — Sacraments & Temporal Goods Final Harmonization',
+    shortTag: 'PART VII · FINAL',
+  },
 }
 
 const BRIDGE_TIER_TAG: Record<string, string> = {
@@ -65,6 +72,7 @@ const BRIDGE_TIER_TAG: Record<string, string> = {
   tier4SafeguardingDiscretion: 'TIER 4 · SAFEGUARDING',
   tier5NonPenalGovernance: 'TIER 5 · NON-PENAL',
   tier6ConsecratedProcessual: 'TIER 6 · CONSECRATED',
+  tier7SacramentsTemporal: 'TIER 7 · FINAL',
 }
 
 const stripCanonLawPrefix = (mod: string) => mod.replace(/^CanonLaw\./, '')
@@ -122,6 +130,7 @@ export const DraftAmendmentsView: React.FC<DraftAmendmentsViewProps> = ({
       'tier4_cross_instrument_safeguarding_discretion',
       'tier5_nonpenal_governance_dispensation',
       'tier6_consecrated_processual',
+      'tier7_sacraments_temporal_final',
     ]
     return order
       .filter((t) => tierFilter === 'all' || tierFilter === t)
@@ -159,33 +168,33 @@ export const DraftAmendmentsView: React.FC<DraftAmendmentsViewProps> = ({
   const webSync = dossier.vatican_web_edition_sync_checklist
   const webSyncRef = splitFullTheoremRef(webSync.lean_verification_theorem)
   const certBridge = data.dossierCertificateBridge ?? null
-  const finalBooksNewLags =
-    data.finalBooksAuditReport?.web_edition_currency.newly_discovered_non_duplicate_lags ?? []
 
   const dossierLeanSnippet = `import CanonLaw.AmendmentDossier
 import CanonLaw.AmendmentDossierV2
 import CanonLaw.AmendmentDossierV3
 import CanonLaw.AmendmentDossierV4
+import CanonLaw.AmendmentDossierV5
 import CanonLaw.DossierCertificateBridge
+import CanonLaw.CitationGraphAudit
 
 #check @CanonLaw.AmendmentDossier.dossier_exact_tier_counts
-#check @CanonLaw.AmendmentDossier.web_edition_sync_exact_counts
-#check @CanonLaw.AmendmentDossierV2.dossier_v2_exact_inventory
-#check @CanonLaw.AmendmentDossierV3.dossier_v3_exact_inventory
-#check @CanonLaw.AmendmentDossierV4.dossier_v4_exact_inventory
-#check @CanonLaw.AmendmentDossierV4.v4_patches_preserve_all_six_consecrated_and_processual_safety_floors
-#check @CanonLaw.DossierCertificateBridge.all_28_proposals_have_verified_certificate_entries
-#check @CanonLaw.DossierCertificateBridge.all_28_proposals_mapped_to_valid_smt_query_ids
-#check @CanonLaw.DossierCertificateBridge.all_28_proposals_zero_overlap_with_12_eastern_traditions
-#check @CanonLaw.DossierCertificateBridge.dossier_bridge_universal_soundness_certificate
+#check @CanonLaw.AmendmentDossierV5.dossier_v5_exact_inventory
+#check @CanonLaw.AmendmentDossierV5.v5_patches_preserve_sac04_and_all_sacramental_temporal_safety_floors
+#check @CanonLaw.DossierCertificateBridge.dossier_tier_counts_exact_30
+#check @CanonLaw.DossierCertificateBridge.all_30_proposals_have_verified_certificate_entries
+#check @CanonLaw.DossierCertificateBridge.all_30_proposals_mapped_to_valid_smt_query_ids
+#check @CanonLaw.DossierCertificateBridge.all_30_proposals_zero_overlap_with_12_eastern_traditions
+#check @CanonLaw.DossierCertificateBridge.dossier_bridge_universal_soundness_certificate_v5
+#check @CanonLaw.CitationGraphAudit.citation_graph_exact_39_deduplicated_web_lags
 
 #eval (CanonLaw.AmendmentDossier.allProposals.length +
        CanonLaw.AmendmentDossierV2.proposalsV2.length +
        CanonLaw.AmendmentDossierV3.proposalsV3.length +
-       CanonLaw.AmendmentDossierV4.proposalsV4.length,
+       CanonLaw.AmendmentDossierV4.proposalsV4.length +
+       CanonLaw.AmendmentDossierV5.proposalsV5.length,
        CanonLaw.AmendmentDossier.preservedEasternTraditions.length,
-       CanonLaw.AmendmentDossier.webEditionSyncChecklist.length)
--- ⇒ (28, 12, 18)`
+       CanonLaw.AmendmentDossierV5.deduplicatedWebLagCount)
+-- ⇒ (30, 12, 39)`
 
   const handleCopyLean = (e: React.MouseEvent) => {
     e.preventDefault()
@@ -551,7 +560,7 @@ import CanonLaw.DossierCertificateBridge
                   {dossier.summary.total_legislative_proposals} drafts
                 </td>
                 <td className="py-2 pr-4" style={{ color: 'var(--ink-secondary)' }}>
-                  {dossier.summary.tier1_mechanical_crossref_count} Mechanical Cross-Ref ({dossier.summary.tier1_cic_count} CIC + {dossier.summary.tier1_cceo_count} CCEO) · {dossier.summary.tier2_vocare_harmonization_count} Vocare Peccatores · {dossier.summary.tier3_dual_code_structural_count} Dual-Code Structural · {dossier.summary.tier4_cross_instrument_safeguarding_discretion_count ?? 4} Safeguarding &amp; Discretion · {dossier.summary.tier5_nonpenal_governance_dispensation_count ?? 4} Non-Penal Governance · {dossier.summary.tier6_consecrated_processual_count ?? 3} Consecrated &amp; Processual
+                  {dossier.summary.tier1_mechanical_crossref_count} Mechanical Cross-Ref ({dossier.summary.tier1_cic_count} CIC + {dossier.summary.tier1_cceo_count} CCEO) · {dossier.summary.tier2_vocare_harmonization_count} Vocare Peccatores · {dossier.summary.tier3_dual_code_structural_count} Dual-Code Structural · {dossier.summary.tier4_cross_instrument_safeguarding_discretion_count ?? 4} Safeguarding &amp; Discretion · {dossier.summary.tier5_nonpenal_governance_dispensation_count ?? 4} Non-Penal Governance · {dossier.summary.tier6_consecrated_processual_count ?? 3} Consecrated &amp; Processual · {dossier.summary.tier7_sacraments_temporal_final_count ?? 2} Sacraments &amp; Temporal Goods
                 </td>
                 <td className="py-2">
                   <div className="flex flex-col items-start gap-1">
@@ -565,24 +574,24 @@ import CanonLaw.DossierCertificateBridge
                     </button>
                     <button
                       type="button"
-                      onClick={() => onJumpToTheorem('dossier_v4_exact_inventory', 'AmendmentDossierV4')}
+                      onClick={() => onJumpToTheorem('dossier_v5_exact_inventory', 'AmendmentDossierV5')}
                       className="font-mono-code text-[12px] underline"
                       style={{ color: 'var(--accent)' }}
                     >
-                      dossier_v4_exact_inventory{'\u00A0'}↗
+                      dossier_v5_exact_inventory{'\u00A0'}↗
                     </button>
                     <button
                       type="button"
                       onClick={() =>
                         onJumpToTheorem(
-                          'v4_patches_preserve_all_six_consecrated_and_processual_safety_floors',
-                          'AmendmentDossierV4'
+                          'v5_patches_preserve_sac04_and_all_sacramental_temporal_safety_floors',
+                          'AmendmentDossierV5'
                         )
                       }
                       className="font-mono-code text-[12px] underline"
                       style={{ color: 'var(--pass)' }}
                     >
-                      v4_patches_preserve_all_six_consecrated_and_processual_safety_floors{'\u00A0'}↗
+                      v5_patches_preserve_sac04_and_all_sacramental_temporal_safety_floors{'\u00A0'}↗
                     </button>
                   </div>
                 </td>
@@ -596,7 +605,7 @@ import CanonLaw.DossierCertificateBridge
                     {certBridge.totalEntries}/{dossier.summary.total_legislative_proposals} linked
                   </td>
                   <td className="py-2 pr-4" style={{ color: 'var(--ink-secondary)' }}>
-                    Every proposal (AP-1.1 through AP-6.3) constructively linked to a verified Lean 4 repair theorem, executable witness, and registered native <code className="font-mono-code text-[12px]">canon-smt</code> SAT/UNSAT pair (Q1–Q21)
+                    Every proposal (AP-1.1 through AP-7.2) constructively linked to a verified Lean 4 repair theorem, executable witness, and registered native <code className="font-mono-code text-[12px]">canon-smt</code> SAT/UNSAT pair (Q1–Q22)
                   </td>
                   <td className="py-2">
                     <div className="flex flex-col items-start gap-1">
@@ -604,27 +613,27 @@ import CanonLaw.DossierCertificateBridge
                         type="button"
                         onClick={() =>
                           onJumpToTheorem(
-                            'all_28_proposals_have_verified_certificate_entries',
+                            'all_30_proposals_have_verified_certificate_entries',
                             'DossierCertificateBridge'
                           )
                         }
                         className="font-mono-code text-[12px] underline"
                         style={{ color: 'var(--pass)' }}
                       >
-                        all_28_proposals_have_verified_certificate_entries{'\u00A0'}↗
+                        all_30_proposals_have_verified_certificate_entries{'\u00A0'}↗
                       </button>
                       <button
                         type="button"
                         onClick={() =>
                           onJumpToTheorem(
-                            'dossier_bridge_universal_soundness_certificate',
+                            'dossier_bridge_universal_soundness_certificate_v5',
                             'DossierCertificateBridge'
                           )
                         }
                         className="font-mono-code text-[12px] underline"
                         style={{ color: 'var(--pass)' }}
                       >
-                        dossier_bridge_universal_soundness_certificate{'\u00A0'}↗
+                        dossier_bridge_universal_soundness_certificate_v5{'\u00A0'}↗
                       </button>
                     </div>
                   </td>
@@ -638,33 +647,33 @@ import CanonLaw.DossierCertificateBridge
                   {dossier.summary.vatican_web_edition_lag_total_canons} canons
                 </td>
                 <td className="py-2 pr-4" style={{ color: 'var(--ink-secondary)' }}>
-                  {dossier.summary.vatican_web_edition_lag_checkpoints} deduplicated 2015/2022 checkpoints ({dossier.summary.vatican_web_edition_lag_cic_canons} CIC + {dossier.summary.vatican_web_edition_lag_cceo_canons} CCEO already promulgated in AAS; HTML update only){finalBooksNewLags.length > 0 ? `; plus ${finalBooksNewLags.length} newly detected 1998 Ad Tuendam Fidem lag (CCEO c. 598 §2) in FinalBooksBlindAudit = ${dossier.summary.vatican_web_edition_lag_total_canons + finalBooksNewLags.length} distinct observed lags` : ''}
+                  {dossier.summary.vatican_web_edition_lag_checkpoints} deduplicated checkpoints ({dossier.summary.vatican_web_edition_lag_cic_canons} CIC + {dossier.summary.vatican_web_edition_lag_cceo_canons} CCEO: 1998 Ad Tuendam Fidem WL-19, 2015 Mitis et Misericors, and 2022 Competentias already promulgated in AAS; HTML update only)
                 </td>
                 <td className="py-2">
                   <div className="flex flex-col items-start gap-1">
                     <button
                       type="button"
-                      onClick={() => onJumpToTheorem('web_edition_sync_exact_counts', 'AmendmentDossier')}
+                      onClick={() =>
+                        onJumpToTheorem('citation_graph_exact_39_deduplicated_web_lags', 'CitationGraphAudit')
+                      }
                       className="font-mono-code text-[12px] underline"
                       style={{ color: 'var(--accent)' }}
                     >
-                      web_edition_sync_exact_counts{'\u00A0'}↗
+                      citation_graph_exact_39_deduplicated_web_lags{'\u00A0'}↗
                     </button>
-                    {finalBooksNewLags.length > 0 && (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          onJumpToTheorem(
-                            'web_edition_currency_new_1998_lag_and_deduplicated_2022_lags',
-                            'FinalBooksBlindAudit'
-                          )
-                        }
-                        className="font-mono-code text-[12px] underline"
-                        style={{ color: 'var(--accent)' }}
-                      >
-                        web_edition_currency_new_1998_lag_and_deduplicated_2022_lags{'\u00A0'}↗
-                      </button>
-                    )}
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onJumpToTheorem(
+                          'web_edition_currency_new_1998_lag_and_deduplicated_2022_lags',
+                          'FinalBooksBlindAudit'
+                        )
+                      }
+                      className="font-mono-code text-[12px] underline"
+                      style={{ color: 'var(--accent)' }}
+                    >
+                      web_edition_currency_new_1998_lag_and_deduplicated_2022_lags{'\u00A0'}↗
+                    </button>
                   </div>
                 </td>
               </tr>
@@ -676,7 +685,7 @@ import CanonLaw.DossierCertificateBridge
                   {dossier.summary.preserved_eastern_traditions_excluded} institutions
                 </td>
                 <td className="py-2 pr-4" style={{ color: 'var(--ink-secondary)' }}>
-                  Authentic Eastern Catholic patrimonial disciplines explicitly protected from legislative homogenization (0 overlap across all {dossier.summary.total_legislative_proposals} drafts in V1–V4)
+                  Authentic Eastern Catholic patrimonial disciplines explicitly protected from legislative homogenization (0 overlap across all {dossier.summary.total_legislative_proposals} drafts in V1–V5)
                 </td>
                 <td className="py-2">
                   <div className="flex flex-col items-start gap-1">
@@ -684,27 +693,27 @@ import CanonLaw.DossierCertificateBridge
                       type="button"
                       onClick={() =>
                         onJumpToTheorem(
-                          'all_28_proposals_zero_overlap_with_12_eastern_traditions',
+                          'all_30_proposals_zero_overlap_with_12_eastern_traditions',
                           'DossierCertificateBridge'
                         )
                       }
                       className="font-mono-code text-[12px] underline"
                       style={{ color: 'var(--pass)' }}
                     >
-                      all_28_proposals_zero_overlap_with_12_eastern_traditions{'\u00A0'}↗
+                      all_30_proposals_zero_overlap_with_12_eastern_traditions{'\u00A0'}↗
                     </button>
                     <button
                       type="button"
                       onClick={() =>
                         onJumpToTheorem(
-                          'dossier_v4_zero_overlap_with_preserved_eastern_traditions',
-                          'AmendmentDossierV4'
+                          'dossier_v5_zero_overlap_with_preserved_eastern_traditions',
+                          'AmendmentDossierV5'
                         )
                       }
                       className="font-mono-code text-[12px] underline"
                       style={{ color: 'var(--pass)' }}
                     >
-                      dossier_v4_zero_overlap_with_preserved_eastern_traditions{'\u00A0'}↗
+                      dossier_v5_zero_overlap_with_preserved_eastern_traditions{'\u00A0'}↗
                     </button>
                   </div>
                 </td>
@@ -740,6 +749,10 @@ import CanonLaw.DossierCertificateBridge
               [
                 'tier6_consecrated_processual',
                 TIER_META.tier6_consecrated_processual.buttonLabel,
+              ],
+              [
+                'tier7_sacraments_temporal_final',
+                TIER_META.tier7_sacraments_temporal_final.buttonLabel,
               ],
             ] as [TierFilter, string][]
           ).map(([id, label]) => (
@@ -787,18 +800,18 @@ import CanonLaw.DossierCertificateBridge
         </section>
       ))}
 
-      {/* Collapsible Part VII: Proof-Carrying 28/28 Certificate Bridge */}
+      {/* Collapsible Part VIII: Proof-Carrying 30/30 Certificate Bridge */}
       {certBridge && (
         <details className="details-90s" open>
           <summary>
             <span className="details-caret flex flex-wrap items-center gap-2">
               <span className="font-bold">
-                Part VII — Proof-Carrying Certificate Coverage Ledger
+                Part VIII — Proof-Carrying Certificate Coverage Ledger
               </span>
-              <span className="rect-tag rect-tag-pass">28 / 28 VERIFIED</span>
+              <span className="rect-tag rect-tag-pass">30 / 30 VERIFIED</span>
             </span>
             <span className="font-mono-code text-[12px]" style={{ color: 'var(--ink-muted)' }}>
-              {certBridge.totalEntries} proposals × 42 native canon-smt checks
+              {certBridge.totalEntries} proposals × 44 native canon-smt checks
             </span>
           </summary>
 
@@ -807,10 +820,10 @@ import CanonLaw.DossierCertificateBridge
               Constructively certified in{' '}
               <code className="font-mono-code text-[12.5px]">CanonLaw/DossierCertificateBridge.lean</code>:
               every single amendment draft (<code className="font-mono-code text-[12px]">AP-1.1</code> through{' '}
-              <code className="font-mono-code text-[12px]">AP-6.3</code>) carries an executable boolean repair witness,
+              <code className="font-mono-code text-[12px]">AP-7.2</code>) carries an executable boolean repair witness,
               a verified Lean 4 kernel repair theorem, and a registered native{' '}
               <code className="font-mono-code text-[12px]">canon-smt</code> SAT/UNSAT query pair across{' '}
-              <code className="font-mono-code text-[12px]">Q1–Q21</code>.
+              <code className="font-mono-code text-[12px]">Q1–Q22</code>.
             </p>
 
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px]">
@@ -819,11 +832,11 @@ import CanonLaw.DossierCertificateBridge
               </span>
               {(
                 [
-                  'dossier_tier_counts_exact',
-                  'all_28_proposals_have_verified_certificate_entries',
-                  'all_28_proposals_mapped_to_valid_smt_query_ids',
-                  'all_28_proposals_zero_overlap_with_12_eastern_traditions',
-                  'dossier_bridge_universal_soundness_certificate',
+                  'dossier_tier_counts_exact_30',
+                  'all_30_proposals_have_verified_certificate_entries',
+                  'all_30_proposals_mapped_to_valid_smt_query_ids',
+                  'all_30_proposals_zero_overlap_with_12_eastern_traditions',
+                  'dossier_bridge_universal_soundness_certificate_v5',
                 ] as const
               ).map((thm) => (
                 <button
@@ -919,18 +932,17 @@ import CanonLaw.DossierCertificateBridge
         </details>
       )}
 
-      {/* Collapsible Part VIII: Non-Legislative Vatican Web Edition Synchronization Checklist */}
+      {/* Collapsible Part IX: Non-Legislative Vatican Web Edition Synchronization Checklist */}
       <details className="details-90s">
         <summary>
           <span className="details-caret flex flex-wrap items-center gap-2">
             <span className="font-bold">
-              Part VIII — Official vatican.va Latin Web Edition Synchronization Checklist
+              Part IX — Official vatican.va Latin Web Edition Synchronization Checklist
             </span>
             <span className="rect-tag rect-tag-neutral">NON-LEGISLATIVE WEB SYNC</span>
           </span>
           <span className="font-mono-code text-[12px]" style={{ color: 'var(--ink-muted)' }}>
             {webSync.total_lagging_canons} deduplicated canons · {webSync.total_checkpoints} checkpoints
-            {finalBooksNewLags.length > 0 ? ` (+${finalBooksNewLags.length} 1998 lag)` : ''}
           </span>
         </summary>
 
@@ -954,11 +966,26 @@ import CanonLaw.DossierCertificateBridge
             </button>
             <button
               type="button"
-              onClick={() => onJumpToTheorem('web_edition_lags_only_2015_and_2022', 'AmendmentDossier')}
+              onClick={() =>
+                onJumpToTheorem('citation_graph_exact_39_deduplicated_web_lags', 'CitationGraphAudit')
+              }
               className="font-mono-code text-[12.5px] underline"
               style={{ color: 'var(--accent)' }}
             >
-              web_edition_lags_only_2015_and_2022{'\u00A0'}↗
+              citation_graph_exact_39_deduplicated_web_lags{'\u00A0'}↗
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                onJumpToTheorem(
+                  'web_edition_currency_new_1998_lag_and_deduplicated_2022_lags',
+                  'FinalBooksBlindAudit'
+                )
+              }
+              className="font-mono-code text-[12.5px] underline"
+              style={{ color: 'var(--accent)' }}
+            >
+              web_edition_currency_new_1998_lag_and_deduplicated_2022_lags{'\u00A0'}↗
             </button>
           </div>
 
@@ -1018,52 +1045,15 @@ import CanonLaw.DossierCertificateBridge
               </tbody>
             </table>
           </div>
-
-          {finalBooksNewLags.length > 0 && (
-            <div
-              className="border p-3 text-[13.5px] leading-relaxed"
-              style={{ borderColor: 'var(--rule)', backgroundColor: 'var(--bg-subtle)' }}
-            >
-              <strong style={{ color: 'var(--ink)' }}>
-                Additional Non-Duplicate Historical Web Lag Detected in Final-Books Audit:{' '}
-              </strong>
-              {finalBooksNewLags.map((lag) => (
-                <span key={lag.id} style={{ color: 'var(--ink-secondary)' }}>
-                  <span className="font-mono-code text-[12px] font-bold" style={{ color: 'var(--accent)' }}>
-                    {lag.id} ({lag.code} c. {lag.canon} §2)
-                  </span>{' '}
-                  — {lag.summary}{' '}
-                </span>
-              ))}
-              Counting this 1998 omission alongside the {webSync.total_lagging_canons} deduplicated 2015/2022 canons
-              above yields{' '}
-              <strong>{webSync.total_lagging_canons + finalBooksNewLags.length} distinct observed web lags</strong>{' '}
-              across the full 3,298-canon audit (
-              <button
-                type="button"
-                onClick={() =>
-                  onJumpToTheorem(
-                    'web_edition_currency_new_1998_lag_and_deduplicated_2022_lags',
-                    'FinalBooksBlindAudit'
-                  )
-                }
-                className="font-mono-code text-[12px] underline"
-                style={{ color: 'var(--accent)' }}
-              >
-                web_edition_currency_new_1998_lag_and_deduplicated_2022_lags{'\u00A0'}↗
-              </button>
-              ).
-            </div>
-          )}
         </div>
       </details>
 
-      {/* Collapsible Part IX: Preserved Eastern Traditions Exclusion Ledger */}
+      {/* Collapsible Part X: Preserved Eastern Traditions Exclusion Ledger */}
       <details className="details-90s">
         <summary>
           <span className="details-caret flex flex-wrap items-center gap-2">
             <span className="font-bold">
-              Part IX — Preserved Intentional Eastern Traditions Exclusion Ledger
+              Part X — Preserved Intentional Eastern Traditions Exclusion Ledger
             </span>
             <span className="rect-tag rect-tag-pass">ZERO OVERLAP VERIFIED</span>
           </span>
@@ -1154,7 +1144,7 @@ import CanonLaw.DossierCertificateBridge
         <summary>
           <span className="details-caret">
             Lean 4 <code className="font-mono-code text-[12.5px]">#check</code> &amp;{' '}
-            <code className="font-mono-code text-[12.5px]">#eval</code> — CanonLaw.AmendmentDossier, V2–V4 &amp; DossierCertificateBridge
+            <code className="font-mono-code text-[12.5px]">#eval</code> — CanonLaw.AmendmentDossier, V2–V5 &amp; DossierCertificateBridge
           </span>
           <button
             type="button"

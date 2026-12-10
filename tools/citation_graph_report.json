@@ -1,0 +1,941 @@
+{
+  "schema_version": "1.5.0",
+  "deterministic_output": true,
+  "lean_kernel_module": "CanonLaw/CitationGraphAudit.lean",
+  "summary": {
+    "schemaVersion": "1.5.0",
+    "leanKernelModule": "CanonLaw/CitationGraphAudit.lean",
+    "totalNodes": 3298,
+    "cicNodes": 1752,
+    "cceoNodes": 1546,
+    "cicPointEdges": 489,
+    "cceoPointEdges": 392,
+    "totalPointEdges": 881,
+    "cicAllEdgesInclRanges": 737,
+    "cceoAllEdgesInclRanges": 777,
+    "totalAllEdgesInclRanges": 1514,
+    "cicIsolatedAll": 1055,
+    "cceoIsolatedAll": 926,
+    "totalIsolatedAll": 1981,
+    "selfLoops": 0,
+    "danglingTargets": 0,
+    "driftCount": 8,
+    "primarySize2SccCount": 5,
+    "extendedPointSccCount": 10,
+    "webLagTotal": 39,
+    "webLagCic": 10,
+    "webLagCceo": 29,
+    "webLagCheckpoints": 19,
+    "modalityOverlay": {
+      "strictInvalidity": {
+        "cic": 183,
+        "cceo": 199,
+        "total": 382
+      },
+      "governanceConsensus": {
+        "cic": 51,
+        "cceo": 132,
+        "total": 183
+      },
+      "governanceConsilium": {
+        "cic": 46,
+        "cceo": 83,
+        "total": 129
+      },
+      "numericThresholds": {
+        "cic": 315,
+        "cceo": 323,
+        "total": 638
+      }
+    }
+  },
+  "cic_topology": {
+    "code": "CIC",
+    "nodeCount": 1752,
+    "uniquePointEdges": 489,
+    "uniqueAllEdgesInclRanges": 737,
+    "handshakingPointOutEqIn": true,
+    "handshakingAllOutEqIn": true,
+    "selfLoops": 0,
+    "danglingTargets": 0,
+    "crossDivisionPointEdges": 74,
+    "crossDivisionAllEdges": 131,
+    "isolatedNodesPointGraph": 1184,
+    "isolatedNodesAllGraph": 1055,
+    "maxPointInDegree": {
+      "canon": 1336,
+      "degree": 19
+    },
+    "maxPointOutDegree": {
+      "canon": 1362,
+      "degree": 12
+    },
+    "maxAllInDegree": {
+      "canon": 1336,
+      "degree": 19
+    },
+    "maxAllOutDegree": {
+      "canon": 732,
+      "degree": 27
+    },
+    "top15Hubs": [
+      {
+        "rank": 1,
+        "canon": 1336,
+        "pointInDegree": 19,
+        "allInDegree": 19,
+        "pointOutDegree": 1,
+        "allOutDegree": 1,
+        "division": "Book VI: Penal Sanctions",
+        "label": "Expiatory penalties catalog (Book VI c. 1336 §§2-4)"
+      },
+      {
+        "rank": 2,
+        "canon": 312,
+        "pointInDegree": 9,
+        "allInDegree": 9,
+        "pointOutDegree": 0,
+        "allOutDegree": 0,
+        "division": "Book II: People of God",
+        "label": "Competent authority to erect public associations of the faithful"
+      },
+      {
+        "rank": 3,
+        "canon": 682,
+        "pointInDegree": 6,
+        "allInDegree": 7,
+        "pointOutDegree": 0,
+        "allOutDegree": 0,
+        "division": "Book II: People of God",
+        "label": "Conferral and removal of diocesan offices entrusted to religious"
+      },
+      {
+        "rank": 4,
+        "canon": 615,
+        "pointInDegree": 6,
+        "allInDegree": 6,
+        "pointOutDegree": 0,
+        "allOutDegree": 0,
+        "division": "Book II: People of God",
+        "label": "Autonomous monasteries sui iuris under special diocesan vigilance"
+      },
+      {
+        "rank": 5,
+        "canon": 1439,
+        "pointInDegree": 5,
+        "allInDegree": 6,
+        "pointOutDegree": 1,
+        "allOutDegree": 1,
+        "division": "Book VII: Processes",
+        "label": "Second-instance appellate tribunal for interdiocesan tribunals"
+      },
+      {
+        "rank": 6,
+        "canon": 1127,
+        "pointInDegree": 5,
+        "allInDegree": 5,
+        "pointOutDegree": 1,
+        "allOutDegree": 1,
+        "division": "Book IV: Sanctifying Function",
+        "label": "Canonical form and dispensation in mixed marriages"
+      },
+      {
+        "rank": 7,
+        "canon": 1600,
+        "pointInDegree": 5,
+        "allInDegree": 5,
+        "pointOutDegree": 2,
+        "allOutDegree": 2,
+        "division": "Book VII: Processes",
+        "label": "Admission of additional proofs after conclusion of the case"
+      },
+      {
+        "rank": 8,
+        "canon": 1734,
+        "pointInDegree": 5,
+        "allInDegree": 5,
+        "pointOutDegree": 2,
+        "allOutDegree": 2,
+        "division": "Book VII: Processes",
+        "label": "Mandatory written remonstratio before hierarchical recourse"
+      },
+      {
+        "rank": 9,
+        "canon": 285,
+        "pointInDegree": 4,
+        "allInDegree": 4,
+        "pointOutDegree": 0,
+        "allOutDegree": 0,
+        "division": "Book II: People of God",
+        "label": "Clerical abstention from unbecoming activities and secular offices"
+      },
+      {
+        "rank": 10,
+        "canon": 517,
+        "pointInDegree": 4,
+        "allInDegree": 4,
+        "pointOutDegree": 0,
+        "allOutDegree": 0,
+        "division": "Book II: People of God",
+        "label": "Team-ministry parishes (in solidum) and pastoral care without pastor"
+      },
+      {
+        "rank": 11,
+        "canon": 1041,
+        "pointInDegree": 4,
+        "allInDegree": 4,
+        "pointOutDegree": 0,
+        "allOutDegree": 0,
+        "division": "Book IV: Sanctifying Function",
+        "label": "Irregularities for receiving sacred orders"
+      },
+      {
+        "rank": 12,
+        "canon": 1326,
+        "pointInDegree": 4,
+        "allInDegree": 4,
+        "pointOutDegree": 0,
+        "allOutDegree": 0,
+        "division": "Book VI: Penal Sanctions",
+        "label": "Aggravating circumstances mandating heavier penal sanctions"
+      },
+      {
+        "rank": 13,
+        "canon": 1504,
+        "pointInDegree": 4,
+        "allInDegree": 4,
+        "pointOutDegree": 0,
+        "allOutDegree": 0,
+        "division": "Book VII: Processes",
+        "label": "Required contents of the introductory libellus of litigation"
+      },
+      {
+        "rank": 14,
+        "canon": 1645,
+        "pointInDegree": 4,
+        "allInDegree": 4,
+        "pointOutDegree": 0,
+        "allOutDegree": 0,
+        "division": "Book VII: Processes",
+        "label": "Restitutio in integrum against manifestly unjust res iudicata"
+      },
+      {
+        "rank": 15,
+        "canon": 194,
+        "pointInDegree": 3,
+        "allInDegree": 4,
+        "pointOutDegree": 0,
+        "allOutDegree": 0,
+        "division": "Book I: General Norms",
+        "label": "Ipso iure removal from ecclesiastical office"
+      }
+    ],
+    "extendedPointSccs": [
+      [
+        144,
+        1108,
+        1111,
+        1112,
+        1127
+      ],
+      [
+        1619,
+        1622,
+        1623
+      ],
+      [
+        967,
+        974
+      ],
+      [
+        1323,
+        1324
+      ],
+      [
+        1358,
+        1361
+      ],
+      [
+        1734,
+        1735
+      ],
+      [
+        1736,
+        1737
+      ]
+    ]
+  },
+  "cceo_topology": {
+    "code": "CCEO",
+    "nodeCount": 1546,
+    "uniquePointEdges": 392,
+    "uniqueAllEdgesInclRanges": 777,
+    "handshakingPointOutEqIn": true,
+    "handshakingAllOutEqIn": true,
+    "selfLoops": 0,
+    "danglingTargets": 0,
+    "crossDivisionPointEdges": 151,
+    "crossDivisionAllEdges": 460,
+    "isolatedNodesPointGraph": 1076,
+    "isolatedNodesAllGraph": 926,
+    "maxPointInDegree": {
+      "canon": 149,
+      "degree": 5
+    },
+    "maxPointOutDegree": {
+      "canon": 1152,
+      "degree": 11
+    },
+    "maxAllInDegree": {
+      "canon": 953,
+      "degree": 6
+    },
+    "maxAllOutDegree": {
+      "canon": 425,
+      "degree": 48
+    },
+    "top15Hubs": [
+      {
+        "rank": 1,
+        "canon": 149,
+        "pointInDegree": 5,
+        "allInDegree": 5,
+        "pointOutDegree": 1,
+        "allOutDegree": 1,
+        "division": "Title IV: Patriarchal Churches",
+        "label": "Patriarchal Synod election of episcopal terna outside territory"
+      },
+      {
+        "rank": 2,
+        "canon": 1283,
+        "pointInDegree": 5,
+        "allInDegree": 5,
+        "pointOutDegree": 2,
+        "allOutDegree": 2,
+        "division": "Title XXV: Contentious Trial",
+        "label": "Admission of additional proofs after conclusion of the case"
+      },
+      {
+        "rank": 3,
+        "canon": 1391,
+        "pointInDegree": 4,
+        "allInDegree": 5,
+        "pointOutDegree": 0,
+        "allOutDegree": 0,
+        "division": "Title XXVI: Special Processes",
+        "label": "Consultation of two pastors and 15-day resignation invite on removal"
+      },
+      {
+        "rank": 4,
+        "canon": 497,
+        "pointInDegree": 4,
+        "allInDegree": 4,
+        "pointOutDegree": 0,
+        "allOutDegree": 0,
+        "division": "Title XII: Monks & Religious",
+        "label": "Ipso iure dismissal of monks for apostasy or attempted marriage"
+      },
+      {
+        "rank": 5,
+        "canon": 762,
+        "pointInDegree": 4,
+        "allInDegree": 4,
+        "pointOutDegree": 0,
+        "allOutDegree": 0,
+        "division": "Title XVI: Divine Worship & Sacraments",
+        "label": "Impediments to receiving sacred orders"
+      },
+      {
+        "rank": 6,
+        "canon": 1062,
+        "pointInDegree": 4,
+        "allInDegree": 4,
+        "pointOutDegree": 1,
+        "allOutDegree": 1,
+        "division": "Title XXIV: Trials in General",
+        "label": "Patriarchal Synod of Bishops as superior tribunal inside territory"
+      },
+      {
+        "rank": 7,
+        "canon": 1187,
+        "pointInDegree": 4,
+        "allInDegree": 4,
+        "pointOutDegree": 0,
+        "allOutDegree": 0,
+        "division": "Title XXV: Contentious Trial",
+        "label": "Required contents of the introductory libellus of litigation"
+      },
+      {
+        "rank": 8,
+        "canon": 1303,
+        "pointInDegree": 3,
+        "allInDegree": 4,
+        "pointOutDegree": 1,
+        "allOutDegree": 1,
+        "division": "Title XXV: Contentious Trial",
+        "label": "Irremediable nullity of sentence (querela nullitatis, 10 years)"
+      },
+      {
+        "rank": 9,
+        "canon": 1304,
+        "pointInDegree": 3,
+        "allInDegree": 4,
+        "pointOutDegree": 3,
+        "allOutDegree": 3,
+        "division": "Title XXV: Contentious Trial",
+        "label": "Remediable nullity of sentence (querela nullitatis, 3 months)"
+      },
+      {
+        "rank": 10,
+        "canon": 102,
+        "pointInDegree": 3,
+        "allInDegree": 3,
+        "pointOutDegree": 5,
+        "allOutDegree": 5,
+        "division": "Title IV: Patriarchal Churches",
+        "label": "Membership and deliberative vote in Patriarchal Synod of Bishops"
+      },
+      {
+        "rank": 11,
+        "canon": 396,
+        "pointInDegree": 3,
+        "allInDegree": 3,
+        "pointOutDegree": 0,
+        "allOutDegree": 0,
+        "division": "Title X: Clerics",
+        "label": "Loss of clerical state does not dispense from clerical celibacy"
+      },
+      {
+        "rank": 12,
+        "canon": 450,
+        "pointInDegree": 3,
+        "allInDegree": 3,
+        "pointOutDegree": 1,
+        "allOutDegree": 1,
+        "division": "Title XII: Monks & Religious",
+        "label": "Impediments to valid admission into monastic novitiate"
+      },
+      {
+        "rank": 13,
+        "canon": 728,
+        "pointInDegree": 3,
+        "allInDegree": 3,
+        "pointOutDegree": 0,
+        "allOutDegree": 0,
+        "division": "Title XVI: Divine Worship & Sacraments",
+        "label": "Sins reserved to the Apostolic See in the sacramental forum"
+      },
+      {
+        "rank": 14,
+        "canon": 814,
+        "pointInDegree": 3,
+        "allInDegree": 3,
+        "pointOutDegree": 0,
+        "allOutDegree": 0,
+        "division": "Title XVI: Divine Worship & Sacraments",
+        "label": "Conditions for local hierarch permission in mixed marriages"
+      },
+      {
+        "rank": 15,
+        "canon": 832,
+        "pointInDegree": 3,
+        "allInDegree": 3,
+        "pointOutDegree": 0,
+        "allOutDegree": 0,
+        "division": "Title XVI: Divine Worship & Sacraments",
+        "label": "Extraordinary canonical form of marriage before witnesses alone"
+      }
+    ],
+    "extendedPointSccs": [
+      [
+        102,
+        149
+      ],
+      [
+        488,
+        545
+      ],
+      [
+        1302,
+        1304
+      ]
+    ]
+  },
+  "drifts": [
+    {
+      "id": "CIC_MI_1",
+      "code": "CIC",
+      "source": 1425,
+      "sourceRef": "CIC c. 1425 §1, 1° b)",
+      "target": 1686,
+      "targetSecondary": 1688,
+      "citedTarget": "cann. 1686 et 1688",
+      "expectedTarget": "cann. 1688 et 1690",
+      "proposalId": "AP-1.1",
+      "brokenItem": false,
+      "issue": "2015 Mitis Iudex reassigned c. 1686 to processus brevior proof collection instead of 1st-instance documentary process."
+    },
+    {
+      "id": "CIC_MI_2",
+      "code": "CIC",
+      "source": 1639,
+      "sourceRef": "CIC c. 1639 §1",
+      "target": 1683,
+      "targetSecondary": null,
+      "citedTarget": "can. 1683",
+      "expectedTarget": "can. 1680 §4",
+      "proposalId": "AP-1.2",
+      "brokenItem": false,
+      "issue": "2015 Mitis Iudex reassigned c. 1683 to Diocesan Bishop processus brevior competence instead of new nullity ground on appeal."
+    },
+    {
+      "id": "CIC_MI_3",
+      "code": "CIC",
+      "source": 1693,
+      "sourceRef": "CIC c. 1693 §2",
+      "target": 1682,
+      "targetSecondary": null,
+      "citedTarget": "can. 1682, § 2",
+      "expectedTarget": "can. 1680 §2",
+      "proposalId": "AP-1.3",
+      "brokenItem": false,
+      "issue": "2015 Mitis Iudex reassigned c. 1682 §2 to Judicial Vicar registry notification instead of 2nd-instance decree confirmation."
+    },
+    {
+      "id": "CIC_MI_4",
+      "code": "CIC",
+      "source": 1694,
+      "sourceRef": "CIC c. 1694",
+      "target": 1673,
+      "targetSecondary": null,
+      "citedTarget": "can. 1673",
+      "expectedTarget": "can. 1672",
+      "proposalId": "AP-1.4",
+      "brokenItem": false,
+      "issue": "2015 Mitis Iudex shifted territorial competence titles from c. 1673 to c. 1672."
+    },
+    {
+      "id": "CIC_MI_5",
+      "code": "CIC",
+      "source": 1700,
+      "sourceRef": "CIC c. 1700 §1",
+      "target": 1681,
+      "targetSecondary": null,
+      "citedTarget": "can. 1681",
+      "expectedTarget": "can. 1678 §4",
+      "proposalId": "AP-1.5",
+      "brokenItem": false,
+      "issue": "2015 Mitis Iudex reassigned c. 1681 to 3rd-instance nova causae propositio instead of super rato suspension."
+    },
+    {
+      "id": "CCEO_MMI_1",
+      "code": "CCEO",
+      "source": 1084,
+      "sourceRef": "CCEO c. 1084 §1, 2°",
+      "target": 1372,
+      "targetSecondary": 1374,
+      "citedTarget": "cann. 1372-1374",
+      "expectedTarget": "cann. 1374-1376",
+      "proposalId": "AP-1.6",
+      "brokenItem": false,
+      "issue": "2015 Mitis et Misericors Iesus reassigned cc. 1372-1373 to processus brevior and shifted documentary process to cc. 1374-1376."
+    },
+    {
+      "id": "CCEO_MMI_2",
+      "code": "CCEO",
+      "source": 1320,
+      "sourceRef": "CCEO c. 1320 §1",
+      "target": 1369,
+      "targetSecondary": null,
+      "citedTarget": "can. 1369",
+      "expectedTarget": "can. 1366 §4",
+      "proposalId": "AP-1.7",
+      "brokenItem": false,
+      "issue": "2015 Mitis et Misericors Iesus reassigned c. 1369 to Eparchial Bishop processus brevior competence instead of new ground on appeal."
+    },
+    {
+      "id": "CCEO_MMI_3",
+      "code": "CCEO",
+      "source": 1380,
+      "sourceRef": "CCEO c. 1380",
+      "target": 1359,
+      "targetSecondary": null,
+      "citedTarget": "can. 1359, nn. 2 et 3",
+      "expectedTarget": "can. 1358",
+      "proposalId": "AP-1.8",
+      "brokenItem": true,
+      "issue": "Sole literal broken structural item target across all 3,298 canons: 2015 CCEO c. 1359 has zero numbered items nn. 2-3 (shifted to c. 1358)."
+    }
+  ],
+  "primary_size2_sccs": [
+    {
+      "id": "SCC-1",
+      "code": "CIC",
+      "canons": [
+        967,
+        974
+      ],
+      "edgeType": "point_bidirectional",
+      "theme": "Ubique terrarum confession faculty <-> revocation notification",
+      "resolution": "Non-circular administrative coupling: c. 967 grants habitual faculty while c. 974 regulates revocation notice."
+    },
+    {
+      "id": "SCC-2",
+      "code": "CIC",
+      "canons": [
+        1342,
+        1720
+      ],
+      "edgeType": "range_mediated (cann. 1342-1350)",
+      "theme": "Extrajudicial penal decree <-> procedural requirements",
+      "resolution": "Substantive penal rules (c. 1342) delegate procedure to c. 1720, which invokes cc. 1342-1350 on final decree."
+    },
+    {
+      "id": "SCC-3",
+      "code": "CIC",
+      "canons": [
+        1358,
+        1361
+      ],
+      "edgeType": "point_bidirectional (2021 Pascite Gregem Dei)",
+      "theme": "Mandatory censure remission (c. 1358 §1) <-> reparation liceity guard (c. 1361 §4)",
+      "resolution": "Resolved via c. 10: withdrawal from contumacy governs validity (dari non potest, c. 1358 §1), while prior damage reparation governs liceity (dari non debet, c. 1361 §4)."
+    },
+    {
+      "id": "SCC-4",
+      "code": "CIC",
+      "canons": [
+        1736,
+        1737
+      ],
+      "edgeType": "point_bidirectional",
+      "theme": "Interim suspension of administrative decree <-> hierarchical recourse confirmation/revocation",
+      "resolution": "Temporal handoff: c. 1736 §3 refers interim suspension to the superior deciding recourse under c. 1737 §3."
+    },
+    {
+      "id": "SCC-5",
+      "code": "CCEO",
+      "canons": [
+        102,
+        149
+      ],
+      "edgeType": "point_bidirectional",
+      "theme": "Patriarchal Synod deliberative vote <-> terna election of diaspora bishops",
+      "resolution": "Mutual cross-reference preserving full synodal vote (c. 102 §2) and consultation rules (c. 102 §3) during diaspora bishop elections (c. 149)."
+    }
+  ],
+  "web_lags_39_deduplicated": [
+    {
+      "checkpointId": "WL-01",
+      "code": "CCEO",
+      "canon": 1357,
+      "year": 2015,
+      "instrument": "Mitis et Misericors Iesus",
+      "detail": "cceo_part3_la.html displays pre-2015 1990 text for marriage nullity process."
+    },
+    {
+      "checkpointId": "WL-01",
+      "code": "CCEO",
+      "canon": 1358,
+      "year": 2015,
+      "instrument": "Mitis et Misericors Iesus",
+      "detail": "cceo_part3_la.html displays pre-2015 1990 text for marriage nullity process."
+    },
+    {
+      "checkpointId": "WL-01",
+      "code": "CCEO",
+      "canon": 1359,
+      "year": 2015,
+      "instrument": "Mitis et Misericors Iesus",
+      "detail": "cceo_part3_la.html displays pre-2015 1990 text for marriage nullity process."
+    },
+    {
+      "checkpointId": "WL-01",
+      "code": "CCEO",
+      "canon": 1360,
+      "year": 2015,
+      "instrument": "Mitis et Misericors Iesus",
+      "detail": "cceo_part3_la.html displays pre-2015 1990 text for marriage nullity process."
+    },
+    {
+      "checkpointId": "WL-01",
+      "code": "CCEO",
+      "canon": 1361,
+      "year": 2015,
+      "instrument": "Mitis et Misericors Iesus",
+      "detail": "cceo_part3_la.html displays pre-2015 1990 text for marriage nullity process."
+    },
+    {
+      "checkpointId": "WL-01",
+      "code": "CCEO",
+      "canon": 1362,
+      "year": 2015,
+      "instrument": "Mitis et Misericors Iesus",
+      "detail": "cceo_part3_la.html displays pre-2015 1990 text for marriage nullity process."
+    },
+    {
+      "checkpointId": "WL-01",
+      "code": "CCEO",
+      "canon": 1363,
+      "year": 2015,
+      "instrument": "Mitis et Misericors Iesus",
+      "detail": "cceo_part3_la.html displays pre-2015 1990 text for marriage nullity process."
+    },
+    {
+      "checkpointId": "WL-01",
+      "code": "CCEO",
+      "canon": 1364,
+      "year": 2015,
+      "instrument": "Mitis et Misericors Iesus",
+      "detail": "cceo_part3_la.html displays pre-2015 1990 text for marriage nullity process."
+    },
+    {
+      "checkpointId": "WL-01",
+      "code": "CCEO",
+      "canon": 1365,
+      "year": 2015,
+      "instrument": "Mitis et Misericors Iesus",
+      "detail": "cceo_part3_la.html displays pre-2015 1990 text for marriage nullity process."
+    },
+    {
+      "checkpointId": "WL-01",
+      "code": "CCEO",
+      "canon": 1366,
+      "year": 2015,
+      "instrument": "Mitis et Misericors Iesus",
+      "detail": "cceo_part3_la.html displays pre-2015 1990 text for marriage nullity process."
+    },
+    {
+      "checkpointId": "WL-01",
+      "code": "CCEO",
+      "canon": 1367,
+      "year": 2015,
+      "instrument": "Mitis et Misericors Iesus",
+      "detail": "cceo_part3_la.html displays pre-2015 1990 text for marriage nullity process."
+    },
+    {
+      "checkpointId": "WL-01",
+      "code": "CCEO",
+      "canon": 1368,
+      "year": 2015,
+      "instrument": "Mitis et Misericors Iesus",
+      "detail": "cceo_part3_la.html displays pre-2015 1990 text for marriage nullity process."
+    },
+    {
+      "checkpointId": "WL-01",
+      "code": "CCEO",
+      "canon": 1369,
+      "year": 2015,
+      "instrument": "Mitis et Misericors Iesus",
+      "detail": "cceo_part3_la.html displays pre-2015 1990 text for marriage nullity process."
+    },
+    {
+      "checkpointId": "WL-01",
+      "code": "CCEO",
+      "canon": 1370,
+      "year": 2015,
+      "instrument": "Mitis et Misericors Iesus",
+      "detail": "cceo_part3_la.html displays pre-2015 1990 text for marriage nullity process."
+    },
+    {
+      "checkpointId": "WL-01",
+      "code": "CCEO",
+      "canon": 1371,
+      "year": 2015,
+      "instrument": "Mitis et Misericors Iesus",
+      "detail": "cceo_part3_la.html displays pre-2015 1990 text for marriage nullity process."
+    },
+    {
+      "checkpointId": "WL-01",
+      "code": "CCEO",
+      "canon": 1372,
+      "year": 2015,
+      "instrument": "Mitis et Misericors Iesus",
+      "detail": "cceo_part3_la.html displays pre-2015 1990 text for marriage nullity process."
+    },
+    {
+      "checkpointId": "WL-01",
+      "code": "CCEO",
+      "canon": 1373,
+      "year": 2015,
+      "instrument": "Mitis et Misericors Iesus",
+      "detail": "cceo_part3_la.html displays pre-2015 1990 text for marriage nullity process."
+    },
+    {
+      "checkpointId": "WL-01",
+      "code": "CCEO",
+      "canon": 1374,
+      "year": 2015,
+      "instrument": "Mitis et Misericors Iesus",
+      "detail": "cceo_part3_la.html displays pre-2015 1990 text for marriage nullity process."
+    },
+    {
+      "checkpointId": "WL-01",
+      "code": "CCEO",
+      "canon": 1375,
+      "year": 2015,
+      "instrument": "Mitis et Misericors Iesus",
+      "detail": "cceo_part3_la.html displays pre-2015 1990 text for marriage nullity process."
+    },
+    {
+      "checkpointId": "WL-01",
+      "code": "CCEO",
+      "canon": 1376,
+      "year": 2015,
+      "instrument": "Mitis et Misericors Iesus",
+      "detail": "cceo_part3_la.html displays pre-2015 1990 text for marriage nullity process."
+    },
+    {
+      "checkpointId": "WL-01",
+      "code": "CCEO",
+      "canon": 1377,
+      "year": 2015,
+      "instrument": "Mitis et Misericors Iesus",
+      "detail": "cceo_part3_la.html displays pre-2015 1990 text for marriage nullity process."
+    },
+    {
+      "checkpointId": "WL-02",
+      "code": "CIC",
+      "canon": 237,
+      "year": 2022,
+      "instrument": "Competentias quasdam decernere",
+      "detail": "vatican.va HTML retains pre-2022 text (Art. 1 (interdiocesan seminary confirmation))."
+    },
+    {
+      "checkpointId": "WL-03",
+      "code": "CIC",
+      "canon": 242,
+      "year": 2022,
+      "instrument": "Competentias quasdam decernere",
+      "detail": "vatican.va HTML retains pre-2022 text (Art. 2 (priestly formation charter confirmation))."
+    },
+    {
+      "checkpointId": "WL-04",
+      "code": "CIC",
+      "canon": 265,
+      "year": 2022,
+      "instrument": "Competentias quasdam decernere",
+      "detail": "vatican.va HTML retains pre-2022 text (Art. 3 (incardination into public clerical associations))."
+    },
+    {
+      "checkpointId": "WL-05",
+      "code": "CIC",
+      "canon": 604,
+      "year": 2022,
+      "instrument": "Competentias quasdam decernere",
+      "detail": "vatican.va HTML retains pre-2022 text (Art. 4 (order of virgins diocesan associations))."
+    },
+    {
+      "checkpointId": "WL-06",
+      "code": "CIC",
+      "canon": 686,
+      "year": 2022,
+      "instrument": "Competentias quasdam decernere",
+      "detail": "vatican.va HTML retains pre-2022 text (Art. 5 (exclaustration cap 3 -> 5 years))."
+    },
+    {
+      "checkpointId": "WL-07",
+      "code": "CIC",
+      "canon": 688,
+      "year": 2022,
+      "instrument": "Competentias quasdam decernere",
+      "detail": "vatican.va HTML retains pre-2022 text (Art. 6 (temporary-vow departure competency))."
+    },
+    {
+      "checkpointId": "WL-08",
+      "code": "CIC",
+      "canon": 699,
+      "year": 2022,
+      "instrument": "Competentias quasdam decernere",
+      "detail": "vatican.va HTML retains pre-2022 text (Art. 7 (c. 615 autonomous monastery dismissal))."
+    },
+    {
+      "checkpointId": "WL-09",
+      "code": "CIC",
+      "canon": 775,
+      "year": 2022,
+      "instrument": "Competentias quasdam decernere",
+      "detail": "vatican.va HTML retains pre-2022 text (Art. 8 (episcopal conference catechism confirmation))."
+    },
+    {
+      "checkpointId": "WL-10",
+      "code": "CIC",
+      "canon": 1308,
+      "year": 2022,
+      "instrument": "Competentias quasdam decernere",
+      "detail": "vatican.va HTML retains pre-2022 text (Art. 9 (Mass-obligation reduction competencies))."
+    },
+    {
+      "checkpointId": "WL-11",
+      "code": "CIC",
+      "canon": 1310,
+      "year": 2022,
+      "instrument": "Competentias quasdam decernere",
+      "detail": "vatican.va HTML retains pre-2022 text (Art. 10 (pious-will moderation competencies))."
+    },
+    {
+      "checkpointId": "WL-12",
+      "code": "CCEO",
+      "canon": 489,
+      "year": 2022,
+      "instrument": "Competentias quasdam decernere",
+      "detail": "vatican.va HTML retains pre-2022 text (Art. 5 (monastic exclaustration cap 3 -> 5 years))."
+    },
+    {
+      "checkpointId": "WL-13",
+      "code": "CCEO",
+      "canon": 496,
+      "year": 2022,
+      "instrument": "Competentias quasdam decernere",
+      "detail": "vatican.va HTML retains pre-2022 text (Art. 6 (temporary monastic departure))."
+    },
+    {
+      "checkpointId": "WL-14",
+      "code": "CCEO",
+      "canon": 499,
+      "year": 2022,
+      "instrument": "Competentias quasdam decernere",
+      "detail": "vatican.va HTML retains pre-2022 text (Art. 7 (temporary monastic dismissal))."
+    },
+    {
+      "checkpointId": "WL-15",
+      "code": "CCEO",
+      "canon": 546,
+      "year": 2022,
+      "instrument": "Competentias quasdam decernere",
+      "detail": "vatican.va HTML retains pre-2022 text (Art. 6 (temporary order/congregation departure))."
+    },
+    {
+      "checkpointId": "WL-16",
+      "code": "CCEO",
+      "canon": 552,
+      "year": 2022,
+      "instrument": "Competentias quasdam decernere",
+      "detail": "vatican.va HTML retains pre-2022 text (Art. 7 (temporary order/congregation dismissal))."
+    },
+    {
+      "checkpointId": "WL-17",
+      "code": "CCEO",
+      "canon": 1052,
+      "year": 2022,
+      "instrument": "Competentias quasdam decernere",
+      "detail": "vatican.va HTML retains pre-2022 text (Art. 9 (Mass-obligation reduction competencies))."
+    },
+    {
+      "checkpointId": "WL-18",
+      "code": "CCEO",
+      "canon": 1054,
+      "year": 2022,
+      "instrument": "Competentias quasdam decernere",
+      "detail": "vatican.va HTML retains pre-2022 text (Art. 10 (pious-will moderation competencies))."
+    },
+    {
+      "checkpointId": "WL-19",
+      "code": "CCEO",
+      "canon": 598,
+      "year": 1998,
+      "instrument": "Ad Tuendam Fidem (Art. 3)",
+      "detail": "cceo_part2_la.html omits 1998 §2 ('definitive tenenda' second category of magisterial truths)."
+    }
+  ]
+}

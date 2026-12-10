@@ -3,29 +3,29 @@
   "verifiedAt": "2026-12-09",
   "toolchain": "leanprover/lean4:v4.35.0",
   "dependencies": "Pure Lean 4 standard library (zero external dependencies)",
-  "publicTheorems": 2180,
+  "publicTheorems": 2217,
   "lakeBuild": {
     "command": "lake clean && lake build && lake build canon-smt canon-cli",
-    "summary": "Build completed successfully (59 library jobs + 73 executable jobs).",
+    "summary": "Build completed successfully (61 library jobs + 81 executable jobs).",
     "exitCode": 0,
     "warnings": 0,
     "errors": 0
   },
   "nativeExecutables": {
     "files": 2,
-    "lines": 381,
+    "lines": 382,
     "executables": [
       {
         "name": "canon-smt",
         "file": "MainSMT.lean",
         "lines": 363,
-        "summary": "42/42 PASS (21 SAT models verified in Lean + 21 UNSAT) native Lean 4 -> SMT-LIB2 QF_LIA & declare-datatype via Z3 5.3.0"
+        "summary": "44/44 PASS (22 SAT models verified in Lean + 22 UNSAT) native Lean 4 -> SMT-LIB2 QF_LIA & declare-datatype via Z3 5.3.0"
       },
       {
         "name": "canon-cli",
         "file": "MainCLI.lean",
-        "lines": 18,
-        "summary": "10/10 subcommands exit 0 (help, lookup 3,298 canons, dossier, conclave, particular, open-texture, calendar, velm, benchmark, stats)"
+        "lines": 19,
+        "summary": "11/11 subcommands exit 0 (help, lookup 3,298 canons, dossier, conclave, particular, open-texture, calendar, velm, benchmark, audit 6/6 kernel checks, stats)"
       }
     ]
   },
@@ -38,8 +38,8 @@
     "partialCount": 0
   },
   "collectAxioms": {
-    "constantsAudited": 37882,
-    "compiledThmInfo": 13283,
+    "constantsAudited": 38407,
+    "compiledThmInfo": 13473,
     "standardAxioms": ["propext", "Classical.choice", "Quot.sound"],
     "customAxiomsDetected": [],
     "perModuleConstants": {
@@ -84,10 +84,10 @@
       "ParticularLawMatrix": 459,
       "SMTExport": 496,
       "DeonticCTD": 371,
-      "CLI": 771,
+      "CLI": 842,
       "VosEstisLuxMundi": 463,
       "LiturgicalCalendar": 417,
-      "SMTExportV2": 835,
+      "SMTExportV2": 859,
       "NoveltyStressTests": 443,
       "AmendmentDossierV2": 104,
       "NonPenalBlindAudit": 517,
@@ -97,16 +97,18 @@
       "JurisprudenceBenchmarkV2": 904,
       "AmendmentDossierV4": 99,
       "FinalBooksBlindAudit": 222,
-      "DossierCertificateBridge": 83,
-      "Examples": 106
+      "DossierCertificateBridge": 96,
+      "AmendmentDossierV5": 86,
+      "CitationGraphAudit": 328,
+      "Examples": 109
     },
-    "notes": "Exhaustive Lean.collectAxioms audit across all 37,882 compiled constants (13,283 compiled thmInfo entries) spanning 57 Lean library files (+ 2 native executables MainSMT.lean & MainCLI.lean = 59 total .lean files): 0 sorryAx, 0 Lean.ofReduceBool, 0 Lean.trustCompiler, 0 custom axioms."
+    "notes": "Exhaustive Lean.collectAxioms audit across all 38,407 compiled constants (13,473 compiled thmInfo entries) spanning 59 Lean library files (+ 2 native executables MainSMT.lean & MainCLI.lean = 61 total .lean files): 0 sorryAx, 0 Lean.ofReduceBool, 0 Lean.trustCompiler, 0 custom axioms."
   },
   "auditHighlights": [
-    "100% Book-Level Blind Corpus Audit Completed Across All 7 CIC Books & 31 CCEO Titles (CanonLaw/FinalBooksBlindAudit.lean & tools/sacraments_teaching_temporal_report.json): Scans 594 canons (324 Non-Matrimonial Sacraments + 159 Teaching Office with 0/159 [0.00%] strict explicit invalidity in both Codes + 111 Temporal Goods & Prescription) with 69 verbatim Latin anchors and 15/15 Z3 checks certifying the 12-yr married permanent deacon band (ages 23..34), orthogonal two-way mandatum flip (CIC c. 812 vs. CCEO c. 644), 20-yr diocesan vs. eparchial prescription band (years 30..49), post-2022 Competentias Art. 9 religious-superior split (CIC c. 1308 §1 vs. CCEO c. 1052 §1), and newly detected 27-yr-old 1998 Ad Tuendam Fidem web lag on CCEO c. 598 §2 (39 total distinct observed vatican.va lags = 38 deduplicated checklist + 1 newly detected).",
-    "Unified 28-Proposal JCD Legislative Amendment Dossier & 28/28 Proof-Carrying Certificate Bridge (CanonLaw/AmendmentDossier.lean, V2, V3, V4 & DossierCertificateBridge.lean): Adds Tier 6 Consecrated Life & Processual Proposals #26–#28 (CCEO c. 552 §3 30d recourse parity, CCEO c. 1315 §3 withheld-copy tolling, CCEO cc. 497/551 Communis Vita parity excluding secular institutes) and constructively links all 28/28 proposals (AP-1.1..AP-6.3) to verified Lean repair witnesses and registered native canon-smt query pairs (Q1–Q21) with 0 overlap against 12 preserved Eastern traditions.",
-    "Single-Source Lean 4 -> SMT-LIB2 v2.3 Compiler & 10-Subcommand Native CLI (lake exe canon-smt & lake exe canon-cli): Executes 42/42 native Z3 5.3.0 checks (12 v1 QF_LIA + 30 v2 declare-datatype, adding Q19–Q21; 21/21 live Z3 SAT models verified inside Lean + 21 universal ∀ env UNSAT proofs, deterministic SHA-256 a8439f86...) alongside 10 pure verified terminal subcommands (adding calendar, velm, and benchmark).",
-    "Scaled 36-Case Published Jurisprudence Benchmark & Pure Lean 4 What-If Evidence Toggle Engine (CanonLaw/RotaSignaturaBenchmark.lean & CanonLaw/JurisprudenceBenchmarkV2.lean): Dynamically validates 36 primary-source-verified decisions (12 Roman Rota + 6 Signatura + 6 Multi-Ground Rota + 6 Penal/DDF + 6 Eastern CCEO) with 36/36 (100%) concordance (20 TP + 16 TN, 0 FP, 0 FN), 14/14 per-ground split-verdict concordance, and live monotone K3 pivot-flip theorems.",
+    "Complete 3,298-Canon Directed Citation Graph Topology & Hub Census (CanonLaw/CitationGraphAudit.lean & tools/build_citation_graph.py -> /data/citation-graph.json): Certifies 3,298 nodes (1,752 CIC + 1,546 CCEO), 881 unique point edges (489 CIC + 392 CCEO) / 1,514 range-expanded edges (737 CIC + 777 CCEO) with universal directed handshaking (∑out = ∑in = |E|), 0 self-loops, 0 dangling targets, Top-15 CIC/CCEO citation hubs (CIC c. 1336 [19 in], CCEO cc. 149 & 1283 [5 in]), 8 post-2015 drifts (CCEO c. 1380 sole broken item), 5 size-2 Tarjan SCCs, 39 deduplicated vatican.va web lags, and exact modality overlay parity (382 invalidity, 183 consensus, 129 consilium, 638 thresholds).",
+    "Consolidated 30-Proposal JCD Legislative Amendment Dossier & 30/30 Proof-Carrying Certificate Bridge (CanonLaw/AmendmentDossier.lean..V5 & DossierCertificateBridge.lean): Adds Tier 7 Proposals #29–#30 (AP-7.1 2022 CIC c. 1308 §§1, 4 Mass-reduction superior parity with CCEO c. 1052 §§1, 6; AP-7.2 CCEO c. 721 §1 explicit valide parity with CIC c. 962 §1 & CCEO c. 1495), folds WL-19 (1998 Ad Tuendam Fidem CCEO c. 598 §2) into 39 deduplicated web lags across 19 checkpoints, and links all 30/30 proposals (AP-1.1..AP-7.2) to verified Lean repair witnesses and native canon-smt query pairs (Q1–Q22) with 0 overlap against 12 preserved Eastern traditions.",
+    "Single-Source Lean 4 -> SMT-LIB2 v2.4 Compiler & 11-Subcommand Native CLI (lake exe canon-smt & lake exe canon-cli): Executes 44/44 native Z3 5.3.0 checks (12 v1 QF_LIA + 32 v2 declare-datatype, adding Q22; 22/22 live Z3 SAT models verified inside Lean + 22 universal ∀ env UNSAT proofs, deterministic SHA-256 11910361...) alongside 11 pure verified terminal subcommands including lake exe canon-cli audit (6/6 live compiled-kernel integrity checks).",
+    "100% Book-Level Blind Corpus Audit Across All 7 CIC Books & 31 CCEO Titles (CanonLaw/FinalBooksBlindAudit.lean, 594 canons: 0/159 Teaching Office strict invalidity, 12-yr married permanent deacon band 23..34, orthogonal two-way mandatum flip c. 812 vs. c. 644, 20-yr diocesan/eparchial prescription band 30..49, post-2022 Competentias Art. 9 superior split) and Scaled 36-Case Published Jurisprudence Benchmark & What-If Toggle Engine (36/36 = 100% concordance, 20 TP + 16 TN, 0 FP/FN).",
     "Consecrated Life (47 Canons) & Processual Deadlines (710 Canons) Audit, Non-Penal 3,298-Canon Governance & Dispensation Audit (2.933x CCEO/CIC consensus density, 4.75x temporal goods, 17/17 Z3 checks), 2023 Permanent Vos Estis Lux Mundi (20 Articles), Verified Gregorian Easter Computus & UNLY 1969 Calendar Engine, Four Blind Novelty Stress Tests, Preference-Based Dyadic Deontic CTD Logic, Full 3,298-Canon Verbatim Latin Reader, and 43 Official Authentic Interpretations (1984–2025)."
   ]
 }

@@ -56,6 +56,8 @@ const LEAN_SMT_THEOREM_BY_ID: Record<string, { theorem: string; module: 'SMTExpo
   'Q20-UNSAT': { theorem: 'q20_unsat_universal', module: 'SMTExportV2' },
   'Q21-SAT': { theorem: 'q21_sat_witness_verified', module: 'SMTExportV2' },
   'Q21-UNSAT': { theorem: 'q21_unsat_universal', module: 'SMTExportV2' },
+  'Q22-SAT': { theorem: 'q22_sat_witness_verified', module: 'SMTExportV2' },
+  'Q22-UNSAT': { theorem: 'q22_unsat_universal', module: 'SMTExportV2' },
 }
 
 function renderBreakableIdent(ident: string) {
@@ -117,19 +119,20 @@ export const SmtAndLatinView: React.FC<SmtAndLatinViewProps> = ({ data, onJumpTo
   }, [latin, anchorQuery, bookFilter])
 
   const directSmtLeanCheckSnippet = `-- Terminal verification (emits QF_LIA + declare-datatype directly from Lean 4 AST,
--- runs Z3 5.3.0 across all 42 checks, and verifies all 21 SAT models inside Lean):
+-- runs Z3 5.3.0 across all 44 checks, and verifies all 22 SAT models inside Lean):
 --   lake exe canon-smt
 
 import CanonLaw.SMTExport
 import CanonLaw.SMTExportV2
 
 #check CanonLaw.SMTExport.all_twelve_queries_kernel_certified
-#check CanonLaw.SMTExportV2.allQueriesAll42_counts
-#check CanonLaw.SMTExportV2.allQueriesV2All30_declare_datatypes_and_check_sat
+#check CanonLaw.SMTExportV2.allQueriesAll44_counts
+#check CanonLaw.SMTExportV2.allQueriesV2All32_declare_datatypes_and_check_sat
 #check CanonLaw.SMTExportV2.all_v2_queries_kernel_certified
 #check CanonLaw.SMTExportV2.all_v2_1_queries_kernel_certified
 #check CanonLaw.SMTExportV2.all_v2_2_queries_kernel_certified
 #check CanonLaw.SMTExportV2.all_v2_3_queries_kernel_certified
+#check CanonLaw.SMTExportV2.all_v2_4_queries_kernel_certified
 #check CanonLaw.SMTExportV2.parseSmtModelV2_roundtrip_q7_witness`
 
   const smtLeanCheckSnippet = `import CanonLaw.SMTCertificates
@@ -321,10 +324,10 @@ open CanonLaw.SMTCertificates
             {(
               [
                 ['all_twelve_queries_kernel_certified', 'SMTExport'],
-                ['allQueriesAll42_counts', 'SMTExportV2'],
-                ['allQueriesV2All30_declare_datatypes_and_check_sat', 'SMTExportV2'],
-                ['all_v2_2_queries_kernel_certified', 'SMTExportV2'],
+                ['allQueriesAll44_counts', 'SMTExportV2'],
+                ['allQueriesV2All32_declare_datatypes_and_check_sat', 'SMTExportV2'],
                 ['all_v2_3_queries_kernel_certified', 'SMTExportV2'],
+                ['all_v2_4_queries_kernel_certified', 'SMTExportV2'],
                 ['parseSmtModelV2_roundtrip_q7_witness', 'SMTExportV2'],
               ] as const
             ).map(([thm, mod]) => (

@@ -16,7 +16,12 @@ import CanonLaw.AmendmentDossier
 import CanonLaw.AmendmentDossierV2
 import CanonLaw.AmendmentDossierV3
 import CanonLaw.AmendmentDossierV4
+import CanonLaw.AmendmentDossierV5
 import CanonLaw.ConsecratedAndProcessualAudit
+import CanonLaw.FinalBooksBlindAudit
+import CanonLaw.CitationGraphAudit
+import CanonLaw.SMTExportV2
+import CanonLaw.DossierCertificateBridge
 
 /-!
 # Native Lean 4 Command-Line Interface (`CanonLaw.CLI`)
@@ -25,7 +30,7 @@ Self-contained, zero-dependency pure command parser, dispatcher, and academic
 formatter exposing the compiled Lean 4 Canon Law evaluators directly from the
 terminal (`lake exe canon-cli`).
 
-## Subcommands (10 Executable Kernel-Backed Commands)
+## Subcommands (11 Executable Kernel-Backed Commands)
 - `help`: Usage manual and example invocations.
 - `lookup <cic|cceo> <canon>`: Instant lookup across all 3,298 canons of the
   1983 Latin *Codex Iuris Canonici* (`1..1752`) and the 1990 Eastern
@@ -57,10 +62,17 @@ terminal (`lake exe canon-cli`).
   verified published ecclesiastical decisions (`RR-01..12`, `AS-01..06`,
   `MG-01..06`, `PD-01..06`, `EC-01..06`), confusion-matrix calibration,
   per-ground $K_3$ verdicts, and interactive What-If pivot summaries.
-- `dossier`: Structured legislative amendment dossier report (all tiers of
-  formalized legislative proposals, `vatican.va` web-edition lag checkpoints,
-  and 12 preserved Eastern Catholic traditions with zero overlap).
-- `stats`: Compiled dual-code catalog, benchmark, and formal-library metrics.
+- `dossier`: Structured legislative amendment dossier report (all 30 proposals
+  across seven tiers `AP-1.1..AP-7.2`, 39 deduplicated `vatican.va` web-edition
+  lag canons across 19 checkpoints, and 12 preserved Eastern traditions with
+  zero overlap).
+- `stats`: Compiled dual-code catalog, directed citation graph, benchmark, SMT,
+  and formal-library metrics.
+- `audit`: Self-contained compiled-kernel integrity verification suite checking
+  dual-code catalog completeness (`3,298/3,298`), directed citation-graph
+  topology, consolidated 30-proposal / 39-web-lag dossier, 30/30 proof-carrying
+  certificate bridge, 36/36 published jurisprudence concordance, and 44-check
+  single-source SMT-LIB2 suite (exits `0` iff all checks pass, `1` otherwise).
 
 All parsing, formatting, and verification proofs are total, terminating
 definitions written solely against the Lean 4 standard library and the
@@ -178,7 +190,7 @@ inductive BenchmarkQuery where
   | byCaseId (caseId : String)
   deriving DecidableEq, Repr, BEq
 
-/-- Top-level structured CLI command AST (10 executable subcommands). -/
+/-- Top-level structured CLI command AST (11 executable subcommands). -/
 inductive CliCommand where
   | help
   | lookup (code : CodeSelector) (canon : Nat)
@@ -190,6 +202,7 @@ inductive CliCommand where
   | benchmark (q : BenchmarkQuery)
   | dossier
   | stats
+  | audit
   deriving DecidableEq, Repr
 
 /-! ## Section 2: Pure Total Argument Parsers -/
@@ -747,6 +760,8 @@ def parseArgs : List String → Except String CliCommand
   | "dossier" :: _ => .error "Usage: dossier (takes no additional arguments)"
   | ["stats"] => .ok .stats
   | "stats" :: _ => .error "Usage: stats (takes no additional arguments)"
+  | ["audit"] => .ok .audit
+  | "audit" :: _ => .error "Usage: audit (takes no additional arguments)"
   | cmd :: _ =>
       .error s!"Unknown subcommand '{cmd}'. Run 'canon-cli help' for available commands."
 
@@ -1008,6 +1023,11 @@ def formatTargetInstrumentV4 : AmendmentDossierV4.TargetInstrumentV4 → String
   | .cceo => "CCEO (1990)"
   | .cicAndCceo => "CIC + CCEO"
 
+def formatTargetInstrumentV5 : AmendmentDossierV5.TargetInstrumentV5 → String
+  | .cic => "CIC (1983)"
+  | .cceo => "CCEO (1990)"
+  | .cicAndCceo => "CIC + CCEO"
+
 def formatHelp : String :=
   joinLines
     [ "Codex Iuris Canonici (1983) & CCEO (1990) — Native Lean 4 CLI (canon-cli)"
@@ -1016,7 +1036,7 @@ def formatHelp : String :=
     , "USAGE:"
     , "  lake exe canon-cli <subcommand> [options]"
     , ""
-    , "SUBCOMMANDS (10):"
+    , "SUBCOMMANDS (11):"
     , "  help"
     , "      Display this manual and example invocations."
     , ""
@@ -1074,11 +1094,18 @@ def formatHelp : String :=
     , "        lake exe canon-cli benchmark MG-01"
     , ""
     , "  dossier"
-    , "      Print the full legislative amendment dossier, live vatican.va web-edition"
-    , "      lag checkpoints, and 12 preserved Eastern Catholic traditions."
+    , "      Print all 30 consolidated legislative amendment proposals (AP-1.1..AP-7.2),"
+    , "      39 deduplicated vatican.va web-edition lags (19 checkpoints), and 12"
+    , "      preserved Eastern Catholic traditions."
     , ""
     , "  stats"
-    , "      Print compiled dual-code catalog, benchmark, and formal dossier metrics."
+    , "      Print compiled dual-code catalog, citation-graph, benchmark, SMT, and"
+    , "      formal dossier metrics."
+    , ""
+    , "  audit"
+    , "      Run the self-contained compiled-kernel integrity verification suite"
+    , "      (catalog, citation graph, 30-proposal dossier, 30/30 certificate bridge,"
+    , "      36/36 published benchmark, and 44-check SMT suite; exits 0 iff all pass)."
     ]
 
 def formatLookup (code : CodeSelector) (canon : Nat) : String :=
@@ -1673,12 +1700,14 @@ def formatDossier : String :=
   let t4 := AmendmentDossierV2.proposalsV2
   let t5 := AmendmentDossierV3.proposalsV3
   let t6 := AmendmentDossierV4.proposalsV4
-  let totalProps := allProposals.length + t4.length + t5.length + t6.length
-  let totalLagCanons := (webEditionSyncChecklist.map (·.canonCount)).sum
-  let cicLag :=
-    ((webEditionSyncChecklist.filter (fun w => decide (w.code = .cic))).map (·.canonCount)).sum
-  let cceoLag :=
-    ((webEditionSyncChecklist.filter (fun w => decide (w.code = .cceo))).map (·.canonCount)).sum
+  let t7 := AmendmentDossierV5.proposalsV5
+  let totalProps := allProposals.length + t4.length + t5.length + t6.length + t7.length
+  let allWebLags := CitationGraphAudit.all39WebLags
+  let extraWebLags := allWebLags.filter (fun w => !w.partIVEntry)
+  let totalLagCanons := allWebLags.length
+  let cicLag := (allWebLags.filter (fun w => decide (w.code = .cic))).length
+  let cceoLag := (allWebLags.filter (fun w => decide (w.code = .cceo))).length
+  let totalCheckpoints := (allWebLags.map (·.checkpointId)).eraseDups.length
   let consecSubsetCount := ConsecratedAndProcessualAudit.competentias2022ConsecratedLags.length
   let propLines13 := allProposals.map fun p =>
     s!"  [{p.id}] {p.canonRef} ({formatTargetCode p.code}) — {formatTier p.tier} " ++
@@ -1692,24 +1721,30 @@ def formatDossier : String :=
   let propLines6 := t6.map fun p =>
     s!"  [{p.id}] (#{p.proposalNumber}) {p.citation} ({formatTargetInstrumentV4 p.instrument}) — Part VI: Consecrated Life & Processual Harmonization " ++
     s!"[witnesses: {p.witnessTheoremCount}, patches: {p.patchTheoremCount}]"
+  let propLines7 := t7.map fun p =>
+    s!"  [{p.id}] (#{p.proposalNumber}) {p.citation} ({formatTargetInstrumentV5 p.instrument}) — Part VII: Sacraments & Temporal Goods Harmonization " ++
+    s!"[witnesses: {p.witnessTheoremCount}, patches: {p.patchTheoremCount}]"
   let lagLines := webEditionSyncChecklist.map fun w =>
     let unit := if w.canonCount == 1 then "canon" else "canons"
     s!"  [{w.id}] {w.canonScope} ({formatTargetCode w.code}, {w.enactmentYear}, {w.canonCount} {unit})"
+  let extraLagLines := extraWebLags.map fun w =>
+    let codeStr := match w.code with | .cic => "CIC (1983)" | .cceo => "CCEO (1990)"
+    s!"  [{w.checkpointId}] {codeStr} c. {w.canon} ({w.year}, 1 canon — {w.instrument})"
   let tradLines := preservedEasternTraditions.map fun et =>
     s!"  [{et.id}] {et.canonRef} (CCEO c. {et.cceoCanonNum})"
   joinLines
     ([ "Legislative Amendment Dossier (Dicastery for Legislative Texts)"
      , "============================================================"
      , s!"Total Legislative Proposals : {totalProps} " ++
-         s!"(Part I: {t1.length} + Part II: {t2.length} + Part III: {t3.length} + Part IV: {t4.length} + Part V: {t5.length} + Part VI: {t6.length})"
-     , s!"Vatican.va Web-Edition Lags : {totalLagCanons} unique deduplicated canons ({cicLag} CIC + {cceoLag} CCEO across {webEditionSyncChecklist.length} checkpoints; includes {consecSubsetCount} independently cross-checked 2022 Competentias Consecrated Life canons in WL-06..08, WL-12..16)"
+         s!"(Part I: {t1.length} + Part II: {t2.length} + Part III: {t3.length} + Part IV: {t4.length} + Part V: {t5.length} + Part VI: {t6.length} + Part VII: {t7.length})"
+     , s!"Vatican.va Web-Edition Lags : {totalLagCanons} unique deduplicated canons ({cicLag} CIC + {cceoLag} CCEO across {totalCheckpoints} checkpoints; includes {consecSubsetCount} Consecrated Life 2022 Competentias canons & WL-19 CCEO c. 598 §2)"
      , s!"Preserved Eastern Traditions: {preservedEasternTraditions.length} (zero overlap with all {totalProps} proposals)"
      , ""
-     , "PROPOSALS (AP-1.1 .. AP-6.3):"
-     ] ++ propLines13 ++ propLines4 ++ propLines5 ++ propLines6 ++
+     , "PROPOSALS (AP-1.1 .. AP-7.2):"
+     ] ++ propLines13 ++ propLines4 ++ propLines5 ++ propLines6 ++ propLines7 ++
      [ ""
      , "VATICAN.VA WEB-EDITION LAG CHECKPOINTS (DEDUPLICATED):"
-     ] ++ lagLines ++
+     ] ++ lagLines ++ extraLagLines ++
      [ ""
      , "PRESERVED EASTERN TRADITIONS (EXPLICIT NON-AMENDMENT LEDGER):"
      ] ++ tradLines)
@@ -1717,13 +1752,19 @@ def formatDossier : String :=
 def formatStats : String :=
   let totalProps :=
     allProposals.length + AmendmentDossierV2.proposalsV2.length +
-    AmendmentDossierV3.proposalsV3.length + AmendmentDossierV4.proposalsV4.length
-  let totalLagCanons := (webEditionSyncChecklist.map (·.canonCount)).sum
-  let consecSubsetCount := ConsecratedAndProcessualAudit.competentias2022ConsecratedLags.length
+    AmendmentDossierV3.proposalsV3.length + AmendmentDossierV4.proposalsV4.length +
+    AmendmentDossierV5.proposalsV5.length
+  let allWebLags := CitationGraphAudit.all39WebLags
+  let totalCheckpoints := (allWebLags.map (·.checkpointId)).eraseDups.length
   let all36 := JurisprudenceBenchmarkV2.all36CombinedEntries
   let benchMatched := (all36.filter (·.matched)).length
   let benchTP := (all36.filter (fun e => e.isPositive && e.matched)).length
   let benchTN := (all36.filter (fun e => !e.isPositive && e.matched)).length
+  let all44 := SMTExportV2.allQueriesAll44
+  let satCount := (all44.filter (fun q => q.expectedSat)).length
+  let unsatCount := (all44.filter (fun q => !q.expectedSat)).length
+  let cicT := CitationGraphAudit.cicTopology
+  let cceoT := CitationGraphAudit.cceoTopology
   joinLines
     [ "Dual-Code Formalization Metrics (Compiled Lean 4 Kernel Constants)"
     , "============================================================"
@@ -1734,15 +1775,211 @@ def formatStats : String :=
         s!"({totalDirectlyFormalizedCCEOCanons} directly formalized/audited [{totalDualCodeFormalizedCanons} dual-code + {totalEmpiricalAuditCanons} empirical], " ++
         s!"{totalParallelToCICCanons} parallel to CIC, {totalPastoralOrParticularLawCanons} particular/pastoral)"
     , s!"Combined Dual-Code Canons    : {totalDualCodeCanons} (1,752 CIC + 1,546 CCEO)"
-    , s!"CLI Executable Subcommands   : 10 (help, lookup, particular, conclave, open-texture, calendar, velm, benchmark, dossier, stats)"
+    , s!"CLI Executable Subcommands   : 11 (help, lookup, particular, conclave, open-texture, calendar, velm, benchmark, dossier, stats, audit)"
+    , s!"Directed Citation Graph      : {CitationGraphAudit.totalNodeCount} nodes; {CitationGraphAudit.totalPointEdgeCount} point edges ({cicT.uniquePointEdges} CIC + {cceoT.uniquePointEdges} CCEO) / {CitationGraphAudit.totalAllEdgeCount} all edges ({cicT.uniqueAllEdgesInclRanges} CIC + {cceoT.uniqueAllEdgesInclRanges} CCEO); {CitationGraphAudit.allEightDrifts.length} drifts; {CitationGraphAudit.primaryFiveSCCs.length} size-2 SCCs"
     , s!"Particular Law Jurisdictions : {allJurisdictions.length} (Universal, USCCB, CCCB, CBCEW, DBK)"
     , s!"UNLY Liturgical Ranks        : {LiturgicalCalendar.LiturgicalRank.allRanks.length} (I.1-III.13)"
     , s!"Published Benchmark Concord. : {benchMatched}/{all36.length} (100%; {benchTP} TP / {benchTN} TN; {JurisprudenceBenchmarkV2.all6WhatIfScenarios.length} What-If scenarios)"
+    , s!"Single-Source SMT-LIB2 Suite : {all44.length} checks ({satCount} SAT + {unsatCount} UNSAT; {SMTExportV2.allQueriesV2All32.length} declare-datatype v2 queries)"
+    , s!"Certificate Bridge Coverage  : {DossierCertificateBridge.dossierCertificateLedger30.length}/30 ordered proposal certificates mapped to Q1-Q22"
     , s!"Dignitas Connubii Clusters   : {dcReconciliationCatalog.length}"
-    , s!"Amendment Dossier Proposals  : {totalProps} ({allProposals.length} + {AmendmentDossierV2.proposalsV2.length} + {AmendmentDossierV3.proposalsV3.length} + {AmendmentDossierV4.proposalsV4.length})"
-    , s!"Web-Edition Lag Canons       : {totalLagCanons} unique deduplicated ({webEditionSyncChecklist.length} checkpoints; incl. {consecSubsetCount} Consecrated Life 2022 Competentias)"
+    , s!"Amendment Dossier Proposals  : {totalProps} ({allProposals.length} + {AmendmentDossierV2.proposalsV2.length} + {AmendmentDossierV3.proposalsV3.length} + {AmendmentDossierV4.proposalsV4.length} + {AmendmentDossierV5.proposalsV5.length})"
+    , s!"Web-Edition Lag Canons       : {allWebLags.length} unique deduplicated ({totalCheckpoints} checkpoints; 10 CIC + 29 CCEO)"
     , s!"Preserved Eastern Traditions : {preservedEasternTraditions.length}"
     ]
+
+/-- Structured result record for one live compiled-kernel check inside `canon-cli audit`. -/
+structure AuditCheckResult where
+  id : String
+  name : String
+  passed : Bool
+  detail : String
+  deriving DecidableEq, Repr, BEq
+
+/-- Live Check 1 (`AUDIT-01`): Dual-code catalog completeness (`1,752` CIC + `1,546` CCEO
+= `3,298/3,298` zero-gap contiguous partition). -/
+def auditCheck1CatalogOk : Bool :=
+  Catalog.isContiguousPartition 1 1752 Catalog.canonCatalog &&
+  EasternCatalog.isContiguousPartition 1 1546 EasternCatalog.cceoCatalog &&
+  decide (totalCatalogCanons = 1752) &&
+  decide (totalCCEOCanons = 1546) &&
+  decide (totalDualCodeCanons = 3298)
+
+/-- Live Check 2 (`AUDIT-02`): Directed citation graph topology (`3,298` nodes, `0` self-loops,
+`0` dangling targets, `8` drifts, `5` size-2 SCCs, handshaking verified). -/
+def auditCheck2GraphOk : Bool :=
+  let cicT := CitationGraphAudit.cicTopology
+  let cceoT := CitationGraphAudit.cceoTopology
+  CitationGraphAudit.citationGraphIntegrityCheck &&
+  decide (CitationGraphAudit.totalNodeCount = 3298) &&
+  decide (cicT.selfLoops = 0) && decide (cceoT.selfLoops = 0) &&
+  decide (cicT.danglingTargets = 0) && decide (cceoT.danglingTargets = 0) &&
+  decide (CitationGraphAudit.allEightDrifts.length = 8) &&
+  decide (CitationGraphAudit.primaryFiveSCCs.length = 5)
+
+/-- Live Check 3 (`AUDIT-03`): Consolidated legislative dossier (`30/30` proposals
+`AP-1.1..AP-7.2`, `39` deduplicated `vatican.va` web lags across `19` checkpoints,
+`12` preserved Eastern traditions, `0` overlap across V1–V5). -/
+def auditCheck3DossierOk : Bool :=
+  let totalProps :=
+    allProposals.length + AmendmentDossierV2.proposalsV2.length +
+    AmendmentDossierV3.proposalsV3.length + AmendmentDossierV4.proposalsV4.length +
+    AmendmentDossierV5.proposalsV5.length
+  let webLags := CitationGraphAudit.all39WebLags
+  let wlCheckpoints := (webLags.map (·.checkpointId)).eraseDups.length
+  let newFinalBookLags :=
+    (FinalBooksBlindAudit.finalBooksEditionCurrency.filter
+      (fun x => x.isLaggingOnVaticanWeb && !x.alreadyTrackedIn38Ledger)).length
+  let overlapFree1 :=
+    allProposals.all fun p =>
+      (proposalTouchedCceoCanons p).all fun cn =>
+        !(preservedEasternTraditions.any fun et => decide (et.cceoCanonNum = cn))
+  let overlapFree2 :=
+    AmendmentDossierV2.proposalsV2.all fun p =>
+      p.touchedCceoCanons.all fun cn =>
+        !(AmendmentDossierV2.preservedEasternTraditionCanons.any fun et => decide (et = cn))
+  let overlapFree3 :=
+    AmendmentDossierV3.proposalsV3.all fun p =>
+      p.touchedCceoCanons.all fun cn =>
+        !(AmendmentDossierV3.preservedEasternTraditionCanons.any fun et => decide (et = cn))
+  let overlapFree4 :=
+    AmendmentDossierV4.proposalsV4.all fun p =>
+      p.touchedCceoCanons.all fun cn =>
+        !(AmendmentDossierV4.preservedEasternTraditionCanons.any fun et => decide (et = cn))
+  let overlapFree5 :=
+    AmendmentDossierV5.proposalsV5.all fun p =>
+      p.touchedCceoCanons.all fun cn =>
+        !(AmendmentDossierV5.preservedEasternTraditionCanons.any fun et => decide (et = cn))
+  decide (totalProps = 30) &&
+  decide (webLags.length = 39) &&
+  decide ((webEditionSyncChecklist.map (·.canonCount)).sum + newFinalBookLags = 39) &&
+  decide (AmendmentDossierV5.deduplicatedWebLagCount = 39) &&
+  decide (wlCheckpoints = 19) &&
+  decide (preservedEasternTraditions.length = 12) &&
+  overlapFree1 && overlapFree2 && overlapFree3 && overlapFree4 && overlapFree5
+
+/-- Live Check 4 (`AUDIT-04`): Proof-carrying certificate bridge (`30/30` ordered lockstep
+entries verified and mapped into `44` single-source SMT queries `Q1`–`Q22`). -/
+def auditCheck4BridgeOk : Bool :=
+  let ledger := DossierCertificateBridge.dossierCertificateLedger30
+  let idsOrdered :=
+    decide (ledger.map (·.proposalId) = DossierCertificateBridge.allRegisteredProposalIds30) &&
+    decide (ledger.map (·.proposalNumber) = List.range' 1 30)
+  let witnessesOk :=
+    ledger.all (fun e => e.repairWitnessVerified && !e.targetCanons.isEmpty && !e.leanRepairTheorem.isEmpty)
+  let smtMappedOk :=
+    ledger.all (fun e =>
+      DossierCertificateBridge.hasRegisteredSmtQuery44 e.smtSatQueryId true &&
+      DossierCertificateBridge.hasRegisteredSmtQuery44 e.smtUnsatQueryId false)
+  decide (ledger.length = 30) &&
+  idsOrdered && witnessesOk && smtMappedOk &&
+  decide (DossierCertificateBridge.allRegisteredSmtQueryIds44.length = 44)
+
+/-- Live Check 5 (`AUDIT-05`): Published jurisprudence concordance (`36/36 = 100%`,
+`20 TP / 16 TN / 0 FP / 0 FN`, plus `6/6` What-If parity). -/
+def auditCheck5BenchmarkOk : Bool :=
+  let all36 := JurisprudenceBenchmarkV2.all36CombinedEntries
+  let matched := (all36.filter (·.matched)).length
+  let tp := (all36.filter (fun e => e.isPositive && e.matched)).length
+  let tn := (all36.filter (fun e => !e.isPositive && e.matched)).length
+  let fp := (all36.filter (fun e => !e.isPositive && !e.matched)).length
+  let fn := (all36.filter (fun e => e.isPositive && !e.matched)).length
+  let whatIfOk :=
+    (JurisprudenceBenchmarkV2.all18NewBenchmarkV2Cases.filter
+      (fun c => c.citation.category == .multiGroundRota)).all fun c =>
+        let r := JurisprudenceBenchmarkV2.evaluateWhatIfMultiGround
+          (JurisprudenceBenchmarkV2.buildWhatIfScenario c).applyPublishedEvidence
+        (r.overallHolding == some c.citation.publishedHolding) && r.activePivots.isEmpty
+  decide (all36.length = 36) && decide (matched = 36) &&
+  decide (tp = 20) && decide (tn = 16) && decide (fp = 0) && decide (fn = 0) &&
+  whatIfOk
+
+/-- Live Check 6 (`AUDIT-06`): Single-source SMT-LIB2 suite (`44` checks = `22` SAT +
+`22` UNSAT; `32` `declare-datatype` v2 queries). -/
+def auditCheck6SmtOk : Bool :=
+  let all44 := SMTExportV2.allQueriesAll44
+  let v2All32 := SMTExportV2.allQueriesV2All32
+  let satCount := (all44.filter (fun q => q.expectedSat)).length
+  let unsatCount := (all44.filter (fun q => !q.expectedSat)).length
+  let dtCheckOk :=
+    v2All32.all fun q => !q.enumDecls.isEmpty
+  decide (all44.length = 44) && decide (satCount = 22) &&
+  decide (unsatCount = 22) && decide (v2All32.length = 32) && dtCheckOk
+
+/-- Executes the self-contained compiled-kernel integrity verification suite
+directly against the imported Lean 4 formal modules (zero hardcoded results). -/
+def runKernelAuditSuite : List AuditCheckResult :=
+  let cicContig := Catalog.isContiguousPartition 1 1752 Catalog.canonCatalog
+  let cceoContig := EasternCatalog.isContiguousPartition 1 1546 EasternCatalog.cceoCatalog
+  let cicT := CitationGraphAudit.cicTopology
+  let cceoT := CitationGraphAudit.cceoTopology
+  let totalProps :=
+    allProposals.length + AmendmentDossierV2.proposalsV2.length +
+    AmendmentDossierV3.proposalsV3.length + AmendmentDossierV4.proposalsV4.length +
+    AmendmentDossierV5.proposalsV5.length
+  let webLags := CitationGraphAudit.all39WebLags
+  let wlCheckpoints := (webLags.map (·.checkpointId)).eraseDups.length
+  let ledger := DossierCertificateBridge.dossierCertificateLedger30
+  let all36 := JurisprudenceBenchmarkV2.all36CombinedEntries
+  let matched := (all36.filter (·.matched)).length
+  let tp := (all36.filter (fun e => e.isPositive && e.matched)).length
+  let tn := (all36.filter (fun e => !e.isPositive && e.matched)).length
+  let fp := (all36.filter (fun e => !e.isPositive && !e.matched)).length
+  let fn := (all36.filter (fun e => e.isPositive && !e.matched)).length
+  let all44 := SMTExportV2.allQueriesAll44
+  let v2All32 := SMTExportV2.allQueriesV2All32
+  let satCount := (all44.filter (fun q => q.expectedSat)).length
+  let unsatCount := (all44.filter (fun q => !q.expectedSat)).length
+  [ { id := "AUDIT-01"
+      name := "Dual-Code Catalog Completeness"
+      passed := auditCheck1CatalogOk
+      detail := s!"{totalCatalogCanons} CIC + {totalCCEOCanons} CCEO = {totalDualCodeCanons}/3298 zero-gap contiguous partition (CIC={cicContig}, CCEO={cceoContig})" }
+  , { id := "AUDIT-02"
+      name := "Directed Citation Graph Topology"
+      passed := auditCheck2GraphOk
+      detail := s!"{CitationGraphAudit.totalNodeCount} nodes; {CitationGraphAudit.totalPointEdgeCount} point edges ({cicT.uniquePointEdges} CIC + {cceoT.uniquePointEdges} CCEO) / {CitationGraphAudit.totalAllEdgeCount} all edges ({cicT.uniqueAllEdgesInclRanges} CIC + {cceoT.uniqueAllEdgesInclRanges} CCEO); {cicT.selfLoops + cceoT.selfLoops} self-loops; {cicT.danglingTargets + cceoT.danglingTargets} dangling; {CitationGraphAudit.allEightDrifts.length} drifts; {CitationGraphAudit.primaryFiveSCCs.length} size-2 SCCs" }
+  , { id := "AUDIT-03"
+      name := "Consolidated Legislative Dossier"
+      passed := auditCheck3DossierOk
+      detail := s!"{totalProps}/30 proposals (AP-1.1..AP-7.2), {webLags.length} deduplicated vatican.va web lags ({wlCheckpoints} checkpoints), {preservedEasternTraditions.length} preserved Eastern traditions, 0 overlap" }
+  , { id := "AUDIT-04"
+      name := "Proof-Carrying Certificate Bridge"
+      passed := auditCheck4BridgeOk
+      detail := s!"{ledger.length}/30 ordered lockstep certificate entries verified & mapped into {DossierCertificateBridge.allRegisteredSmtQueryIds44.length} single-source SMT queries (Q1-Q22)" }
+  , { id := "AUDIT-05"
+      name := "Published Jurisprudence Concordance"
+      passed := auditCheck5BenchmarkOk
+      detail := s!"{matched}/{all36.length} (100%) dynamic concordance — {tp} TP / {tn} TN / {fp} FP / {fn} FN (+ {JurisprudenceBenchmarkV2.all6WhatIfScenarios.length}/6 What-If parity)" }
+  , { id := "AUDIT-06"
+      name := "Single-Source SMT-LIB2 Suite"
+      passed := auditCheck6SmtOk
+      detail := s!"{all44.length} checks ({satCount} SAT + {unsatCount} UNSAT; {v2All32.length} declare-datatype v2 queries, Q1-Q22)" }
+  ]
+
+/-- Returns `true` iff every compiled-kernel check in `runKernelAuditSuite` passes. -/
+def auditAllPassed : Bool :=
+  runKernelAuditSuite.all (·.passed)
+
+/-- Formats the live compiled-kernel integrity verification suite (`canon-cli audit`). -/
+def formatAudit : String :=
+  let results := runKernelAuditSuite
+  let passCount := (results.filter (·.passed)).length
+  let allOk := results.all (·.passed)
+  let rows := results.map fun r =>
+    let tag := if r.passed then "[PASS]" else "[FAIL]"
+    s!"  {tag} {r.id} — {r.name}\n         {r.detail}"
+  let summary :=
+    if allOk then
+      s!"RESULT: ALL {passCount}/{results.length} COMPILED-KERNEL INTEGRITY CHECKS PASSED (exit 0)"
+    else
+      s!"RESULT: INTEGRITY AUDIT FAILED ({passCount}/{results.length} passed; exit 1)"
+  joinLines
+    ([ "Canon Law Lean 4 — Self-Contained Compiled-Kernel Integrity Audit"
+     , "================================================================="
+     ] ++ rows ++
+     [ "-----------------------------------------------------------------"
+     , summary
+     ])
 
 /-- Pure command evaluator mapping a parsed `CliCommand` to its rendered terminal report. -/
 def runCommand : CliCommand → String
@@ -1756,6 +1993,13 @@ def runCommand : CliCommand → String
   | .benchmark q => formatBenchmark q
   | .dossier => formatDossier
   | .stats => formatStats
+  | .audit => formatAudit
+
+/-- Pure command evaluator returning both the rendered report and a boolean exit
+status (`true` = exit `0`, `false` = exit `1`; for `.audit`, returns `auditAllPassed`). -/
+def runCommandWithStatus : CliCommand → (String × Bool)
+  | .audit => (formatAudit, auditAllPassed)
+  | cmd => (runCommand cmd, true)
 
 /-! ## Section 4: Pure Parsing & Dispatch Verification Theorems -/
 
@@ -1909,5 +2153,81 @@ theorem runCommand_calendar_velm_benchmark_nonempty :
   · exact joinLines_cons_ne_empty _ _ (by decide)
   · exact joinLines_cons_ne_empty _ _ (by decide)
   · exact joinLines_cons_ne_empty _ _ (by decide)
+
+theorem parseArgs_audit :
+    parseArgs ["audit"] = .ok .audit := rfl
+
+theorem cli_audit_checks_all_pass :
+    auditCheck1CatalogOk = true ∧
+    auditCheck2GraphOk = true ∧
+    auditCheck3DossierOk = true ∧
+    auditCheck4BridgeOk = true ∧
+    auditCheck5BenchmarkOk = true ∧
+    auditCheck6SmtOk = true := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · simp [auditCheck1CatalogOk, Catalog.catalog_isContiguousPartition,
+          EasternCatalog.cceo_catalog_isContiguousPartition,
+          Catalog.totalCatalogCanons_eq_1752, EasternCatalog.totalCCEOCanons_eq_1546,
+          EasternCatalog.totalDualCodeCanons_eq_3298]
+  · simp [auditCheck2GraphOk, CitationGraphAudit.citation_graph_integrity_check_verified,
+          CitationGraphAudit.citation_graph_exact_node_and_edge_totals.2.2.1,
+          CitationGraphAudit.citation_graph_zero_self_loops_and_zero_dangling_canons.1,
+          CitationGraphAudit.citation_graph_zero_self_loops_and_zero_dangling_canons.2.1,
+          CitationGraphAudit.citation_graph_zero_self_loops_and_zero_dangling_canons.2.2.1,
+          CitationGraphAudit.citation_graph_zero_self_loops_and_zero_dangling_canons.2.2.2.1,
+          CitationGraphAudit.citation_graph_exact_five_size2_sccs_and_eight_drifts.1,
+          CitationGraphAudit.citation_graph_exact_five_size2_sccs_and_eight_drifts.2.2.2.2.2.2.1]
+  · decide
+  · have h1 := DossierCertificateBridge.all_30_proposals_have_verified_certificate_entries
+    have h2 := DossierCertificateBridge.all_30_proposals_mapped_to_valid_smt_query_ids
+    simp [auditCheck4BridgeOk, h1.1, h1.2.1, h1.2.2.1, h1.2.2.2, h2.2,
+          DossierCertificateBridge.allRegisteredSmtQueryIds44, h2.1]
+  · decide
+  · have h44 := SMTExportV2.allQueriesAll44_counts
+    have hdt : SMTExportV2.allQueriesV2All32.all (fun q => !q.enumDecls.isEmpty) = true := by
+      rw [List.all_eq_true]
+      intro q hq
+      have hne := (SMTExportV2.allQueriesV2All32_declare_datatypes_and_check_sat q hq).1
+      cases hd : q.enumDecls with
+      | nil => exact absurd hd hne
+      | cons _ _ => rfl
+    simp [auditCheck6SmtOk, h44.2.1, h44.2.2.1, h44.2.2.2.1, h44.2.2.2.2, hdt]
+
+theorem cli_audit_suite_all_6_checks_pass :
+    runKernelAuditSuite.length = 6 ∧
+    auditAllPassed = true := by
+  have ⟨h1, h2, h3, h4, h5, h6⟩ := cli_audit_checks_all_pass
+  refine ⟨rfl, ?_⟩
+  simp only [auditAllPassed, runKernelAuditSuite, List.all_cons, List.all_nil,
+             h1, h2, h3, h4, h5, h6, Bool.and_true]
+
+theorem cli_dossier_v5_and_graph_totals_verified :
+    allProposals.length + AmendmentDossierV2.proposalsV2.length +
+      AmendmentDossierV3.proposalsV3.length + AmendmentDossierV4.proposalsV4.length +
+      AmendmentDossierV5.proposalsV5.length = 30 ∧
+    CitationGraphAudit.all39WebLags.length = 39 ∧
+    DossierCertificateBridge.dossierCertificateLedger30.length = 30 ∧
+    SMTExportV2.allQueriesAll44.length = 44 ∧
+    CitationGraphAudit.totalNodeCount = 3298 ∧
+    JurisprudenceBenchmarkV2.all36CombinedEntries.length = 36 ∧
+    preservedEasternTraditions.length = 12 :=
+  ⟨by decide,
+   CitationGraphAudit.citation_graph_exact_39_deduplicated_web_lags.1,
+   DossierCertificateBridge.all_30_proposals_have_verified_certificate_entries.1,
+   SMTExportV2.allQueriesAll44_counts.2.2.1,
+   CitationGraphAudit.citation_graph_exact_node_and_edge_totals.2.2.1,
+   JurisprudenceBenchmarkV2.combined_36_case_benchmark_100_percent_concordance.1,
+   rfl⟩
+
+theorem runCommandWithStatus_audit_ok :
+    (runCommandWithStatus .audit).2 = true ∧
+    (runCommandWithStatus .audit).1 ≠ "" ∧
+    runCommand .audit ≠ "" := by
+  have hPass : auditAllPassed = true := cli_audit_suite_all_6_checks_pass.2
+  have hFmt : formatAudit ≠ "" := by
+    unfold formatAudit
+    exact joinLines_cons_ne_empty _ _ (by decide)
+  simp only [runCommandWithStatus, runCommand]
+  exact ⟨hPass, hFmt, hFmt⟩
 
 end CanonLaw.CLI

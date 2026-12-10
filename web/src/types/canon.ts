@@ -686,12 +686,15 @@ export interface AmendmentDossierData {
     tier4_cross_instrument_safeguarding_discretion_count?: number
     tier5_nonpenal_governance_dispensation_count?: number
     tier6_consecrated_processual_count?: number
+    tier7_sacraments_temporal_final_count?: number
     preserved_eastern_traditions_excluded: number
     vatican_web_edition_lag_checkpoints: number
     vatican_web_edition_lag_total_canons: number
     vatican_web_edition_lag_cic_canons: number
     vatican_web_edition_lag_cceo_canons: number
     vatican_web_edition_lag_consecrated_subset_canons?: number
+    vatican_web_edition_lag_final_books_competentias_subset_canons?: number
+    vatican_web_edition_lag_ad_tuendam_fidem_1998_canons?: number
     verified_lean_theorem_refs: number
   }
   tiers: {
@@ -1338,6 +1341,131 @@ export interface FinalBooksAuditReport {
   }
 }
 
+export interface CitationGraphHub {
+  rank: number
+  canon: number
+  pointInDegree: number
+  allInDegree: number
+  pointOutDegree: number
+  allOutDegree: number
+  division: string
+  label: string
+}
+
+export interface CitationGraphDrift {
+  id: string
+  code: 'CIC' | 'CCEO'
+  source: number
+  sourceRef: string
+  target: number
+  targetSecondary: number | null
+  citedTarget: string
+  expectedTarget: string
+  proposalId: string
+  brokenItem: boolean
+  issue: string
+}
+
+export interface CitationGraphScc {
+  id: string
+  code: 'CIC' | 'CCEO'
+  canons: number[]
+  edgeType: string
+  theme: string
+  resolution: string
+}
+
+export interface CitationGraphWebLag {
+  checkpointId: string
+  code: 'CIC' | 'CCEO'
+  canon: number
+  year: number
+  instrument: string
+  detail: string
+}
+
+export interface CitationGraphNode {
+  out: number[]
+  inc: number[]
+  book: string
+  tags: string[]
+}
+
+export interface CitationGraphMeta {
+  schemaVersion: string
+  leanKernelModule: string
+  totalNodes: number
+  cicNodes: number
+  cceoNodes: number
+  cicPointEdges: number
+  cceoPointEdges: number
+  totalPointEdges: number
+  cicAllEdgesInclRanges: number
+  cceoAllEdgesInclRanges: number
+  totalAllEdgesInclRanges: number
+  cicIsolatedAll: number
+  cceoIsolatedAll: number
+  totalIsolatedAll: number
+  selfLoops: number
+  danglingTargets: number
+  driftCount: number
+  primarySize2SccCount: number
+  extendedPointSccCount: number
+  webLagTotal: number
+  webLagCic: number
+  webLagCceo: number
+  webLagCheckpoints: number
+  modalityOverlay: {
+    strictInvalidity: { cic: number; cceo: number; total: number }
+    governanceConsensus: { cic: number; cceo: number; total: number }
+    governanceConsilium: { cic: number; cceo: number; total: number }
+    numericThresholds: { cic: number; cceo: number; total: number }
+  }
+}
+
+export interface CitationGraphTopology {
+  code: 'CIC' | 'CCEO'
+  nodeCount: number
+  uniquePointEdges: number
+  uniqueAllEdgesInclRanges: number
+  handshakingPointOutEqIn: boolean
+  handshakingAllOutEqIn: boolean
+  selfLoops: number
+  danglingTargets: number
+  crossDivisionPointEdges: number
+  crossDivisionAllEdges: number
+  isolatedNodesPointGraph: number
+  isolatedNodesAllGraph: number
+  maxPointInDegree: { canon: number; degree: number }
+  maxPointOutDegree: { canon: number; degree: number }
+  maxAllInDegree: { canon: number; degree: number }
+  maxAllOutDegree: { canon: number; degree: number }
+  top15Hubs: CitationGraphHub[]
+  extendedPointSccs: number[][]
+}
+
+export interface CitationGraphReport {
+  schema_version: string
+  deterministic_output: boolean
+  lean_kernel_module: string
+  summary: CitationGraphMeta
+  cic_topology: CitationGraphTopology
+  cceo_topology: CitationGraphTopology
+  drifts: CitationGraphDrift[]
+  primary_size2_sccs: CitationGraphScc[]
+  web_lags_39_deduplicated: CitationGraphWebLag[]
+}
+
+export interface CitationGraphWebAsset {
+  meta: CitationGraphMeta
+  drifts: CitationGraphDrift[]
+  sccs: CitationGraphScc[]
+  extendedPointSccs: { cic: number[][]; cceo: number[][] }
+  webLags: CitationGraphWebLag[]
+  topHubs: { cic: CitationGraphHub[]; cceo: CitationGraphHub[] }
+  nodes: Record<string, CitationGraphNode>
+}
+
 export interface FullLatinCanonEntry {
   t: string
   inv: boolean
@@ -1396,6 +1524,7 @@ export interface CanonDataset {
   nonpenalBlindReport?: NonPenalBlindReport | null
   consecratedProcessualReport?: ConsecratedProcessualReport | null
   finalBooksAuditReport?: FinalBooksAuditReport | null
+  citationGraphReport?: CitationGraphReport | null
   dossierCertificateBridge?: DossierCertificateBridgeData | null
   modules: CanonModule[]
   declarations: CanonDeclaration[]

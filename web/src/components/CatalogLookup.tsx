@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react'
 import type {
   CanonDataset,
   CanonDeclaration,
+  CitationGraphWebAsset,
   CoverageKind,
   EasternCoverageKind,
   FullLatinCanonEntry,
@@ -9,6 +10,7 @@ import type {
 } from '../types/canon'
 
 let cachedLatinCorpusPromise: Promise<FullLatinCorpusAsset> | null = null
+let cachedCitationGraphPromise: Promise<CitationGraphWebAsset> | null = null
 
 function loadFullLatinCorpus(): Promise<FullLatinCorpusAsset> {
   if (!cachedLatinCorpusPromise) {
@@ -20,6 +22,29 @@ function loadFullLatinCorpus(): Promise<FullLatinCorpusAsset> {
     })
   }
   return cachedLatinCorpusPromise
+}
+
+function loadCitationGraph(): Promise<CitationGraphWebAsset> {
+  if (!cachedCitationGraphPromise) {
+    cachedCitationGraphPromise = fetch('/data/citation-graph.json').then((res) => {
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status} loading /data/citation-graph.json`)
+      }
+      return res.json() as Promise<CitationGraphWebAsset>
+    })
+  }
+  return cachedCitationGraphPromise
+}
+
+type GraphInspectorTab = 'hubs' | 'drifts' | 'sccs' | 'webLags'
+
+const GRAPH_TAG_META: Record<string, { label: string; tone: 'fail' | 'warn' | 'neutral' }> = {
+  consensus: { label: 'CONSENSUS REQUIRED', tone: 'warn' },
+  consilium: { label: 'CONSILIUM REQUIRED', tone: 'neutral' },
+  threshold: { label: 'NUMERIC THRESHOLD', tone: 'neutral' },
+  drift: { label: 'POST-2015 DRIFT', tone: 'fail' },
+  scc: { label: 'TARJAN SCC', tone: 'warn' },
+  'web-lag': { label: 'VATICAN.VA WEB LAG', tone: 'fail' },
 }
 
 interface CatalogLookupProps {
@@ -91,8 +116,8 @@ const CCEO_COVERAGE_META: Record<
   },
 }
 
-const QUICK_CIC_CANONS: number[] = [10, 144, 1078, 1141, 1362, 1550, 1752]
-const QUICK_CCEO_CANONS: number[] = [29, 694, 710, 795, 828, 1036, 1063, 1380, 1453, 1495]
+const QUICK_CIC_CANONS: number[] = [10, 144, 1078, 1141, 1336, 1358, 1362, 1550, 1752]
+const QUICK_CCEO_CANONS: number[] = [29, 149, 598, 694, 710, 795, 828, 1036, 1063, 1380, 1453, 1495]
 
 const INCOMING_PREVIEW_LIMIT = 16
 
@@ -113,6 +138,7 @@ interface VerbatimLatinReaderProps {
   entry: FullLatinCanonEntry | null
   loading: boolean
   error: string | null
+  graphAsset: CitationGraphWebAsset | null
   onSelectCanon: (target: number) => void
 }
 
@@ -122,6 +148,7 @@ const VerbatimLatinReader: React.FC<VerbatimLatinReaderProps> = ({
   entry,
   loading,
   error,
+  graphAsset,
   onSelectCanon,
 }) => {
   const [showAllIncoming, setShowAllIncoming] = useState(false)
@@ -130,15 +157,29 @@ const VerbatimLatinReader: React.FC<VerbatimLatinReaderProps> = ({
     setShowAllIncoming(false)
   }, [code, canonNum])
 
+  const codeUpper = code === 'cic' ? 'CIC' : 'CCEO'
+  const nodeKey = `${codeUpper}:${canonNum}`
+  const graphNode = graphAsset?.nodes?.[nodeKey] ?? null
+  const matchingDrift =
+    graphAsset?.drifts.find((d) => d.code === codeUpper && d.source === canonNum) ?? null
+  const matchingScc =
+    graphAsset?.sccs.find((s) => s.code === codeUpper && s.canons.includes(canonNum)) ?? null
+  const matchingWebLag =
+    graphAsset?.webLags.find((w) => w.code === codeUpper && w.canon === canonNum) ?? null
+
   const isMitisOverlay = code === 'cceo' && canonNum >= 1357 && canonNum <= 1377
-  const incomingList = entry?.inc ?? []
+  const outgoingList = graphNode?.out ?? entry?.out ?? []
+  const incomingList = graphNode?.inc ?? entry?.inc ?? []
   const visibleIncoming = showAllIncoming
     ? incomingList
     : incomingList.slice(0, INCOMING_PREVIEW_LIMIT)
   const hiddenIncomingCount = Math.max(0, incomingList.length - visibleIncoming.length)
+  const extraGraphTags = (graphNode?.tags ?? []).filter((t) => t !== 'invalidity')
+  const hasInvalidity = Boolean(entry?.inv || graphNode?.tags.includes('invalidity'))
 
   return (
     <div
+      id="canon-reader-card"
       className="mt-3 px-3.5 py-3"
       style={{
         borderTop: '2px solid var(--ink)',
@@ -157,14 +198,28 @@ const VerbatimLatinReader: React.FC<VerbatimLatinReaderProps> = ({
           <span className="font-mono-code text-[12px]" style={{ color: 'var(--ink-muted)' }}>
             {code === 'cic' ? `CIC 1983 · Can. ${canonNum}` : `CCEO 1990 · Can. ${canonNum}`}
           </span>
+          {graphNode && (
+            <span className="font-mono-code text-[11.5px]" style={{ color: 'var(--ink-muted)' }}>
+              · {graphNode.book} · out {outgoingList.length} / in {incomingList.length}
+            </span>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
-          {entry?.inv && (
+          {hasInvalidity && (
             <span className="rect-tag rect-tag-fail">
               {code === 'cic' ? 'EXPLICIT INVALIDITY · CIC c. 10' : 'EXPLICIT INVALIDITY · CCEO c. 1495'}
             </span>
           )}
+          {extraGraphTags.map((tag) => {
+            const meta = GRAPH_TAG_META[tag]
+            if (!meta) return null
+            return (
+              <span key={tag} className={`rect-tag rect-tag-${meta.tone}`}>
+                {meta.label}
+              </span>
+            )
+          })}
           {isMitisOverlay && (
             <span className="rect-tag rect-tag-warn">2015 MITIS ET MISERICORS OVERLAY</span>
           )}
@@ -194,23 +249,105 @@ const VerbatimLatinReader: React.FC<VerbatimLatinReaderProps> = ({
         )}
       </div>
 
-      {entry && (
+      {/* Inline Structural Anomaly Callouts from /data/citation-graph.json */}
+      {(matchingDrift || matchingScc || matchingWebLag) && (
+        <div className="mt-2.5 space-y-2">
+          {matchingDrift && (
+            <div
+              className="border px-3 py-2 text-[13px] leading-snug"
+              style={{ borderColor: 'var(--accent)', backgroundColor: 'var(--bg-subtle)' }}
+            >
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rect-tag rect-tag-fail">POST-2015 STATUTORY DRIFT</span>
+                {matchingDrift.brokenItem && (
+                  <span className="rect-tag rect-tag-fail">BROKEN STRUCTURAL ITEM</span>
+                )}
+                <span className="font-mono-code text-[12px] font-bold" style={{ color: 'var(--ink)' }}>
+                  {matchingDrift.sourceRef}: cites {matchingDrift.citedTarget} → expected{' '}
+                  {matchingDrift.expectedTarget} ({matchingDrift.proposalId})
+                </span>
+              </div>
+              <p className="mt-1" style={{ color: 'var(--ink-secondary)' }}>
+                {matchingDrift.issue}{' '}
+                <button
+                  type="button"
+                  onClick={() => onSelectCanon(matchingDrift.target)}
+                  className="cursor-pointer font-mono-code text-[12px] font-bold underline"
+                  style={{ color: 'var(--accent)' }}
+                >
+                  Inspect drifted target c. {matchingDrift.target} →
+                </button>
+              </p>
+            </div>
+          )}
+
+          {matchingScc && (
+            <div
+              className="border px-3 py-2 text-[13px] leading-snug"
+              style={{ borderColor: 'var(--rule-strong)', backgroundColor: 'var(--bg-subtle)' }}
+            >
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rect-tag rect-tag-warn">{matchingScc.id} · TARJAN SCC</span>
+                <span className="font-bold" style={{ color: 'var(--ink)' }}>
+                  {matchingScc.theme}
+                </span>
+              </div>
+              <p className="mt-1" style={{ color: 'var(--ink-secondary)' }}>
+                {matchingScc.resolution}{' '}
+                {matchingScc.canons
+                  .filter((c) => c !== canonNum)
+                  .map((partner) => (
+                    <button
+                      key={partner}
+                      type="button"
+                      onClick={() => onSelectCanon(partner)}
+                      className="cursor-pointer font-mono-code text-[12px] font-bold underline"
+                      style={{ color: 'var(--accent)' }}
+                    >
+                      Inspect partner c. {partner} →
+                    </button>
+                  ))}
+              </p>
+            </div>
+          )}
+
+          {matchingWebLag && (
+            <div
+              className="border px-3 py-2 text-[13px] leading-snug"
+              style={{ borderColor: 'var(--rule-strong)', backgroundColor: 'var(--bg-subtle)' }}
+            >
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rect-tag rect-tag-fail">
+                  {matchingWebLag.checkpointId} · VATICAN.VA WEB LAG
+                </span>
+                <span className="font-bold" style={{ color: 'var(--ink)' }}>
+                  {matchingWebLag.year} {matchingWebLag.instrument}
+                </span>
+              </div>
+              <p className="mt-1" style={{ color: 'var(--ink-secondary)' }}>
+                {matchingWebLag.detail}
+              </p>
+            </div>
+          )}
+        </div>
+      )}
+
+      {(entry || graphNode) && (
         <div
-          className="mt-2.5 space-y-1.5 border-t pt-2 text-[13px]"
+          className="mt-2.5 space-y-2 border-t pt-2.5 text-[13px]"
           style={{ borderColor: 'var(--rule-subtle)' }}
         >
-          <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-1">
+          <div className="flex flex-wrap items-center gap-1.5">
             <span className="font-bold" style={{ color: 'var(--ink-secondary)' }}>
-              Cites:
+              Cites · {outgoingList.length}:
             </span>
-            {entry.out.length > 0 ? (
-              entry.out.map((target) => (
+            {outgoingList.length > 0 ? (
+              outgoingList.map((target) => (
                 <button
                   key={target}
                   type="button"
                   onClick={() => onSelectCanon(target)}
-                  className="cursor-pointer font-mono-code text-[12px] underline"
-                  style={{ color: 'var(--accent)' }}
+                  className="btn-90s font-mono-code text-[11.5px]"
                 >
                   c. {target}
                 </button>
@@ -222,9 +359,9 @@ const VerbatimLatinReader: React.FC<VerbatimLatinReaderProps> = ({
             )}
           </div>
 
-          <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-1">
+          <div className="flex flex-wrap items-center gap-1.5">
             <span className="font-bold" style={{ color: 'var(--ink-secondary)' }}>
-              Cited by:
+              Cited by · {incomingList.length}:
             </span>
             {incomingList.length > 0 ? (
               <>
@@ -233,8 +370,7 @@ const VerbatimLatinReader: React.FC<VerbatimLatinReaderProps> = ({
                     key={src}
                     type="button"
                     onClick={() => onSelectCanon(src)}
-                    className="cursor-pointer font-mono-code text-[12px] underline"
-                    style={{ color: 'var(--accent)' }}
+                    className="btn-90s font-mono-code text-[11.5px]"
                   >
                     c. {src}
                   </button>
@@ -298,6 +434,8 @@ export const CatalogLookup: React.FC<CatalogLookupProps> = ({
   const [latinCorpus, setLatinCorpus] = useState<FullLatinCorpusAsset | null>(null)
   const [latinLoading, setLatinLoading] = useState<boolean>(true)
   const [latinError, setLatinError] = useState<string | null>(null)
+  const [citationGraph, setCitationGraph] = useState<CitationGraphWebAsset | null>(null)
+  const [graphTab, setGraphTab] = useState<GraphInspectorTab>('hubs')
 
   useEffect(() => {
     let active = true
@@ -314,10 +452,30 @@ export const CatalogLookup: React.FC<CatalogLookupProps> = ({
           setLatinLoading(false)
         }
       })
+    loadCitationGraph()
+      .then((graph) => {
+        if (active) setCitationGraph(graph)
+      })
+      .catch(() => {
+        // Non-blocking fallback to latin-corpus.json out/inc arrays
+      })
     return () => {
       active = false
     }
   }, [])
+
+  const jumpToGraphCanon = (targetCode: CodeSelection, canonNum: number) => {
+    setCode(targetCode)
+    if (targetCode === 'cic') {
+      setCicLookupInput(String(canonNum))
+    } else {
+      setCceoLookupInput(String(canonNum))
+    }
+    requestAnimationFrame(() => {
+      const el = document.getElementById('canon-reader-card')
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    })
+  }
 
   const [bookFilter, setBookFilter] = useState<number>(0) // 0 = all
   const [cicCoverageFilter, setCicCoverageFilter] = useState<
@@ -530,6 +688,291 @@ export const CatalogLookup: React.FC<CatalogLookupProps> = ({
       </div>
 
       {/* ═══════════════════════════════════════════════════════════════════ */}
+      {/* 3,298-CANON CITATION GRAPH QUICK-INSPECTOR                         */}
+      {/* ═══════════════════════════════════════════════════════════════════ */}
+      {citationGraph && (
+        <fieldset className="fieldset-90s" style={{ backgroundColor: 'var(--bg)' }}>
+          <legend className="legend-90s">
+            3,298-Canon Directed Citation Graph Inspector
+          </legend>
+
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="mr-1 text-[13.5px] font-bold" style={{ color: 'var(--ink-secondary)' }}>
+                  Graph Filter:
+                </span>
+                {(
+                  [
+                    ['hubs', 'Top Hub Canons'],
+                    ['drifts', 'Post-2015 Drifts'],
+                    ['sccs', 'Tarjan SCCs'],
+                    ['webLags', 'Web-Edition Lags'],
+                  ] as [GraphInspectorTab, string][]
+                ).map(([tabId, label]) => (
+                  <button
+                    key={tabId}
+                    type="button"
+                    onClick={() => setGraphTab(tabId)}
+                    className={`btn-90s ${graphTab === tabId ? 'btn-90s-active' : ''}`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 font-mono-code text-[12px]" style={{ color: 'var(--ink-muted)' }}>
+                <span>
+                  {citationGraph.meta.totalNodes.toLocaleString()} nodes ·{' '}
+                  {citationGraph.meta.totalPointEdges} point /{' '}
+                  {citationGraph.meta.totalAllEdgesInclRanges.toLocaleString()} all edges ·{' '}
+                  {citationGraph.meta.driftCount} drifts · {citationGraph.meta.primarySize2SccCount} SCCs ·{' '}
+                  {citationGraph.meta.webLagTotal} lags
+                </span>
+                <button
+                  type="button"
+                  onClick={() => onOpenModule('CitationGraphAudit')}
+                  className="cursor-pointer underline"
+                  style={{ color: 'var(--accent)' }}
+                >
+                  CitationGraphAudit.lean{'\u00A0'}↗
+                </button>
+              </div>
+            </div>
+
+            {graphTab === 'hubs' && (
+              <div className="grid gap-4 md:grid-cols-2">
+                {(
+                  [
+                    ['cic', 'Top CIC Citation Hubs (1983 Code)', citationGraph.topHubs.cic],
+                    ['cceo', 'Top CCEO Citation Hubs (1990 Code)', citationGraph.topHubs.cceo],
+                  ] as const
+                ).map(([hubCode, heading, list]) => (
+                  <div key={hubCode} className="min-w-0 overflow-x-auto">
+                    <div className="mb-1 text-[13.5px] font-bold" style={{ color: 'var(--ink)' }}>
+                      {heading}
+                    </div>
+                    <table
+                      className="w-full border-collapse text-left text-[12.5px]"
+                      style={{
+                        borderTop: '2px solid var(--ink)',
+                        borderBottom: '2px solid var(--ink)',
+                        backgroundColor: 'var(--bg)',
+                      }}
+                    >
+                      <thead>
+                        <tr style={{ borderBottom: '1px solid var(--ink)', color: 'var(--ink-secondary)' }}>
+                          <th className="py-1 pr-2 font-bold">#</th>
+                          <th className="py-1 pr-2 font-bold">Canon</th>
+                          <th className="py-1 pr-2 font-bold">Subject</th>
+                          <th className="py-1 text-right font-bold">In / Out</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {list.slice(0, 10).map((h, idx) => (
+                          <tr
+                            key={`${hubCode}-${h.canon}`}
+                            style={{
+                              borderBottom: idx < 9 ? '1px solid var(--rule-subtle)' : undefined,
+                            }}
+                          >
+                            <td className="py-1 pr-2 font-mono-code text-[11.5px]" style={{ color: 'var(--ink-muted)' }}>
+                              {h.rank}
+                            </td>
+                            <td className="whitespace-nowrap py-1 pr-2">
+                              <button
+                                type="button"
+                                onClick={() => jumpToGraphCanon(hubCode, h.canon)}
+                                className="cursor-pointer font-mono-code text-[12px] font-bold underline"
+                                style={{ color: 'var(--accent)' }}
+                              >
+                                {hubCode.toUpperCase()} c. {h.canon}
+                              </button>
+                            </td>
+                            <td className="py-1 pr-2 leading-snug" style={{ color: 'var(--ink-secondary)' }}>
+                              {h.label}
+                            </td>
+                            <td className="whitespace-nowrap py-1 text-right font-mono-code text-[11.5px]">
+                              {h.allInDegree} / {h.allOutDegree}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {graphTab === 'drifts' && (
+              <div className="overflow-x-auto">
+                <table
+                  className="w-full border-collapse text-left text-[12.5px]"
+                  style={{
+                    borderTop: '2px solid var(--ink)',
+                    borderBottom: '2px solid var(--ink)',
+                    backgroundColor: 'var(--bg)',
+                  }}
+                >
+                  <thead>
+                    <tr style={{ borderBottom: '1px solid var(--ink)', color: 'var(--ink-secondary)' }}>
+                      <th className="py-1.5 pr-2 font-bold">Source Canon</th>
+                      <th className="py-1.5 pr-2 font-bold">Drifted Target</th>
+                      <th className="py-1.5 pr-2 font-bold">Expected Target</th>
+                      <th className="py-1.5 pr-2 font-bold">Proposal</th>
+                      <th className="py-1.5 font-bold">Statutory Drift Diagnosis</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {citationGraph.drifts.map((d, idx) => {
+                      const cCode: CodeSelection = d.code === 'CIC' ? 'cic' : 'cceo'
+                      return (
+                        <tr
+                          key={d.id}
+                          style={{
+                            borderBottom:
+                              idx < citationGraph.drifts.length - 1
+                                ? '1px solid var(--rule-subtle)'
+                                : undefined,
+                          }}
+                        >
+                          <td className="whitespace-nowrap py-1.5 pr-2 align-top">
+                            <button
+                              type="button"
+                              onClick={() => jumpToGraphCanon(cCode, d.source)}
+                              className="cursor-pointer font-mono-code text-[12px] font-bold underline"
+                              style={{ color: 'var(--accent)' }}
+                            >
+                              {d.sourceRef}
+                            </button>
+                            {d.brokenItem && (
+                              <div className="mt-0.5">
+                                <span className="rect-tag rect-tag-fail">BROKEN ITEM</span>
+                              </div>
+                            )}
+                          </td>
+                          <td className="whitespace-nowrap py-1.5 pr-2 align-top">
+                            <button
+                              type="button"
+                              onClick={() => jumpToGraphCanon(cCode, d.target)}
+                              className="cursor-pointer font-mono-code text-[12px] underline"
+                              style={{ color: 'var(--accent)' }}
+                            >
+                              {d.citedTarget}
+                            </button>
+                          </td>
+                          <td className="whitespace-nowrap py-1.5 pr-2 align-top font-mono-code text-[12px] font-bold" style={{ color: 'var(--pass)' }}>
+                            {d.expectedTarget}
+                          </td>
+                          <td className="whitespace-nowrap py-1.5 pr-2 align-top font-mono-code text-[11.5px]">
+                            {d.proposalId}
+                          </td>
+                          <td className="py-1.5 align-top leading-snug" style={{ color: 'var(--ink-secondary)' }}>
+                            {d.issue}
+                          </td>
+                        </tr>
+                      )
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
+
+            {graphTab === 'sccs' && (
+              <div className="overflow-x-auto">
+                <table
+                  className="w-full border-collapse text-left text-[12.5px]"
+                  style={{
+                    borderTop: '2px solid var(--ink)',
+                    borderBottom: '2px solid var(--ink)',
+                    backgroundColor: 'var(--bg)',
+                  }}
+                >
+                  <thead>
+                    <tr style={{ borderBottom: '1px solid var(--ink)', color: 'var(--ink-secondary)' }}>
+                      <th className="py-1.5 pr-2 font-bold">SCC</th>
+                      <th className="py-1.5 pr-2 font-bold">Mutually Citing Canons</th>
+                      <th className="py-1.5 pr-2 font-bold">Coupling Theme</th>
+                      <th className="py-1.5 font-bold">Canonical Resolution</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {citationGraph.sccs.map((s, idx) => {
+                      const cCode: CodeSelection = s.code === 'CIC' ? 'cic' : 'cceo'
+                      return (
+                        <tr
+                          key={s.id}
+                          style={{
+                            borderBottom:
+                              idx < citationGraph.sccs.length - 1
+                                ? '1px solid var(--rule-subtle)'
+                                : undefined,
+                          }}
+                        >
+                          <td className="whitespace-nowrap py-1.5 pr-2 align-top font-mono-code text-[12px] font-bold" style={{ color: 'var(--accent)' }}>
+                            {s.id} · {s.code}
+                          </td>
+                          <td className="whitespace-nowrap py-1.5 pr-2 align-top">
+                            <div className="flex flex-wrap gap-1.5">
+                              {s.canons.map((cn) => (
+                                <button
+                                  key={cn}
+                                  type="button"
+                                  onClick={() => jumpToGraphCanon(cCode, cn)}
+                                  className="btn-90s font-mono-code text-[11.5px]"
+                                >
+                                  {s.code} c. {cn}
+                                </button>
+                              ))}
+                            </div>
+                          </td>
+                          <td className="py-1.5 pr-2 align-top font-bold" style={{ color: 'var(--ink)' }}>
+                            {s.theme}
+                          </td>
+                          <td className="py-1.5 align-top leading-snug" style={{ color: 'var(--ink-secondary)' }}>
+                            {s.resolution}
+                          </td>
+                        </tr>
+                      )
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
+
+            {graphTab === 'webLags' && (
+              <div className="space-y-2">
+                <p className="text-[13px]" style={{ color: 'var(--ink-secondary)' }}>
+                  All {citationGraph.webLags.length} deduplicated live{' '}
+                  <code className="font-mono-code text-[12px]">vatican.va</code> HTML edition lags across{' '}
+                  {citationGraph.meta.webLagCheckpoints} checkpoints ({citationGraph.meta.webLagCic} CIC +{' '}
+                  {citationGraph.meta.webLagCceo} CCEO, including 1998 <em>Ad Tuendam Fidem</em> WL-19 on CCEO c. 598 §2). Select any canon to open its verbatim text and graph node:
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {citationGraph.webLags.map((w) => {
+                    const cCode: CodeSelection = w.code === 'CIC' ? 'cic' : 'cceo'
+                    const is1998 = w.checkpointId === 'WL-19'
+                    return (
+                      <button
+                        key={`${w.code}-${w.canon}`}
+                        type="button"
+                        onClick={() => jumpToGraphCanon(cCode, w.canon)}
+                        className="btn-90s font-mono-code text-[11.5px]"
+                        style={is1998 ? { borderColor: 'var(--accent)', color: 'var(--accent)', fontWeight: 700 } : undefined}
+                        title={`${w.checkpointId} · ${w.year} ${w.instrument}: ${w.detail}`}
+                      >
+                        {w.code} c. {w.canon} · {w.checkpointId}
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+            )}
+          </div>
+        </fieldset>
+      )}
+
+      {/* ═══════════════════════════════════════════════════════════════════ */}
       {/* LATIN CODE (1983 CIC, CANONS 1–1752)                               */}
       {/* ═══════════════════════════════════════════════════════════════════ */}
       {code === 'cic' && (
@@ -616,6 +1059,7 @@ export const CatalogLookup: React.FC<CatalogLookupProps> = ({
                     entry={currentCicLatin}
                     loading={latinLoading}
                     error={latinError}
+                    graphAsset={citationGraph}
                     onSelectCanon={(target) => setCicLookupInput(String(target))}
                   />
 
@@ -1127,6 +1571,7 @@ export const CatalogLookup: React.FC<CatalogLookupProps> = ({
                     entry={currentCceoLatin}
                     loading={latinLoading}
                     error={latinError}
+                    graphAsset={citationGraph}
                     onSelectCanon={(target) => setCceoLookupInput(String(target))}
                   />
 

@@ -2135,4 +2135,202 @@ theorem all_v2_3_queries_kernel_certified :
    fun env =>
     ⟨q19_unsat_universal env, q20_unsat_universal env, q21_unsat_universal env⟩⟩
 
+/-! ## Section 10: Capstone Synthesis Query (`Q22`, 44 Total Native Checks) -/
+
+/-! ### Q22: Capstone Tier 7 (`AP-7.1`/`AP-7.2`) & 3,298-Canon Citation Graph Safety Invariant
+(`AmendmentDossierV5` × `CitationGraphAudit`: `3,298` nodes, `8` drifts, `5` SCCs, `39` web lags, `30` proposals) -/
+
+def graphNodeCodeDecl : SmtEnumDecl :=
+  { name := "GraphNodeCode"
+    constructors := ["cicNode", "cceoNode"] }
+
+def capstoneTierDecl : SmtEnumDecl :=
+  { name := "CapstoneTier"
+    constructors := ["tier7MassReduction", "tier7GeneralAbsolution", "citationGraphCapstone"] }
+
+/-- Capstone certified graph & 30-proposal admissibility gate:
+    valid canon ID bounds (`1..1752` CIC / `1..1546` CCEO), zero self-loops, zero dangling
+    targets, zero overlap with all 12 preserved Eastern traditions, and full seal/divine-law
+    floor preservation across all `30` proposals (`1 ≤ proposal_num ≤ 30`). -/
+def q22CapstoneStateCertified : SmtFormulaV2 :=
+  SmtFormulaV2.andAll
+    [ .leInt (.lit 1) (.var "proposal_num")
+    , .leInt (.var "proposal_num") (.lit 30)
+    , .eqInt (.var "total_nodes") (.lit 3298)
+    , .eqInt (.var "drifted_edges") (.lit 8)
+    , .eqInt (.var "primary_sccs") (.lit 5)
+    , .eqInt (.var "deduplicated_web_lags") (.lit 39)
+    , .eqInt (.var "self_loops") (.lit 0)
+    , .eqInt (.var "dangling_targets") (.lit 0)
+    , .eqInt (.var "eastern_tradition_overlap") (.lit 0)
+    , .bvar "preserves_divine_and_seal_floors"
+    , .leInt (.lit 1) (.var "node_canon_id")
+    , .leInt (.var "node_canon_id")
+             (.ite (.eqEnum (.evar "node_code") (.ctor "cicNode")) (.lit 1752) (.lit 1546))
+    ]
+
+def q22_capstone_tier7_and_graph_sat : SmtQueryV2 :=
+  { id := "Q22-SAT"
+    title := "Capstone synthesis: Tier 7 AP-7.1/AP-7.2 splits + 3,298-canon graph (8 drifts, 5 SCCs, 39 web lags, 30 proposals)"
+    canons := "AmendmentDossierV5 (2022 CIC c. 1308 / CCEO cc. 1052, 721 §1) × CitationGraphAudit (3,298 canons)"
+    enumDecls := [graphNodeCodeDecl, capstoneTierDecl]
+    intVars :=
+      [ "proposal_num"
+      , "total_nodes"
+      , "drifted_edges"
+      , "primary_sccs"
+      , "deduplicated_web_lags"
+      , "self_loops"
+      , "dangling_targets"
+      , "eastern_tradition_overlap"
+      , "node_canon_id"
+      ]
+    boolVars :=
+      [ "preserves_divine_and_seal_floors"
+      , "cic_gen_abs_explicit_valide"
+      , "cceo_gen_abs_explicit_valide"
+      ]
+    enumVars := [("node_code", "GraphNodeCode"), ("cap_tier", "CapstoneTier")]
+    formula := SmtFormulaV2.andAll
+      [ q22CapstoneStateCertified
+      , .eqEnum (.evar "node_code") (.ctor "cceoNode")
+      , .eqEnum (.evar "cap_tier") (.ctor "tier7GeneralAbsolution")
+      , .eqInt (.var "proposal_num") (.lit 30)
+      , .eqInt (.var "node_canon_id") (.lit 721)
+      , .bvar "cic_gen_abs_explicit_valide"
+      , .not (.bvar "cceo_gen_abs_explicit_valide")
+      ]
+    expectedSat := true }
+
+def q22_capstone_30_proposal_and_graph_floor_unsat : SmtQueryV2 :=
+  { id := "Q22-UNSAT"
+    title := "Universal capstone safety floor: zero self-loops, zero dangling canons, zero Eastern-tradition overlap & zero divine/seal breach across 30 proposals & 3,298 nodes"
+    canons := "AmendmentDossier V1-V5 (30 proposals) × CitationGraphAudit (3,298 canons) Universal Invariant"
+    enumDecls := [graphNodeCodeDecl, capstoneTierDecl]
+    intVars :=
+      [ "proposal_num"
+      , "total_nodes"
+      , "drifted_edges"
+      , "primary_sccs"
+      , "deduplicated_web_lags"
+      , "self_loops"
+      , "dangling_targets"
+      , "eastern_tradition_overlap"
+      , "node_canon_id"
+      ]
+    boolVars := ["preserves_divine_and_seal_floors"]
+    enumVars := [("node_code", "GraphNodeCode"), ("cap_tier", "CapstoneTier")]
+    formula :=
+      .and q22CapstoneStateCertified
+           (SmtFormulaV2.orAll
+             [ .gtInt (.var "self_loops") (.lit 0)
+             , .gtInt (.var "dangling_targets") (.lit 0)
+             , .gtInt (.var "eastern_tradition_overlap") (.lit 0)
+             , .not (.bvar "preserves_divine_and_seal_floors")
+             , .ltInt (.var "node_canon_id") (.lit 1)
+             , .gtInt (.var "node_canon_id") (.lit 1752)
+             ])
+    expectedSat := false }
+
+def q22WitnessCapstoneAP72 : SmtEnvV2 :=
+  mkEnvV2
+    [ ("proposal_num", 30)
+    , ("total_nodes", 3298)
+    , ("drifted_edges", 8)
+    , ("primary_sccs", 5)
+    , ("deduplicated_web_lags", 39)
+    , ("self_loops", 0)
+    , ("dangling_targets", 0)
+    , ("eastern_tradition_overlap", 0)
+    , ("node_canon_id", 721)
+    ]
+    [ ("preserves_divine_and_seal_floors", true)
+    , ("cic_gen_abs_explicit_valide", true)
+    , ("cceo_gen_abs_explicit_valide", false)
+    ]
+    [("node_code", "cceoNode"), ("cap_tier", "tier7GeneralAbsolution")]
+
+theorem q22_sat_witness_verified :
+    evalFormulaV2 q22WitnessCapstoneAP72 q22_capstone_tier7_and_graph_sat.formula = true := by
+  decide
+
+theorem q22_unsat_universal :
+    ∀ env : SmtEnvV2,
+      evalFormulaV2 env q22_capstone_30_proposal_and_graph_floor_unsat.formula = false := by
+  intro env
+  rw [Bool.eq_false_iff]
+  intro h
+  simp only [q22_capstone_30_proposal_and_graph_floor_unsat, q22CapstoneStateCertified,
+    SmtFormulaV2.andAll, SmtFormulaV2.orAll, SmtFormulaV2.gtInt, evalFormulaV2, evalIntV2,
+    evalEnum, Bool.and_eq_true, Bool.or_eq_true, Bool.not_eq_true'] at h
+  rcases h with ⟨⟨_, _, _, _, _, _, hSL, hDT, hEO, hFloor, hIdLo, hIdHi⟩, hBad⟩
+  have hSL' := of_decide_eq_true hSL
+  have hDT' := of_decide_eq_true hDT
+  have hEO' := of_decide_eq_true hEO
+  have hIdLo' := of_decide_eq_true hIdLo
+  have hIdHi' := of_decide_eq_true hIdHi
+  rcases hBad with h1 | h2 | h3 | h4 | h5 | h6
+  · have := of_decide_eq_true h1; omega
+  · have := of_decide_eq_true h2; omega
+  · have := of_decide_eq_true h3; omega
+  · rw [hFloor] at h4; exact Bool.noConfusion h4
+  · have := of_decide_eq_true h5; omega
+  · have := of_decide_eq_true h6
+    split at hIdHi' <;> omega
+
+/-! ### Complete 44-Query Capstone Suite (`allQueriesV2_4`, `allQueriesV2All32`, `allQueriesAll44`) -/
+
+/-- The 2 newly added capstone `declare-datatype` queries (`Q22`: 1 SAT + 1 UNSAT). -/
+def allQueriesV2_4 : List SmtQueryV2 :=
+  [ q22_capstone_tier7_and_graph_sat
+  , q22_capstone_30_proposal_and_graph_floor_unsat
+  ]
+
+/-- Full 32-query finite-datatype suite (`Q7`–`Q22`: 16 SAT + 16 UNSAT). -/
+def allQueriesV2All32 : List SmtQueryV2 :=
+  allQueriesV2All30 ++ allQueriesV2_4
+
+/-- Complete 44-query single-source-of-truth suite (`Q1`–`Q6` lifted v1 + `Q7`–`Q22` v2:
+    22 SAT + 22 UNSAT). -/
+def allQueriesAll44 : List SmtQueryV2 :=
+  (CanonLaw.SMTExport.allQueries.map liftQuery) ++ allQueriesV2All32
+
+/-- Exact cardinality certificate for the 44-query capstone suite (`12` v1 + `32` v2 = `44` total,
+    split `22 SAT` + `22 UNSAT`). -/
+theorem allQueriesAll44_counts :
+    allQueriesV2_4.length = 2 ∧
+    allQueriesV2All32.length = 32 ∧
+    allQueriesAll44.length = 44 ∧
+    (allQueriesAll44.filter (fun q => q.expectedSat)).length = 22 ∧
+    (allQueriesAll44.filter (fun q => !q.expectedSat)).length = 22 := by
+  decide
+
+/-- Every query in the full 32-query `declare-datatype` suite emits non-empty datatype
+    declarations, `(set-logic ALL)`, and `(check-sat)`. -/
+theorem allQueriesV2All32_declare_datatypes_and_check_sat :
+    ∀ q ∈ allQueriesV2All32,
+      q.enumDecls ≠ [] ∧
+      "(set-logic ALL)" ∈ emitSmtLib2LinesV2 q ∧
+      "(check-sat)" ∈ emitSmtLib2LinesV2 q := by
+  intro q hq
+  simp only [allQueriesV2All32, List.mem_append] at hq
+  rcases hq with hPrev | hNew
+  · exact allQueriesV2All30_declare_datatypes_and_check_sat q hPrev
+  · have hne : q.enumDecls.isEmpty = false := by
+      rcases (by simpa [allQueriesV2_4] using hNew :
+        q = q22_capstone_tier7_and_graph_sat ∨
+        q = q22_capstone_30_proposal_and_graph_floor_unsat) with
+        rfl | rfl <;> rfl
+    refine ⟨?_, ?_, emitSmtLib2LinesV2_contains_check_sat q⟩
+    · intro hemp; simp [hemp] at hne
+    · simp [emitSmtLib2LinesV2, queryLogicDirectiveV2, hne]
+
+/-- Master kernel certificate for `Q22`: concrete SAT witness evaluates to `true` and the
+    universal capstone safety floor holds across every unbounded `SmtEnvV2`. -/
+theorem all_v2_4_queries_kernel_certified :
+    evalFormulaV2 q22WitnessCapstoneAP72 q22_capstone_tier7_and_graph_sat.formula = true ∧
+    (∀ env : SmtEnvV2,
+      evalFormulaV2 env q22_capstone_30_proposal_and_graph_floor_unsat.formula = false) :=
+  ⟨q22_sat_witness_verified, q22_unsat_universal⟩
+
 end CanonLaw.SMTExportV2

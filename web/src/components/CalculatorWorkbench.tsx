@@ -3,6 +3,10 @@ import type { CalculatorDomain } from '../types/canon'
 import { DerivationSheet, type VerdictCell } from './DerivationSheet'
 import { RotaSignaturaBenchmarkView } from './RotaSignaturaBenchmarkView'
 import {
+  SacramentsTeachingComparativeEvaluator,
+  TemporalComparativeEvaluator,
+} from './ComparativeCalculators'
+import {
   BOOK6_DELICTS,
   EXEMPTING_FACTORS,
   MITIGATING_FACTORS,
@@ -1459,6 +1463,8 @@ export const CalculatorWorkbench: React.FC<CalculatorWorkbenchProps> = ({
   const [timelineEvents, setTimelineEvents] = useState<CanonicalEventTSM[]>(INIT_TIMELINE)
   const [openTexture, setOpenTexture] = useState<OpenTextureSimInput>(INIT_OPEN_TEXTURE)
   const [openTextureViewMode, setOpenTextureViewMode] = useState<'evaluator' | 'benchmark'>('evaluator')
+  const [sacramentsViewMode, setSacramentsViewMode] = useState<'lab' | 'comparative'>('lab')
+  const [alienationViewMode, setAlienationViewMode] = useState<'alienation' | 'comparative'>('alienation')
   const [conclaveEastern, setConclaveEastern] =
     useState<ConclaveEasternSimInput>(INIT_CONCLAVE_EASTERN)
   const [activeExample, setActiveExample] = useState<string>('cousins')
@@ -2668,6 +2674,72 @@ export const CalculatorWorkbench: React.FC<CalculatorWorkbenchProps> = ({
         })}
       </div>
 
+      {/* Bar 1b: Sacraments View Mode Switcher */}
+      {domain === 'sacraments' && (
+        <div
+          className="flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2"
+          style={{ borderColor: 'var(--rule)', backgroundColor: 'var(--bg)' }}
+        >
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="mr-1 text-[14px] font-bold" style={{ color: 'var(--ink-secondary)' }}>
+              Sacraments View:
+            </span>
+            <button
+              type="button"
+              onClick={() => setSacramentsViewMode('lab')}
+              className={`btn-90s ${sacramentsViewMode === 'lab' ? 'btn-90s-active' : ''}`}
+            >
+              Seven Sacraments Lab
+            </button>
+            <button
+              type="button"
+              onClick={() => setSacramentsViewMode('comparative')}
+              className={`btn-90s ${sacramentsViewMode === 'comparative' ? 'btn-90s-active' : ''}`}
+            >
+              CIC ↔ CCEO Sacraments &amp; Teaching Comparative
+            </button>
+          </div>
+          <span className="font-mono-code text-[12px]" style={{ color: 'var(--ink-muted)' }}>
+            {sacramentsViewMode === 'comparative'
+              ? 'SAC-03 deacon band · SAC-02 valide split · SAC-01 baptism & sponsor · TEACH-01 mandatum flip'
+              : 'Validity & liceity across all seven sacraments (cc. 840–1055)'}
+          </span>
+        </div>
+      )}
+
+      {/* Bar 1b: Temporal Goods View Mode Switcher */}
+      {domain === 'alienation' && (
+        <div
+          className="flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2"
+          style={{ borderColor: 'var(--rule)', backgroundColor: 'var(--bg)' }}
+        >
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="mr-1 text-[14px] font-bold" style={{ color: 'var(--ink-secondary)' }}>
+              Temporal Goods View:
+            </span>
+            <button
+              type="button"
+              onClick={() => setAlienationViewMode('alienation')}
+              className={`btn-90s ${alienationViewMode === 'alienation' ? 'btn-90s-active' : ''}`}
+            >
+              Alienation &amp; Kinship
+            </button>
+            <button
+              type="button"
+              onClick={() => setAlienationViewMode('comparative')}
+              className={`btn-90s ${alienationViewMode === 'comparative' ? 'btn-90s-active' : ''}`}
+            >
+              Prescription &amp; Mass Reduction · CIC ↔ CCEO
+            </button>
+          </div>
+          <span className="font-mono-code text-[12px]" style={{ color: 'var(--ink-muted)' }}>
+            {alienationViewMode === 'comparative'
+              ? 'TEMP-01 20-yr prescription band (30..49 yr) · TEMP-02 2022 Competentias Art. 9 · SAFE-TEMP-01'
+              : 'Alienation thresholds, consents & 4th-degree kinship bar (cc. 1291–1298)'}
+          </span>
+        </div>
+      )}
+
       {/* Bar 1b: Open Texture View Mode Switcher (Live K3 Evaluator vs Published Rota & Signatura Benchmark) */}
       {domain === 'openTexture' && (
         <div
@@ -2705,6 +2777,10 @@ export const CalculatorWorkbench: React.FC<CalculatorWorkbenchProps> = ({
         <div className="mx-auto max-w-[1160px] px-4 py-6">
           <RotaSignaturaBenchmarkView onJumpToTheorem={onJumpToTheorem} compactHeader />
         </div>
+      ) : domain === 'sacraments' && sacramentsViewMode === 'comparative' ? (
+        <SacramentsTeachingComparativeEvaluator onJumpToTheorem={onJumpToTheorem} />
+      ) : domain === 'alienation' && alienationViewMode === 'comparative' ? (
+        <TemporalComparativeEvaluator onJumpToTheorem={onJumpToTheorem} />
       ) : (
         <>
           {/* Bar 2: Visible One-Click Example Scenarios + Reset */}

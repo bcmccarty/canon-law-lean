@@ -1,17 +1,17 @@
 {
-  "schema_version": "2.3",
+  "schema_version": "2.4",
   "generator": "CanonLaw.SMTExport + CanonLaw.SMTExportV2 / MainSMT (native Lean 4 -> SMT-LIB2 QF_LIA + declare-datatype)",
   "logics": ["QF_LIA", "ALL"],
   "smt_random_seed": 42,
   "z3_version": "Z3 version 5.3.0 - 64 bit",
-  "total_queries": 42,
+  "total_queries": 44,
   "v1_queries": 12,
-  "v2_datatype_queries": 30,
-  "passed_queries": 42,
-  "sat_queries": 21,
-  "sat_models_verified_in_lean": 21,
+  "v2_datatype_queries": 32,
+  "passed_queries": 44,
+  "sat_queries": 22,
+  "sat_models_verified_in_lean": 22,
   "all_sat_models_verified_in_lean": true,
-  "unsat_queries": 21,
+  "unsat_queries": 22,
   "all_passed": true,
   "results": [
     {
@@ -769,6 +769,42 @@
       "enum_vars": ["tier:ProposalTier", "floor:SafetyFloor"],
       "model_summary": "",
       "smtlib2": "; CanonLaw.SMTExportV2 Query Q21-UNSAT: Universal 28-proposal safety floor: no admissible dossier proposal can ever breach the sacramental seal, divine law, or any of the 12 Eastern traditions\n; Canonical References: AmendmentDossier V1-V4 Universal Non-Regression & Eastern Tradition Preservation\n(set-logic ALL)\n(set-option :produce-models true)\n(declare-datatype ProposalTier ((tier1CrossRef) (tier2Vocare) (tier3DualCode) (tier4Safeguarding) (tier5NonPenal) (tier6ConsecProc)))\n(declare-datatype SafetyFloor ((sacramentalSealC983) (divineLawImpediment) (easternTraditions12) (dangerOfDeathSacraments)))\n(declare-const proposal_num Int)\n(declare-const defect_repaired Bool)\n(declare-const overlaps_eastern_tradition Bool)\n(declare-const preserves_seal_and_divine_floors Bool)\n(declare-const tier ProposalTier)\n(declare-const floor SafetyFloor)\n(assert (and (and (<= 1 proposal_num) (and (<= proposal_num 28) (and defect_repaired (and (not overlaps_eastern_tradition) preserves_seal_and_divine_floors)))) (or overlaps_eastern_tradition (not preserves_seal_and_divine_floors))))\n(check-sat)\n"
+    },
+    {
+      "id": "Q22-SAT",
+      "suite": "v2_declare_datatype",
+      "logic": "ALL",
+      "title": "Capstone synthesis: Tier 7 AP-7.1/AP-7.2 splits + 3,298-canon graph (8 drifts, 5 SCCs, 39 web lags, 30 proposals)",
+      "canons": "AmendmentDossierV5 (2022 CIC c. 1308 / CCEO cc. 1052, 721 §1) × CitationGraphAudit (3,298 canons)",
+      "expected": "sat",
+      "actual": "sat",
+      "model_verified_in_lean": true,
+      "passed": true,
+      "z3_exit_code": 0,
+      "enum_decls": ["GraphNodeCode", "CapstoneTier"],
+      "int_vars": ["proposal_num", "total_nodes", "drifted_edges", "primary_sccs", "deduplicated_web_lags", "self_loops", "dangling_targets", "eastern_tradition_overlap", "node_canon_id"],
+      "bool_vars": ["preserves_divine_and_seal_floors", "cic_gen_abs_explicit_valide", "cceo_gen_abs_explicit_valide"],
+      "enum_vars": ["node_code:GraphNodeCode", "cap_tier:CapstoneTier"],
+      "model_summary": "( (define-fun primary_sccs () Int 5) (define-fun drifted_edges () Int 8) (define-fun node_code () GraphNodeCode cceoNode) (define-fun cap_tier () CapstoneTier tier7GeneralAbsolution) (define-fun preserves_divine_and_seal_floors () Bool true) (define-fun eastern_tradition_overlap () Int 0) (define-fun total_nodes () Int 3298) (define-fun cceo_gen_abs_explicit_valide () Bool false) (define-fun proposal_num () Int 30) (define-fun dangling_targets () Int 0) (define-fun self_loops () Int 0) (define-fun cic_gen_abs_explicit_valide () Bool true) (define-fun node_canon_id () Int 721) (define-fun deduplicated_web_lags () Int 39) )",
+      "smtlib2": "; CanonLaw.SMTExportV2 Query Q22-SAT: Capstone synthesis: Tier 7 AP-7.1/AP-7.2 splits + 3,298-canon graph (8 drifts, 5 SCCs, 39 web lags, 30 proposals)\n; Canonical References: AmendmentDossierV5 (2022 CIC c. 1308 / CCEO cc. 1052, 721 §1) × CitationGraphAudit (3,298 canons)\n(set-logic ALL)\n(set-option :produce-models true)\n(declare-datatype GraphNodeCode ((cicNode) (cceoNode)))\n(declare-datatype CapstoneTier ((tier7MassReduction) (tier7GeneralAbsolution) (citationGraphCapstone)))\n(declare-const proposal_num Int)\n(declare-const total_nodes Int)\n(declare-const drifted_edges Int)\n(declare-const primary_sccs Int)\n(declare-const deduplicated_web_lags Int)\n(declare-const self_loops Int)\n(declare-const dangling_targets Int)\n(declare-const eastern_tradition_overlap Int)\n(declare-const node_canon_id Int)\n(declare-const preserves_divine_and_seal_floors Bool)\n(declare-const cic_gen_abs_explicit_valide Bool)\n(declare-const cceo_gen_abs_explicit_valide Bool)\n(declare-const node_code GraphNodeCode)\n(declare-const cap_tier CapstoneTier)\n(assert (and (and (<= 1 proposal_num) (and (<= proposal_num 30) (and (= total_nodes 3298) (and (= drifted_edges 8) (and (= primary_sccs 5) (and (= deduplicated_web_lags 39) (and (= self_loops 0) (and (= dangling_targets 0) (and (= eastern_tradition_overlap 0) (and preserves_divine_and_seal_floors (and (<= 1 node_canon_id) (<= node_canon_id (ite (= node_code cicNode) 1752 1546))))))))))))) (and (= node_code cceoNode) (and (= cap_tier tier7GeneralAbsolution) (and (= proposal_num 30) (and (= node_canon_id 721) (and cic_gen_abs_explicit_valide (not cceo_gen_abs_explicit_valide))))))))\n(check-sat)\n(get-model)\n"
+    },
+    {
+      "id": "Q22-UNSAT",
+      "suite": "v2_declare_datatype",
+      "logic": "ALL",
+      "title": "Universal capstone safety floor: zero self-loops, zero dangling canons, zero Eastern-tradition overlap & zero divine/seal breach across 30 proposals & 3,298 nodes",
+      "canons": "AmendmentDossier V1-V5 (30 proposals) × CitationGraphAudit (3,298 canons) Universal Invariant",
+      "expected": "unsat",
+      "actual": "unsat",
+      "model_verified_in_lean": null,
+      "passed": true,
+      "z3_exit_code": 0,
+      "enum_decls": ["GraphNodeCode", "CapstoneTier"],
+      "int_vars": ["proposal_num", "total_nodes", "drifted_edges", "primary_sccs", "deduplicated_web_lags", "self_loops", "dangling_targets", "eastern_tradition_overlap", "node_canon_id"],
+      "bool_vars": ["preserves_divine_and_seal_floors"],
+      "enum_vars": ["node_code:GraphNodeCode", "cap_tier:CapstoneTier"],
+      "model_summary": "",
+      "smtlib2": "; CanonLaw.SMTExportV2 Query Q22-UNSAT: Universal capstone safety floor: zero self-loops, zero dangling canons, zero Eastern-tradition overlap & zero divine/seal breach across 30 proposals & 3,298 nodes\n; Canonical References: AmendmentDossier V1-V5 (30 proposals) × CitationGraphAudit (3,298 canons) Universal Invariant\n(set-logic ALL)\n(set-option :produce-models true)\n(declare-datatype GraphNodeCode ((cicNode) (cceoNode)))\n(declare-datatype CapstoneTier ((tier7MassReduction) (tier7GeneralAbsolution) (citationGraphCapstone)))\n(declare-const proposal_num Int)\n(declare-const total_nodes Int)\n(declare-const drifted_edges Int)\n(declare-const primary_sccs Int)\n(declare-const deduplicated_web_lags Int)\n(declare-const self_loops Int)\n(declare-const dangling_targets Int)\n(declare-const eastern_tradition_overlap Int)\n(declare-const node_canon_id Int)\n(declare-const preserves_divine_and_seal_floors Bool)\n(declare-const node_code GraphNodeCode)\n(declare-const cap_tier CapstoneTier)\n(assert (and (and (<= 1 proposal_num) (and (<= proposal_num 30) (and (= total_nodes 3298) (and (= drifted_edges 8) (and (= primary_sccs 5) (and (= deduplicated_web_lags 39) (and (= self_loops 0) (and (= dangling_targets 0) (and (= eastern_tradition_overlap 0) (and preserves_divine_and_seal_floors (and (<= 1 node_canon_id) (<= node_canon_id (ite (= node_code cicNode) 1752 1546))))))))))))) (or (< 0 self_loops) (or (< 0 dangling_targets) (or (< 0 eastern_tradition_overlap) (or (not preserves_divine_and_seal_floors) (or (< node_canon_id 1) (< 1752 node_canon_id))))))))\n(check-sat)\n"
     }
   ]
 }

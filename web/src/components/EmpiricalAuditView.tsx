@@ -131,6 +131,7 @@ export const EmpiricalAuditView: React.FC<EmpiricalAuditViewProps> = ({
   const nonpenal = data.nonpenalBlindReport ?? null
   const consecrated = data.consecratedProcessualReport ?? null
   const finalBooks = data.finalBooksAuditReport ?? null
+  const citeGraph = data.citationGraphReport ?? null
 
   const [vocareFilter, setVocareFilter] = useState<VocareFilter>('all')
   const [nonpenalSuiteFilter, setNonpenalSuiteFilter] = useState<
@@ -175,6 +176,7 @@ import CanonLaw.ParticularLawMatrix
 import CanonLaw.NonPenalBlindAudit
 import CanonLaw.ConsecratedAndProcessualAudit
 import CanonLaw.FinalBooksBlindAudit
+import CanonLaw.CitationGraphAudit
 import CanonLaw.DossierCertificateBridge
 import CanonLaw.RotaSignaturaBenchmark
 import CanonLaw.JurisprudenceBenchmarkV2
@@ -202,7 +204,9 @@ import CanonLaw.JurisprudenceBenchmarkV2
 #check CanonLaw.NonPenalBlindAudit.disp05_eparchial_monastery_vow_casus_perplexus_deadlock
 #check CanonLaw.ConsecratedAndProcessualAudit.consecrated_and_processual_master_certificate
 #check CanonLaw.FinalBooksBlindAudit.final_books_master_summary_certificate
-#check CanonLaw.DossierCertificateBridge.dossier_bridge_universal_soundness_certificate
+#check CanonLaw.CitationGraphAudit.citation_graph_exact_node_and_edge_totals
+#check CanonLaw.CitationGraphAudit.citation_graph_degree_handshaking_verified
+#check CanonLaw.DossierCertificateBridge.dossier_bridge_universal_soundness_certificate_v5
 #check CanonLaw.JurisprudenceBenchmarkV2.combined_36_case_benchmark_100_percent_concordance`
 
   const multibookRows = useMemo(() => {
@@ -3684,7 +3688,235 @@ import CanonLaw.JurisprudenceBenchmarkV2
       )}
 
       {/* ═══════════════════════════════════════════════════════════════════ */}
-      {/* SECTION 12: PUBLISHED 36-CASE JURISPRUDENCE BENCHMARK & WHAT-IF    */}
+      {/* SECTION 12: 3,298-CANON DIRECTED CITATION GRAPH TOPOLOGY & HUBS    */}
+      {/* ═══════════════════════════════════════════════════════════════════ */}
+      {citeGraph && (
+        <section className="space-y-5">
+          <div className="border-b pb-2" style={{ borderColor: 'var(--ink)' }}>
+            <h3 className="text-[18px] font-bold" style={{ color: 'var(--ink)' }}>
+              3,298-Canon Directed Citation Graph Topology &amp; Hub Census
+            </h3>
+            <p className="text-[14px]" style={{ color: 'var(--ink-secondary)' }}>
+              Complete directed cross-reference topology across all{' '}
+              <strong>{citeGraph.summary.totalNodes.toLocaleString()} canons</strong> (
+              {citeGraph.summary.cicNodes.toLocaleString()} CIC +{' '}
+              {citeGraph.summary.cceoNodes.toLocaleString()} CCEO):{' '}
+              <strong>{citeGraph.summary.totalPointEdges} unique point edges</strong> (
+              {citeGraph.summary.cicPointEdges} CIC + {citeGraph.summary.cceoPointEdges} CCEO) and{' '}
+              <strong>{citeGraph.summary.totalAllEdgesInclRanges.toLocaleString()} range-expanded edges</strong> (
+              {citeGraph.summary.cicAllEdgesInclRanges} CIC + {citeGraph.summary.cceoAllEdgesInclRanges} CCEO),
+              universal directed handshaking (∑out = ∑in = |E|), {citeGraph.summary.selfLoops} self-loops,{' '}
+              {citeGraph.summary.danglingTargets} dangling targets, {citeGraph.summary.driftCount} post-2015 drifts,{' '}
+              {citeGraph.summary.primarySize2SccCount} size-2 Tarjan SCCs, and{' '}
+              {citeGraph.summary.webLagTotal} deduplicated{' '}
+              <code className="font-mono-code text-[12px]">vatican.va</code> web lags certified in{' '}
+              <code className="font-mono-code text-[12.5px]">{citeGraph.lean_kernel_module}</code>.
+            </p>
+          </div>
+
+          {/* 12A: Directed Topology & Handshaking Census Table */}
+          <div className="space-y-2.5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h4 className="text-[15.5px] font-bold" style={{ color: 'var(--ink)' }}>
+                1. Dual-Code Graph Metrics, Degree Extremes &amp; Handshaking Invariant
+              </h4>
+              <span className="font-mono-code text-[12px]" style={{ color: 'var(--pass)' }}>
+                Handshaking ∑out = ∑in = |E| verified · 0 self-loops · 0 dangling targets
+              </span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table
+                className="w-full border-collapse text-left text-[13px]"
+                style={{
+                  borderTop: '2px solid var(--ink)',
+                  borderBottom: '2px solid var(--ink)',
+                  backgroundColor: 'var(--bg)',
+                }}
+              >
+                <thead>
+                  <tr style={{ borderBottom: '1px solid var(--ink)', color: 'var(--ink-secondary)' }}>
+                    <th className="py-2 pr-3 font-bold">Graph Metric</th>
+                    <th className="py-2 pr-3 text-right font-bold">CIC 1983</th>
+                    <th className="py-2 pr-3 text-right font-bold">CCEO 1990</th>
+                    <th className="py-2 text-right font-bold">Combined Corpus</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    [
+                      'Canon Nodes',
+                      citeGraph.cic_topology.nodeCount.toLocaleString(),
+                      citeGraph.cceo_topology.nodeCount.toLocaleString(),
+                      citeGraph.summary.totalNodes.toLocaleString(),
+                    ],
+                    [
+                      'Unique Point Citation Edges',
+                      citeGraph.cic_topology.uniquePointEdges.toLocaleString(),
+                      citeGraph.cceo_topology.uniquePointEdges.toLocaleString(),
+                      citeGraph.summary.totalPointEdges.toLocaleString(),
+                    ],
+                    [
+                      'Unique All Edges (Range-Expanded)',
+                      citeGraph.cic_topology.uniqueAllEdgesInclRanges.toLocaleString(),
+                      citeGraph.cceo_topology.uniqueAllEdgesInclRanges.toLocaleString(),
+                      citeGraph.summary.totalAllEdgesInclRanges.toLocaleString(),
+                    ],
+                    [
+                      'Cross-Book / Cross-Title All Edges',
+                      citeGraph.cic_topology.crossDivisionAllEdges.toLocaleString(),
+                      citeGraph.cceo_topology.crossDivisionAllEdges.toLocaleString(),
+                      (
+                        citeGraph.cic_topology.crossDivisionAllEdges +
+                        citeGraph.cceo_topology.crossDivisionAllEdges
+                      ).toLocaleString(),
+                    ],
+                    [
+                      'Isolated Canons (in = 0, out = 0, All Graph)',
+                      citeGraph.cic_topology.isolatedNodesAllGraph.toLocaleString(),
+                      citeGraph.cceo_topology.isolatedNodesAllGraph.toLocaleString(),
+                      citeGraph.summary.totalIsolatedAll.toLocaleString(),
+                    ],
+                    [
+                      'Max Point In-Degree Hub',
+                      `c. ${citeGraph.cic_topology.maxPointInDegree.canon} (${citeGraph.cic_topology.maxPointInDegree.degree} in)`,
+                      `c. ${citeGraph.cceo_topology.maxPointInDegree.canon} (${citeGraph.cceo_topology.maxPointInDegree.degree} in)`,
+                      `CIC c. ${citeGraph.cic_topology.maxPointInDegree.canon} (${citeGraph.cic_topology.maxPointInDegree.degree})`,
+                    ],
+                    [
+                      'Max All Out-Degree Hub',
+                      `c. ${citeGraph.cic_topology.maxAllOutDegree.canon} (${citeGraph.cic_topology.maxAllOutDegree.degree} out)`,
+                      `c. ${citeGraph.cceo_topology.maxAllOutDegree.canon} (${citeGraph.cceo_topology.maxAllOutDegree.degree} out)`,
+                      `CCEO c. ${citeGraph.cceo_topology.maxAllOutDegree.canon} (${citeGraph.cceo_topology.maxAllOutDegree.degree})`,
+                    ],
+                    [
+                      'Modality Overlay: Strict Invalidity / Consensus / Consilium / Thresholds',
+                      `${citeGraph.summary.modalityOverlay.strictInvalidity.cic} / ${citeGraph.summary.modalityOverlay.governanceConsensus.cic} / ${citeGraph.summary.modalityOverlay.governanceConsilium.cic} / ${citeGraph.summary.modalityOverlay.numericThresholds.cic}`,
+                      `${citeGraph.summary.modalityOverlay.strictInvalidity.cceo} / ${citeGraph.summary.modalityOverlay.governanceConsensus.cceo} / ${citeGraph.summary.modalityOverlay.governanceConsilium.cceo} / ${citeGraph.summary.modalityOverlay.numericThresholds.cceo}`,
+                      `${citeGraph.summary.modalityOverlay.strictInvalidity.total} / ${citeGraph.summary.modalityOverlay.governanceConsensus.total} / ${citeGraph.summary.modalityOverlay.governanceConsilium.total} / ${citeGraph.summary.modalityOverlay.numericThresholds.total}`,
+                    ],
+                  ].map(([label, cicVal, cceoVal, totVal], idx, arr) => (
+                    <tr
+                      key={label}
+                      style={{
+                        borderBottom: idx === arr.length - 1 ? undefined : '1px solid var(--rule-subtle)',
+                      }}
+                    >
+                      <td className="py-1.5 pr-3 font-bold" style={{ color: 'var(--ink)' }}>
+                        {label}
+                      </td>
+                      <td className="py-1.5 pr-3 text-right font-mono-code text-[12.5px]">
+                        {cicVal}
+                      </td>
+                      <td className="py-1.5 pr-3 text-right font-mono-code text-[12.5px]">
+                        {cceoVal}
+                      </td>
+                      <td className="py-1.5 text-right font-mono-code text-[12.5px] font-bold">
+                        {totVal}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* 12B: Top-10 Citation Hubs (Side-by-Side CIC & CCEO) */}
+          <div className="space-y-2.5">
+            <h4 className="text-[15.5px] font-bold" style={{ color: 'var(--ink)' }}>
+              2. Top-10 Most-Cited Statutory Hubs in CIC 1983 and CCEO 1990
+            </h4>
+
+            <div className="grid gap-5 md:grid-cols-2">
+              {(
+                [
+                  ['CIC 1983 Top-10 Hubs', 'CIC', citeGraph.cic_topology.top15Hubs.slice(0, 10)],
+                  ['CCEO 1990 Top-10 Hubs', 'CCEO', citeGraph.cceo_topology.top15Hubs.slice(0, 10)],
+                ] as const
+              ).map(([title, codeLbl, hubs]) => (
+                <div key={codeLbl} className="min-w-0 overflow-x-auto">
+                  <div className="mb-1.5 text-[13.5px] font-bold" style={{ color: 'var(--ink)' }}>
+                    {title}
+                  </div>
+                  <table
+                    className="w-full border-collapse text-left text-[12.5px]"
+                    style={{
+                      borderTop: '2px solid var(--ink)',
+                      borderBottom: '2px solid var(--ink)',
+                      backgroundColor: 'var(--bg)',
+                    }}
+                  >
+                    <thead>
+                      <tr style={{ borderBottom: '1px solid var(--ink)', color: 'var(--ink-secondary)' }}>
+                        <th className="py-1.5 pr-2 font-bold">#</th>
+                        <th className="py-1.5 pr-2 font-bold">Canon</th>
+                        <th className="py-1.5 pr-2 font-bold">Canonical Hub Subject</th>
+                        <th className="py-1.5 text-right font-bold">In (Pt / All)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {hubs.map((h, idx) => (
+                        <tr
+                          key={`${codeLbl}-${h.canon}`}
+                          style={{
+                            borderBottom:
+                              idx < hubs.length - 1 ? '1px solid var(--rule-subtle)' : undefined,
+                          }}
+                        >
+                          <td className="py-1.5 pr-2 font-mono-code text-[11.5px]" style={{ color: 'var(--ink-muted)' }}>
+                            {h.rank}
+                          </td>
+                          <td className="whitespace-nowrap py-1.5 pr-2 font-mono-code text-[12px] font-bold" style={{ color: 'var(--accent)' }}>
+                            c. {h.canon}
+                          </td>
+                          <td className="py-1.5 pr-2 leading-snug" style={{ color: 'var(--ink-secondary)' }}>
+                            {h.label}
+                          </td>
+                          <td className="whitespace-nowrap py-1.5 text-right font-mono-code text-[11.5px] font-bold">
+                            {h.pointInDegree} / {h.allInDegree}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-[12.5px]">
+              <span className="font-bold" style={{ color: 'var(--ink-secondary)' }}>
+                Verified graph topology theorems:
+              </span>
+              {(
+                [
+                  'citation_graph_exact_node_and_edge_totals',
+                  'citation_graph_zero_self_loops_and_zero_dangling_canons',
+                  'citation_graph_exact_five_size2_sccs_and_eight_drifts',
+                  'citation_graph_exact_39_deduplicated_web_lags',
+                  'citation_graph_top_hubs_in_bounds_and_ordered',
+                  'citation_graph_degree_handshaking_verified',
+                  'citation_graph_modality_overlay_exact_parity',
+                  'citation_graph_integrity_check_verified',
+                ] as const
+              ).map((thm) => (
+                <button
+                  key={thm}
+                  type="button"
+                  onClick={() => onJumpToTheorem(thm, 'CitationGraphAudit')}
+                  className="cursor-pointer font-mono-code text-[12px] underline"
+                  style={{ color: 'var(--accent)' }}
+                >
+                  {renderBreakableIdent(thm)}
+                  {'\u00A0'}↗
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ═══════════════════════════════════════════════════════════════════ */}
+      {/* SECTION 13: PUBLISHED 36-CASE JURISPRUDENCE BENCHMARK & WHAT-IF    */}
       {/* ═══════════════════════════════════════════════════════════════════ */}
       <RotaSignaturaBenchmarkView onJumpToTheorem={onJumpToTheorem} />
     </div>

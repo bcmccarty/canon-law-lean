@@ -2,7 +2,7 @@
 
 ## Machine-Verified Legislative Drafts for the 1983 *Codex Iuris Canonici* (CIC) and 1990 *Codex Canonum Ecclesiarum Orientalium* (CCEO)
 
-> **Scope & Methodological Discipline:** Every proposal below is grounded in (1) verbatim official Vatican Latin primary texts (`vatican.va`, *Acta Apostolicae Sedis*), (2) machine-verified counterexample witnesses from Z3 5.3.0 SMT solving and full 3,298-canon citation-graph analysis, and (3) kernel-checked Lean 4 proofs (`CanonLaw.AmendmentDossier`, `CanonLaw.AmendmentDossierV2`, `CanonLaw.AmendmentDossierV3`, `CanonLaw.AmendmentDossierV4`, and sibling audit modules). Authentic Eastern Catholic canonical traditions are explicitly excluded from legislative harmonization and itemized in Section V; `vatican.va` HTML publication lags are strictly separated as non-legislative editorial maintenance in Part IV.
+> **Scope & Methodological Discipline:** Every proposal below is grounded in (1) verbatim official Vatican Latin primary texts (`vatican.va`, *Acta Apostolicae Sedis*), (2) machine-verified counterexample witnesses from Z3 5.3.0 SMT solving and full 3,298-canon citation-graph analysis, and (3) kernel-checked Lean 4 proofs (`CanonLaw.AmendmentDossier`, `V2`, `V3`, `V4`, `V5`, and sibling audit modules). Authentic Eastern Catholic canonical traditions are explicitly excluded from legislative harmonization and itemized in Section V; `vatican.va` HTML publication lags are strictly separated as non-legislative editorial maintenance in Part IV.
 
 ### Executive Summary Matrix
 
@@ -14,9 +14,10 @@
 | **Tier 4 — Cross-Instrument Safeguarding & Penal Discretion (`#18–#21`)** | **4** | 2021 SST CSAM parity, CCEO c. 1440, CIC c. 1382 §1, VELM Art. 6 f) clock | `CanonLaw.AmendmentDossierV2`, `CanonLaw.NoveltyStressTests`, `CanonLaw.VosEstisLuxMundi` |
 | **Tier 5 — Non-Penal Governance & Dispensation Harmonization (`#22–#25`)** | **4** | Eparchial monastery vow *casus perplexus*, CIC c. 1048, CCEO cc. 763/767, taxation flip | `CanonLaw.AmendmentDossierV3`, `CanonLaw.NonPenalBlindAudit` |
 | **Tier 6 — Consecrated Life & Processual Harmonization (`#26–#28`)** | **3** | 2023 *Expedit* temporary-vow 30d recourse, CCEO c. 1315 §3 tolling, 2019 *Communis Vita* | `CanonLaw.AmendmentDossierV4`, `CanonLaw.ConsecratedAndProcessualAudit` |
-| **Total Legislative Amendment Proposals** | **28** | Formal legislative drafts (`Textus Vigens` -> `Textus Emendatus`) | `CanonLaw.AmendmentDossier`, `V2`, `V3`, `V4` |
-| **Part IV — `vatican.va` Web Edition Sync Checklist** | **38 unique canons** (18 checkpoints) | **Non-legislative** HTML publishing maintenance only (incl. 8 Consecrated Life canons) | `CanonLaw.FullCorpusAudit`, `CanonLaw.ConsecratedAndProcessualAudit` |
-| **Section V — Preserved Eastern Traditions Excluded** | **12** | Explicitly protected against over-harmonization (0 overlap) | `CanonLaw.AmendmentDossier`, `V2`, `V3`, `V4` |
+| **Tier 7 — Sacraments & Temporal Goods Final Harmonization (`#29–#30`)** | **2** | 2022 *Competentias* Art. 9 superior parity (CIC c. 1308), CCEO c. 721 §1 explicit `valide` | `CanonLaw.AmendmentDossierV5`, `CanonLaw.FinalBooksBlindAudit` |
+| **Total Legislative Amendment Proposals** | **30** | Formal legislative drafts (`Textus Vigens` -> `Textus Emendatus`) | `CanonLaw.AmendmentDossier`, `V2`, `V3`, `V4`, `V5` |
+| **Part IV — `vatican.va` Web Edition Sync Checklist** | **39 unique canons** (19 checkpoints) | **Non-legislative** HTML publishing maintenance only (incl. `WL-19` `CCEO c. 598 §2`) | `CanonLaw.FullCorpusAudit`, `ConsecratedAndProcessualAudit`, `FinalBooksBlindAudit` |
+| **Section V — Preserved Eastern Traditions Excluded** | **12** | Explicitly protected against over-harmonization (0 overlap) | `CanonLaw.AmendmentDossier`, `V2`, `V3`, `V4`, `V5` |
 
 ---
 
@@ -588,11 +589,55 @@ Verbatim legislative drafts resolving three verified cross-code statutory asymme
 
 ---
 
-## Part IV — `vatican.va` Official Latin Web Edition Synchronization Checklist (38 Unique Canons)
+## Tier 7 (Proposals #29–#30) — Sacraments & Temporal Goods Final Harmonization (2 Proposals)
 
-> **Editorial Notice:** STRICTLY NON-LEGISLATIVE WEB-PUBLISHING MAINTENANCE: All 38 unique canons below are already validly promulgated and in force in the Acta Apostolicae Sedis (2015 Mitis et Misericors Iesus; 2022 Competentias quasdam decernere). Only the HTML Latin text files published on vatican.va have not yet been synchronized with the promulgated motu proprio texts. The 8 Consecrated Life canons (WL-06..WL-08 and WL-12..WL-16) are independently re-confirmed by CanonLaw.ConsecratedAndProcessualAudit and strictly deduplicated within the 38-canon total.
+Verbatim legislative drafts resolving two final verified defects certified in CanonLaw.FinalBooksBlindAudit: the post-2022 Competentias quasdam decernere Art. 9 religious-superior Mass-reduction split (2022 CIC c. 1308 §§1, 4 aligned with 2022 CCEO c. 1052 §§1, 6, adding omni subdelegatione exclusa) and the CCEO c. 721 §1 explicit 'valide' omission on general absolution (aligned with CIC c. 962 §1 while strictly preserving all quarantined Eastern sacramental traditions in SAC-04 and SAFE-SAC-01/02 / SAFE-TEMP-01/02).
 
-Verified against live `vatican.va` Latin code files (`CanonLaw.FullCorpusAudit.vatican_web_edition_lag_exact_counts`): **10 CIC canons** + **28 CCEO canons** = **38 unique canons** across **18 checkpoints** (with the **8-canon** 2022 *Competentias* Arts. 5–7 Consecrated Life subset `WL-06..WL-08, WL-12..WL-16` independently re-confirmed by `CanonLaw.ConsecratedAndProcessualAudit.consec05_competentias_2022_eight_consecrated_web_lags`, strictly deduplicated).
+### AP-7.1 (Proposal #29) — `2022 CIC c. 1308 §§1, 4 (aligned with 2022 CCEO c. 1052 §§1, 6)`: Harmonize Post-2022 Competentias Art. 9 Clerical Religious Superior Mass-Reduction Competence With Anti-Subdelegation Guard
+
+- **Code:** `CIC` | **Origin:** Competentias quasdam decernere Art. 9 (Feb 11, 2022) revising CIC c. 1308 §§1, 4 vs. CCEO c. 1052 §§1, 6
+- **Affected Reference:** `2022 CIC c. 1308 §§1, 4 vs. 2022 CCEO c. 1052 §§1, 6`: `supremo Moderatori instituti vitae consecratae vel societatis vitae apostolicae clericalium (barring provincial Major Superiors)` -> `Superiori maiori instituti vitae consecratae vel societatis vitae apostolicae clericalium, omni subdelegatione exclusa (matching 2022 CCEO c. 1052 §§1, 6)`
+
+**Textus Vigens (Official Latin):**
+
+> Can. 1308 — § 1. Reductio onerum Missarum, ex iusta tantum et necessaria causa facienda, reservatur Episcopo dioecesano et supremo Moderatori instituti vitae consecratae vel societatis vitae apostolicae clericalium. ... § 4. Iisdem facultatibus, de quibus in §§ 2 et 3, gaudet supremus Moderator instituti vitae consecratae vel societatis vitae apostolicae clericalium.
+
+**Textus Emendatus Propositus:**
+
+> Can. 1308 — § 1. Reductio onerum Missarum, ex iusta tantum et necessaria causa facienda, reservatur Episcopo dioecesano et Superiori maiori instituti vitae consecratae vel societatis vitae apostolicae clericalium, omni subdelegatione exclusa. ... § 4. Iisdem facultatibus, de quibus in §§ 2 et 3, gaudet Superior maior instituti vitae consecratae vel societatis vitae apostolicae clericalium, omni subdelegatione exclusa.
+
+**Canonical Rationale:** Article 9 of the 2022 motu proprio Competentias quasdam decernere decentralized the reduction of Mass and Divine Liturgy obligations from the Apostolic See to local bishops and religious superiors across both Codes. Yet the twin promulgated texts diverged on superior rank (TEMP-02): 2022 CIC c. 1308 §§1, 4 empowered strictly the 'supremus Moderator' (excluding provincial Major Superiors of large international clerical institutes), whereas 2022 CCEO c. 1052 §1 empowered any 'Superior Maior' paired with c. 1052 §6's explicit anti-subdelegation guard ('omni subdelegatione exclusa'). Harmonizing CIC c. 1308 §§1, 4 to 'Superiori maiori ..., omni subdelegatione exclusa' removes the post-2022 decentralization asymmetry while preserving Diocesan Bishop authority, the mandatory 'ex iusta tantum et necessaria causa' requirement, local-superior exclusion, and the imprescriptibility of Mass obligations (CIC c. 199 n. 5° / CCEO c. 1542 n. 5°).
+
+- **Lean 4 Witness Theorem(s):** `CanonLaw.FinalBooksBlindAudit.temp02_competentias_2022_mass_reduction_superior_split`
+- **Lean 4 Patch / Invariant Theorem(s):** `CanonLaw.AmendmentDossierV5.proposal29_repairs_competentias_2022_superior_split`, `CanonLaw.AmendmentDossierV5.proposal29_universal_mass_reduction_parity_and_safeguards`
+- **Zero-Regression Verification:** Strictly preserves Diocesan/Eparchial Bishop reduction authority, preserves local-superior exclusion and mandatory 'ex iusta tantum et necessaria causa', adopts CCEO c. 1052 §6's anti-subdelegation guard, and leaves SAFE-TEMP-01/02 completely invariant.
+
+### AP-7.2 (Proposal #30) — `CCEO c. 721 §1 (aligned with CIC c. 962 §1 & CCEO c. 1495)`: Insert Express Validity Term ('valide') in CCEO c. 721 §1 General Absolution Prerequisite Matching CIC c. 962 §1
+
+- **Code:** `CCEO` | **Origin:** 1990 CCEO c. 721 §1 ('frui possit') vs. 1983 CIC c. 962 §1 ('valide fruatur')
+- **Affected Reference:** `CCEO c. 721 §1 vs. CIC c. 962 §1`: `absolutione una simul pluribus data frui possit (omitting express 'valide' required by CCEO c. 1495)` -> `absolutione una simul pluribus data valide frui possit (matching CIC c. 962 §1 'valide fruatur')`
+
+**Textus Vigens (Official Latin):**
+
+> Can. 721 - § 1. Ut christifidelis sacramentali absolutione una simul pluribus data frui possit, requiritur non solum, ut sit rite dispositus, sed etiam ut simul sibi proponat singillatim debito tempore confiteri peccata gravia, quae in praesens ita confiteri non potest.
+
+**Textus Emendatus Propositus:**
+
+> Can. 721 - § 1. Ut christifidelis sacramentali absolutione una simul pluribus data valide frui possit, requiritur non solum, ut sit rite dispositus, sed etiam ut simul sibi proponat singillatim debito tempore confiteri peccata gravia, quae in praesens ita confiteri non potest.
+
+**Canonical Rationale:** Both Codes teach identically that valid reception of general sacramental absolution requires both proper disposition and the resolution to confess grave sins individually in due time. Yet while CIC c. 962 §1 expresses that condition with the explicit c. 10 invalidating adverb ('valide fruatur'), CCEO c. 721 §1 wrote only 'frui possit', omitting the express validity marker required by CCEO c. 1495 (SAC-02). Inserting the single word 'valide' ('valide frui possit') restores exact statutory validity parity with CIC c. 962 §1 without touching any authentic Eastern sacramental tradition (SAC-04: priest-only ordinary Baptism c. 677 §1, Eastern presbyteral Chrismation cc. 694–696, ordinary priestly blessing of the Oil of the Sick c. 741, reserved sins cc. 727–729, and personal-law Eucharistic fast c. 713 §2).
+
+- **Lean 4 Witness Theorem(s):** `CanonLaw.FinalBooksBlindAudit.sac02_penance_general_absolution_and_worldwide_liceity_split`
+- **Lean 4 Patch / Invariant Theorem(s):** `CanonLaw.AmendmentDossierV5.proposal30_repairs_general_absolution_valide_omission`, `CanonLaw.AmendmentDossierV5.proposal30_universal_general_absolution_parity_and_eastern_preservation`
+- **Zero-Regression Verification:** Strictly preserves all quarantined Eastern sacramental traditions (SAC-04: CCEO cc. 677 §1, 694–696, 713 §2, 727–729, 738, 741), all 12 preserved Eastern traditions (0 overlap), and universal Penance/Anointing/Orders validity floors (SAFE-SAC-01/02).
+
+---
+
+## Part IV — `vatican.va` Official Latin Web Edition Synchronization Checklist (39 Unique Canons)
+
+> **Editorial Notice:** STRICTLY NON-LEGISLATIVE WEB-PUBLISHING MAINTENANCE: All 39 unique canons below are already validly promulgated and in force in the Acta Apostolicae Sedis (1998 Ad Tuendam Fidem Art. 3; 2015 Mitis et Misericors Iesus; 2022 Competentias quasdam decernere). Only the HTML Latin text files published on vatican.va have not yet been synchronized with the promulgated motu proprio texts. The 8 Consecrated Life canons (WL-06..WL-08, WL-12..WL-16) and 5 Teaching/Temporal Goods canons (WL-09..WL-11, WL-17..WL-18) are strictly deduplicated within the 39-canon total, alongside newly detected WL-19 (CCEO c. 598 §2, 1998 Ad Tuendam Fidem Art. 3).
+
+Verified against live `vatican.va` Latin code files (`CanonLaw.FullCorpusAudit.vatican_web_edition_lag_exact_counts` + `CanonLaw.FinalBooksBlindAudit.web_edition_currency_new_1998_lag_and_deduplicated_2022_lags`): **10 CIC canons** + **29 CCEO canons** = **39 unique canons** across **19 checkpoints** (strictly deduplicated: `WL-06..WL-08, WL-12..WL-16` re-confirmed by `CanonLaw.ConsecratedAndProcessualAudit.consec05_competentias_2022_eight_consecrated_web_lags`; `WL-09..WL-11, WL-17..WL-18` re-confirmed and `WL-19` [`CCEO c. 598 §2`, 1998 *Ad Tuendam Fidem* Art. 3] newly folded from `CanonLaw.FinalBooksBlindAudit`).
 
 | ID | Code | Promulgated Enactment | Year | Canon Scope | Canons | Observed Live `vatican.va` Lag |
 | :--- | :--- | :--- | ---: | :--- | ---: | :--- |
@@ -604,22 +649,23 @@ Verified against live `vatican.va` Latin code files (`CanonLaw.FullCorpusAudit.v
 | `WL-06` | `CIC` | Competentias quasdam decernere (Art. 5) | 2022 | `c. 686 §1` | 1 | still displays triennium instead of quinquennium (3 yr -> 5 yr) *(re-confirmed in Consecrated Life audit)* |
 | `WL-07` | `CIC` | Competentias quasdam decernere (Art. 6) | 2022 | `c. 688 §2` | 1 | still retains diocesan-bishop confirmation requirement for temporary-vow departure *(re-confirmed in Consecrated Life audit)* |
 | `WL-08` | `CIC` | Competentias quasdam decernere (Art. 7) | 2022 | `c. 699 §2` | 1 | still assigns autonomous-monastery dismissal to Episcopum dioecesanum *(re-confirmed in Consecrated Life audit)* |
-| `WL-09` | `CIC` | Competentias quasdam decernere (Art. 8) | 2022 | `c. 775 §2` | 1 | still displays approbatione instead of confirmatione |
-| `WL-10` | `CIC` | Competentias quasdam decernere (Art. 9) | 2022 | `c. 1308 §1` | 1 | still reserves Mass-obligation reduction to Apostolic See instead of Diocesan Bishop |
-| `WL-11` | `CIC` | Competentias quasdam decernere (Art. 10) | 2022 | `c. 1310 §1` | 1 | still requires express founder grant for Ordinary modification of pious wills |
+| `WL-09` | `CIC` | Competentias quasdam decernere (Art. 8) | 2022 | `c. 775 §2` | 1 | still displays approbatione instead of confirmatione *(re-confirmed in Final Books audit)* |
+| `WL-10` | `CIC` | Competentias quasdam decernere (Art. 9) | 2022 | `c. 1308 §1` | 1 | still reserves Mass-obligation reduction to Apostolic See instead of Diocesan Bishop *(re-confirmed in Final Books audit)* |
+| `WL-11` | `CIC` | Competentias quasdam decernere (Art. 10) | 2022 | `c. 1310 §1` | 1 | still requires express founder grant for Ordinary modification of pious wills *(re-confirmed in Final Books audit)* |
 | `WL-12` | `CCEO` | Competentias quasdam decernere (Art. 5) | 2022 | `CCEO c. 489 §2` | 1 | still displays triennium instead of quinquennium *(re-confirmed in Consecrated Life audit)* |
 | `WL-13` | `CCEO` | Competentias quasdam decernere (Art. 6) | 2022 | `CCEO c. 496` | 1 | still retains abrogated § 2 *(re-confirmed in Consecrated Life audit)* |
 | `WL-14` | `CCEO` | Competentias quasdam decernere (Art. 7) | 2022 | `CCEO c. 499` | 1 | still requires eparchial-bishop confirmation of temporary-vow dismissal *(re-confirmed in Consecrated Life audit)* |
 | `WL-15` | `CCEO` | Competentias quasdam decernere (Art. 6) | 2022 | `CCEO c. 546 §2` | 1 | still requires eparchial-bishop confirmation for temporary-vow departure *(re-confirmed in Consecrated Life audit)* |
 | `WL-16` | `CCEO` | Competentias quasdam decernere (Art. 7) | 2022 | `CCEO c. 552 §1` | 1 | still displays pre-2022 c. 552 §1 wording *(re-confirmed in Consecrated Life audit)* |
-| `WL-17` | `CCEO` | Competentias quasdam decernere (Art. 9) | 2022 | `CCEO c. 1052 §1` | 1 | still reserves Divine Liturgy reduction to Apostolic See |
-| `WL-18` | `CCEO` | Competentias quasdam decernere (Art. 10) | 2022 | `CCEO c. 1054 §1` | 1 | still requires express founder grant for Hierarch modification of pious wills |
+| `WL-17` | `CCEO` | Competentias quasdam decernere (Art. 9) | 2022 | `CCEO c. 1052 §1` | 1 | still reserves Divine Liturgy reduction to Apostolic See *(re-confirmed in Final Books audit)* |
+| `WL-18` | `CCEO` | Competentias quasdam decernere (Art. 10) | 2022 | `CCEO c. 1054 §1` | 1 | still requires express founder grant for Hierarch modification of pious wills *(re-confirmed in Final Books audit)* |
+| `WL-19` | `CCEO` | Ad Tuendam Fidem (Art. 3) | 1998 | `CCEO c. 598 §2` | 1 | cceo_part2_la.html completely omits CCEO c. 598 §2 ('Firmiter etiam amplectenda ac retinenda sunt...') added by 1998 Ad Tuendam Fidem Art. 3 (27-year lag while CIC c. 750 §2 and CCEO c. 1436 §2 were updated) *(newly detected in Final Books audit)* |
 
 ---
 
 ## Section V — Explicit Non-Amendment Ledger: Preserved Intentional Eastern Canonical Traditions
 
-Consistent with Vatican II's *Orientalium Ecclesiarum* and the stated principles of the 1990 CCEO and 2023 *Vocare Peccatores*, the following twelve distinctive Eastern Catholic institutions are **intentionally excluded** from legislative harmonization. `CanonLaw.AmendmentDossier`, `CanonLaw.AmendmentDossierV2`, `CanonLaw.AmendmentDossierV3`, and `CanonLaw.AmendmentDossierV4` prove mechanically that zero proposals across all six tiers (Proposals `#1–#28`) modify any canon below.
+Consistent with Vatican II's *Orientalium Ecclesiarum* and the stated principles of the 1990 CCEO and 2023 *Vocare Peccatores*, the following twelve distinctive Eastern Catholic institutions are **intentionally excluded** from legislative harmonization. `CanonLaw.AmendmentDossier`, `CanonLaw.AmendmentDossierV2`, `CanonLaw.AmendmentDossierV3`, `CanonLaw.AmendmentDossierV4`, and `CanonLaw.AmendmentDossierV5` prove mechanically that zero proposals across all seven tiers (Proposals `#1–#30`) modify any canon below.
 
 | ID | CCEO Canon(s) | Preserved Eastern Institution | Verified Lean Reference |
 | :--- | :--- | :--- | :--- |
