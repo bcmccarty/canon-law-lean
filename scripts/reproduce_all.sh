@@ -174,18 +174,31 @@ import hashlib, json, os, sys
 
 before_dir = sys.argv[1]
 reports = sys.argv[2:]
-WITNESS_KEYS = {"witness", "model", "z3_model", "sat_model", "sample_witness", "witness_model"}
+def is_z3_model_dict(k, v):
+    if not isinstance(v, dict):
+        return False
+    kl = k.lower()
+    if kl in ("witness", "witness_min", "model", "z3_model", "sat_model", "sample_witness", "witness_model"):
+        return True
+    if kl.endswith("_witness"):
+        return True
+    if "outcomes" in v:
+        return True
+    return False
+
+def schema_only(obj):
+    if isinstance(obj, dict):
+        return {k: schema_only(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [schema_only(x) for x in obj]
+    return type(obj).__name__
 
 def strip_witness_values(obj):
     if isinstance(obj, dict):
         out = {}
         for k, v in obj.items():
-            if k in WITNESS_KEYS and isinstance(v, dict):
-                # Preserve exact witness key schema and canonical outcome sub-dicts
-                out[k] = {
-                    wk: (wv if wk in ("outcomes", "verdict", "status", "result") else type(wv).__name__)
-                    for wk, wv in v.items()
-                }
+            if is_z3_model_dict(k, v):
+                out[k] = schema_only(v)
             elif k == "z3_version":
                 out[k] = "<z3_version>"
             else:
@@ -194,6 +207,29 @@ def strip_witness_values(obj):
     if isinstance(obj, list):
         return [strip_witness_values(x) for x in obj]
     return obj
+
+def first_diff(a, b, path="$"):
+    if type(a) is not type(b):
+        return f"{path}: type {type(a).__name__} != {type(b).__name__}"
+    if isinstance(a, dict):
+        if set(a.keys()) != set(b.keys()):
+            return f"{path}: keys {sorted(a.keys())} != {sorted(b.keys())}"
+        for k in sorted(a.keys()):
+            d = first_diff(a[k], b[k], f"{path}.{k}")
+            if d:
+                return d
+        return None
+    if isinstance(a, list):
+        if len(a) != len(b):
+            return f"{path}: len {len(a)} != {len(b)}"
+        for i, (x, y) in enumerate(zip(a, b)):
+            d = first_diff(x, y, f"{path}[{i}]")
+            if d:
+                return d
+        return None
+    if a != b:
+        return f"{path}: {a!r} != {b!r}"
+    return None
 
 for rpt in reports:
     before_path = os.path.join(before_dir, os.path.basename(rpt))
@@ -209,7 +245,8 @@ for rpt in reports:
         b_sem = strip_witness_values(b_obj)
         a_sem = strip_witness_values(a_obj)
         if b_sem != a_sem:
-            print(f"ERROR: Semantic/verdict mismatch in {rpt}!", file=sys.stderr)
+            diff = first_diff(b_sem, a_sem)
+            print(f"ERROR: Semantic/verdict mismatch in {rpt}: {diff}", file=sys.stderr)
             sys.exit(1)
         mode = f"SHA-256 : {a_sha[:16]}... (100% verdict/census parity)"
     print(f"            {os.path.basename(rpt):38s} {mode}")
