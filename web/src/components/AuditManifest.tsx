@@ -107,7 +107,27 @@ export const AuditManifest: React.FC<AuditManifestProps> = ({ data, onOpenModule
               </th>
               <td className="py-2 text-[14px]" style={{ color: 'var(--ink)' }}>
                 <a
-                  href="/downloads/paper.pdf"
+                  href="./downloads/remark.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline"
+                  style={{ color: 'var(--accent)' }}
+                >
+                  Short Remark (PDF)
+                </a>
+                {' · '}
+                <a
+                  href="./downloads/remark.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline"
+                  style={{ color: 'var(--accent)' }}
+                >
+                  Short Remark (HTML)
+                </a>
+                {' · '}
+                <a
+                  href="./downloads/paper.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="underline"
@@ -117,7 +137,7 @@ export const AuditManifest: React.FC<AuditManifestProps> = ({ data, onOpenModule
                 </a>
                 {' · '}
                 <a
-                  href="/downloads/paper.html"
+                  href="./downloads/paper.html"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="underline"
@@ -127,7 +147,7 @@ export const AuditManifest: React.FC<AuditManifestProps> = ({ data, onOpenModule
                 </a>
                 {' · '}
                 <a
-                  href="/downloads/REVIEW_BRIEF.md"
+                  href="./downloads/REVIEW_BRIEF.md"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="underline"
@@ -137,7 +157,7 @@ export const AuditManifest: React.FC<AuditManifestProps> = ({ data, onOpenModule
                 </a>
                 {' · '}
                 <a
-                  href="/downloads/AMENDMENT_PROPOSALS.md"
+                  href="./downloads/AMENDMENT_PROPOSALS.md"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="underline"
@@ -147,7 +167,7 @@ export const AuditManifest: React.FC<AuditManifestProps> = ({ data, onOpenModule
                 </a>
                 {' / '}
                 <a
-                  href="/downloads/amendment_proposals.json"
+                  href="./downloads/amendment_proposals.json"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="underline"
@@ -157,7 +177,7 @@ export const AuditManifest: React.FC<AuditManifestProps> = ({ data, onOpenModule
                 </a>
                 {' · '}
                 <a
-                  href="/downloads/arxiv_bundle.tar.gz"
+                  href="./downloads/arxiv_bundle.tar.gz"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="underline"

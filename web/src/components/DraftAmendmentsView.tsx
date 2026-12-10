@@ -468,7 +468,7 @@ import CanonLaw.CitationGraphAudit
           <p className="mt-1.5 text-[13.5px]" style={{ color: 'var(--ink-secondary)' }}>
             <strong style={{ color: 'var(--ink)' }}>Downloads: </strong>
             <a
-              href="/downloads/AMENDMENT_PROPOSALS.md"
+              href="./downloads/AMENDMENT_PROPOSALS.md"
               target="_blank"
               rel="noopener noreferrer"
               className="underline"
@@ -478,7 +478,7 @@ import CanonLaw.CitationGraphAudit
             </a>
             {' · '}
             <a
-              href="/downloads/amendment_proposals.json"
+              href="./downloads/amendment_proposals.json"
               target="_blank"
               rel="noopener noreferrer"
               className="underline"
@@ -488,7 +488,7 @@ import CanonLaw.CitationGraphAudit
             </a>
             {' · '}
             <a
-              href="/downloads/REVIEW_BRIEF.md"
+              href="./downloads/REVIEW_BRIEF.md"
               target="_blank"
               rel="noopener noreferrer"
               className="underline"
@@ -498,7 +498,7 @@ import CanonLaw.CitationGraphAudit
             </a>
             {' · '}
             <a
-              href="/downloads/paper.pdf"
+              href="./downloads/paper.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="underline"
@@ -508,7 +508,7 @@ import CanonLaw.CitationGraphAudit
             </a>
             {' · '}
             <a
-              href="/downloads/paper.html"
+              href="./downloads/paper.html"
               target="_blank"
               rel="noopener noreferrer"
               className="underline"
@@ -518,7 +518,7 @@ import CanonLaw.CitationGraphAudit
             </a>
             {' · '}
             <a
-              href="/downloads/arxiv_bundle.tar.gz"
+              href="./downloads/arxiv_bundle.tar.gz"
               target="_blank"
               rel="noopener noreferrer"
               className="underline"

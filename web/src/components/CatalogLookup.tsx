@@ -14,9 +14,9 @@ let cachedCitationGraphPromise: Promise<CitationGraphWebAsset> | null = null
 
 function loadFullLatinCorpus(): Promise<FullLatinCorpusAsset> {
   if (!cachedLatinCorpusPromise) {
-    cachedLatinCorpusPromise = fetch('/data/latin-corpus.json').then((res) => {
+    cachedLatinCorpusPromise = fetch('./data/latin-corpus.json').then((res) => {
       if (!res.ok) {
-        throw new Error(`HTTP ${res.status} loading /data/latin-corpus.json`)
+        throw new Error(`HTTP ${res.status} loading ./data/latin-corpus.json`)
       }
       return res.json() as Promise<FullLatinCorpusAsset>
     })
@@ -26,9 +26,9 @@ function loadFullLatinCorpus(): Promise<FullLatinCorpusAsset> {
 
 function loadCitationGraph(): Promise<CitationGraphWebAsset> {
   if (!cachedCitationGraphPromise) {
-    cachedCitationGraphPromise = fetch('/data/citation-graph.json').then((res) => {
+    cachedCitationGraphPromise = fetch('./data/citation-graph.json').then((res) => {
       if (!res.ok) {
-        throw new Error(`HTTP ${res.status} loading /data/citation-graph.json`)
+        throw new Error(`HTTP ${res.status} loading ./data/citation-graph.json`)
       }
       return res.json() as Promise<CitationGraphWebAsset>
     })

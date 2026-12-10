@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T00:54:13.401Z",
+  "generatedAt": "2026-12-10T01:20:04.680Z",
   "toolchain": "leanprover/lean4:v4.35.0",
   "rootModule": {
     "fileName": "CanonLaw.lean",
