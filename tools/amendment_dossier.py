@@ -438,7 +438,7 @@ PROPOSALS: List[Dict[str, Any]] = [
         ),
         "jcd_rationale": (
             "2021 CIC c. 1398 §1 nn. 1°–3° adopted the broadened safeguarding threshold "
-            "'habitualiter usum imperfectum rationis habet/habent' (matching 2021 SST Art. 6 §1), "
+            "'habitualiter usum imperfectum rationis habet/habent' (matching 2021 SST Art. 6), "
             "extending protection to adults with moderate cognitive impairment. Art. 16 of Vocare "
             "Peccatores reverted to the narrower total-incapacity formula 'habitualiter usu "
             "rationis caret / usum rationis carent'. In nn. 1°–2° the catch-all 'vel cui ius "
@@ -1559,17 +1559,17 @@ PROPOSALS: List[Dict[str, Any]] = [
         "tier": "tier7_sacraments_temporal_final",
         "tier_label": "Tier 7 — Sacraments & Temporal Goods Final Harmonization",
         "code": "CIC",
-        "canon_ref": "2022 CIC c. 1308 §§1, 4 (aligned with 2022 CCEO c. 1052 §§1, 6)",
+        "canon_ref": "2022 CIC c. 1308 §§1, 4 (aligned with 2022 CCEO c. 1052 §§1, 5)",
         "primary_canon_num": 1308,
         "secondary_canon_nums": [1052],
         "title": "Harmonize Post-2022 Competentias Art. 9 Clerical Religious Superior Mass-Reduction Competence With Anti-Subdelegation Guard",
         "defect_kind": "post_2022_competentias_art9_religious_superior_split",
-        "origin_reform": "Competentias quasdam decernere Art. 9 (Feb 11, 2022) revising CIC c. 1308 §§1, 4 vs. CCEO c. 1052 §§1, 6",
+        "origin_reform": "Competentias quasdam decernere Art. 9 (Feb 11, 2022) revising CIC c. 1308 §§1, 4 vs. CCEO c. 1052 §§1, 5",
         "affected_crossrefs": [
             {
-                "source": "2022 CIC c. 1308 §§1, 4 vs. 2022 CCEO c. 1052 §§1, 6",
+                "source": "2022 CIC c. 1308 §§1, 4 vs. 2022 CCEO c. 1052 §§1, 5",
                 "stale_target": "supremo Moderatori instituti vitae consecratae vel societatis vitae apostolicae clericalium (barring provincial Major Superiors)",
-                "restored_target": "Superiori maiori instituti vitae consecratae vel societatis vitae apostolicae clericalium, omni subdelegatione exclusa (matching 2022 CCEO c. 1052 §§1, 6)",
+                "restored_target": "Superiori maiori instituti vitae consecratae vel societatis vitae apostolicae clericalium, omni subdelegatione exclusa (matching 2022 CCEO c. 1052 §§1, 5)",
                 "broken_structural_item": False,
                 "drift_effect": "Following 2022 Competentias quasdam decernere Art. 9, a provincial Major Superior of an Eastern clerical institute may reduce Divine Liturgy obligations (2022 CCEO c. 1052 §1), whereas a Latin provincial Major Superior cannot reduce Mass obligations (2022 CIC c. 1308 §§1, 4 restricts reduction to the Supreme Moderator alone).",
             }
@@ -1596,7 +1596,7 @@ PROPOSALS: List[Dict[str, Any]] = [
             "diverged on superior rank (TEMP-02): 2022 CIC c. 1308 §§1, 4 empowered strictly the "
             "'supremus Moderator' (excluding provincial Major Superiors of large international "
             "clerical institutes), whereas 2022 CCEO c. 1052 §1 empowered any 'Superior Maior' "
-            "paired with c. 1052 §6's explicit anti-subdelegation guard ('omni subdelegatione "
+            "paired with c. 1052 §5's explicit anti-subdelegation guard ('omni subdelegatione "
             "exclusa'). Harmonizing CIC c. 1308 §§1, 4 to 'Superiori maiori ..., omni "
             "subdelegatione exclusa' removes the post-2022 decentralization asymmetry while "
             "preserving Diocesan Bishop authority, the mandatory 'ex iusta tantum et necessaria "
@@ -1610,7 +1610,7 @@ PROPOSALS: List[Dict[str, Any]] = [
             {"module": "CanonLaw.AmendmentDossierV5", "name": "proposal29_repairs_competentias_2022_superior_split"},
             {"module": "CanonLaw.AmendmentDossierV5", "name": "proposal29_universal_mass_reduction_parity_and_safeguards"},
         ],
-        "zero_regression_note": "Strictly preserves Diocesan/Eparchial Bishop reduction authority, preserves local-superior exclusion and mandatory 'ex iusta tantum et necessaria causa', adopts CCEO c. 1052 §6's anti-subdelegation guard, and leaves SAFE-TEMP-01/02 completely invariant.",
+        "zero_regression_note": "Strictly preserves Diocesan/Eparchial Bishop reduction authority, preserves local-superior exclusion and mandatory 'ex iusta tantum et necessaria causa', adopts CCEO c. 1052 §5's anti-subdelegation guard, and leaves SAFE-TEMP-01/02 completely invariant.",
     },
     {
         "id": "AP-7.2",
@@ -1918,7 +1918,7 @@ def _load_web_edition_lags() -> List[Dict[str, Any]]:
             "maintenance_category": "vatican_web_publishing_sync_only",
             "evidence_note": (
                 "cceo_part2_la.html completely omits CCEO c. 598 §2 ('Firmiter etiam amplectenda "
-                "ac retinenda sunt...') added by 1998 Ad Tuendam Fidem Art. 3 (27-year lag while "
+                "ac retinenda sunt...') added by 1998 Ad Tuendam Fidem Art. 3 (missing since May 1998 while "
                 "CIC c. 750 §2 and CCEO c. 1436 §2 were updated)"
             ),
             "source_lag_id": nl["id"],
@@ -2103,7 +2103,7 @@ def _build_json_payload(web_lags: List[Dict[str, Any]], thm_stats: Dict[str, int
                     "Verbatim legislative drafts resolving two final verified defects certified in "
                     "CanonLaw.FinalBooksBlindAudit: the post-2022 Competentias quasdam decernere "
                     "Art. 9 religious-superior Mass-reduction split (2022 CIC c. 1308 §§1, 4 aligned "
-                    "with 2022 CCEO c. 1052 §§1, 6, adding omni subdelegatione exclusa) and the "
+                    "with 2022 CCEO c. 1052 §§1, 5, adding omni subdelegatione exclusa) and the "
                     "CCEO c. 721 §1 explicit 'valide' omission on general absolution (aligned with "
                     "CIC c. 962 §1 while strictly preserving all quarantined Eastern sacramental "
                     "traditions in SAC-04 and SAFE-SAC-01/02 / SAFE-TEMP-01/02)."

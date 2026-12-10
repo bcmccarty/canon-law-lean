@@ -37,12 +37,12 @@ export const TopBar: React.FC<TopBarProps> = ({
         borderColor: 'var(--rule-strong)',
       }}
     >
-      <div className="mx-auto flex h-[44px] max-w-[1440px] items-center justify-between gap-4 px-4">
+      <div className="mx-auto flex min-h-[44px] max-w-[1440px] flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-1.5 md:h-[44px] md:flex-nowrap md:py-0">
         {/* Left: plain classic title */}
         <button
           type="button"
           onClick={() => onTabChange('calculator')}
-          className="shrink-0 cursor-pointer text-left focus:outline-none"
+          className="order-1 shrink-0 cursor-pointer text-left focus:outline-none"
         >
           <span className="text-[19px] font-bold" style={{ color: 'var(--ink)' }}>
             Codex Iuris Canonici
@@ -50,7 +50,11 @@ export const TopBar: React.FC<TopBarProps> = ({
         </button>
 
         {/* Center: unmistakable interactive navigation tabs */}
-        <nav className="flex h-full items-stretch gap-1" aria-label="Primary">
+        <nav
+          className="order-3 flex w-full items-stretch gap-0.5 overflow-x-auto border-t pt-1 md:order-2 md:h-full md:w-auto md:gap-1 md:overflow-visible md:border-t-0 md:pt-0"
+          style={{ borderColor: 'var(--rule-subtle)' }}
+          aria-label="Primary"
+        >
           {TABS.map((t) => {
             const active = activeTab === t.id
             return (
@@ -58,7 +62,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                 key={t.id}
                 type="button"
                 onClick={() => onTabChange(t.id)}
-                className="relative flex cursor-pointer items-center whitespace-nowrap px-2.5 text-[15px] hover:underline"
+                className="relative flex cursor-pointer items-center whitespace-nowrap px-1.5 py-1 text-[14px] hover:underline md:px-2.5 md:py-0 md:text-[15px]"
                 style={{
                   color: active ? 'var(--accent)' : 'var(--ink)',
                   fontWeight: active ? 700 : 400,
@@ -78,7 +82,7 @@ export const TopBar: React.FC<TopBarProps> = ({
         </nav>
 
         {/* Right: clear bordered search box + classic Dark button */}
-        <div className="flex items-center gap-2.5">
+        <div className="order-2 flex items-center gap-2.5 md:order-3">
           <form
             onSubmit={(e) => {
               e.preventDefault()

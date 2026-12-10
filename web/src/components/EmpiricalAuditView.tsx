@@ -935,25 +935,27 @@ import CanonLaw.JurisprudenceBenchmarkV2
             <details className="details-90s">
               <summary>
                 <span className="details-caret">
-                  Official <code className="font-mono-code text-[12.5px]">vatican.va</code> Latin Web
-                  Edition Lags — {crossref.detector_c_edition_currency.total_lagging_canons} Canons
-                  Across {crossref.detector_c_edition_currency.lagging_checkpoints} Checkpoints
+                  Official <code className="font-mono-code text-[12.5px]">vatican.va</code> Post-2015/2022
+                  Latin Web Edition Lags — {crossref.detector_c_edition_currency.total_lagging_canons} Canons
+                  Across {crossref.detector_c_edition_currency.lagging_checkpoints} Checkpoints (39 Total with
+                  1998 CCEO c. 598 §2)
                 </span>
                 <span className="rect-tag rect-tag-warn">WEB EDITION LAG</span>
               </summary>
               <div className="space-y-3 p-3">
                 <p className="text-[13.5px]" style={{ color: 'var(--ink-secondary)' }}>
-                  Among {crossref.detector_c_edition_currency.total_checkpoints} enactment checkpoints
-                  audited on official <code className="font-mono-code text-[12px]">vatican.va</code>{' '}
+                  Among {crossref.detector_c_edition_currency.total_checkpoints} post-2015/2022 enactment
+                  checkpoints audited on official <code className="font-mono-code text-[12px]">vatican.va</code>{' '}
                   Latin pages, {crossref.detector_c_edition_currency.current_checkpoints} are verified
                   current (including 2015 <em>Mitis Iudex</em>, 2021 <em>Pascite Gregem Dei</em>, and
                   2023 <em>Vocare Peccatores</em>), while{' '}
                   <strong>{crossref.detector_c_edition_currency.total_lagging_canons} canons</strong> (
                   {crossref.detector_c_edition_currency.lagging_cic_canons} CIC +{' '}
                   {crossref.detector_c_edition_currency.lagging_cceo_canons} CCEO) still display
-                  pre-amendment Latin text—strictly concentrated in 2015{' '}
-                  <em>Mitis et Misericors Iesus</em> and 2022{' '}
-                  <em>Competentias quasdam decernere</em>.
+                  pre-amendment Latin text from 2015 <em>Mitis et Misericors Iesus</em> and 2022{' '}
+                  <em>Competentias quasdam decernere</em> (together with the 1998 <em>Ad Tuendam Fidem</em>{' '}
+                  omission on CCEO c. 598 §2 documented in Section 11, totaling{' '}
+                  <strong>39 deduplicated web lags</strong> across 19 checkpoints).
                 </p>
 
                 <div className="overflow-x-auto">
@@ -1059,7 +1061,7 @@ import CanonLaw.JurisprudenceBenchmarkV2
           </h3>
           <p className="text-[14px]" style={{ color: 'var(--ink-secondary)' }}>
             {vocare
-              ? `Independent per-code Z3 ${vocare.z3_version} differential audit (${vocare.total_smt_checks} checks: ${vocare.total_sat_checks} SAT / ${vocare.total_unsat_proofs} UNSAT in ${vocare.total_elapsed_ms.toFixed(1)} ms) comparing all ${vocare.vocare_peccatores_amended_canon_count} CCEO canons amended by Vocare peccatores (signed ${vocare.vocare_peccatores_signed}, effective ${vocare.vocare_peccatores_effective}) against 2021 revised CIC Book VI, certifying ${vocare.total_witnesses} findings (${vocare.classification_summary.technicalHarmonizationGap} technical harmonization gaps, ${vocare.classification_summary.sharedPost2023Defect} shared post-2023 defects, and ${vocare.classification_summary.intentionalEasternTradition} intentional Eastern traditions) in ${vocare.lean_certificate_path}.`
+              ? `Independent per-code Z3 ${vocare.z3_version} differential audit (${vocare.total_smt_checks} checks: ${vocare.total_sat_checks} SAT / ${vocare.total_unsat_proofs} UNSAT${typeof vocare.total_elapsed_ms === 'number' ? ` in ${vocare.total_elapsed_ms.toFixed(1)} ms` : ''}) comparing all ${vocare.vocare_peccatores_amended_canon_count} CCEO canons amended by Vocare peccatores (signed ${vocare.vocare_peccatores_signed}, effective ${vocare.vocare_peccatores_effective}) against 2021 revised CIC Book VI, certifying ${vocare.total_witnesses} findings (${vocare.classification_summary.technicalHarmonizationGap} technical harmonization gaps, ${vocare.classification_summary.sharedPost2023Defect} shared post-2023 defects, and ${vocare.classification_summary.intentionalEasternTradition} intentional Eastern traditions) in ${vocare.lean_certificate_path}.`
               : 'Vocare Peccatores differential audit report unavailable.'}
           </p>
         </div>
@@ -1224,7 +1226,7 @@ import CanonLaw.JurisprudenceBenchmarkV2
           </h3>
           <p className="text-[14px]" style={{ color: 'var(--ink-secondary)' }}>
             {multibook
-              ? `Multi-actor Z3 ${multibook.z3_version} synthesis over ${multibook.total_symbolic_variables} independent atomic symbolic variables (${multibook.intersections.intersection_A.symbolic_variable_count} in Intersection A + ${multibook.intersections.intersection_B.symbolic_variable_count} in Intersection B, solved in ${multibook.total_elapsed_ms.toFixed(1)} ms), with every concrete witness, USD split band, and universal UNSAT safety invariant kernel-certified in ${multibook.lean_certificate_module}.`
+              ? `Multi-actor Z3 ${multibook.z3_version} synthesis over ${multibook.total_symbolic_variables} independent atomic symbolic variables (${multibook.intersections.intersection_A.symbolic_variable_count} in Intersection A + ${multibook.intersections.intersection_B.symbolic_variable_count} in Intersection B${typeof multibook.total_elapsed_ms === 'number' ? `, solved in ${multibook.total_elapsed_ms.toFixed(1)} ms` : ''}), with every concrete witness, USD split band, and universal UNSAT safety invariant kernel-certified in ${multibook.lean_certificate_module}.`
               : 'Multi-book Z3 audit report unavailable.'}
           </p>
         </div>
@@ -1338,7 +1340,7 @@ import CanonLaw.JurisprudenceBenchmarkV2
           </h3>
           <p className="text-[14px]" style={{ color: 'var(--ink-secondary)' }}>
             {cceoDeep
-              ? `Comparative Z3 ${cceoDeep.z3_version} synthesis over ${cceoDeep.total_symbolic_variables} symbolic variables across ${cceoDeep.total_queries} queries (${cceoDeep.sat_witness_queries} SAT witnesses / Optimize bounds + ${cceoDeep.unsat_invariant_proofs} universal UNSAT proofs in ${cceoDeep.total_elapsed_ms.toFixed(1)} ms), independently certified across four Eastern institutional subsystems in ${cceoDeep.lean_kernel_module}.`
+              ? `Comparative Z3 ${cceoDeep.z3_version} synthesis over ${cceoDeep.total_symbolic_variables} symbolic variables across ${cceoDeep.total_queries} queries (${cceoDeep.sat_witness_queries} SAT witnesses / Optimize bounds + ${cceoDeep.unsat_invariant_proofs} universal UNSAT proofs${typeof cceoDeep.total_elapsed_ms === 'number' ? ` in ${cceoDeep.total_elapsed_ms.toFixed(1)} ms` : ''}), independently certified across four Eastern institutional subsystems in ${cceoDeep.lean_kernel_module}.`
               : 'Deep CCEO comparative report unavailable.'}
           </p>
         </div>
@@ -2067,7 +2069,7 @@ import CanonLaw.JurisprudenceBenchmarkV2
             <p className="text-[13.5px] leading-snug" style={{ color: 'var(--ink-secondary)' }}>
               While sexual delicts nest linearly (<code className="font-mono-code text-[12px]">CCEO ⊂ SST = CIC ⊂ VELM</code>),{' '}
               <strong>CSAM inverts the partial order</strong> (<code className="font-mono-code text-[12px]">SST ⊂ CCEO ⊂ CIC = VELM</code>)
-              because 2021 SST Art. 6 §1 n. 2° restricts DDF reservation strictly to minors under 18 (
+              because 2021 SST Art. 6 n. 2° restricts DDF reservation strictly to minors under 18 (
               <em>minorum infra aetatem duodeviginti annorum</em>), omitting even adults with habitual total lack of reason.
               Separately, 2023 VELM Art. 6 f) lay moderators abusing minors aged ≤ 10 fall under a 7-year delict-date clock expiring
               before victim age 18 while clerical offenses stay active until age 38.
@@ -3439,7 +3441,7 @@ import CanonLaw.JurisprudenceBenchmarkV2
               <div className="flex flex-wrap items-center gap-2">
                 <span className="rect-tag rect-tag-fail">WL-NEW-01 · 1998 LAG</span>
                 <strong style={{ color: 'var(--ink)' }}>
-                  Newly Detected 27-Year Web-Edition Lag on CCEO c. 598 §2 (1998 <em>Ad Tuendam Fidem</em> Art. 3)
+                  Web-Edition Lag Missing Since May 1998 on CCEO c. 598 §2 (1998 <em>Ad Tuendam Fidem</em> Art. 3)
                 </strong>
               </div>
               <p className="mt-1" style={{ color: 'var(--ink-secondary)' }}>
@@ -3449,10 +3451,10 @@ import CanonLaw.JurisprudenceBenchmarkV2
                 {finalBooks.web_edition_currency.deduplicated_competentias_2022_lags
                   .map((l) => l.existing_ledger_id)
                   .join(', ')}
-                ) are strictly deduplicated within the 38-canon web-sync checklist, bringing total distinct observed{' '}
-                <code className="font-mono-code text-[12px]">vatican.va</code> lags across the full 3,298-canon audit to{' '}
-                <strong>39</strong> ({finalBooks.web_edition_currency.confirmed_current_reforms_count} post-1983
-                reforms verified current on CIC cc. 750, 838, 868 §3, 1009).
+                ) are strictly deduplicated within the consolidated 39-canon web-sync checklist (38 post-2015/2022
+                canons plus WL-19 CCEO c. 598 §2 across 19 checkpoints;{' '}
+                {finalBooks.web_edition_currency.confirmed_current_reforms_count} post-1983 reforms verified
+                current on CIC cc. 750, 838, 868 §3, 1009).
               </p>
               <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12.5px]">
                 {(
@@ -3580,7 +3582,7 @@ import CanonLaw.JurisprudenceBenchmarkV2
                       title: 'Deacon Homily Particular-Law Gate & 1998 Ad Tuendam Fidem Web Lag (CCEO c. 598 §2)',
                       canons: 'CIC cc. 750 §2, 767 §1 · CCEO cc. 598 §2, 614 §4',
                       summary:
-                        'Latin deacons hold an ordinary statutory right to preach the homily (CIC c. 767 §1), while Eastern deacons depend on particular law (CCEO c. 614 §4); audit also uncovered the 27-year omission of 1998 Ad Tuendam Fidem Art. 3 (CCEO c. 598 §2) on vatican.va.',
+                        'Latin deacons hold an ordinary statutory right to preach the homily (CIC c. 767 §1), while Eastern deacons depend on particular law (CCEO c. 614 §4); audit also uncovered the omission of 1998 Ad Tuendam Fidem Art. 3 (CCEO c. 598 §2) missing on vatican.va since May 1998.',
                       theorems: ['teach03_deacon_homily_and_ad_tuendam_fidem_lag'],
                     },
                     {
@@ -3601,9 +3603,9 @@ import CanonLaw.JurisprudenceBenchmarkV2
                       tag: '2022 REFORM SPLIT',
                       tone: 'warn' as const,
                       title: 'Post-2022 Competentias Art. 9 Split: Clerical Religious Mass/Liturgy Reduction Authority',
-                      canons: 'CIC c. 1308 §1 (2022) · CCEO c. 1052 §§1, 6 (2022)',
+                      canons: 'CIC c. 1308 §§1, 4 (2022) · CCEO c. 1052 §§1, 5 (2022)',
                       summary:
-                        'Although Competentias quasdam decernere Art. 9 simultaneously decentralized Mass/Divine Liturgy obligation reductions from the Apostolic See, CIC c. 1308 §1 restricts religious competence to the Supreme Moderator alone, whereas CCEO c. 1052 §1 empowers any Major Superior (including provincials) while §6 explicitly bars subdelegation.',
+                        'Although Competentias quasdam decernere Art. 9 simultaneously decentralized Mass/Divine Liturgy obligation reductions from the Apostolic See, CIC c. 1308 §§1, 4 restrict religious competence to the Supreme Moderator alone, whereas CCEO c. 1052 §1 empowers any Major Superior (including provincials) while §5 explicitly bars subdelegation.',
                       theorems: ['temp02_competentias_2022_mass_reduction_superior_split'],
                     },
                     {

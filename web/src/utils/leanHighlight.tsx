@@ -272,7 +272,7 @@ export const LeanCodeBlock: React.FC<{
 
   return (
     <div
-      className="font-mono-code overflow-x-auto border text-[13px] leading-[1.52]"
+      className="font-mono-code max-w-full overflow-x-auto border text-[13px] leading-[1.52]"
       style={{
         backgroundColor: 'var(--bg-code)',
         borderColor: 'var(--rule)',

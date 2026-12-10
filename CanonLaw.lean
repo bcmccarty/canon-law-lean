@@ -425,7 +425,7 @@ thresholds, and the Jan 23, 2025 Dicastery for Divine Worship Note `Prot. n. 51/
 - `CanonLaw.AmendmentDossierV5` — **Consolidated Legislative Amendment Dossier Expansion (Proposals
   `#29–#30` & `39` Deduplicated Web Lags)** (verbatim official Vatican Latin *Textus Vigens* and
   *Textus Emendatus Propositus* drafts `AP-7.1` [`2022 CIC c. 1308 §§1, 4` aligned with `2022 CCEO
-  c. 1052 §§1, 6`] and `AP-7.2` [`CCEO c. 721 §1` explicit `valide` aligned with `CIC c. 962 §1`]
+  c. 1052 §§1, 5`] and `AP-7.2` [`CCEO c. 721 §1` explicit `valide` aligned with `CIC c. 962 §1`]
   extending the consolidated dossier in lockstep with `tools/amendment_dossier.py`,
   `dossier/amendment_proposals.json`, and `dossier/AMENDMENT_PROPOSALS.md` from `28` → `30`
   proposals and folding `WL-19` `CCEO c. 598 §2` into `39` unique deduplicated web lags across `19`

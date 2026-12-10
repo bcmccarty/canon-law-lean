@@ -88,6 +88,22 @@ body {
   font-family: "Courier New", Courier, "Liberation Mono", monospace;
 }
 
+button.font-mono-code.underline,
+code.font-mono-code {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+button.font-mono-code.underline {
+  text-align: left;
+}
+
+@media (max-width: 767px) {
+  .overflow-x-auto > table.table-fixed {
+    min-width: 760px;
+  }
+}
+
 /* Classic 1990s HTML form controls */
 .acad-input,
 .acad-select {
@@ -156,6 +172,8 @@ body {
 
 /* Classic HTML <fieldset> & <legend> */
 .fieldset-90s {
+  min-width: 0;
+  max-width: 100%;
   border: 1px solid var(--rule-strong);
   background-color: var(--bg);
   padding: 12px 14px 14px;
@@ -193,6 +211,8 @@ input[type='checkbox'] {
 
 /* Progressive disclosure <details> */
 .details-90s {
+  min-width: 0;
+  max-width: 100%;
   border: 1px solid var(--rule-strong);
   background-color: var(--bg);
 }

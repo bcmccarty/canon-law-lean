@@ -54,13 +54,16 @@ export const CasesIndex: React.FC<CasesIndexProps> = ({ data, onJumpToTheorem })
 
               {isOpen && (
                 <div
-                  className="space-y-5 border-t px-5 py-5 sm:pl-14"
+                  className="min-w-0 space-y-5 border-t px-4 py-5 sm:px-5 sm:pl-14"
                   style={{ borderColor: 'var(--rule)', backgroundColor: 'var(--bg-subtle)' }}
                 >
                   {cs.theorems.map((thm) => (
-                    <div key={thm.id} className="space-y-2">
+                    <div key={thm.id} className="min-w-0 space-y-2">
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <span className="font-mono-code text-[13.5px] font-bold" style={{ color: 'var(--ink)' }}>
+                        <span
+                          className="font-mono-code break-all text-[13.5px] font-bold"
+                          style={{ color: 'var(--ink)' }}
+                        >
                           theorem {thm.name}
                         </span>
                         <button

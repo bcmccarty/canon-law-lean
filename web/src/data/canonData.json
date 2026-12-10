@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T01:20:04.680Z",
+  "generatedAt": "2026-12-10T01:54:33.376Z",
   "toolchain": "leanprover/lean4:v4.35.0",
   "rootModule": {
     "fileName": "CanonLaw.lean",
@@ -197,8 +197,8 @@
     },
     "auditHighlights": [
       "Complete 3,298-Canon Directed Citation Graph Topology & Hub Census (CanonLaw/CitationGraphAudit.lean & tools/build_citation_graph.py -> /data/citation-graph.json): Certifies 3,298 nodes (1,752 CIC + 1,546 CCEO), 881 unique point edges (489 CIC + 392 CCEO) / 1,514 range-expanded edges (737 CIC + 777 CCEO) with universal directed handshaking (∑out = ∑in = |E|), 0 self-loops, 0 dangling targets, Top-15 CIC/CCEO citation hubs (CIC c. 1336 [19 in], CCEO cc. 149 & 1283 [5 in]), 8 post-2015 drifts (CCEO c. 1380 sole broken item), 5 size-2 Tarjan SCCs, 39 deduplicated vatican.va web lags, and exact modality overlay parity (382 invalidity, 183 consensus, 129 consilium, 638 thresholds).",
-      "Consolidated 30-Proposal JCD Legislative Amendment Dossier & 30/30 Proof-Carrying Certificate Bridge (CanonLaw/AmendmentDossier.lean..V5 & DossierCertificateBridge.lean): Adds Tier 7 Proposals #29–#30 (AP-7.1 2022 CIC c. 1308 §§1, 4 Mass-reduction superior parity with CCEO c. 1052 §§1, 6; AP-7.2 CCEO c. 721 §1 explicit valide parity with CIC c. 962 §1 & CCEO c. 1495), folds WL-19 (1998 Ad Tuendam Fidem CCEO c. 598 §2) into 39 deduplicated web lags across 19 checkpoints, and links all 30/30 proposals (AP-1.1..AP-7.2) to verified Lean repair witnesses and native canon-smt query pairs (Q1–Q22) with 0 overlap against 12 preserved Eastern traditions.",
-      "Single-Source Lean 4 -> SMT-LIB2 v2.4 Compiler & 11-Subcommand Native CLI (lake exe canon-smt & lake exe canon-cli): Executes 44/44 native Z3 5.3.0 checks (12 v1 QF_LIA + 32 v2 declare-datatype, adding Q22; 22/22 live Z3 SAT models verified inside Lean + 22 universal ∀ env UNSAT proofs, deterministic SHA-256 11910361...) alongside 11 pure verified terminal subcommands including lake exe canon-cli audit (6/6 live compiled-kernel integrity checks).",
+      "Consolidated 30-Proposal JCD Legislative Amendment Dossier & 30/30 Proof-Carrying Certificate Bridge (CanonLaw/AmendmentDossier.lean..V5 & DossierCertificateBridge.lean): Adds Tier 7 Proposals #29–#30 (AP-7.1 2022 CIC c. 1308 §§1, 4 Mass-reduction superior parity with CCEO c. 1052 §§1, 5; AP-7.2 CCEO c. 721 §1 explicit valide parity with CIC c. 962 §1 & CCEO c. 1495), folds WL-19 (1998 Ad Tuendam Fidem CCEO c. 598 §2) into 39 deduplicated web lags across 19 checkpoints, and links all 30/30 proposals (AP-1.1..AP-7.2) to verified Lean repair witnesses and native canon-smt query pairs (Q1–Q22) with 0 overlap against 12 preserved Eastern traditions.",
+      "Single-Source Lean 4 -> SMT-LIB2 v2.4 Compiler & 11-Subcommand Native CLI (lake exe canon-smt & lake exe canon-cli): Executes 44/44 native Z3 5.3.0 checks (12 v1 QF_LIA + 32 v2 declare-datatype, adding Q22; 22/22 live Z3 SAT models verified inside Lean + 22 universal ∀ env UNSAT proofs, deterministic SHA-256 a57fe3d6...) alongside 11 pure verified terminal subcommands including lake exe canon-cli audit (6/6 live compiled-kernel integrity checks).",
       "100% Book-Level Blind Corpus Audit Across All 7 CIC Books & 31 CCEO Titles (CanonLaw/FinalBooksBlindAudit.lean, 594 canons: 0/159 Teaching Office strict invalidity, 12-yr married permanent deacon band 23..34, orthogonal two-way mandatum flip c. 812 vs. c. 644, 20-yr diocesan/eparchial prescription band 30..49, post-2022 Competentias Art. 9 superior split) and Scaled 36-Case Published Jurisprudence Benchmark & What-If Toggle Engine (36/36 = 100% concordance, 20 TP + 16 TN, 0 FP/FN).",
       "Consecrated Life (47 Canons) & Processual Deadlines (710 Canons) Audit, Non-Penal 3,298-Canon Governance & Dispensation Audit (2.933x CCEO/CIC consensus density, 4.75x temporal goods, 17/17 Z3 checks), 2023 Permanent Vos Estis Lux Mundi (20 Articles), Verified Gregorian Easter Computus & UNLY 1969 Calendar Engine, Four Blind Novelty Stress Tests, Preference-Based Dyadic Deontic CTD Logic, Full 3,298-Canon Verbatim Latin Reader, and 43 Official Authentic Interpretations (1984–2025)."
     ]
@@ -5218,7 +5218,6 @@
     "total_smt_checks": 26,
     "total_sat_witnesses": 13,
     "total_unsat_proofs": 13,
-    "total_elapsed_ms": 115.64,
     "queries": [
       {
         "id": "Q1",
@@ -5234,7 +5233,6 @@
         "checks": 6,
         "sat_count": 4,
         "unsat_count": 2,
-        "elapsed_ms": 63.6,
         "witnesses": [
           {
             "family": "conditioned_past_present_true",
@@ -5363,7 +5361,6 @@
         "checks": 3,
         "sat_count": 1,
         "unsat_count": 2,
-        "elapsed_ms": 3.53,
         "witnesses": [
           {
             "ordained_grade": "priest",
@@ -5410,7 +5407,6 @@
         "checks": 4,
         "sat_count": 2,
         "unsat_count": 2,
-        "elapsed_ms": 25.35,
         "witnesses": [
           {
             "scenario": "global_minimal_mid_trial_collapse",
@@ -5469,7 +5465,6 @@
         "checks": 4,
         "sat_count": 2,
         "unsat_count": 2,
-        "elapsed_ms": 4.94,
         "witnesses": [
           {
             "part": "4A_latin_vs_eastern_latae_sententiae",
@@ -5527,7 +5522,6 @@
         "checks": 4,
         "sat_count": 2,
         "unsat_count": 2,
-        "elapsed_ms": 7.14,
         "witnesses": [
           {
             "dispensable_in_omnia_parata": "crimeConjugicide_c1090",
@@ -5580,7 +5574,6 @@
         "checks": 5,
         "sat_count": 2,
         "unsat_count": 3,
-        "elapsed_ms": 8.38,
         "witnesses": [
           {
             "part": "6A_holy_day_universal_vs_usccb_divergence",
@@ -6488,8 +6481,7 @@
       "verified_intact_penal_incoming_pointers": 12,
       "confirmed_vatican_web_edition_lag_canons": 38,
       "confirmed_vatican_web_edition_lag_cic": 10,
-      "confirmed_vatican_web_edition_lag_cceo": 28,
-      "elapsed_ms": 218.06
+      "confirmed_vatican_web_edition_lag_cceo": 28
     },
     "cic_graph": {
       "code": "CIC",
@@ -7482,7 +7474,6 @@
       "sharedPost2023Defect": 2,
       "intentionalEasternTradition": 8
     },
-    "total_elapsed_ms": 39.36,
     "dimensions": [
       {
         "id": "DIFF1",
@@ -7502,7 +7493,6 @@
         "checks": 7,
         "sat_count": 5,
         "unsat_count": 2,
-        "elapsed_ms": 13.7,
         "witnesses": [
           {
             "id": "diff1_lay_public_sexual_1398s2_vs_1453s7",
@@ -7605,7 +7595,6 @@
         "checks": 8,
         "sat_count": 6,
         "unsat_count": 2,
-        "elapsed_ms": 6.84,
         "witnesses": [
           {
             "id": "diff2_age_exemption_gap_14_15",
@@ -7704,7 +7693,6 @@
         "checks": 20,
         "sat_count": 18,
         "unsat_count": 2,
-        "elapsed_ms": 7.24,
         "witnesses": [
           {
             "id": "diff3_zero_latae_sententiae_1314_vs_1408",
@@ -7807,7 +7795,6 @@
         "checks": 10,
         "sat_count": 8,
         "unsat_count": 2,
-        "elapsed_ms": 4.99,
         "witnesses": [
           {
             "id": "diff4_minor_excomm_vs_interdict_1332_vs_1431",
@@ -7891,7 +7878,6 @@
         "checks": 9,
         "sat_count": 8,
         "unsat_count": 1,
-        "elapsed_ms": 3.76,
         "witnesses": [
           {
             "id": "diff5_confession_divulgation_non_media_1386s3_vs_1456s3",
@@ -8005,12 +7991,10 @@
   "multibookReport": {
     "z3_version": "5.3.0",
     "total_symbolic_variables": 54,
-    "total_elapsed_ms": 142.82,
     "intersections": {
       "intersection_A": {
         "name": "Intersection A: Book II Religious Temporal Goods x Book V Alienation x Book VI c. 1376 x Book VII Recourse",
         "symbolic_variable_count": 28,
-        "elapsed_ms": 80.02,
         "findings": {
           "A1_civil_valid_canonical_null_criminal_gap": {
             "query_class": "civil_valid_canonical_null_criminal_gap",
@@ -8224,7 +8208,6 @@
       "intersection_B": {
         "name": "Intersection B: Sanatio in Radice (CIC cc. 1161-1165) x Impediments x c. 144 x Consent x CCEO (cc. 795, 848-852)",
         "symbolic_variable_count": 26,
-        "elapsed_ms": 60.62,
         "findings": {
           "B1_ceased_divine_impediment_and_patriarchal_sanation_split": {
             "query_class": "cross_book_competence_split",
@@ -8362,13 +8345,11 @@
     "total_queries": 29,
     "sat_witness_queries": 18,
     "unsat_invariant_proofs": 11,
-    "total_elapsed_ms": 66.56,
     "lean_kernel_module": "CanonLaw/EasternCodeCore.lean",
     "modules": {
       "module_1_initiation_eucharist": {
         "name": "Module 1: Unified Sacraments of Initiation & Infant Holy Communion",
         "symbolic_variable_count": 11,
-        "elapsed_ms": 9.93,
         "findings": {
           "M1_infant_eucharist_ordinary_split": {
             "z3_status": "sat",
@@ -8471,7 +8452,6 @@
       "module_2_marriage_form_dispensation": {
         "name": "Module 2: Eastern Marriage Form, Faculties & Patriarchal Dispensation Scope",
         "symbolic_variable_count": 18,
-        "elapsed_ms": 26.63,
         "findings": {
           "M2_deacon_sacred_blessing_split": {
             "z3_status": "sat",
@@ -8657,7 +8637,6 @@
       "module_3_processes_tribunals_recourse": {
         "name": "Module 3: Patriarchal Ordinary Tribunal, 2015 Mitis et Misericors Iesus & Eastern Recourse",
         "symbolic_variable_count": 17,
-        "elapsed_ms": 13.26,
         "findings": {
           "M3_third_instance_routing_split": {
             "z3_status": "sat",
@@ -8756,7 +8735,6 @@
       "module_4_temporal_goods_alienation": {
         "name": "Module 4: Eastern Temporal Goods & Patriarchal Alienation Tiers",
         "symbolic_variable_count": 15,
-        "elapsed_ms": 12.36,
         "findings": {
           "M4_patriarchal_double_max_autonomous_band": {
             "z3_status": "sat_optimized",
@@ -9772,7 +9750,7 @@
         "id": "tier7_sacraments_temporal_final",
         "part": "Tier 7 (Proposals #29–#30)",
         "title": "Sacraments & Temporal Goods Final Harmonization (2 Proposals)",
-        "description": "Verbatim legislative drafts resolving two final verified defects certified in CanonLaw.FinalBooksBlindAudit: the post-2022 Competentias quasdam decernere Art. 9 religious-superior Mass-reduction split (2022 CIC c. 1308 §§1, 4 aligned with 2022 CCEO c. 1052 §§1, 6, adding omni subdelegatione exclusa) and the CCEO c. 721 §1 explicit 'valide' omission on general absolution (aligned with CIC c. 962 §1 while strictly preserving all quarantined Eastern sacramental traditions in SAC-04 and SAFE-SAC-01/02 / SAFE-TEMP-01/02)."
+        "description": "Verbatim legislative drafts resolving two final verified defects certified in CanonLaw.FinalBooksBlindAudit: the post-2022 Competentias quasdam decernere Art. 9 religious-superior Mass-reduction split (2022 CIC c. 1308 §§1, 4 aligned with 2022 CCEO c. 1052 §§1, 5, adding omni subdelegatione exclusa) and the CCEO c. 721 §1 explicit 'valide' omission on general absolution (aligned with CIC c. 962 §1 while strictly preserving all quarantined Eastern sacramental traditions in SAC-04 and SAFE-SAC-01/02 / SAFE-TEMP-01/02)."
       }
     ],
     "proposals": [
@@ -10130,7 +10108,7 @@
         ],
         "textus_vigens": "Can. 1453 - § 5. ... 3º qui contra bonos mores sibi comparat, detinet, exhibet vel divulgat, quovis modo et quolibet instrumento, imagines pornographicas minorum vel personarum quae habitualiter usum rationis carent.",
         "textus_emendatus": "Can. 1453 - § 5. ... 3º qui contra bonos mores sibi comparat, detinet, exhibet vel divulgat, quovis modo et quolibet instrumento, imagines pornographicas minorum vel personarum quae habitualiter usum imperfectum rationis habent vel quibus ius parem tutelam agnoscit.",
-        "jcd_rationale": "2021 CIC c. 1398 §1 nn. 1°–3° adopted the broadened safeguarding threshold 'habitualiter usum imperfectum rationis habet/habent' (matching 2021 SST Art. 6 §1), extending protection to adults with moderate cognitive impairment. Art. 16 of Vocare Peccatores reverted to the narrower total-incapacity formula 'habitualiter usu rationis caret / usum rationis carent'. In nn. 1°–2° the catch-all 'vel cui ius parem tutelam agnoscit' mitigates the discrepancy, but n. 3° omits that clause entirely—and because CCEO deliberately preserves strict penal legality (no CIC c. 1399 general clause), an Eastern tribunal faces a literal statutory gap. Harmonizing n. 3° (and conformably nn. 1°–2°) closes the safeguarding gap while fully preserving Eastern ferendae sententiae procedure.",
+        "jcd_rationale": "2021 CIC c. 1398 §1 nn. 1°–3° adopted the broadened safeguarding threshold 'habitualiter usum imperfectum rationis habet/habent' (matching 2021 SST Art. 6), extending protection to adults with moderate cognitive impairment. Art. 16 of Vocare Peccatores reverted to the narrower total-incapacity formula 'habitualiter usu rationis caret / usum rationis carent'. In nn. 1°–2° the catch-all 'vel cui ius parem tutelam agnoscit' mitigates the discrepancy, but n. 3° omits that clause entirely—and because CCEO deliberately preserves strict penal legality (no CIC c. 1399 general clause), an Eastern tribunal faces a literal statutory gap. Harmonizing n. 3° (and conformably nn. 1°–2°) closes the safeguarding gap while fully preserving Eastern ferendae sententiae procedure.",
         "witness_theorems": [
           {
             "module": "CanonLaw.VocarePeccatoresAudit",
@@ -11103,26 +11081,26 @@
         "tier": "tier7_sacraments_temporal_final",
         "tier_label": "Tier 7 — Sacraments & Temporal Goods Final Harmonization",
         "code": "CIC",
-        "canon_ref": "2022 CIC c. 1308 §§1, 4 (aligned with 2022 CCEO c. 1052 §§1, 6)",
+        "canon_ref": "2022 CIC c. 1308 §§1, 4 (aligned with 2022 CCEO c. 1052 §§1, 5)",
         "primary_canon_num": 1308,
         "secondary_canon_nums": [
           1052
         ],
         "title": "Harmonize Post-2022 Competentias Art. 9 Clerical Religious Superior Mass-Reduction Competence With Anti-Subdelegation Guard",
         "defect_kind": "post_2022_competentias_art9_religious_superior_split",
-        "origin_reform": "Competentias quasdam decernere Art. 9 (Feb 11, 2022) revising CIC c. 1308 §§1, 4 vs. CCEO c. 1052 §§1, 6",
+        "origin_reform": "Competentias quasdam decernere Art. 9 (Feb 11, 2022) revising CIC c. 1308 §§1, 4 vs. CCEO c. 1052 §§1, 5",
         "affected_crossrefs": [
           {
-            "source": "2022 CIC c. 1308 §§1, 4 vs. 2022 CCEO c. 1052 §§1, 6",
+            "source": "2022 CIC c. 1308 §§1, 4 vs. 2022 CCEO c. 1052 §§1, 5",
             "stale_target": "supremo Moderatori instituti vitae consecratae vel societatis vitae apostolicae clericalium (barring provincial Major Superiors)",
-            "restored_target": "Superiori maiori instituti vitae consecratae vel societatis vitae apostolicae clericalium, omni subdelegatione exclusa (matching 2022 CCEO c. 1052 §§1, 6)",
+            "restored_target": "Superiori maiori instituti vitae consecratae vel societatis vitae apostolicae clericalium, omni subdelegatione exclusa (matching 2022 CCEO c. 1052 §§1, 5)",
             "broken_structural_item": false,
             "drift_effect": "Following 2022 Competentias quasdam decernere Art. 9, a provincial Major Superior of an Eastern clerical institute may reduce Divine Liturgy obligations (2022 CCEO c. 1052 §1), whereas a Latin provincial Major Superior cannot reduce Mass obligations (2022 CIC c. 1308 §§1, 4 restricts reduction to the Supreme Moderator alone)."
           }
         ],
         "textus_vigens": "Can. 1308 — § 1. Reductio onerum Missarum, ex iusta tantum et necessaria causa facienda, reservatur Episcopo dioecesano et supremo Moderatori instituti vitae consecratae vel societatis vitae apostolicae clericalium. ... § 4. Iisdem facultatibus, de quibus in §§ 2 et 3, gaudet supremus Moderator instituti vitae consecratae vel societatis vitae apostolicae clericalium.",
         "textus_emendatus": "Can. 1308 — § 1. Reductio onerum Missarum, ex iusta tantum et necessaria causa facienda, reservatur Episcopo dioecesano et Superiori maiori instituti vitae consecratae vel societatis vitae apostolicae clericalium, omni subdelegatione exclusa. ... § 4. Iisdem facultatibus, de quibus in §§ 2 et 3, gaudet Superior maior instituti vitae consecratae vel societatis vitae apostolicae clericalium, omni subdelegatione exclusa.",
-        "jcd_rationale": "Article 9 of the 2022 motu proprio Competentias quasdam decernere decentralized the reduction of Mass and Divine Liturgy obligations from the Apostolic See to local bishops and religious superiors across both Codes. Yet the twin promulgated texts diverged on superior rank (TEMP-02): 2022 CIC c. 1308 §§1, 4 empowered strictly the 'supremus Moderator' (excluding provincial Major Superiors of large international clerical institutes), whereas 2022 CCEO c. 1052 §1 empowered any 'Superior Maior' paired with c. 1052 §6's explicit anti-subdelegation guard ('omni subdelegatione exclusa'). Harmonizing CIC c. 1308 §§1, 4 to 'Superiori maiori ..., omni subdelegatione exclusa' removes the post-2022 decentralization asymmetry while preserving Diocesan Bishop authority, the mandatory 'ex iusta tantum et necessaria causa' requirement, local-superior exclusion, and the imprescriptibility of Mass obligations (CIC c. 199 n. 5° / CCEO c. 1542 n. 5°).",
+        "jcd_rationale": "Article 9 of the 2022 motu proprio Competentias quasdam decernere decentralized the reduction of Mass and Divine Liturgy obligations from the Apostolic See to local bishops and religious superiors across both Codes. Yet the twin promulgated texts diverged on superior rank (TEMP-02): 2022 CIC c. 1308 §§1, 4 empowered strictly the 'supremus Moderator' (excluding provincial Major Superiors of large international clerical institutes), whereas 2022 CCEO c. 1052 §1 empowered any 'Superior Maior' paired with c. 1052 §5's explicit anti-subdelegation guard ('omni subdelegatione exclusa'). Harmonizing CIC c. 1308 §§1, 4 to 'Superiori maiori ..., omni subdelegatione exclusa' removes the post-2022 decentralization asymmetry while preserving Diocesan Bishop authority, the mandatory 'ex iusta tantum et necessaria causa' requirement, local-superior exclusion, and the imprescriptibility of Mass obligations (CIC c. 199 n. 5° / CCEO c. 1542 n. 5°).",
         "witness_theorems": [
           {
             "module": "CanonLaw.FinalBooksBlindAudit",
@@ -11139,7 +11117,7 @@
             "name": "proposal29_universal_mass_reduction_parity_and_safeguards"
           }
         ],
-        "zero_regression_note": "Strictly preserves Diocesan/Eparchial Bishop reduction authority, preserves local-superior exclusion and mandatory 'ex iusta tantum et necessaria causa', adopts CCEO c. 1052 §6's anti-subdelegation guard, and leaves SAFE-TEMP-01/02 completely invariant."
+        "zero_regression_note": "Strictly preserves Diocesan/Eparchial Bishop reduction authority, preserves local-superior exclusion and mandatory 'ex iusta tantum et necessaria causa', adopts CCEO c. 1052 §5's anti-subdelegation guard, and leaves SAFE-TEMP-01/02 completely invariant."
       },
       {
         "id": "AP-7.2",
@@ -11517,7 +11495,7 @@
           "canon_scope": "CCEO c. 598 §2",
           "canon_count": 1,
           "maintenance_category": "vatican_web_publishing_sync_only",
-          "evidence_note": "cceo_part2_la.html completely omits CCEO c. 598 §2 ('Firmiter etiam amplectenda ac retinenda sunt...') added by 1998 Ad Tuendam Fidem Art. 3 (27-year lag while CIC c. 750 §2 and CCEO c. 1436 §2 were updated)",
+          "evidence_note": "cceo_part2_la.html completely omits CCEO c. 598 §2 ('Firmiter etiam amplectenda ac retinenda sunt...') added by 1998 Ad Tuendam Fidem Art. 3 (missing since May 1998 while CIC c. 750 §2 and CCEO c. 1436 §2 were updated)",
           "source_lag_id": "WL-NEW-01",
           "final_books_cross_check_theorem": "CanonLaw.FinalBooksBlindAudit.web_edition_currency_new_1998_lag_and_deduplicated_2022_lags"
         }
@@ -15478,7 +15456,7 @@
         "suite": "v2_declare_datatype",
         "logic": "ALL",
         "title": "Temporal goods TEMP-01 (30-49 yr diocesan vs. eparchial prescription band) & TEMP-02 (2022 Competentias superior split)",
-        "canons": "CIC cc. 1270, 1308 §1 (2022 Competentias) vs. CCEO cc. 1019, 1052 §1",
+        "canons": "CIC cc. 1270, 1308 §§1, 4 (2022 Competentias) vs. CCEO cc. 1019, 1052 §1",
         "expected": "sat",
         "actual": "sat",
         "model_verified_in_lean": true,
@@ -15500,7 +15478,7 @@
           "sup:SuperiorLevel"
         ],
         "model_summary": "( (define-fun elapsed_years () Int 30) (define-fun sup () SuperiorLevel majorNonSupreme) (define-fun is_imprescriptible_c199_c1542 () Bool false) (define-fun owner () EcclesiasticalOwnerTier dioceseOrEparchy) (define-fun continuous_good_faith () Bool true) )",
-        "smtlib2": "; CanonLaw.SMTExportV2 Query Q20-SAT: Temporal goods TEMP-01 (30-49 yr diocesan vs. eparchial prescription band) & TEMP-02 (2022 Competentias superior split)\n; Canonical References: CIC cc. 1270, 1308 §1 (2022 Competentias) vs. CCEO cc. 1019, 1052 §1\n(set-logic ALL)\n(set-option :produce-models true)\n(declare-datatype EcclesiasticalOwnerTier ((apostolicSee) (dioceseOrEparchy) (otherPublicJuridicPerson)))\n(declare-datatype SuperiorLevel ((supremeModerator) (majorNonSupreme) (localSuperior)))\n(declare-const elapsed_years Int)\n(declare-const continuous_good_faith Bool)\n(declare-const is_imprescriptible_c199_c1542 Bool)\n(declare-const owner EcclesiasticalOwnerTier)\n(declare-const sup SuperiorLevel)\n(assert (and (<= 0 elapsed_years) (and (= owner dioceseOrEparchy) (and (and continuous_good_faith (and (not is_imprescriptible_c199_c1542) (<= (ite (= owner apostolicSee) 100 30) elapsed_years))) (and (not (and continuous_good_faith (and (not is_imprescriptible_c199_c1542) (<= (ite (= owner apostolicSee) 100 (ite (= owner dioceseOrEparchy) 50 30)) elapsed_years)))) (and (= sup majorNonSupreme) (and (not (= sup supremeModerator)) (or (= sup supremeModerator) (= sup majorNonSupreme)))))))))\n(check-sat)\n(get-model)\n"
+        "smtlib2": "; CanonLaw.SMTExportV2 Query Q20-SAT: Temporal goods TEMP-01 (30-49 yr diocesan vs. eparchial prescription band) & TEMP-02 (2022 Competentias superior split)\n; Canonical References: CIC cc. 1270, 1308 §§1, 4 (2022 Competentias) vs. CCEO cc. 1019, 1052 §1\n(set-logic ALL)\n(set-option :produce-models true)\n(declare-datatype EcclesiasticalOwnerTier ((apostolicSee) (dioceseOrEparchy) (otherPublicJuridicPerson)))\n(declare-datatype SuperiorLevel ((supremeModerator) (majorNonSupreme) (localSuperior)))\n(declare-const elapsed_years Int)\n(declare-const continuous_good_faith Bool)\n(declare-const is_imprescriptible_c199_c1542 Bool)\n(declare-const owner EcclesiasticalOwnerTier)\n(declare-const sup SuperiorLevel)\n(assert (and (<= 0 elapsed_years) (and (= owner dioceseOrEparchy) (and (and continuous_good_faith (and (not is_imprescriptible_c199_c1542) (<= (ite (= owner apostolicSee) 100 30) elapsed_years))) (and (not (and continuous_good_faith (and (not is_imprescriptible_c199_c1542) (<= (ite (= owner apostolicSee) 100 (ite (= owner dioceseOrEparchy) 50 30)) elapsed_years)))) (and (= sup majorNonSupreme) (and (not (= sup supremeModerator)) (or (= sup supremeModerator) (= sup majorNonSupreme)))))))))\n(check-sat)\n(get-model)\n"
       },
       {
         "id": "Q20-UNSAT",
@@ -15755,11 +15733,11 @@
             "z3_status": "sat",
             "canons": [
               "2023 VELM Art. 1 §1 a) iii",
-              "2021 SST Art. 6 §1 n. 2°",
+              "2021 SST Art. 6 n. 2°",
               "2021 CIC c. 1398 §1 n. 3°",
               "2023 CCEO c. 1453 §5 n. 3°"
             ],
-            "summary": "Clerical CSAM involving an adult with habitual imperfect use of reason triggers 2023 VELM and 2021 CIC c. 1398 §1 n. 3°, yet is EXCLUDED from both DDF reservation under 2021 SST Art. 6 §1 n. 2° (minors < 18 only) and 2023 CCEO c. 1453 §5 n. 3° (requiring total habitual lack of reason).",
+            "summary": "Clerical CSAM involving an adult with habitual imperfect use of reason triggers 2023 VELM and 2021 CIC c. 1398 §1 n. 3°, yet is EXCLUDED from both DDF reservation under 2021 SST Art. 6 n. 2° (minors < 18 only) and 2023 CCEO c. 1453 §5 n. 3° (requiring total habitual lack of reason).",
             "witness": {
               "offense_kind": "csam",
               "victim_kind": "habitualImperfectReason",
@@ -15784,11 +15762,11 @@
             "z3_status": "sat",
             "canons": [
               "2023 VELM Art. 1 §1 a) iii",
-              "2021 SST Art. 6 §1 n. 2°",
+              "2021 SST Art. 6 n. 2°",
               "2021 CIC c. 1398 §1 n. 3°",
               "2023 CCEO c. 1453 §5 n. 3°"
             ],
-            "summary": "Clerical CSAM involving an adult with total habitual lack of reason is covered by 2023 VELM, 2021 CIC c. 1398 §1 n. 3°, AND 2023 CCEO c. 1453 §5 n. 3°, yet STILL falls OUTSIDE DDF reservation under 2021 SST Art. 6 §1 n. 2° (minorum infra aetatem duodeviginti annorum), inverting the sexual-act inclusion order.",
+            "summary": "Clerical CSAM involving an adult with total habitual lack of reason is covered by 2023 VELM, 2021 CIC c. 1398 §1 n. 3°, AND 2023 CCEO c. 1453 §5 n. 3°, yet STILL falls OUTSIDE DDF reservation under 2021 SST Art. 6 n. 2° (minorum infra aetatem duodeviginti annorum), inverting the sexual-act inclusion order.",
             "witness": {
               "offense_kind": "csam",
               "victim_kind": "habitualTotalLackOfReason",
@@ -15813,11 +15791,11 @@
             "z3_status": "sat",
             "canons": [
               "2023 VELM Art. 1 §2 b)",
-              "2021 SST Art. 6 §1 n. 1°",
+              "2021 SST Art. 6 n. 1°",
               "2021 CIC c. 1398 §1 n. 1°",
               "2023 CCEO c. 1453 §5 n. 1°"
             ],
-            "summary": "A clerical sexual delict against an adult suffering situational deprivation of liberty or physical infirmity (retaining unimpaired habitual use of reason) triggers 2023 VELM Art. 1 §2 b) yet falls outside 2021 SST Art. 6 §1 n. 1° and outside the literal mental-capacity prongs of CIC c. 1398 §1 n. 1° and CCEO c. 1453 §5 n. 1°.",
+            "summary": "A clerical sexual delict against an adult suffering situational deprivation of liberty or physical infirmity (retaining unimpaired habitual use of reason) triggers 2023 VELM Art. 1 §2 b) yet falls outside 2021 SST Art. 6 n. 1° and outside the literal mental-capacity prongs of CIC c. 1398 §1 n. 1° and CCEO c. 1453 §5 n. 1°.",
             "witness": {
               "offense_kind": "sexualAct",
               "victim_kind": "vulnerableAdultSituationalOrPhysical",
@@ -15879,9 +15857,9 @@
           "T1_7_sst_csam_adults_excluded_unsat": {
             "z3_status": "unsat",
             "canons": [
-              "2021 SST Art. 6 §1 n. 2°"
+              "2021 SST Art. 6 n. 2°"
             ],
-            "property": "UNSAT: 2021 SST Art. 6 §1 n. 2° never reserves CSAM of any person aged >= 18 to the DDF."
+            "property": "UNSAT: 2021 SST Art. 6 n. 2° never reserves CSAM of any person aged >= 18 to the DDF."
           },
           "T1_8_noncleric_seven_year_pre18_unsat": {
             "z3_status": "unsat",
@@ -20128,7 +20106,7 @@
           "id": "TEMP-02",
           "kind": "SAT_ASYMMETRY",
           "lean_theorem": "temp02_competentias_2022_mass_reduction_superior_split",
-          "title": "Post-2022 Competentias Art. 9 Residual Split: Clerical Religious Mass/Liturgy Reduction (CIC c. 1308 §1 Supreme Moderator Only vs. CCEO c. 1052 §1 Any Major Superior + §6 Anti-Subdelegation)",
+          "title": "Post-2022 Competentias Art. 9 Residual Split: Clerical Religious Mass/Liturgy Reduction (CIC c. 1308 §§1, 4 Supreme Moderator Only vs. CCEO c. 1052 §1 Any Major Superior + §5 Anti-Subdelegation)",
           "witness": {
             "has_just_necessary_cause": true,
             "is_clerical_institute": true,
@@ -21477,7 +21455,7 @@
         "proposalNumber": 29,
         "proposalId": "AP-7.1",
         "tier": "tier7SacramentsTemporal",
-        "targetCanons": "2022 CIC c. 1308 §§1, 4 (aligned with 2022 CCEO c. 1052 §§1, 6)",
+        "targetCanons": "2022 CIC c. 1308 §§1, 4 (aligned with 2022 CCEO c. 1052 §§1, 5)",
         "leanRepairTheorem": "AmendmentDossierV5.proposal29_repairs_competentias_2022_superior_split",
         "smtSatQueryId": "Q20-SAT",
         "smtUnsatQueryId": "Q20-UNSAT"
@@ -24039,12 +24017,12 @@
       "latinTitle": "Recensio Totius Corporis",
       "englishTitle": "Full-Corpus Citation Audit",
       "canonRange": "3,298 Official Canons · CIC 1983 & CCEO 1990",
-      "summary": "Blind full-corpus citation graph and edition-currency audit across all 3,298 official Vatican Latin canons (1,752 CIC + 1,546 CCEO), certifying 8 confirmed unpatched 2015 matrimonial-process statutory drifts (including CCEO c. 1380 → c. 1359 nn. 2–3), 0 unpatched external penal drifts, 38 vatican.va web lags, and Top-15 load-bearing hubs.",
+      "summary": "Blind full-corpus citation graph and edition-currency audit across all 3,298 official Vatican Latin canons (1,752 CIC + 1,546 CCEO), certifying 8 confirmed unpatched 2015 matrimonial-process statutory drifts (including CCEO c. 1380 → c. 1359 nn. 2–3), 0 unpatched external penal drifts, 39 deduplicated vatican.va web lags (38 post-2015/2022 + 1998 CCEO c. 598 §2), and Top-15 load-bearing hubs.",
       "highlights": [
         "3,298-Canon Graph",
         "8 Confirmed 2015 Drifts",
         "CCEO c. 1380 Broken Item",
-        "38 vatican.va Web Lags"
+        "39 vatican.va Web Lags"
       ],
       "lineCount": 791,
       "counts": {
@@ -25313,6 +25291,7 @@
       ],
       "canonNumbers": [
         3,
+        4,
         57,
         127,
         197,
@@ -25414,7 +25393,7 @@
         "unsafeCount": 0,
         "partialCount": 0
       },
-      "moduleDoc": "# Blind Novelty & Edge-Case Stress Tests (`CanonLaw.NoveltyStressTests`)\n\nMachine-checked kernel verification and replay of four blind empirical and\nZ3 5.3.0 stress tests executed in `tools/novelty_stress_hunter.py`\n(`tools/novelty_stress_report.json`) across the promulgated **1983 Latin Code\nof Canon Law** (CIC, incl. 2021 Book VI *Pascite Gregem Dei*), the **1990 Code\nof Canons of the Eastern Churches** (CCEO, incl. 2015 *Mitis et Misericors\nIesus* and 2023 *Vocare Peccatores*), **2021 *Normae de delictis* (SST)**,\n**2023 permanent *Vos Estis Lux Mundi* (VELM)**, and **100 years (`2025–2124`)**\nof the Gregorian liturgical calendar across five Episcopal Conferences:\n\n1. **Stress Test 1 — Complete 4-Instrument \"Vulnerable Adult\" & CSAM Coverage\n   Cube (`2023 VELM` × `2021 SST` × `2021 CIC c. 1398` × `2023 CCEO c. 1453`):**\n   Exhaustively enumerates all `37/60` fragmented `(offense, victim, role)`\n   profiles (`6/15` clerical profiles), proving a **non-linear cross-instrument\n   inclusion inversion** between sexual delicts (`CCEO ⊂ SST = CIC ⊂ VELM`) and\n   CSAM (`SST ⊂ CCEO ⊂ CIC = VELM`, because 2021 SST Art. 6 §1 n. 2° covers\n   `minorum infra aetatem duodeviginti annorum` only), plus the exact Z3-optimized\n   maximum minor age (**age 10 → extinguished at age 17**) for the 7-year\n   pre-majority prescription trap affecting **2023 VELM Art. 6 f) Lay Moderators**.\n2. **Stress Test 2 — Blind Mandatory vs. Facultative Penal Discretion Audit\n   (`36` 2021 CIC Book VI Part II Canons `cc. 1364–1399` × `32` post-2023 CCEO\n   Title XXVII Canons `cc. 1436–1467`):**\n   Certifies that `35/35` (100%) specific delicts in 2021 CIC carry a mandatory\n   primary sanction (only residual equity norm `c. 1399` is purely facultative),\n   while **exactly one (`1/32`)** specific delict in post-2023 CCEO —\n   **`CCEO c. 1440`** (prohibited *communicatio in sacris*, untouched by 2023\n   *Vocare Peccatores*) — remains purely facultative (`puniri potest`) against\n   mandatory **`2021 CIC c. 1381`** (`puniatur`), alongside the **reversed\n   secondary clerical penalty split** on Eucharistic profanation\n   (**`2021 CIC c. 1382 §1`** `puniri potest` vs. **`2023 CCEO c. 1442 §1`**\n   `puniatur`).\n3. **Stress Test 3 — Blind 3,298-Canon Structural Range, Orphan-Paragraph &\n   Tarjan SCC Audit:**\n   Certifies clean zero-defect verification (`0` non-existent references, `0`\n   self-loops, `0` true orphan paragraphs/items after rejecting two Vatican HTML\n   punctuation quirks, `0` cycles of size ≥ 3, and `0` newly undetected range\n   drifts beyond already-cataloged `CCEO c. 1084`), enumerates all `5` exact\n   size-2 Tarjan SCCs across both Codes, and models the new 2021 *Pascite*\n   **`[1358, 1361]`** bidirectional remission-vs-reparation coupling.\n4. **Stress Test 4 — Live Pure Lean 4 100-Year Gregorian Liturgical-Canonical\n   Collision Sweep (`2025–2124`, `36,524` Calendar Days):**\n   Computes Gregorian Easter (`Meeus/Jones/Butcher`) and Sakamoto day-of-week\n   directly inside Lean 4's kernel over all 100 years `2025..2124`, proving\n   exact `36,524` days (secular non-leap year `2100`), **`0` occurrences of\n   Good Friday = March 25** in `2025–2124` (correcting `2039`/`2050` → Easter\n   April 10; 141-year drought `2016 → 2157`), exact `13` `Dec 8` Sunday → `Dec 9`\n   DDW `Prot. n. 51/25` transfers, exact `25` Annunciation Holy Week/Octave\n   leaps (including `3` 15-day Palm Sunday leaps to April 9), exact `7` St.\n   Joseph Holy Week anticipations, unique `2038-04-25` Easter/Corpus Christi/St.\n   John Baptist collision, exact Sacred Heart collisions (`4` Jun 24, `3` Jun 29),\n   and 5-Conference century divergence totals (`5,849` split days).\n\nPure Lean 4 standard library; zero `sorry`, zero `admit`, zero custom axioms,\nzero `native_decide`/`unsafe`/`partial`, zero warnings.",
+      "moduleDoc": "# Blind Novelty & Edge-Case Stress Tests (`CanonLaw.NoveltyStressTests`)\n\nMachine-checked kernel verification and replay of four blind empirical and\nZ3 5.3.0 stress tests executed in `tools/novelty_stress_hunter.py`\n(`tools/novelty_stress_report.json`) across the promulgated **1983 Latin Code\nof Canon Law** (CIC, incl. 2021 Book VI *Pascite Gregem Dei*), the **1990 Code\nof Canons of the Eastern Churches** (CCEO, incl. 2015 *Mitis et Misericors\nIesus* and 2023 *Vocare Peccatores*), **2021 *Normae de delictis* (SST)**,\n**2023 permanent *Vos Estis Lux Mundi* (VELM)**, and **100 years (`2025–2124`)**\nof the Gregorian liturgical calendar across five Episcopal Conferences:\n\n1. **Stress Test 1 — Complete 4-Instrument \"Vulnerable Adult\" & CSAM Coverage\n   Cube (`2023 VELM` × `2021 SST` × `2021 CIC c. 1398` × `2023 CCEO c. 1453`):**\n   Exhaustively enumerates all `37/60` fragmented `(offense, victim, role)`\n   profiles (`6/15` clerical profiles), proving a **non-linear cross-instrument\n   inclusion inversion** between sexual delicts (`CCEO ⊂ SST = CIC ⊂ VELM`) and\n   CSAM (`SST ⊂ CCEO ⊂ CIC = VELM`, because 2021 SST Art. 6 n. 2° covers\n   `minorum infra aetatem duodeviginti annorum` only), plus the exact Z3-optimized\n   maximum minor age (**age 10 → extinguished at age 17**) for the 7-year\n   pre-majority prescription trap affecting **2023 VELM Art. 6 f) Lay Moderators**.\n2. **Stress Test 2 — Blind Mandatory vs. Facultative Penal Discretion Audit\n   (`36` 2021 CIC Book VI Part II Canons `cc. 1364–1399` × `32` post-2023 CCEO\n   Title XXVII Canons `cc. 1436–1467`):**\n   Certifies that `35/35` (100%) specific delicts in 2021 CIC carry a mandatory\n   primary sanction (only residual equity norm `c. 1399` is purely facultative),\n   while **exactly one (`1/32`)** specific delict in post-2023 CCEO —\n   **`CCEO c. 1440`** (prohibited *communicatio in sacris*, untouched by 2023\n   *Vocare Peccatores*) — remains purely facultative (`puniri potest`) against\n   mandatory **`2021 CIC c. 1381`** (`puniatur`), alongside the **reversed\n   secondary clerical penalty split** on Eucharistic profanation\n   (**`2021 CIC c. 1382 §1`** `puniri potest` vs. **`2023 CCEO c. 1442 §1`**\n   `puniatur`).\n3. **Stress Test 3 — Blind 3,298-Canon Structural Range, Orphan-Paragraph &\n   Tarjan SCC Audit:**\n   Certifies clean zero-defect verification (`0` non-existent references, `0`\n   self-loops, `0` true orphan paragraphs/items after rejecting two Vatican HTML\n   punctuation quirks, `0` cycles of size ≥ 3, and `0` newly undetected range\n   drifts beyond already-cataloged `CCEO c. 1084`), enumerates all `5` exact\n   size-2 Tarjan SCCs across both Codes, and models the new 2021 *Pascite*\n   **`[1358, 1361]`** bidirectional remission-vs-reparation coupling.\n4. **Stress Test 4 — Live Pure Lean 4 100-Year Gregorian Liturgical-Canonical\n   Collision Sweep (`2025–2124`, `36,524` Calendar Days):**\n   Computes Gregorian Easter (`Meeus/Jones/Butcher`) and Sakamoto day-of-week\n   directly inside Lean 4's kernel over all 100 years `2025..2124`, proving\n   exact `36,524` days (secular non-leap year `2100`), **`0` occurrences of\n   Good Friday = March 25** in `2025–2124` (correcting `2039`/`2050` → Easter\n   April 10; 141-year drought `2016 → 2157`), exact `13` `Dec 8` Sunday → `Dec 9`\n   DDW `Prot. n. 51/25` transfers, exact `25` Annunciation Holy Week/Octave\n   leaps (including `3` 15-day Palm Sunday leaps to April 9), exact `7` St.\n   Joseph Holy Week anticipations, unique `2038-04-25` Easter/Corpus Christi/St.\n   John Baptist collision, exact Sacred Heart collisions (`4` Jun 24, `3` Jun 29),\n   and 5-Conference century divergence totals (`5,849` split days).\n\nPure Lean 4 standard library; zero `sorry`, zero `admit`, zero custom axioms,\nzero `native_decide`/`unsafe`/`partial`, zero warnings.",
       "sections": [
         "Verbatim Statutory Anchors for Novel Discoveries",
         "Section 1: Stress Test 1 — 4-Instrument \"Vulnerable Adult\" & CSAM Coverage Cube (2023 VELM × 2021 SST × 2021 CIC c. 1398 × 2023 CCEO c. 1453)",
@@ -26066,10 +26045,11 @@
         "unsafeCount": 0,
         "partialCount": 0
       },
-      "moduleDoc": "# Final Books Blind Corpus Audit: Non-Matrimonial Sacraments, Teaching Office & Temporal Goods (`CanonLaw.FinalBooksBlindAudit`)\n\nMachine-checked Lean 4 formalization and Z3 5.3.0 certificate replay for the comparative audit\nacross the remaining unscanned books of both universal Codes (`594` canons total = `362` CIC\n+ `232` CCEO, verified verbatim against `tools/corpus_data/` via\n`tools/sacraments_teaching_temporal_hunter.py` and `tools/sacraments_teaching_temporal_report.json`):\n\n1. **Scan A — Non-Matrimonial Sacraments (`324` canons: `CIC cc. 840–1054` [215] × `CCEO cc. 667–775` [109]):**\n   - Empirical strict-invalidity census (`14/215` CIC vs. `11/109` CCEO).\n   - Verbatim-verified statutory asymmetries (`SAC-01`–`SAC-03`): emergency unbaptized non-parent\n     minister (`CIC c. 861 §2` vs. `CCEO c. 677 §2`), Eastern Orthodox sponsor vs. witness\n     (`CIC c. 874 §2` vs. `CCEO c. 685 §3`), general absolution explicit validity (`CIC c. 962 §1`\n     `valide` vs. `CCEO c. 721 §1` `frui possit`), worldwide habitual confession rector-permission\n     liceity (`CIC c. 967 §2` vs. `CCEO c. 722 §4`) and revocation-notification omission\n     (`CIC c. 974 §3` vs. `CCEO c. 726`), and Holy Orders age/interval/formation splits\n     (`CIC cc. 1031–1035` vs. `CCEO cc. 758–760`, including the 12-year married permanent deacon\n     age band `23..34`).\n   - Strict quarantine of authentic Eastern sacramental traditions (`SAC-04`: priest-only\n     ordinary Baptism `c. 677 §1`, Eastern presbyteral Chrismation *ubique etiam Ecclesiae\n     latinae* `cc. 694–696`, priest-blessed Anointing oil `c. 741` & child Anointing `c. 738`,\n     reserved sins `cc. 727–729`, and personal-law Eucharistic fast `c. 713 §2`).\n   - Universal sacramental validity & seal floors (`SAFE-SAC-01`, `SAFE-SAC-02`).\n\n2. **Scan B — Teaching Office (`159` canons: `CIC Book III cc. 747–833` [87] × `CCEO Title XV cc. 595–666` [72]):**\n   - Proves **`0 / 159` (`0 / 87` CIC + `0 / 72` CCEO)** strict explicit `c. 10` / `c. 1495`\n     invalidating clauses across both Teaching Office divisions.\n   - Certifies the orthogonal two-way theological `mandatum` scope flip (`TEACH-01`: `CIC c. 812`\n     any higher institute / theology vs. `CCEO c. 644` Catholic universities / faith & morals +\n     express revocation), cross-eparchial approval non-portability (`CCEO c. 663 §2` vs.\n     `CIC c. 824 §1`) & non-liturgical Scripture licensing (`CIC c. 825 §1` vs. `CCEO c. 655 §§1, 3`)\n     (`TEACH-02`), deacon homily particular-law gate (`CIC c. 767 §1` vs. `CCEO c. 614 §4`), and\n     a newly detected 27-year-old `vatican.va` edition lag on **`CCEO c. 598 §2`** (1998\n     *Ad Tuendam Fidem* Art. 3 omitted from `cceo_part2_la.html`) (`TEACH-03`).\n   - Universal lay-homily & canonical-degree safety floor (`SAFE-TEACH-01`).\n\n3. **Scan C — Temporal Goods & Ecclesiastical Prescription (`111` canons: `CIC cc. 1254–1310, 197–199` [60] × `CCEO cc. 1007–1054, 1540–1542` [51]):**\n   - Certifies the exact **20-year diocesan vs. eparchial prescription band** (`years ∈ [30, 49]`:\n     `CIC c. 1270` 30 yr vs. `CCEO c. 1019` 50 yr) (`TEMP-01`), the post-2022 *Competentias quasdam\n     decernere* Art. 9 residual religious-superior split (`2022 CIC c. 1308 §1` Supreme Moderator\n     only vs. `2022 CCEO c. 1052 §1` any Major Superior + `§6` anti-subdelegation) (`TEMP-02`),\n     standalone third-party lease & oral-foundation asymmetries (`CIC cc. 1297, 1303, 1306 §1` vs.\n     `CCEO cc. 1041–1042, 1048 §1, 1050`) (`TEMP-03`), deduplicated verification of the 5 already-\n     tracked 2022 *Competentias* Arts. 8–10 web lags, and universal continuous good-faith,\n     7-category imprescriptibility, 100-year Apostolic See, and written foundation-acceptance\n     validity floors (`SAFE-TEMP-01`, `SAFE-TEMP-02`).\n\nEvery theorem is kernel-checked with pure Lean 4 standard library primitives: zero `sorry`,\nzero `admit`, zero custom `axiom`s, and zero `native_decide`.",
+      "moduleDoc": "# Final Books Blind Corpus Audit: Non-Matrimonial Sacraments, Teaching Office & Temporal Goods (`CanonLaw.FinalBooksBlindAudit`)\n\nMachine-checked Lean 4 formalization and Z3 5.3.0 certificate replay for the comparative audit\nacross the remaining unscanned books of both universal Codes (`594` canons total = `362` CIC\n+ `232` CCEO, verified verbatim against `tools/corpus_data/` via\n`tools/sacraments_teaching_temporal_hunter.py` and `tools/sacraments_teaching_temporal_report.json`):\n\n1. **Scan A — Non-Matrimonial Sacraments (`324` canons: `CIC cc. 840–1054` [215] × `CCEO cc. 667–775` [109]):**\n   - Empirical strict-invalidity census (`14/215` CIC vs. `11/109` CCEO).\n   - Verbatim-verified statutory asymmetries (`SAC-01`–`SAC-03`): emergency unbaptized non-parent\n     minister (`CIC c. 861 §2` vs. `CCEO c. 677 §2`), Eastern Orthodox sponsor vs. witness\n     (`CIC c. 874 §2` vs. `CCEO c. 685 §3`), general absolution explicit validity (`CIC c. 962 §1`\n     `valide` vs. `CCEO c. 721 §1` `frui possit`), worldwide habitual confession rector-permission\n     liceity (`CIC c. 967 §2` vs. `CCEO c. 722 §4`) and revocation-notification omission\n     (`CIC c. 974 §3` vs. `CCEO c. 726`), and Holy Orders age/interval/formation splits\n     (`CIC cc. 1031–1035` vs. `CCEO cc. 758–760`, including the 12-year married permanent deacon\n     age band `23..34`).\n   - Strict quarantine of authentic Eastern sacramental traditions (`SAC-04`: priest-only\n     ordinary Baptism `c. 677 §1`, Eastern presbyteral Chrismation *ubique etiam Ecclesiae\n     latinae* `cc. 694–696`, priest-blessed Anointing oil `c. 741` & child Anointing `c. 738`,\n     reserved sins `cc. 727–729`, and personal-law Eucharistic fast `c. 713 §2`).\n   - Universal sacramental validity & seal floors (`SAFE-SAC-01`, `SAFE-SAC-02`).\n\n2. **Scan B — Teaching Office (`159` canons: `CIC Book III cc. 747–833` [87] × `CCEO Title XV cc. 595–666` [72]):**\n   - Proves **`0 / 159` (`0 / 87` CIC + `0 / 72` CCEO)** strict explicit `c. 10` / `c. 1495`\n     invalidating clauses across both Teaching Office divisions.\n   - Certifies the orthogonal two-way theological `mandatum` scope flip (`TEACH-01`: `CIC c. 812`\n     any higher institute / theology vs. `CCEO c. 644` Catholic universities / faith & morals +\n     express revocation), cross-eparchial approval non-portability (`CCEO c. 663 §2` vs.\n     `CIC c. 824 §1`) & non-liturgical Scripture licensing (`CIC c. 825 §1` vs. `CCEO c. 655 §§1, 3`)\n     (`TEACH-02`), deacon homily particular-law gate (`CIC c. 767 §1` vs. `CCEO c. 614 §4`), and\n     a newly detected `vatican.va` edition lag missing since May 1998 on **`CCEO c. 598 §2`**\n     (1998 *Ad Tuendam Fidem* Art. 3 omitted from `cceo_part2_la.html`) (`TEACH-03`).\n   - Universal lay-homily & canonical-degree safety floor (`SAFE-TEACH-01`).\n\n3. **Scan C — Temporal Goods & Ecclesiastical Prescription (`111` canons: `CIC cc. 1254–1310, 197–199` [60] × `CCEO cc. 1007–1054, 1540–1542` [51]):**\n   - Certifies the exact **20-year diocesan vs. eparchial prescription band** (`years ∈ [30, 49]`:\n     `CIC c. 1270` 30 yr vs. `CCEO c. 1019` 50 yr) (`TEMP-01`), the post-2022 *Competentias quasdam\n     decernere* Art. 9 residual religious-superior split (`2022 CIC c. 1308 §§1, 4` Supreme Moderator\n     only vs. `2022 CCEO c. 1052 §1` any Major Superior + `§5` anti-subdelegation) (`TEMP-02`),\n     standalone third-party lease & oral-foundation asymmetries (`CIC cc. 1297, 1303, 1306 §1` vs.\n     `CCEO cc. 1041–1042, 1048 §1, 1050`) (`TEMP-03`), deduplicated verification of the 5 already-\n     tracked 2022 *Competentias* Arts. 8–10 web lags, and universal continuous good-faith,\n     7-category imprescriptibility, 100-year Apostolic See, and written foundation-acceptance\n     validity floors (`SAFE-TEMP-01`, `SAFE-TEMP-02`).\n\nEvery theorem is kernel-checked with pure Lean 4 standard library primitives: zero `sorry`,\nzero `admit`, zero custom `axiom`s, and zero `native_decide`.",
       "sections": [],
       "canonNumbers": [
         3,
+        4,
         10,
         197,
         198,
@@ -26214,7 +26194,7 @@
       "latinTitle": "Emendationes Legislativae V",
       "englishTitle": "Amendment Dossier Tier 7",
       "canonRange": "Proposals #29–#30 (30 Total) · 2022 CIC c. 1308 & CCEO c. 721 · 39 Web Lags",
-      "summary": "Formalizes and proves zero-regression repair theorems for final Tier 7 Sacraments & Temporal Goods Proposals #29–#30 (extending the consolidated JCD dossier to 30 drafts and 39 deduplicated vatican.va web lags): harmonizing the post-2022 Competentias Art. 9 Mass-reduction superior split (CIC c. 1308 §§1, 4 ↔ CCEO c. 1052 §§1, 6) and inserting explicit valide in CCEO c. 721 §1 (matching CIC c. 962 §1 & CCEO c. 1495) while preserving SAC-04 Eastern traditions and all universal safety floors.",
+      "summary": "Formalizes and proves zero-regression repair theorems for final Tier 7 Sacraments & Temporal Goods Proposals #29–#30 (extending the consolidated JCD dossier to 30 drafts and 39 deduplicated vatican.va web lags): harmonizing the post-2022 Competentias Art. 9 Mass-reduction superior split (CIC c. 1308 §§1, 4 ↔ CCEO c. 1052 §§1, 5) and inserting explicit valide in CCEO c. 721 §1 (matching CIC c. 962 §1 & CCEO c. 1495) while preserving SAC-04 Eastern traditions and all universal safety floors.",
       "highlights": [
         "Proposals #29–#30 (30 Total)",
         "39 Deduplicated Web Lags",
@@ -26237,11 +26217,11 @@
         "unsafeCount": 0,
         "partialCount": 0
       },
-      "moduleDoc": "# Legislative Amendment Dossier Expansion: Proposals #29–#30 (`CanonLaw.AmendmentDossierV5`)\n\nKernel-checked formalization of the two final Tier 7 Sacraments and Temporal Goods\nlegislative amendment proposals (`AP-7.1` and `AP-7.2`, extending the consolidated\n28-proposal dossier across `CanonLaw.AmendmentDossier`, `V2`, `V3`, and `V4` to\n**30 total legislative proposals**, paired with **39 deduplicated `vatican.va`\nweb-edition lags** across 19 checkpoints including newly detected `WL-19`\n`CCEO c. 598 §2`) addressing verified defects certified in\n`CanonLaw.FinalBooksBlindAudit`:\n\n- **Proposal #29 (`AP-7.1` — `2022 CIC c. 1308 §§1, 4` aligned with `2022 CCEO c. 1052 §§1, 6`):**\n  Harmonizes **`TEMP-02`**, the post-2022 *Competentias quasdam decernere* Art. 9\n  residual religious-superior Mass-reduction asymmetry where `2022 CIC c. 1308 §1`\n  restricts clerical religious Mass-obligation reductions solely to the *supremus\n  Moderator* while `2022 CCEO c. 1052 §1` empowers any *Superior Maior* (with `§ 6`\n  *omni subdelegatione exclusa*). Extends `CIC c. 1308 §§1, 4` to *Superiori maiori*\n  with an express anti-subdelegation guard while strictly preserving diocesan/eparchial\n  bishop competence, the `ex iusta tantum et necessaria causa` threshold, local-superior\n  exclusion, and `SAFE-TEMP-01/02`.\n- **Proposal #30 (`AP-7.2` — `CCEO c. 721 §1` aligned with `CIC c. 962 §1`):**\n  Harmonizes **`SAC-02`** by inserting the single express `c. 1495` validity term\n  `valide` into `CCEO c. 721 §1` (*ut christifidelis sacramentali absolutione una simul\n  pluribus data valide frui possit*), aligning explicit statutory invalidity of general\n  absolution lacking resolution to confess grave sins individually with `CIC c. 962 §1`\n  (*valide fruatur*), while strictly preserving all quarantined Eastern sacramental\n  traditions (`SAC-04`: priest-only ordinary Baptism, Eastern presbyteral Chrismation,\n  ordinary priestly blessing of the Oil of the Sick, reserved sins, and personal-law\n  Eucharistic fast) and universal floors `SAFE-SAC-01/02`.\n\nEvery theorem uses pure Lean 4 standard library types with zero `sorry`, zero custom\n`axiom`s, and zero `native_decide`.",
+      "moduleDoc": "# Legislative Amendment Dossier Expansion: Proposals #29–#30 (`CanonLaw.AmendmentDossierV5`)\n\nKernel-checked formalization of the two final Tier 7 Sacraments and Temporal Goods\nlegislative amendment proposals (`AP-7.1` and `AP-7.2`, extending the consolidated\n28-proposal dossier across `CanonLaw.AmendmentDossier`, `V2`, `V3`, and `V4` to\n**30 total legislative proposals**, paired with **39 deduplicated `vatican.va`\nweb-edition lags** across 19 checkpoints including newly detected `WL-19`\n`CCEO c. 598 §2`) addressing verified defects certified in\n`CanonLaw.FinalBooksBlindAudit`:\n\n- **Proposal #29 (`AP-7.1` — `2022 CIC c. 1308 §§1, 4` aligned with `2022 CCEO c. 1052 §§1, 5`):**\n  Harmonizes **`TEMP-02`**, the post-2022 *Competentias quasdam decernere* Art. 9\n  residual religious-superior Mass-reduction asymmetry where `2022 CIC c. 1308 §§1, 4`\n  restricts clerical religious Mass-obligation reductions solely to the *supremus\n  Moderator* while `2022 CCEO c. 1052 §1` empowers any *Superior Maior* (with `§ 5`\n  *omni subdelegatione exclusa*). Extends `CIC c. 1308 §§1, 4` to *Superiori maiori*\n  with an express anti-subdelegation guard while strictly preserving diocesan/eparchial\n  bishop competence, the `ex iusta tantum et necessaria causa` threshold, local-superior\n  exclusion, and `SAFE-TEMP-01/02`.\n- **Proposal #30 (`AP-7.2` — `CCEO c. 721 §1` aligned with `CIC c. 962 §1`):**\n  Harmonizes **`SAC-02`** by inserting the single express `c. 1495` validity term\n  `valide` into `CCEO c. 721 §1` (*ut christifidelis sacramentali absolutione una simul\n  pluribus data valide frui possit*), aligning explicit statutory invalidity of general\n  absolution lacking resolution to confess grave sins individually with `CIC c. 962 §1`\n  (*valide fruatur*), while strictly preserving all quarantined Eastern sacramental\n  traditions (`SAC-04`: priest-only ordinary Baptism, Eastern presbyteral Chrismation,\n  ordinary priestly blessing of the Oil of the Sick, reserved sins, and personal-law\n  Eucharistic fast) and universal floors `SAFE-SAC-01/02`.\n\nEvery theorem uses pure Lean 4 standard library types with zero `sorry`, zero custom\n`axiom`s, and zero `native_decide`.",
       "sections": [],
       "canonNumbers": [
         4,
-        6,
+        5,
         198,
         199,
         598,
@@ -26428,7 +26408,7 @@
         1,
         3,
         4,
-        6,
+        5,
         10,
         11,
         12,
@@ -149303,7 +149283,7 @@
       "endLine": 1516,
       "doc": "Renders either the 2023 VELM cross-instrument demo summary or a live\nparameterized evaluation through `VosEstisLuxMundi` and `NoveltyStressTests`.",
       "signature": "def formatVelm : VelmQuery → String\n  | .demo =>\n      let cSexImp",
-      "source": "def formatVelm : VelmQuery → String\n  | .demo =>\n      let cSexImp := NoveltyStressTests.mkLiteralProfile .sexualAct .habitualImperfectReason .cleric\n      let cSexVuln := NoveltyStressTests.mkLiteralProfile .sexualAct .vulnerableAdultSituationalOrPhysical .cleric\n      let cCsamImp := NoveltyStressTests.mkLiteralProfile .csam .habitualImperfectReason .cleric\n      let cCsamTot := NoveltyStressTests.mkLiteralProfile .csam .habitualTotalLackOfReason .cleric\n      let cLayMinor : NoveltyStressTests.FourInstrumentCase :=\n        { offense := .sexualAct\n          victim := .minorUnder18\n          perpetrator := .layModeratorInternationalAssoc\n          victimAgeAtDelict := 8\n          yearsElapsed := 7\n          equalProtectionClauseApplied := false\n          forceOrAbuseOfAuthority := false\n          duranteMunere := true\n          evadesInvestigation := false\n          learnedInSacramentalSeal := false }\n      let cClericMinor : NoveltyStressTests.FourInstrumentCase :=\n        { cLayMinor with perpetrator := .cleric }\n      let fmtVec (label : String) (c : NoveltyStressTests.FourInstrumentCase) : String :=\n        s!\"  {label}:\\n\" ++\n        s!\"      VELM={NoveltyStressTests.velm2023Covered c} | SST={NoveltyStressTests.sst2021Reserved c} | \" ++\n        s!\"CIC c.1398={NoveltyStressTests.cic2021C1398Covered c} | CCEO c.1453={NoveltyStressTests.cceo2023C1453Covered c} \" ++\n        s!\"(agree: {NoveltyStressTests.allFourInstrumentsAgree c})\"\n      let sealStatus :=\n        VosEstisLuxMundi.evaluateVelmReportingDuty .cleric .sacramentalConfessionSeal true true\n      joinLines\n        [ \"2023 Permanent Vos Estis Lux Mundi (VELM) — Cross-Instrument Diagnostic\"\n        , \"=======================================================================\"\n        , s!\"Edition Shift         : 2019 ad experimentum ({VosEstisLuxMundi.velmArticleCount .adExperimentum2019} arts.) -> 2023 permanent ({VosEstisLuxMundi.velmArticleCount .permanent2023} arts.; Art. 10 inserted)\"\n        , s!\"Dicastery Instruction : {VosEstisLuxMundi.dicasteryInstructionDeadlineDays} days (Art. 11 §2)\"\n        , s!\"Sacramental Seal Duty : {formatReportingDuty sealStatus}\"\n        , \"\"\n        , \"1. NON-LINEAR 4-INSTRUMENT COVERAGE INVERSION (VELM × SST × CIC × CCEO):\"\n        , \"   Sexual delicts : CCEO ⊂ SST = CIC ⊂ VELM\"\n        , \"   CSAM delicts   : SST ⊂ CCEO ⊂ CIC = VELM  (SST Art. 6 n. 2° omits ALL adults!)\"\n        , fmtVec \"Cleric sexual delict vs. habitual-imperfect adult\" cSexImp\n        , fmtVec \"Cleric sexual delict vs. situational vulnerable adult\" cSexVuln\n        , fmtVec \"Cleric CSAM vs. habitual-imperfect adult\" cCsamImp\n        , fmtVec \"Cleric CSAM vs. habitual total-lack-of-reason adult\" cCsamTot\n        , \"\"\n        , \"2. 2023 VELM ART. 6 f) LAY-MODERATOR PRE-MAJORITY PRESCRIPTION TRAP:\"\n        , s!\"   Title II Subject (2019 -> 2023) : {VosEstisLuxMundi.isTitleIISubject .adExperimentum2019 .layModeratorInternationalAssoc} -> {VosEstisLuxMundi.isTitleIISubject .permanent2023 .layModeratorInternationalAssoc}\"\n        , s!\"   Competent Dicastery (Art. 7 §1) : {formatVelmDicastery (VosEstisLuxMundi.routeVelmDicastery { subjectRole := .layModeratorInternationalAssoc })}\"\n        , s!\"   Scenario (victim age 8, +7 yrs -> age 15 < 18):\"\n        , s!\"     Lay Moderator (CIC c. 1362 / CCEO c. 1152 7-yr delict clock) : active={NoveltyStressTests.criminalActionActive cLayMinor} (prescribed={VosEstisLuxMundi.layModeratorMinorAbusePrescribed 8 15})\"\n        , s!\"     Cleric (SST Art. 8 §2 20-yr clock from age 18 -> age 38)     : active={NoveltyStressTests.criminalActionActive cClericMinor}\"\n        , \"\"\n        , \"Run parameterized queries, e.g.:\"\n        , \"  lake exe canon-cli velm csam habitual-imperfect cleric\"\n        , \"  lake exe canon-cli velm sexual minor lay-moderator 8 7\"\n        ]\n  | .evaluate offense victim role victimAge elapsedYears isEastern inDiaspora vacantMet conflict inSeal =>\n      let velmRole := velmCliRoleToSubject role\n      let accusedRole := velmCliRoleToAccused role\n      let fourCase : NoveltyStressTests.FourInstrumentCase :=\n        { offense := offense\n          victim := victim\n          perpetrator := accusedRole\n          victimAgeAtDelict := victimAge\n          yearsElapsed := elapsedYears\n          equalProtectionClauseApplied := false\n          forceOrAbuseOfAuthority := false\n          duranteMunere := true\n          evadesInvestigation := decide (offense = .coverUpInterference)\n          learnedInSacramentalSeal := inSeal }\n      let vCov := NoveltyStressTests.velm2023Covered fourCase\n      let sCov := NoveltyStressTests.sst2021Reserved fourCase\n      let lCov := NoveltyStressTests.cic2021C1398Covered fourCase\n      let eCov := NoveltyStressTests.cceo2023C1453Covered fourCase\n      let agree := NoveltyStressTests.allFourInstrumentsAgree fourCase\n      let routingCtx : VosEstisLuxMundi.VelmRoutingContext :=\n        { subjectRole := velmRole\n          isEasternChurch := isEastern || decide (role = .patriarch)\n          isPatriarchalOrMajorArchiepiscopal := isEastern || decide (role = .patriarch)\n          insideOwnChurchTerritory := !inDiaspora\n          metropolitanSeeVacant := vacantMet\n          isDDFReservedDelict := sCov\n          metropolitanHasConflictOfInterest := conflict }\n      let dicastery := VosEstisLuxMundi.routeVelmDicastery routingCtx\n      let investigator := VosEstisLuxMundi.routeVelmInvestigator routingCtx\n      let titleII2023 := VosEstisLuxMundi.isTitleIISubject .permanent2023 velmRole\n      let titleII2019 := VosEstisLuxMundi.isTitleIISubject .adExperimentum2019 velmRole\n      let dicasteryDisplay : String :=\n        if !titleII2023 && !sCov then\n          \"Local Ordinary / Diocesan Forum (Title I non-Art. 6 subject; outside 2021 SST Art. 6 DDF reservation)\"\n        else\n          formatVelmDicastery dicastery\n      let parityNote : String :=\n        if agree then\n          \"UNIFORM (all 4 instruments agree)\"\n        else if offense == .csam && !sCov && (lCov || eCov) then\n          \"FRAGMENTED (CSAM inclusion inversion: 2021 SST Art. 6 n. 2° covers minors < 18 only, omitting adults covered by CIC c. 1398 / VELM)\"\n        else\n          \"FRAGMENTED (cross-statute coverage divergence detected)\"\n      let ddfWithoutMandate :=\n        SpecialLawsAndParticular.ddfCanJudgeAccused (VosEstisLuxMundi.toSSTAccusedRank velmRole) false\n      let actionActive := NoveltyStressTests.criminalActionActive fourCase\n      let clericCompareActive :=\n        NoveltyStressTests.criminalActionActive { fourCase with perpetrator := .cleric }\n      let reportAge := victimAge + elapsedYears\n      let preMajorityTrap :=\n        decide (victim = .minorUnder18) && !actionActive && decide (reportAge < 18)\n      let sealDuty :=\n        VosEstisLuxMundi.evaluateVelmReportingDuty .cleric .sacramentalConfessionSeal true true\n      let extDuty :=\n        VosEstisLuxMundi.evaluateVelmReportingDuty .cleric .externalForum true true\n      let prescDetail : String :=\n        match accusedRole with\n        | .cleric =>\n            match victim with\n            | .minorUnder18 =>\n                s!\"SST Art. 8 §2 (20 yrs from age 18 -> expires at victim age 38; report age = {reportAge}) -> active: {actionActive}\"\n            | _ =>\n                s!\"Cleric delict clock (20 yrs from delict; elapsed = {elapsedYears}) -> active: {actionActive}\"\n        | _ =>\n            let base :=\n              s!\"Non-cleric CIC c. 1362 §1 n. 2° / CCEO c. 1152 §2 n. 2° (7 yrs from delict; elapsed = {elapsedYears}, report age = {reportAge}) -> active: {actionActive}\"\n            if preMajorityTrap then\n              base ++ s!\" [PRE-MAJORITY TRAP: extinguished at age {reportAge} < 18 while identical cleric action remains active={clericCompareActive}!]\"\n            else\n              base ++ s!\" (symmetric cleric baseline active={clericCompareActive})\"\n      joinLines\n        [ \"2023 Permanent Vos Estis Lux Mundi (VELM) — Live Case Evaluation\"\n        , \"================================================================\"\n        , s!\"Offense               : {formatVelmOffense offense}\"\n        , s!\"Victim Class          : {formatVelmVictim victim} (age at delict: {victimAge}, elapsed: {elapsedYears} yrs)\"\n        , s!\"Accused Role          : {formatVelmCliRole role}\"\n        , s!\"Title II Art. 6 Scope : 2023={titleII2023} (2019={titleII2019}) | Clerical Dismissal Eligible: {VosEstisLuxMundi.canImposeClericalDismissal velmRole}\"\n        , \"----------------------------------------------------------------\"\n        , \"COMPETENT AUTHORITY & ROUTING (2023 VELM Arts. 6-13 & SST Art. 1 §2):\"\n        , s!\"  Competent Authority    : {dicasteryDisplay}\"\n        , s!\"  Investigating Authority: {formatVelmInvestigator investigator}\"\n        , s!\"  DDF Judgment w/o Pope  : {if ddfWithoutMandate then \"Permitted (lay/simple cleric)\" else \"BARRED — requires prior Roman Pontiff mandate (SST Art. 1 §2)\"}\"\n        , \"----------------------------------------------------------------\"\n        , \"4-INSTRUMENT STATUTORY COVERAGE VECTOR:\"\n        , s!\"  2023 VELM (Art. 1 §§1-2): {vCov}\"\n        , s!\"  2021 SST  (Art. 6 §1)   : {sCov}\"\n        , s!\"  2021 CIC  (c. 1398)     : {lCov}\"\n        , s!\"  2023 CCEO (c. 1453)     : {eCov}\"\n        , s!\"  Cross-Instrument Parity : {parityNote}\"\n        , \"----------------------------------------------------------------\"\n        , \"PRESCRIPTION & SAFEGUARDS:\"\n        , s!\"  Prescription Status     : {prescDetail}\"\n        , s!\"  Sacramental Seal (c.983): {formatReportingDuty sealDuty}\"\n        , s!\"  External Forum (Art. 3) : {formatReportingDuty extDuty}\"\n        , s!\"  Art. 4 Protections      : Confidentiality breach={VosEstisLuxMundi.velmReportViolatesOfficeConfidentiality} | Silence order permitted={VosEstisLuxMundi.velmSilenceOrderPermittedOnComplainantOrWitness} | Art. 20 civil law preserved\"\n        ]",
+      "source": "def formatVelm : VelmQuery → String\n  | .demo =>\n      let cSexImp := NoveltyStressTests.mkLiteralProfile .sexualAct .habitualImperfectReason .cleric\n      let cSexVuln := NoveltyStressTests.mkLiteralProfile .sexualAct .vulnerableAdultSituationalOrPhysical .cleric\n      let cCsamImp := NoveltyStressTests.mkLiteralProfile .csam .habitualImperfectReason .cleric\n      let cCsamTot := NoveltyStressTests.mkLiteralProfile .csam .habitualTotalLackOfReason .cleric\n      let cLayMinor : NoveltyStressTests.FourInstrumentCase :=\n        { offense := .sexualAct\n          victim := .minorUnder18\n          perpetrator := .layModeratorInternationalAssoc\n          victimAgeAtDelict := 8\n          yearsElapsed := 7\n          equalProtectionClauseApplied := false\n          forceOrAbuseOfAuthority := false\n          duranteMunere := true\n          evadesInvestigation := false\n          learnedInSacramentalSeal := false }\n      let cClericMinor : NoveltyStressTests.FourInstrumentCase :=\n        { cLayMinor with perpetrator := .cleric }\n      let fmtVec (label : String) (c : NoveltyStressTests.FourInstrumentCase) : String :=\n        s!\"  {label}:\\n\" ++\n        s!\"      VELM={NoveltyStressTests.velm2023Covered c} | SST={NoveltyStressTests.sst2021Reserved c} | \" ++\n        s!\"CIC c.1398={NoveltyStressTests.cic2021C1398Covered c} | CCEO c.1453={NoveltyStressTests.cceo2023C1453Covered c} \" ++\n        s!\"(agree: {NoveltyStressTests.allFourInstrumentsAgree c})\"\n      let sealStatus :=\n        VosEstisLuxMundi.evaluateVelmReportingDuty .cleric .sacramentalConfessionSeal true true\n      joinLines\n        [ \"2023 Permanent Vos Estis Lux Mundi (VELM) — Cross-Instrument Diagnostic\"\n        , \"=======================================================================\"\n        , s!\"Edition Shift         : 2019 ad experimentum ({VosEstisLuxMundi.velmArticleCount .adExperimentum2019} arts.) -> 2023 permanent ({VosEstisLuxMundi.velmArticleCount .permanent2023} arts.; Art. 10 inserted)\"\n        , s!\"Dicastery Instruction : {VosEstisLuxMundi.dicasteryInstructionDeadlineDays} days (Art. 11 §2)\"\n        , s!\"Sacramental Seal Duty : {formatReportingDuty sealStatus}\"\n        , \"\"\n        , \"1. NON-LINEAR 4-INSTRUMENT COVERAGE INVERSION (VELM × SST × CIC × CCEO):\"\n        , \"   Sexual delicts : CCEO ⊂ SST = CIC ⊂ VELM\"\n        , \"   CSAM delicts   : SST ⊂ CCEO ⊂ CIC = VELM  (SST Art. 6 n. 2° omits ALL adults!)\"\n        , fmtVec \"Cleric sexual delict vs. habitual-imperfect adult\" cSexImp\n        , fmtVec \"Cleric sexual delict vs. situational vulnerable adult\" cSexVuln\n        , fmtVec \"Cleric CSAM vs. habitual-imperfect adult\" cCsamImp\n        , fmtVec \"Cleric CSAM vs. habitual total-lack-of-reason adult\" cCsamTot\n        , \"\"\n        , \"2. 2023 VELM ART. 6 f) LAY-MODERATOR PRE-MAJORITY PRESCRIPTION TRAP:\"\n        , s!\"   Title II Subject (2019 -> 2023) : {VosEstisLuxMundi.isTitleIISubject .adExperimentum2019 .layModeratorInternationalAssoc} -> {VosEstisLuxMundi.isTitleIISubject .permanent2023 .layModeratorInternationalAssoc}\"\n        , s!\"   Competent Dicastery (Art. 7 §1) : {formatVelmDicastery (VosEstisLuxMundi.routeVelmDicastery { subjectRole := .layModeratorInternationalAssoc })}\"\n        , s!\"   Scenario (victim age 8, +7 yrs -> age 15 < 18):\"\n        , s!\"     Lay Moderator (CIC c. 1362 / CCEO c. 1152 7-yr delict clock) : active={NoveltyStressTests.criminalActionActive cLayMinor} (prescribed={VosEstisLuxMundi.layModeratorMinorAbusePrescribed 8 15})\"\n        , s!\"     Cleric (SST Art. 8 §2 20-yr clock from age 18 -> age 38)     : active={NoveltyStressTests.criminalActionActive cClericMinor}\"\n        , \"\"\n        , \"Run parameterized queries, e.g.:\"\n        , \"  lake exe canon-cli velm csam habitual-imperfect cleric\"\n        , \"  lake exe canon-cli velm sexual minor lay-moderator 8 7\"\n        ]\n  | .evaluate offense victim role victimAge elapsedYears isEastern inDiaspora vacantMet conflict inSeal =>\n      let velmRole := velmCliRoleToSubject role\n      let accusedRole := velmCliRoleToAccused role\n      let fourCase : NoveltyStressTests.FourInstrumentCase :=\n        { offense := offense\n          victim := victim\n          perpetrator := accusedRole\n          victimAgeAtDelict := victimAge\n          yearsElapsed := elapsedYears\n          equalProtectionClauseApplied := false\n          forceOrAbuseOfAuthority := false\n          duranteMunere := true\n          evadesInvestigation := decide (offense = .coverUpInterference)\n          learnedInSacramentalSeal := inSeal }\n      let vCov := NoveltyStressTests.velm2023Covered fourCase\n      let sCov := NoveltyStressTests.sst2021Reserved fourCase\n      let lCov := NoveltyStressTests.cic2021C1398Covered fourCase\n      let eCov := NoveltyStressTests.cceo2023C1453Covered fourCase\n      let agree := NoveltyStressTests.allFourInstrumentsAgree fourCase\n      let routingCtx : VosEstisLuxMundi.VelmRoutingContext :=\n        { subjectRole := velmRole\n          isEasternChurch := isEastern || decide (role = .patriarch)\n          isPatriarchalOrMajorArchiepiscopal := isEastern || decide (role = .patriarch)\n          insideOwnChurchTerritory := !inDiaspora\n          metropolitanSeeVacant := vacantMet\n          isDDFReservedDelict := sCov\n          metropolitanHasConflictOfInterest := conflict }\n      let dicastery := VosEstisLuxMundi.routeVelmDicastery routingCtx\n      let investigator := VosEstisLuxMundi.routeVelmInvestigator routingCtx\n      let titleII2023 := VosEstisLuxMundi.isTitleIISubject .permanent2023 velmRole\n      let titleII2019 := VosEstisLuxMundi.isTitleIISubject .adExperimentum2019 velmRole\n      let dicasteryDisplay : String :=\n        if !titleII2023 && !sCov then\n          \"Local Ordinary / Diocesan Forum (Title I non-Art. 6 subject; outside 2021 SST Art. 6 DDF reservation)\"\n        else\n          formatVelmDicastery dicastery\n      let parityNote : String :=\n        if agree then\n          \"UNIFORM (all 4 instruments agree)\"\n        else if offense == .csam && !sCov && (lCov || eCov) then\n          \"FRAGMENTED (CSAM inclusion inversion: 2021 SST Art. 6 n. 2° covers minors < 18 only, omitting adults covered by CIC c. 1398 / VELM)\"\n        else\n          \"FRAGMENTED (cross-statute coverage divergence detected)\"\n      let ddfWithoutMandate :=\n        SpecialLawsAndParticular.ddfCanJudgeAccused (VosEstisLuxMundi.toSSTAccusedRank velmRole) false\n      let actionActive := NoveltyStressTests.criminalActionActive fourCase\n      let clericCompareActive :=\n        NoveltyStressTests.criminalActionActive { fourCase with perpetrator := .cleric }\n      let reportAge := victimAge + elapsedYears\n      let preMajorityTrap :=\n        decide (victim = .minorUnder18) && !actionActive && decide (reportAge < 18)\n      let sealDuty :=\n        VosEstisLuxMundi.evaluateVelmReportingDuty .cleric .sacramentalConfessionSeal true true\n      let extDuty :=\n        VosEstisLuxMundi.evaluateVelmReportingDuty .cleric .externalForum true true\n      let prescDetail : String :=\n        match accusedRole with\n        | .cleric =>\n            match victim with\n            | .minorUnder18 =>\n                s!\"SST Art. 8 §2 (20 yrs from age 18 -> expires at victim age 38; report age = {reportAge}) -> active: {actionActive}\"\n            | _ =>\n                s!\"Cleric delict clock (20 yrs from delict; elapsed = {elapsedYears}) -> active: {actionActive}\"\n        | _ =>\n            let base :=\n              s!\"Non-cleric CIC c. 1362 §1 n. 2° / CCEO c. 1152 §2 n. 2° (7 yrs from delict; elapsed = {elapsedYears}, report age = {reportAge}) -> active: {actionActive}\"\n            if preMajorityTrap then\n              base ++ s!\" [PRE-MAJORITY TRAP: extinguished at age {reportAge} < 18 while identical cleric action remains active={clericCompareActive}!]\"\n            else\n              base ++ s!\" (symmetric cleric baseline active={clericCompareActive})\"\n      joinLines\n        [ \"2023 Permanent Vos Estis Lux Mundi (VELM) — Live Case Evaluation\"\n        , \"================================================================\"\n        , s!\"Offense               : {formatVelmOffense offense}\"\n        , s!\"Victim Class          : {formatVelmVictim victim} (age at delict: {victimAge}, elapsed: {elapsedYears} yrs)\"\n        , s!\"Accused Role          : {formatVelmCliRole role}\"\n        , s!\"Title II Art. 6 Scope : 2023={titleII2023} (2019={titleII2019}) | Clerical Dismissal Eligible: {VosEstisLuxMundi.canImposeClericalDismissal velmRole}\"\n        , \"----------------------------------------------------------------\"\n        , \"COMPETENT AUTHORITY & ROUTING (2023 VELM Arts. 6-13 & SST Art. 1 §2):\"\n        , s!\"  Competent Authority    : {dicasteryDisplay}\"\n        , s!\"  Investigating Authority: {formatVelmInvestigator investigator}\"\n        , s!\"  DDF Judgment w/o Pope  : {if ddfWithoutMandate then \"Permitted (lay/simple cleric)\" else \"BARRED — requires prior Roman Pontiff mandate (SST Art. 1 §2)\"}\"\n        , \"----------------------------------------------------------------\"\n        , \"4-INSTRUMENT STATUTORY COVERAGE VECTOR:\"\n        , s!\"  2023 VELM (Art. 1 §§1-2): {vCov}\"\n        , s!\"  2021 SST  (Art. 6)      : {sCov}\"\n        , s!\"  2021 CIC  (c. 1398)     : {lCov}\"\n        , s!\"  2023 CCEO (c. 1453)     : {eCov}\"\n        , s!\"  Cross-Instrument Parity : {parityNote}\"\n        , \"----------------------------------------------------------------\"\n        , \"PRESCRIPTION & SAFEGUARDS:\"\n        , s!\"  Prescription Status     : {prescDetail}\"\n        , s!\"  Sacramental Seal (c.983): {formatReportingDuty sealDuty}\"\n        , s!\"  External Forum (Art. 3) : {formatReportingDuty extDuty}\"\n        , s!\"  Art. 4 Protections      : Confidentiality breach={VosEstisLuxMundi.velmReportViolatesOfficeConfidentiality} | Silence order permitted={VosEstisLuxMundi.velmSilenceOrderPermittedOnComplainantOrWitness} | Art. 20 civil law preserved\"\n        ]",
       "canonRefs": [],
       "canonNumbers": []
     },
@@ -151005,7 +150985,7 @@
       "startLine": 519,
       "docStartLine": 516,
       "endLine": 524,
-      "doc": "Coverage under **2021 SST Art. 6 §1** (DDF-reserved *gravior delict* for clerics):\ncovers minors `< 18` and persons who *habitually* have an imperfect use of reason—OMITS\nsituational or physically infirm vulnerable adults who retain unimpaired habitual reason.",
+      "doc": "Coverage under **2021 SST Art. 6** (DDF-reserved *gravior delict* for clerics):\ncovers minors `< 18` and persons who *habitually* have an imperfect use of reason—OMITS\nsituational or physically infirm vulnerable adults who retain unimpaired habitual reason.",
       "signature": "def coveredBySST2021Art6 (actorIsCleric : Bool) (v : VictimVulnerabilityClass) : Bool",
       "source": "def coveredBySST2021Art6 (actorIsCleric : Bool) (v : VictimVulnerabilityClass) : Bool :=\n  if !actorIsCleric then false\n  else\n    match v with\n    | .minorUnder18 | .habitualTotalLackOfReason | .habitualImperfectUseOfReason => true\n    | .situationalOrPhysicalVulnerableAdult | .unimpairedAdult => false",
       "canonRefs": [],
@@ -158718,7 +158698,7 @@
       "kind": "def",
       "rawKind": "def",
       "section": "Section 9: Final Books & 28-Proposal Safety Queries (`Q19`–`Q21`, 42 Total Native Checks)",
-      "subsection": "Q20: Temporal Goods Prescription (`TEMP-01`), Post-2022 *Competentias* Mass Reduction (`TEMP-02`) & `SAFE-TEMP-01` (`CIC cc. 198, 199, 1270, 1308 §1` vs. `CCEO cc. 1019, 1052 §1, 1541, 1542`)",
+      "subsection": "Q20: Temporal Goods Prescription (`TEMP-01`), Post-2022 *Competentias* Mass Reduction (`TEMP-02`) & `SAFE-TEMP-01` (`CIC cc. 198, 199, 1270, 1308 §§1, 4` vs. `CCEO cc. 1019, 1052 §1, 1541, 1542`)",
       "startLine": 1882,
       "docStartLine": 1882,
       "endLine": 1884,
@@ -158729,13 +158709,15 @@
         "c. 198",
         "c. 199",
         "c. 1270",
-        "c. 1308 §1",
+        "c. 1308 §§1",
+        "c. 4",
         "c. 1019",
         "c. 1052 §1",
         "c. 1541",
         "c. 1542"
       ],
       "canonNumbers": [
+        4,
         198,
         199,
         1019,
@@ -158756,7 +158738,7 @@
       "kind": "def",
       "rawKind": "def",
       "section": "Section 9: Final Books & 28-Proposal Safety Queries (`Q19`–`Q21`, 42 Total Native Checks)",
-      "subsection": "Q20: Temporal Goods Prescription (`TEMP-01`), Post-2022 *Competentias* Mass Reduction (`TEMP-02`) & `SAFE-TEMP-01` (`CIC cc. 198, 199, 1270, 1308 §1` vs. `CCEO cc. 1019, 1052 §1, 1541, 1542`)",
+      "subsection": "Q20: Temporal Goods Prescription (`TEMP-01`), Post-2022 *Competentias* Mass Reduction (`TEMP-02`) & `SAFE-TEMP-01` (`CIC cc. 198, 199, 1270, 1308 §§1, 4` vs. `CCEO cc. 1019, 1052 §1, 1541, 1542`)",
       "startLine": 1886,
       "docStartLine": 1886,
       "endLine": 1888,
@@ -158767,13 +158749,15 @@
         "c. 198",
         "c. 199",
         "c. 1270",
-        "c. 1308 §1",
+        "c. 1308 §§1",
+        "c. 4",
         "c. 1019",
         "c. 1052 §1",
         "c. 1541",
         "c. 1542"
       ],
       "canonNumbers": [
+        4,
         198,
         199,
         1019,
@@ -158794,7 +158778,7 @@
       "kind": "def",
       "rawKind": "def",
       "section": "Section 9: Final Books & 28-Proposal Safety Queries (`Q19`–`Q21`, 42 Total Native Checks)",
-      "subsection": "Q20: Temporal Goods Prescription (`TEMP-01`), Post-2022 *Competentias* Mass Reduction (`TEMP-02`) & `SAFE-TEMP-01` (`CIC cc. 198, 199, 1270, 1308 §1` vs. `CCEO cc. 1019, 1052 §1, 1541, 1542`)",
+      "subsection": "Q20: Temporal Goods Prescription (`TEMP-01`), Post-2022 *Competentias* Mass Reduction (`TEMP-02`) & `SAFE-TEMP-01` (`CIC cc. 198, 199, 1270, 1308 §§1, 4` vs. `CCEO cc. 1019, 1052 §1, 1541, 1542`)",
       "startLine": 1893,
       "docStartLine": 1890,
       "endLine": 1894,
@@ -158805,13 +158789,15 @@
         "c. 198",
         "c. 199",
         "c. 1270",
-        "c. 1308 §1",
+        "c. 1308 §§1",
+        "c. 4",
         "c. 1019",
         "c. 1052 §1",
         "c. 1541",
         "c. 1542"
       ],
       "canonNumbers": [
+        4,
         198,
         199,
         1019,
@@ -158832,7 +158818,7 @@
       "kind": "def",
       "rawKind": "def",
       "section": "Section 9: Final Books & 28-Proposal Safety Queries (`Q19`–`Q21`, 42 Total Native Checks)",
-      "subsection": "Q20: Temporal Goods Prescription (`TEMP-01`), Post-2022 *Competentias* Mass Reduction (`TEMP-02`) & `SAFE-TEMP-01` (`CIC cc. 198, 199, 1270, 1308 §1` vs. `CCEO cc. 1019, 1052 §1, 1541, 1542`)",
+      "subsection": "Q20: Temporal Goods Prescription (`TEMP-01`), Post-2022 *Competentias* Mass Reduction (`TEMP-02`) & `SAFE-TEMP-01` (`CIC cc. 198, 199, 1270, 1308 §§1, 4` vs. `CCEO cc. 1019, 1052 §1, 1541, 1542`)",
       "startLine": 1896,
       "docStartLine": 1896,
       "endLine": 1898,
@@ -158843,13 +158829,15 @@
         "c. 198",
         "c. 199",
         "c. 1270",
-        "c. 1308 §1",
+        "c. 1308 §§1",
+        "c. 4",
         "c. 1019",
         "c. 1052 §1",
         "c. 1541",
         "c. 1542"
       ],
       "canonNumbers": [
+        4,
         198,
         199,
         1019,
@@ -158870,7 +158858,7 @@
       "kind": "def",
       "rawKind": "def",
       "section": "Section 9: Final Books & 28-Proposal Safety Queries (`Q19`–`Q21`, 42 Total Native Checks)",
-      "subsection": "Q20: Temporal Goods Prescription (`TEMP-01`), Post-2022 *Competentias* Mass Reduction (`TEMP-02`) & `SAFE-TEMP-01` (`CIC cc. 198, 199, 1270, 1308 §1` vs. `CCEO cc. 1019, 1052 §1, 1541, 1542`)",
+      "subsection": "Q20: Temporal Goods Prescription (`TEMP-01`), Post-2022 *Competentias* Mass Reduction (`TEMP-02`) & `SAFE-TEMP-01` (`CIC cc. 198, 199, 1270, 1308 §§1, 4` vs. `CCEO cc. 1019, 1052 §1, 1541, 1542`)",
       "startLine": 1900,
       "docStartLine": 1900,
       "endLine": 1905,
@@ -158881,13 +158869,15 @@
         "c. 198",
         "c. 199",
         "c. 1270",
-        "c. 1308 §1",
+        "c. 1308 §§1",
+        "c. 4",
         "c. 1019",
         "c. 1052 §1",
         "c. 1541",
         "c. 1542"
       ],
       "canonNumbers": [
+        4,
         198,
         199,
         1019,
@@ -158908,7 +158898,7 @@
       "kind": "def",
       "rawKind": "def",
       "section": "Section 9: Final Books & 28-Proposal Safety Queries (`Q19`–`Q21`, 42 Total Native Checks)",
-      "subsection": "Q20: Temporal Goods Prescription (`TEMP-01`), Post-2022 *Competentias* Mass Reduction (`TEMP-02`) & `SAFE-TEMP-01` (`CIC cc. 198, 199, 1270, 1308 §1` vs. `CCEO cc. 1019, 1052 §1, 1541, 1542`)",
+      "subsection": "Q20: Temporal Goods Prescription (`TEMP-01`), Post-2022 *Competentias* Mass Reduction (`TEMP-02`) & `SAFE-TEMP-01` (`CIC cc. 198, 199, 1270, 1308 §§1, 4` vs. `CCEO cc. 1019, 1052 §1, 1541, 1542`)",
       "startLine": 1907,
       "docStartLine": 1907,
       "endLine": 1912,
@@ -158919,13 +158909,15 @@
         "c. 198",
         "c. 199",
         "c. 1270",
-        "c. 1308 §1",
+        "c. 1308 §§1",
+        "c. 4",
         "c. 1019",
         "c. 1052 §1",
         "c. 1541",
         "c. 1542"
       ],
       "canonNumbers": [
+        4,
         198,
         199,
         1019,
@@ -158946,24 +158938,26 @@
       "kind": "def",
       "rawKind": "def",
       "section": "Section 9: Final Books & 28-Proposal Safety Queries (`Q19`–`Q21`, 42 Total Native Checks)",
-      "subsection": "Q20: Temporal Goods Prescription (`TEMP-01`), Post-2022 *Competentias* Mass Reduction (`TEMP-02`) & `SAFE-TEMP-01` (`CIC cc. 198, 199, 1270, 1308 §1` vs. `CCEO cc. 1019, 1052 §1, 1541, 1542`)",
+      "subsection": "Q20: Temporal Goods Prescription (`TEMP-01`), Post-2022 *Competentias* Mass Reduction (`TEMP-02`) & `SAFE-TEMP-01` (`CIC cc. 198, 199, 1270, 1308 §§1, 4` vs. `CCEO cc. 1019, 1052 §1, 1541, 1542`)",
       "startLine": 1917,
       "docStartLine": 1914,
       "endLine": 1918,
-      "doc": "`TEMP-02`: Under 2022 *Competentias quasdam decernere* Art. 9, `CIC c. 1308 §1` grants\n    Mass-obligation reduction ONLY to the *supremus Moderator*, whereas `CCEO c. 1052 §1`\n    grants it to any *Superior Maior*.",
+      "doc": "`TEMP-02`: Under 2022 *Competentias quasdam decernere* Art. 9, `CIC c. 1308 §§1, 4` grants\n    Mass-obligation reduction ONLY to the *supremus Moderator*, whereas `CCEO c. 1052 §1`\n    grants it to any *Superior Maior*.",
       "signature": "def q20CicSuperiorCanReduceMass : SmtFormulaV2",
       "source": "def q20CicSuperiorCanReduceMass : SmtFormulaV2 :=\n  .eqEnum (.evar \"sup\") (.ctor \"supremeModerator\")",
       "canonRefs": [
         "c. 198",
         "c. 199",
         "c. 1270",
-        "c. 1308 §1",
+        "c. 1308 §§1",
+        "c. 4",
         "c. 1019",
         "c. 1052 §1",
         "c. 1541",
         "c. 1542"
       ],
       "canonNumbers": [
+        4,
         198,
         199,
         1019,
@@ -158984,7 +158978,7 @@
       "kind": "def",
       "rawKind": "def",
       "section": "Section 9: Final Books & 28-Proposal Safety Queries (`Q19`–`Q21`, 42 Total Native Checks)",
-      "subsection": "Q20: Temporal Goods Prescription (`TEMP-01`), Post-2022 *Competentias* Mass Reduction (`TEMP-02`) & `SAFE-TEMP-01` (`CIC cc. 198, 199, 1270, 1308 §1` vs. `CCEO cc. 1019, 1052 §1, 1541, 1542`)",
+      "subsection": "Q20: Temporal Goods Prescription (`TEMP-01`), Post-2022 *Competentias* Mass Reduction (`TEMP-02`) & `SAFE-TEMP-01` (`CIC cc. 198, 199, 1270, 1308 §§1, 4` vs. `CCEO cc. 1019, 1052 §1, 1541, 1542`)",
       "startLine": 1920,
       "docStartLine": 1920,
       "endLine": 1922,
@@ -158995,13 +158989,15 @@
         "c. 198",
         "c. 199",
         "c. 1270",
-        "c. 1308 §1",
+        "c. 1308 §§1",
+        "c. 4",
         "c. 1019",
         "c. 1052 §1",
         "c. 1541",
         "c. 1542"
       ],
       "canonNumbers": [
+        4,
         198,
         199,
         1019,
@@ -159022,24 +159018,26 @@
       "kind": "def",
       "rawKind": "def",
       "section": "Section 9: Final Books & 28-Proposal Safety Queries (`Q19`–`Q21`, 42 Total Native Checks)",
-      "subsection": "Q20: Temporal Goods Prescription (`TEMP-01`), Post-2022 *Competentias* Mass Reduction (`TEMP-02`) & `SAFE-TEMP-01` (`CIC cc. 198, 199, 1270, 1308 §1` vs. `CCEO cc. 1019, 1052 §1, 1541, 1542`)",
+      "subsection": "Q20: Temporal Goods Prescription (`TEMP-01`), Post-2022 *Competentias* Mass Reduction (`TEMP-02`) & `SAFE-TEMP-01` (`CIC cc. 198, 199, 1270, 1308 §§1, 4` vs. `CCEO cc. 1019, 1052 §1, 1541, 1542`)",
       "startLine": 1924,
       "docStartLine": 1924,
       "endLine": 1941,
       "doc": "",
       "signature": "def q20_temporal_prescription_and_competentias_sat : SmtQueryV2",
-      "source": "def q20_temporal_prescription_and_competentias_sat : SmtQueryV2 :=\n  { id := \"Q20-SAT\"\n    title := \"Temporal goods TEMP-01 (30-49 yr diocesan vs. eparchial prescription band) & TEMP-02 (2022 Competentias superior split)\"\n    canons := \"CIC cc. 1270, 1308 §1 (2022 Competentias) vs. CCEO cc. 1019, 1052 §1\"\n    enumDecls := [ecclesiasticalOwnerTierDecl, superiorLevelDecl]\n    intVars := [\"elapsed_years\"]\n    boolVars := [\"continuous_good_faith\", \"is_imprescriptible_c199_c1542\"]\n    enumVars := [(\"owner\", \"EcclesiasticalOwnerTier\"), (\"sup\", \"SuperiorLevel\")]\n    formula := SmtFormulaV2.andAll\n      [ .leInt (.lit 0) (.var \"elapsed_years\")\n      , .eqEnum (.evar \"owner\") (.ctor \"dioceseOrEparchy\")\n      , q20CicPrescribed\n      , .not q20CceoPrescribed\n      , .eqEnum (.evar \"sup\") (.ctor \"majorNonSupreme\")\n      , .not q20CicSuperiorCanReduceMass\n      , q20CceoSuperiorCanReduceMass\n      ]\n    expectedSat := true }",
+      "source": "def q20_temporal_prescription_and_competentias_sat : SmtQueryV2 :=\n  { id := \"Q20-SAT\"\n    title := \"Temporal goods TEMP-01 (30-49 yr diocesan vs. eparchial prescription band) & TEMP-02 (2022 Competentias superior split)\"\n    canons := \"CIC cc. 1270, 1308 §§1, 4 (2022 Competentias) vs. CCEO cc. 1019, 1052 §1\"\n    enumDecls := [ecclesiasticalOwnerTierDecl, superiorLevelDecl]\n    intVars := [\"elapsed_years\"]\n    boolVars := [\"continuous_good_faith\", \"is_imprescriptible_c199_c1542\"]\n    enumVars := [(\"owner\", \"EcclesiasticalOwnerTier\"), (\"sup\", \"SuperiorLevel\")]\n    formula := SmtFormulaV2.andAll\n      [ .leInt (.lit 0) (.var \"elapsed_years\")\n      , .eqEnum (.evar \"owner\") (.ctor \"dioceseOrEparchy\")\n      , q20CicPrescribed\n      , .not q20CceoPrescribed\n      , .eqEnum (.evar \"sup\") (.ctor \"majorNonSupreme\")\n      , .not q20CicSuperiorCanReduceMass\n      , q20CceoSuperiorCanReduceMass\n      ]\n    expectedSat := true }",
       "canonRefs": [
         "c. 198",
         "c. 199",
         "c. 1270",
-        "c. 1308 §1",
+        "c. 1308 §§1",
+        "c. 4",
         "c. 1019",
         "c. 1052 §1",
         "c. 1541",
         "c. 1542"
       ],
       "canonNumbers": [
+        4,
         198,
         199,
         1019,
@@ -159060,7 +159058,7 @@
       "kind": "def",
       "rawKind": "def",
       "section": "Section 9: Final Books & 28-Proposal Safety Queries (`Q19`–`Q21`, 42 Total Native Checks)",
-      "subsection": "Q20: Temporal Goods Prescription (`TEMP-01`), Post-2022 *Competentias* Mass Reduction (`TEMP-02`) & `SAFE-TEMP-01` (`CIC cc. 198, 199, 1270, 1308 §1` vs. `CCEO cc. 1019, 1052 §1, 1541, 1542`)",
+      "subsection": "Q20: Temporal Goods Prescription (`TEMP-01`), Post-2022 *Competentias* Mass Reduction (`TEMP-02`) & `SAFE-TEMP-01` (`CIC cc. 198, 199, 1270, 1308 §§1, 4` vs. `CCEO cc. 1019, 1052 §1, 1541, 1542`)",
       "startLine": 1943,
       "docStartLine": 1943,
       "endLine": 1954,
@@ -159071,13 +159069,15 @@
         "c. 198",
         "c. 199",
         "c. 1270",
-        "c. 1308 §1",
+        "c. 1308 §§1",
+        "c. 4",
         "c. 1019",
         "c. 1052 §1",
         "c. 1541",
         "c. 1542"
       ],
       "canonNumbers": [
+        4,
         198,
         199,
         1019,
@@ -159098,7 +159098,7 @@
       "kind": "def",
       "rawKind": "def",
       "section": "Section 9: Final Books & 28-Proposal Safety Queries (`Q19`–`Q21`, 42 Total Native Checks)",
-      "subsection": "Q20: Temporal Goods Prescription (`TEMP-01`), Post-2022 *Competentias* Mass Reduction (`TEMP-02`) & `SAFE-TEMP-01` (`CIC cc. 198, 199, 1270, 1308 §1` vs. `CCEO cc. 1019, 1052 §1, 1541, 1542`)",
+      "subsection": "Q20: Temporal Goods Prescription (`TEMP-01`), Post-2022 *Competentias* Mass Reduction (`TEMP-02`) & `SAFE-TEMP-01` (`CIC cc. 198, 199, 1270, 1308 §§1, 4` vs. `CCEO cc. 1019, 1052 §1, 1541, 1542`)",
       "startLine": 1956,
       "docStartLine": 1956,
       "endLine": 1959,
@@ -159109,13 +159109,15 @@
         "c. 198",
         "c. 199",
         "c. 1270",
-        "c. 1308 §1",
+        "c. 1308 §§1",
+        "c. 4",
         "c. 1019",
         "c. 1052 §1",
         "c. 1541",
         "c. 1542"
       ],
       "canonNumbers": [
+        4,
         198,
         199,
         1019,
@@ -159136,7 +159138,7 @@
       "kind": "def",
       "rawKind": "def",
       "section": "Section 9: Final Books & 28-Proposal Safety Queries (`Q19`–`Q21`, 42 Total Native Checks)",
-      "subsection": "Q20: Temporal Goods Prescription (`TEMP-01`), Post-2022 *Competentias* Mass Reduction (`TEMP-02`) & `SAFE-TEMP-01` (`CIC cc. 198, 199, 1270, 1308 §1` vs. `CCEO cc. 1019, 1052 §1, 1541, 1542`)",
+      "subsection": "Q20: Temporal Goods Prescription (`TEMP-01`), Post-2022 *Competentias* Mass Reduction (`TEMP-02`) & `SAFE-TEMP-01` (`CIC cc. 198, 199, 1270, 1308 §§1, 4` vs. `CCEO cc. 1019, 1052 §1, 1541, 1542`)",
       "startLine": 1961,
       "docStartLine": 1961,
       "endLine": 1964,
@@ -159147,13 +159149,15 @@
         "c. 198",
         "c. 199",
         "c. 1270",
-        "c. 1308 §1",
+        "c. 1308 §§1",
+        "c. 4",
         "c. 1019",
         "c. 1052 §1",
         "c. 1541",
         "c. 1542"
       ],
       "canonNumbers": [
+        4,
         198,
         199,
         1019,
@@ -159174,7 +159178,7 @@
       "kind": "theorem",
       "rawKind": "theorem",
       "section": "Section 9: Final Books & 28-Proposal Safety Queries (`Q19`–`Q21`, 42 Total Native Checks)",
-      "subsection": "Q20: Temporal Goods Prescription (`TEMP-01`), Post-2022 *Competentias* Mass Reduction (`TEMP-02`) & `SAFE-TEMP-01` (`CIC cc. 198, 199, 1270, 1308 §1` vs. `CCEO cc. 1019, 1052 §1, 1541, 1542`)",
+      "subsection": "Q20: Temporal Goods Prescription (`TEMP-01`), Post-2022 *Competentias* Mass Reduction (`TEMP-02`) & `SAFE-TEMP-01` (`CIC cc. 198, 199, 1270, 1308 §§1, 4` vs. `CCEO cc. 1019, 1052 §1, 1541, 1542`)",
       "startLine": 1966,
       "docStartLine": 1966,
       "endLine": 1969,
@@ -159185,13 +159189,15 @@
         "c. 198",
         "c. 199",
         "c. 1270",
-        "c. 1308 §1",
+        "c. 1308 §§1",
+        "c. 4",
         "c. 1019",
         "c. 1052 §1",
         "c. 1541",
         "c. 1542"
       ],
       "canonNumbers": [
+        4,
         198,
         199,
         1019,
@@ -159212,7 +159218,7 @@
       "kind": "theorem",
       "rawKind": "theorem",
       "section": "Section 9: Final Books & 28-Proposal Safety Queries (`Q19`–`Q21`, 42 Total Native Checks)",
-      "subsection": "Q20: Temporal Goods Prescription (`TEMP-01`), Post-2022 *Competentias* Mass Reduction (`TEMP-02`) & `SAFE-TEMP-01` (`CIC cc. 198, 199, 1270, 1308 §1` vs. `CCEO cc. 1019, 1052 §1, 1541, 1542`)",
+      "subsection": "Q20: Temporal Goods Prescription (`TEMP-01`), Post-2022 *Competentias* Mass Reduction (`TEMP-02`) & `SAFE-TEMP-01` (`CIC cc. 198, 199, 1270, 1308 §§1, 4` vs. `CCEO cc. 1019, 1052 §1, 1541, 1542`)",
       "startLine": 1971,
       "docStartLine": 1971,
       "endLine": 1978,
@@ -159223,13 +159229,15 @@
         "c. 198",
         "c. 199",
         "c. 1270",
-        "c. 1308 §1",
+        "c. 1308 §§1",
+        "c. 4",
         "c. 1019",
         "c. 1052 §1",
         "c. 1541",
         "c. 1542"
       ],
       "canonNumbers": [
+        4,
         198,
         199,
         1019,
@@ -159836,7 +159844,7 @@
       "endLine": 106,
       "doc": "Verbatim primary Vatican texts backing all verified novel findings.",
       "signature": "def stressTestAnchors : List StressTestLatinAnchor",
-      "source": "def stressTestAnchors : List StressTestLatinAnchor :=\n  [ { instrument := \"2023 Permanent Vos Estis Lux Mundi (Mar 25, 2023)\"\n      citation := \"Art. 1 §2 b)\"\n      verbatimText := \"“vulnerable adult” means: any person in a state of infirmity, physical or mental deficiency, or deprivation of personal liberty which, in fact, even occasionally, limits their ability to understand or to want or otherwise resist the offence.\" }\n  , { instrument := \"2023 Permanent Vos Estis Lux Mundi (Mar 25, 2023)\"\n      citation := \"Art. 6 f)\"\n      verbatimText := \"lay faithful who are or who were Moderators of international associations of the faithful recognized or erected by the Apostolic See, for acts committed durante munere.\" }\n  , { instrument := \"2021 SST Normae de delictis (Oct 11, 2021)\"\n      citation := \"Art. 6 §1 nn. 1°-2°\"\n      verbatimText := \"1° delictum contra sextum Decalogi praeceptum cum minore infra aetatem duodeviginti annorum a clerico commissum vel cum eo, qui habitualiter rationis usum imperfectum habet ... 2° comparatio, detentio, exhibitio vel divulgatio, libidinis vel lucri causa, imaginum pornographicarum minorum infra aetatem duodeviginti annorum quovis modo et quolibet instrumento a clerico patrata.\" }\n  , { instrument := \"2021 CIC Book VI (Pascite Gregem Dei)\"\n      citation := \"c. 1398 §1 n. 3° & c. 1362 §1 n. 2°\"\n      verbatimText := \"3° qui contra bonos mores sibi comparat, detinet, exhibet vel divulgat, quovis modo et quolibet instrumento, imagines pornographicas minorum vel personarum quae habitualiter usum imperfectum rationis habent. ... de actione ob delicta de quibus in cann. ... 1398, § 2, quae septennio praescribitur.\" }\n  , { instrument := \"2023 CCEO Vocare Peccatores (Mar 20, 2023)\"\n      citation := \"c. 1453 §5 n. 3° & c. 1152 §2 n. 2°\"\n      verbatimText := \"3° qui contra bonos mores sibi comparat, detinet, exhibet vel divulgat, quovis modo et quolibet instrumento, imagines pornographicas minorum vel personarum quae habitualiter usum rationis carent. ... de actione ob delicta, de quibus in cann. ... 1453 §§ 1-4 et 6-7 ... quae praescriptione exstinguitur septennio.\" }\n  , { instrument := \"2021 CIC Book VI (Pascite Gregem Dei)\"\n      citation := \"c. 1381\"\n      verbatimText := \"Can. 1381 - Reus vetitae communicationis in sacris iusta poena puniatur.\" }\n  , { instrument := \"1990/Post-2023 CCEO Title XXVII\"\n      citation := \"c. 1440\"\n      verbatimText := \"Can. 1440 - Qui normas iuris de communicatione in sacris violat, congrua poena puniri potest.\" }\n  , { instrument := \"2021 CIC Book VI (Pascite Gregem Dei)\"\n      citation := \"c. 1382 §1\"\n      verbatimText := \"Qui species consecratas abicit aut in sacrilegum finem abducit vel retinet, in excommunicationem latae sententiae Sedi Apostolicae reservatam incurrit; clericus praeterea alia poena, non exclusa dimissione e statu clericali, puniri potest.\" }\n  , { instrument := \"2023 CCEO Vocare Peccatores (Art. 12)\"\n      citation := \"c. 1442 §1\"\n      verbatimText := \"Qui Divinam Eucharistiam abiecit aut in sacrilegum finem abduxit vel retinuit, excommunicatione maiore puniatur et, si clericus est, etiam aliis poenis non exclusa depositione.\" }\n  , { instrument := \"2021 CIC Book VI (Pascite Gregem Dei)\"\n      citation := \"c. 1358 §1 & c. 1361 §4\"\n      verbatimText := \"c. 1358 §1: recedenti autem denegari nequit, salvo praescripto can. 1361, § 4. c. 1361 §4: Remissio dari non debet donec, prudenti arbitrio Ordinarii, damnum forte illatum reus reparaverit; qui ad hanc reparationem vel restitutionem urgeri potest per unam ex poenis de quibus in can. 1336, §§ 2-4, quod valet etiam cum illi censura remittitur ad normam can. 1358, § 1.\" }\n  ]",
+      "source": "def stressTestAnchors : List StressTestLatinAnchor :=\n  [ { instrument := \"2023 Permanent Vos Estis Lux Mundi (Mar 25, 2023)\"\n      citation := \"Art. 1 §2 b)\"\n      verbatimText := \"“vulnerable adult” means: any person in a state of infirmity, physical or mental deficiency, or deprivation of personal liberty which, in fact, even occasionally, limits their ability to understand or to want or otherwise resist the offence.\" }\n  , { instrument := \"2023 Permanent Vos Estis Lux Mundi (Mar 25, 2023)\"\n      citation := \"Art. 6 f)\"\n      verbatimText := \"lay faithful who are or who were Moderators of international associations of the faithful recognized or erected by the Apostolic See, for acts committed durante munere.\" }\n  , { instrument := \"2021 SST Normae de delictis (Oct 11, 2021)\"\n      citation := \"Art. 6 nn. 1°-2°\"\n      verbatimText := \"1° delictum contra sextum Decalogi praeceptum cum minore infra aetatem duodeviginti annorum a clerico commissum vel cum eo, qui habitualiter rationis usum imperfectum habet ... 2° comparatio, detentio, exhibitio vel divulgatio, libidinis vel lucri causa, imaginum pornographicarum minorum infra aetatem duodeviginti annorum quovis modo et quolibet instrumento a clerico patrata.\" }\n  , { instrument := \"2021 CIC Book VI (Pascite Gregem Dei)\"\n      citation := \"c. 1398 §1 n. 3° & c. 1362 §1 n. 2°\"\n      verbatimText := \"3° qui contra bonos mores sibi comparat, detinet, exhibet vel divulgat, quovis modo et quolibet instrumento, imagines pornographicas minorum vel personarum quae habitualiter usum imperfectum rationis habent. ... de actione ob delicta de quibus in cann. ... 1398, § 2, quae septennio praescribitur.\" }\n  , { instrument := \"2023 CCEO Vocare Peccatores (Mar 20, 2023)\"\n      citation := \"c. 1453 §5 n. 3° & c. 1152 §2 n. 2°\"\n      verbatimText := \"3° qui contra bonos mores sibi comparat, detinet, exhibet vel divulgat, quovis modo et quolibet instrumento, imagines pornographicas minorum vel personarum quae habitualiter usum rationis carent. ... de actione ob delicta, de quibus in cann. ... 1453 §§ 1-4 et 6-7 ... quae praescriptione exstinguitur septennio.\" }\n  , { instrument := \"2021 CIC Book VI (Pascite Gregem Dei)\"\n      citation := \"c. 1381\"\n      verbatimText := \"Can. 1381 - Reus vetitae communicationis in sacris iusta poena puniatur.\" }\n  , { instrument := \"1990/Post-2023 CCEO Title XXVII\"\n      citation := \"c. 1440\"\n      verbatimText := \"Can. 1440 - Qui normas iuris de communicatione in sacris violat, congrua poena puniri potest.\" }\n  , { instrument := \"2021 CIC Book VI (Pascite Gregem Dei)\"\n      citation := \"c. 1382 §1\"\n      verbatimText := \"Qui species consecratas abicit aut in sacrilegum finem abducit vel retinet, in excommunicationem latae sententiae Sedi Apostolicae reservatam incurrit; clericus praeterea alia poena, non exclusa dimissione e statu clericali, puniri potest.\" }\n  , { instrument := \"2023 CCEO Vocare Peccatores (Art. 12)\"\n      citation := \"c. 1442 §1\"\n      verbatimText := \"Qui Divinam Eucharistiam abiecit aut in sacrilegum finem abduxit vel retinuit, excommunicatione maiore puniatur et, si clericus est, etiam aliis poenis non exclusa depositione.\" }\n  , { instrument := \"2021 CIC Book VI (Pascite Gregem Dei)\"\n      citation := \"c. 1358 §1 & c. 1361 §4\"\n      verbatimText := \"c. 1358 §1: recedenti autem denegari nequit, salvo praescripto can. 1361, § 4. c. 1361 §4: Remissio dari non debet donec, prudenti arbitrio Ordinarii, damnum forte illatum reus reparaverit; qui ad hanc reparationem vel restitutionem urgeri potest per unam ex poenis de quibus in can. 1336, §§ 2-4, quod valet etiam cum illi censura remittitur ad normam can. 1358, § 1.\" }\n  ]",
       "canonRefs": [],
       "canonNumbers": []
     },
@@ -159984,7 +159992,7 @@
       "startLine": 182,
       "docStartLine": 179,
       "endLine": 193,
-      "doc": "2021 SST (*Normae de delictis*, Art. 6 §1 nn. 1°–2°) DDF judicial reservation.\nCrucially: cleric-only, and for CSAM (`n. 2°`) restricted strictly to\n`minorum infra aetatem duodeviginti annorum` (omitting ALL adults!).",
+      "doc": "2021 SST (*Normae de delictis*, Art. 6 nn. 1°–2°) DDF judicial reservation.\nCrucially: cleric-only, and for CSAM (`n. 2°`) restricted strictly to\n`minorum infra aetatem duodeviginti annorum` (omitting ALL adults!).",
       "signature": "def sst2021Reserved (c : FourInstrumentCase) : Bool",
       "source": "def sst2021Reserved (c : FourInstrumentCase) : Bool :=\n  match c.perpetrator with\n  | .cleric =>\n      match c.offense with\n      | .csam =>\n          match c.victim with | .minorUnder18 => true | _ => false\n      | .coverUpInterference => false\n      | .sexualAct | .groomingExhibition =>\n          match c.victim with\n          | .minorUnder18 | .habitualTotalLackOfReason | .habitualImperfectReason => true\n          | _ => false\n  | _ => false",
       "canonRefs": [
@@ -160332,7 +160340,7 @@
       "startLine": 291,
       "docStartLine": 287,
       "endLine": 297,
-      "doc": "Kernel replay of novel Z3 witness `T1_2_csam_habitual_imperfect_four_way_inversion`:\nclerical CSAM involving an adult with habitual imperfect use of reason is covered\nby 2023 VELM Art. 1 §1 a) iii and 2021 CIC c. 1398 §1 n. 3°, yet EXCLUDED from\nboth 2021 SST Art. 6 §1 n. 2° and 2023 CCEO c. 1453 §5 n. 3°.",
+      "doc": "Kernel replay of novel Z3 witness `T1_2_csam_habitual_imperfect_four_way_inversion`:\nclerical CSAM involving an adult with habitual imperfect use of reason is covered\nby 2023 VELM Art. 1 §1 a) iii and 2021 CIC c. 1398 §1 n. 3°, yet EXCLUDED from\nboth 2021 SST Art. 6 n. 2° and 2023 CCEO c. 1453 §5 n. 3°.",
       "signature": "theorem st1_witness_csam_habitual_imperfect_four_way_inversion :\n    let c",
       "source": "theorem st1_witness_csam_habitual_imperfect_four_way_inversion :\n    let c := mkLiteralProfile .csam .habitualImperfectReason .cleric\n    velm2023Covered c = true ∧\n    cic2021C1398Covered c = true ∧\n    sst2021Reserved c = false ∧\n    cceo2023C1453Covered c = false := by\n  decide",
       "canonRefs": [
@@ -160360,7 +160368,7 @@
       "startLine": 303,
       "docStartLine": 299,
       "endLine": 309,
-      "doc": "Kernel replay of novel Z3 witness `T1_3_csam_total_lack_of_reason_sst_exclusion`:\nclerical CSAM involving an adult with total habitual lack of reason is covered by\n2023 VELM, 2021 CIC c. 1398 §1 n. 3°, AND 2023 CCEO c. 1453 §5 n. 3°, yet STILL\nfalls outside DDF reservation under 2021 SST Art. 6 §1 n. 2°.",
+      "doc": "Kernel replay of novel Z3 witness `T1_3_csam_total_lack_of_reason_sst_exclusion`:\nclerical CSAM involving an adult with total habitual lack of reason is covered by\n2023 VELM, 2021 CIC c. 1398 §1 n. 3°, AND 2023 CCEO c. 1453 §5 n. 3°, yet STILL\nfalls outside DDF reservation under 2021 SST Art. 6 n. 2°.",
       "signature": "theorem st1_witness_csam_total_lack_sst_exclusion :\n    let c",
       "source": "theorem st1_witness_csam_total_lack_sst_exclusion :\n    let c := mkLiteralProfile .csam .habitualTotalLackOfReason .cleric\n    velm2023Covered c = true ∧\n    cic2021C1398Covered c = true ∧\n    cceo2023C1453Covered c = true ∧\n    sst2021Reserved c = false := by\n  decide",
       "canonRefs": [
@@ -160526,7 +160534,7 @@
       "startLine": 369,
       "docStartLine": 367,
       "endLine": 383,
-      "doc": "Universal UNSAT theorem (`T1_7`): 2021 SST Art. 6 §1 n. 2° NEVER reserves\nCSAM of any adult (`victim ≠ .minorUnder18`) to the DDF.",
+      "doc": "Universal UNSAT theorem (`T1_7`): 2021 SST Art. 6 n. 2° NEVER reserves\nCSAM of any adult (`victim ≠ .minorUnder18`) to the DDF.",
       "signature": "theorem st1_sst_2021_csam_never_covers_any_adult (c : FourInstrumentCase)\n    (hCsam : c.offense = .csam) (hAdult : c.victim ≠ .minorUnder18) :\n    sst2021Reserved c = false",
       "source": "theorem st1_sst_2021_csam_never_covers_any_adult (c : FourInstrumentCase)\n    (hCsam : c.offense = .csam) (hAdult : c.victim ≠ .minorUnder18) :\n    sst2021Reserved c = false := by\n  unfold sst2021Reserved\n  rw [hCsam]\n  cases hp : c.perpetrator\n  · cases hv : c.victim\n    · exact absurd hv hAdult\n    · rfl\n    · rfl\n    · rfl\n    · rfl\n  · rfl\n  · rfl\n  · rfl",
       "canonRefs": [
@@ -174240,14 +174248,16 @@
       "startLine": 494,
       "docStartLine": 492,
       "endLine": 498,
-      "doc": "Religious superior rank for post-2022 *Competentias quasdam decernere* Art. 9 reduction of\nMass / Divine Liturgy obligations (`2022 CIC c. 1308 §1` vs. `2022 CCEO c. 1052 §1`).",
+      "doc": "Religious superior rank for post-2022 *Competentias quasdam decernere* Art. 9 reduction of\nMass / Divine Liturgy obligations (`2022 CIC c. 1308 §§1, 4` vs. `2022 CCEO c. 1052 §1`).",
       "signature": "inductive ReligiousSuperiorLevel where",
       "source": "inductive ReligiousSuperiorLevel where\n  | supremeModerator\n  | provincialMajorSuperior\n  | localSuperior\n  deriving DecidableEq, Repr",
       "canonRefs": [
-        "c. 1308 §1",
+        "c. 1308 §§1",
+        "c. 4",
         "c. 1052 §1"
       ],
       "canonNumbers": [
+        4,
         1052,
         1308
       ]
@@ -174266,14 +174276,16 @@
       "startLine": 503,
       "docStartLine": 500,
       "endLine": 511,
-      "doc": "Post-2022 *Competentias* Art. 9 Mass/Liturgy reduction competence for clerical institutes:\n`2022 CIC c. 1308 §1` empowers strictly the *supremus Moderator*, whereas `2022 CCEO c. 1052 §1`\nempowers any *Superior Maior* (including provincial superiors).",
+      "doc": "Post-2022 *Competentias* Art. 9 Mass/Liturgy reduction competence for clerical institutes:\n`2022 CIC c. 1308 §§1, 4` empowers strictly the *supremus Moderator*, whereas `2022 CCEO c. 1052 §1`\nempowers any *Superior Maior* (including provincial superiors).",
       "signature": "def competentias2022ClericalReductionAuthorized\n    (code : AuditCode) (level : ReligiousSuperiorLevel) (hasJustNecessaryCause : Bool) : Bool",
       "source": "def competentias2022ClericalReductionAuthorized\n    (code : AuditCode) (level : ReligiousSuperiorLevel) (hasJustNecessaryCause : Bool) : Bool :=\n  if !hasJustNecessaryCause then false\n  else match code, level with\n  | .cic1983,  .supremeModerator => true\n  | .cic1983,  _ => false\n  | .cceo1990, .supremeModerator => true\n  | .cceo1990, .provincialMajorSuperior => true\n  | .cceo1990, .localSuperior => false",
       "canonRefs": [
-        "c. 1308 §1",
+        "c. 1308 §§1",
+        "c. 4",
         "c. 1052 §1"
       ],
       "canonNumbers": [
+        4,
         1052,
         1308
       ]
@@ -174292,14 +174304,16 @@
       "startLine": 516,
       "docStartLine": 513,
       "endLine": 521,
-      "doc": "**Z3 Witness Replay (`TEMP-02`):** Certifies the post-2022 *Competentias* Art. 9 residual\nasymmetry where a provincial Major Superior of a clerical institute may reduce Divine Liturgy\nobligations under `2022 CCEO c. 1052 §1` yet not Mass obligations under `2022 CIC c. 1308 §1`.",
+      "doc": "**Z3 Witness Replay (`TEMP-02`):** Certifies the post-2022 *Competentias* Art. 9 residual\nasymmetry where a provincial Major Superior of a clerical institute may reduce Divine Liturgy\nobligations under `2022 CCEO c. 1052 §1` yet not Mass obligations under `2022 CIC c. 1308 §§1, 4`.",
       "signature": "theorem temp02_competentias_2022_mass_reduction_superior_split :\n    competentias2022ClericalReductionAuthorized .cceo1990 .provincialMajorSuperior true = true ∧\n    competentias2022ClericalReductionAuthorized .cic1983 .provincialMajorSuperior true = false ∧\n    competentias2022ClericalReductionAuthorized .cic1983 .supremeModerator true = true ∧\n    competentias2022ClericalReductionAuthorized .cceo1990 .supremeModerator true = true",
       "source": "theorem temp02_competentias_2022_mass_reduction_superior_split :\n    competentias2022ClericalReductionAuthorized .cceo1990 .provincialMajorSuperior true = true ∧\n    competentias2022ClericalReductionAuthorized .cic1983 .provincialMajorSuperior true = false ∧\n    competentias2022ClericalReductionAuthorized .cic1983 .supremeModerator true = true ∧\n    competentias2022ClericalReductionAuthorized .cceo1990 .supremeModerator true = true := by\n  decide",
       "canonRefs": [
         "c. 1052 §1",
-        "c. 1308 §1"
+        "c. 1308 §§1",
+        "c. 4"
       ],
       "canonNumbers": [
+        4,
         1052,
         1308
       ]
@@ -174700,7 +174714,7 @@
       "endLine": 477,
       "doc": "Tier 7 additions (`AP-7.1` `#29` & `AP-7.2` `#30`) invoking live `AmendmentDossierV5`\n    patched predicates and paired with `Q20` / `Q22` native SMT queries.",
       "signature": "def dossierCertificateLedgerV5Additions : List DossierCertEntry",
-      "source": "def dossierCertificateLedgerV5Additions : List DossierCertEntry :=\n  [ { proposalNumber := 29\n      proposalId := \"AP-7.1\"\n      tier := .tier7SacramentsTemporal\n      targetCanons := \"2022 CIC c. 1308 §§1, 4 (aligned with 2022 CCEO c. 1052 §§1, 6)\"\n      leanRepairTheorem := \"AmendmentDossierV5.proposal29_repairs_competentias_2022_superior_split\"\n      repairWitnessVerified :=\n        AmendmentDossierV5.competentias2022ClericalReductionAuthorizedPatched29\n          .cic1983 .provincialMajorSuperior true\n      smtSatQueryId := \"Q20-SAT\"\n      smtUnsatQueryId := \"Q20-UNSAT\" }\n  , { proposalNumber := 30\n      proposalId := \"AP-7.2\"\n      tier := .tier7SacramentsTemporal\n      targetCanons := \"CCEO c. 721 §1 (aligned with CIC c. 962 §1 & CCEO c. 1495)\"\n      leanRepairTheorem := \"AmendmentDossierV5.proposal30_repairs_general_absolution_valide_omission\"\n      repairWitnessVerified :=\n        AmendmentDossierV5.cceo721GeneralAbsolutionExplicitInvalidPatched30 false\n      smtSatQueryId := \"Q22-SAT\"\n      smtUnsatQueryId := \"Q22-UNSAT\" }\n  ]",
+      "source": "def dossierCertificateLedgerV5Additions : List DossierCertEntry :=\n  [ { proposalNumber := 29\n      proposalId := \"AP-7.1\"\n      tier := .tier7SacramentsTemporal\n      targetCanons := \"2022 CIC c. 1308 §§1, 4 (aligned with 2022 CCEO c. 1052 §§1, 5)\"\n      leanRepairTheorem := \"AmendmentDossierV5.proposal29_repairs_competentias_2022_superior_split\"\n      repairWitnessVerified :=\n        AmendmentDossierV5.competentias2022ClericalReductionAuthorizedPatched29\n          .cic1983 .provincialMajorSuperior true\n      smtSatQueryId := \"Q20-SAT\"\n      smtUnsatQueryId := \"Q20-UNSAT\" }\n  , { proposalNumber := 30\n      proposalId := \"AP-7.2\"\n      tier := .tier7SacramentsTemporal\n      targetCanons := \"CCEO c. 721 §1 (aligned with CIC c. 962 §1 & CCEO c. 1495)\"\n      leanRepairTheorem := \"AmendmentDossierV5.proposal30_repairs_general_absolution_valide_omission\"\n      repairWitnessVerified :=\n        AmendmentDossierV5.cceo721GeneralAbsolutionExplicitInvalidPatched30 false\n      smtSatQueryId := \"Q22-SAT\"\n      smtUnsatQueryId := \"Q22-UNSAT\" }\n  ]",
       "canonRefs": [],
       "canonNumbers": []
     },
@@ -175024,7 +175038,7 @@
       "endLine": 110,
       "doc": "Complete list of the two Tier 7 Sacraments and Temporal Goods legislative amendment\nproposals (`#29–#30`) with verbatim official Vatican Latin *Textus Vigens* and minimal\n*Textus Emendatus Propositus*.",
       "signature": "def proposalsV5 : List AmendmentProposalV5",
-      "source": "def proposalsV5 : List AmendmentProposalV5 :=\n  [ { proposalNumber := 29\n      id := \"AP-7.1\"\n      instrument := .cic\n      citation := \"2022 CIC c. 1308 §§1, 4 (aligned with 2022 CCEO c. 1052 §§1, 6)\"\n      touchedCceoCanons := []\n      textusVigens :=\n        \"Can. 1308 — § 1. Reductio onerum Missarum, ex iusta tantum et necessaria causa facienda, reservatur Episcopo dioecesano et supremo Moderatori instituti vitae consecratae vel societatis vitae apostolicae clericalium. ... § 4. Iisdem facultatibus, de quibus in §§ 2 et 3, gaudet supremus Moderator instituti vitae consecratae vel societatis vitae apostolicae clericalium.\"\n      textusEmendatus :=\n        \"Can. 1308 — § 1. Reductio onerum Missarum, ex iusta tantum et necessaria causa facienda, reservatur Episcopo dioecesano et Superiori maiori instituti vitae consecratae vel societatis vitae apostolicae clericalium, omni subdelegatione exclusa. ... § 4. Iisdem facultatibus, de quibus in §§ 2 et 3, gaudet Superior maior instituti vitae consecratae vel societatis vitae apostolicae clericalium, omni subdelegatione exclusa.\"\n      witnessTheoremCount := 1\n      patchTheoremCount := 2 }\n  , { proposalNumber := 30\n      id := \"AP-7.2\"\n      instrument := .cceo\n      citation := \"CCEO c. 721 §1 (aligned with CIC c. 962 §1 & CCEO c. 1495)\"\n      touchedCceoCanons := [721]\n      textusVigens :=\n        \"Can. 721 - § 1. Ut christifidelis sacramentali absolutione una simul pluribus data frui possit, requiritur non solum, ut sit rite dispositus, sed etiam ut simul sibi proponat singillatim debito tempore confiteri peccata gravia, quae in praesens ita confiteri non potest.\"\n      textusEmendatus :=\n        \"Can. 721 - § 1. Ut christifidelis sacramentali absolutione una simul pluribus data valide frui possit, requiritur non solum, ut sit rite dispositus, sed etiam ut simul sibi proponat singillatim debito tempore confiteri peccata gravia, quae in praesens ita confiteri non potest.\"\n      witnessTheoremCount := 1\n      patchTheoremCount := 2 }\n  ]",
+      "source": "def proposalsV5 : List AmendmentProposalV5 :=\n  [ { proposalNumber := 29\n      id := \"AP-7.1\"\n      instrument := .cic\n      citation := \"2022 CIC c. 1308 §§1, 4 (aligned with 2022 CCEO c. 1052 §§1, 5)\"\n      touchedCceoCanons := []\n      textusVigens :=\n        \"Can. 1308 — § 1. Reductio onerum Missarum, ex iusta tantum et necessaria causa facienda, reservatur Episcopo dioecesano et supremo Moderatori instituti vitae consecratae vel societatis vitae apostolicae clericalium. ... § 4. Iisdem facultatibus, de quibus in §§ 2 et 3, gaudet supremus Moderator instituti vitae consecratae vel societatis vitae apostolicae clericalium.\"\n      textusEmendatus :=\n        \"Can. 1308 — § 1. Reductio onerum Missarum, ex iusta tantum et necessaria causa facienda, reservatur Episcopo dioecesano et Superiori maiori instituti vitae consecratae vel societatis vitae apostolicae clericalium, omni subdelegatione exclusa. ... § 4. Iisdem facultatibus, de quibus in §§ 2 et 3, gaudet Superior maior instituti vitae consecratae vel societatis vitae apostolicae clericalium, omni subdelegatione exclusa.\"\n      witnessTheoremCount := 1\n      patchTheoremCount := 2 }\n  , { proposalNumber := 30\n      id := \"AP-7.2\"\n      instrument := .cceo\n      citation := \"CCEO c. 721 §1 (aligned with CIC c. 962 §1 & CCEO c. 1495)\"\n      touchedCceoCanons := [721]\n      textusVigens :=\n        \"Can. 721 - § 1. Ut christifidelis sacramentali absolutione una simul pluribus data frui possit, requiritur non solum, ut sit rite dispositus, sed etiam ut simul sibi proponat singillatim debito tempore confiteri peccata gravia, quae in praesens ita confiteri non potest.\"\n      textusEmendatus :=\n        \"Can. 721 - § 1. Ut christifidelis sacramentali absolutione una simul pluribus data valide frui possit, requiritur non solum, ut sit rite dispositus, sed etiam ut simul sibi proponat singillatim debito tempore confiteri peccata gravia, quae in praesens ita confiteri non potest.\"\n      witnessTheoremCount := 1\n      patchTheoremCount := 2 }\n  ]",
       "canonRefs": [],
       "canonNumbers": []
     },
@@ -175106,18 +175120,18 @@
       "startLine": 157,
       "docStartLine": 152,
       "endLine": 162,
-      "doc": "Executable patched post-2022 *Competentias* Art. 9 Mass/Liturgy reduction competence\nunder **Proposal #29 (`AP-7.1`)**: aligns `2022 CIC c. 1308 §§1, 4` with `2022 CCEO\nc. 1052 §§1, 6` by empowering any Major Superior (`Superiori maiori`, including provincial\nmajor superiors, *omni subdelegatione exclusa*) of a clerical institute or society, while\nstrictly excluding local superiors and requiring a just and necessary cause.",
+      "doc": "Executable patched post-2022 *Competentias* Art. 9 Mass/Liturgy reduction competence\nunder **Proposal #29 (`AP-7.1`)**: aligns `2022 CIC c. 1308 §§1, 4` with `2022 CCEO\nc. 1052 §§1, 5` by empowering any Major Superior (`Superiori maiori`, including provincial\nmajor superiors, *omni subdelegatione exclusa*) of a clerical institute or society, while\nstrictly excluding local superiors and requiring a just and necessary cause.",
       "signature": "def competentias2022ClericalReductionAuthorizedPatched29\n    (_code : AuditCode) (level : ReligiousSuperiorLevel) (hasJustNecessaryCause : Bool) : Bool",
       "source": "def competentias2022ClericalReductionAuthorizedPatched29\n    (_code : AuditCode) (level : ReligiousSuperiorLevel) (hasJustNecessaryCause : Bool) : Bool :=\n  if !hasJustNecessaryCause then false\n  else match level with\n  | .supremeModerator | .provincialMajorSuperior => true\n  | .localSuperior => false",
       "canonRefs": [
         "c. 1308 §§1",
         "c. 4",
         "c. 1052 §§1",
-        "c. 6"
+        "c. 5"
       ],
       "canonNumbers": [
         4,
-        6,
+        5,
         1052,
         1308
       ]
@@ -179863,7 +179877,7 @@
       "startLine": 4093,
       "docStartLine": 4073,
       "endLine": 4132,
-      "doc": "**Cross-Book Theorem 49 (Four-Track Blind Novelty & Edge-Case Stress-Test Synthesis)**:\nExercises `CanonLaw.NoveltyStressTests` end-to-end across all four empirical and Z3 stress tests:\n1. **Stress Test 1 (Non-Linear 4-Instrument CSAM Inclusion Inversion):** Certifies `37/60`\n   fragmented literal profiles (`6/15` clerical), proves `2021 SST` vs. `2023 CCEO` inclusion\n   inverts across sexual delicts vs. CSAM (`SST Art. 6 §1 n. 2°` never covers any adult for CSAM),\n   confirms sacramental-seal immunity (`Art. 3 §1`), and proves every non-cleric minor-abuse action\n   for `victimAge ≤ 10` expires at `7` years before adulthood (`< 18`);\n2. **Stress Test 2 (Blind 68-Canon Penal Discretion Audit):** Certifies `35/35` (100%) specific\n   delicts in 2021 CIC Book VI carry a mandatory primary sanction (`0` purely facultative), while\n   `CCEO c. 1440` (*communicatio in sacris*, untouched by all 23 articles of *Vocare Peccatores*)\n   is the **sole** surviving purely facultative specific delict (`1/32`) splitting against\n   mandatory `2021 CIC c. 1381`, alongside the reversed secondary clerical add-on split on\n   Eucharistic profanation (`CIC c. 1382 §1` `puniri potest` vs. `2023 CCEO c. 1442 §1` `puniatur`);\n3. **Stress Test 3 (3,298-Canon Zero-Orphan & 5-SCC Audit):** Certifies `0` true orphan\n   paragraphs/items, `0` cycles of size `≥ 3`, exact `5` size-2 Tarjan SCCs (`4` CIC + `1` CCEO),\n   and validity-vs-liceity resolution of the 2021 *Pascite* `[1358, 1361]` bidirectional coupling;\n4. **Stress Test 4 (`36,524`-Day `2025–2124` Calendar Collision Sweep):** Exact `36,524` days\n   (`2100` non-leap), `0` Good Friday = `Mar 25` occurrences (`2039`/`2050` → Easter `Apr 10`),\n   exact `13` `Dec 8` Sunday → `Dec 9` DDW `Prot. n. 51/25` transfers, and strict 5-Conference\n   century ordering (`CCCB < USCCB < CBCEW < DBK < Universal CIC`, `5,849` split days).",
+      "doc": "**Cross-Book Theorem 49 (Four-Track Blind Novelty & Edge-Case Stress-Test Synthesis)**:\nExercises `CanonLaw.NoveltyStressTests` end-to-end across all four empirical and Z3 stress tests:\n1. **Stress Test 1 (Non-Linear 4-Instrument CSAM Inclusion Inversion):** Certifies `37/60`\n   fragmented literal profiles (`6/15` clerical), proves `2021 SST` vs. `2023 CCEO` inclusion\n   inverts across sexual delicts vs. CSAM (`SST Art. 6 n. 2°` never covers any adult for CSAM),\n   confirms sacramental-seal immunity (`Art. 3 §1`), and proves every non-cleric minor-abuse action\n   for `victimAge ≤ 10` expires at `7` years before adulthood (`< 18`);\n2. **Stress Test 2 (Blind 68-Canon Penal Discretion Audit):** Certifies `35/35` (100%) specific\n   delicts in 2021 CIC Book VI carry a mandatory primary sanction (`0` purely facultative), while\n   `CCEO c. 1440` (*communicatio in sacris*, untouched by all 23 articles of *Vocare Peccatores*)\n   is the **sole** surviving purely facultative specific delict (`1/32`) splitting against\n   mandatory `2021 CIC c. 1381`, alongside the reversed secondary clerical add-on split on\n   Eucharistic profanation (`CIC c. 1382 §1` `puniri potest` vs. `2023 CCEO c. 1442 §1` `puniatur`);\n3. **Stress Test 3 (3,298-Canon Zero-Orphan & 5-SCC Audit):** Certifies `0` true orphan\n   paragraphs/items, `0` cycles of size `≥ 3`, exact `5` size-2 Tarjan SCCs (`4` CIC + `1` CCEO),\n   and validity-vs-liceity resolution of the 2021 *Pascite* `[1358, 1361]` bidirectional coupling;\n4. **Stress Test 4 (`36,524`-Day `2025–2124` Calendar Collision Sweep):** Exact `36,524` days\n   (`2100` non-leap), `0` Good Friday = `Mar 25` occurrences (`2039`/`2050` → Easter `Apr 10`),\n   exact `13` `Dec 8` Sunday → `Dec 9` DDW `Prot. n. 51/25` transfers, and strict 5-Conference\n   century ordering (`CCCB < USCCB < CBCEW < DBK < Universal CIC`, `5,849` split days).",
       "signature": "theorem blind_novelty_stress_tests_four_track_suite :\n    (NoveltyStressTests.fragmentedProfiles.length = 37 ∧\n     ((∃ c, NoveltyStressTests.sst2021Reserved c = true ∧ NoveltyStressTests.cceo2023C1453Covered c = false) ∧\n      (∃ c, NoveltyStressTests.cceo2023C1453Covered c = true ∧ NoveltyStressTests.sst2021Reserved c = false)) ∧\n     (∀ c, c.offense = .csam → c.victim ≠ .minorUnder18 → NoveltyStressTests.sst2021Reserved c = false) ∧\n     (∀ c, c.learnedInSacramentalSeal = true → NoveltyStressTests.velm2023Covered c = false)) ∧\n    ((NoveltyStressTests.cicPartIICanons.length + NoveltyStressTests.cceoTitleXXVIICanons.length = 68 ∧\n      NoveltyStressTests.cic2021PenalModality 1381 = some .mandatoryOnly ∧",
       "source": "theorem blind_novelty_stress_tests_four_track_suite :\n    (NoveltyStressTests.fragmentedProfiles.length = 37 ∧\n     ((∃ c, NoveltyStressTests.sst2021Reserved c = true ∧ NoveltyStressTests.cceo2023C1453Covered c = false) ∧\n      (∃ c, NoveltyStressTests.cceo2023C1453Covered c = true ∧ NoveltyStressTests.sst2021Reserved c = false)) ∧\n     (∀ c, c.offense = .csam → c.victim ≠ .minorUnder18 → NoveltyStressTests.sst2021Reserved c = false) ∧\n     (∀ c, c.learnedInSacramentalSeal = true → NoveltyStressTests.velm2023Covered c = false)) ∧\n    ((NoveltyStressTests.cicPartIICanons.length + NoveltyStressTests.cceoTitleXXVIICanons.length = 68 ∧\n      NoveltyStressTests.cic2021PenalModality 1381 = some .mandatoryOnly ∧\n      NoveltyStressTests.cceoPost2023PenalModality 1440 = some .purelyFacultative ∧\n      !(NoveltyStressTests.vocarePeccatores2023Canons.contains 1440) ∧\n      NoveltyStressTests.cic2021PenalModality 1382 = some .mandatoryWithOptionalAddon ∧\n      NoveltyStressTests.cceoPost2023PenalModality 1442 = some .mandatoryOnly)) ∧\n    (NoveltyStressTests.verifiedStructuralAudit.trueOrphanParagraphs = 0 ∧\n     NoveltyStressTests.verifiedStructuralAudit.cyclesOfSizeGe3 = 0 ∧\n     NoveltyStressTests.allCorpusSCCs.length = 5 ∧\n     (∀ w r, (NoveltyStressTests.evalC1358C1361Remission w r).validity = .valid ↔ w = true)) ∧\n    (NoveltyStressTests.centuryTotalDays = 36524 ∧\n     NoveltyStressTests.goodFridayOnMar25Years = [] ∧\n     NoveltyStressTests.dec8SundayYears.length = 13 ∧\n     NoveltyStressTests.certifiedCenturyDivergence.massDaysCccbCanada <\n       NoveltyStressTests.certifiedCenturyDivergence.massDaysUsccb ∧\n     NoveltyStressTests.certifiedCenturyDivergence.massDaysDbkGermany <\n       NoveltyStressTests.certifiedCenturyDivergence.massDaysUniversalCIC) := by\n  have h1 := NoveltyStressTests.st1_exhaustive_fragmentation_counts\n  have h2 := NoveltyStressTests.st2_penal_discretion_exact_counts_68_canons\n  have h2a := NoveltyStressTests.st2_communicatio_in_sacris_mandatory_vs_facultative_split\n  have h2b := NoveltyStressTests.st2_eucharistic_profanation_reversed_clerical_addon_split\n  rcases NoveltyStressTests.st3_structural_3298_audit_zero_orphans_and_five_sccs with\n    ⟨_, hOrph, _, _, _, _, _, hCyc, hScc, _⟩\n  have h4a := NoveltyStressTests.st4_century_2025_2124_exact_36524_days\n  have h4b := NoveltyStressTests.st4_good_friday_never_march_25_in_2025_2124\n  have h4c := NoveltyStressTests.st4_dec8_sunday_ddw2025_years_exact\n  have h4d := NoveltyStressTests.st4_five_conference_century_ordering_and_overlap\n  exact ⟨⟨h1.2.1, NoveltyStressTests.st1_sst_and_cceo_inclusion_inverts_across_offenses,\n          NoveltyStressTests.st1_sst_2021_csam_never_covers_any_adult,\n          NoveltyStressTests.st1_sacramental_seal_never_triggers_velm⟩,\n         ⟨h2.1, h2a.1, h2a.2, h2.2.2.2.2.2.2.2.2.2, h2b.1, h2b.2.1⟩,\n         ⟨hOrph, hCyc, hScc,\n          NoveltyStressTests.st3_c1358_c1361_scc_validity_vs_liceity_resolution⟩,\n         ⟨h4a.1, h4b.1, h4c.2, h4d.1, h4d.2.2.2.1⟩⟩",
       "canonRefs": [
@@ -180134,7 +180148,7 @@
       "startLine": 4596,
       "docStartLine": 4582,
       "endLine": 4642,
-      "doc": "**Cross-Book Theorem 57 (Non-Matrimonial Sacraments, Teaching Office & Temporal Goods 594-Canon Audit + `Q19`–`Q20`)**:\nExercises `CanonLaw.FinalBooksBlindAudit` jointly with `CanonLaw.SMTExportV2` (`Q19`–`Q20`),\ncompleting 100% book-level blind auditing across all 7 CIC Books and all 31 CCEO Titles:\n1. **Exact 594-Canon Empirical Census & Edition Currency:** `324` Non-Matrimonial Sacraments +\n   `159` Teaching Office (`0/159` strict explicit `c. 10`/`c. 1495` invalidity across BOTH Codes!)\n   + `111` Temporal Goods & Prescription = **`594` canons** (`362` CIC + `232` CCEO; `34` strict\n   invalidity), certifying `1` newly discovered 1998 *Ad Tuendam Fidem* web lag (`CCEO c. 598 §2`)\n   and `5` deduplicated 2022 *Competentias* Arts. 8–10 lags;\n2. **Verified Universal Asymmetry Bands & Post-2022 Split:** Exact 12-year married permanent deacon\n   age band (`23 ≤ age ≤ 34`), orthogonal two-way theological `mandatum` scope flip (`CIC c. 812`\n   vs. `CCEO c. 644`), exact 20-year diocesan vs. eparchial prescription band (`30 ≤ y ≤ 49`,\n   `CIC c. 1270` vs. `CCEO c. 1019`), and post-2022 *Competentias* Art. 9 religious-superior\n   Mass-reduction split (`CIC c. 1308 §1` *supremus Moderator* vs. `CCEO c. 1052 §1` *Superior Maior*);\n3. **Universal Sacramental, Teaching & Temporal Safety Floors + `Q19`–`Q20` UNSAT Certificates.**",
+      "doc": "**Cross-Book Theorem 57 (Non-Matrimonial Sacraments, Teaching Office & Temporal Goods 594-Canon Audit + `Q19`–`Q20`)**:\nExercises `CanonLaw.FinalBooksBlindAudit` jointly with `CanonLaw.SMTExportV2` (`Q19`–`Q20`),\ncompleting 100% book-level blind auditing across all 7 CIC Books and all 31 CCEO Titles:\n1. **Exact 594-Canon Empirical Census & Edition Currency:** `324` Non-Matrimonial Sacraments +\n   `159` Teaching Office (`0/159` strict explicit `c. 10`/`c. 1495` invalidity across BOTH Codes!)\n   + `111` Temporal Goods & Prescription = **`594` canons** (`362` CIC + `232` CCEO; `34` strict\n   invalidity), certifying `1` newly discovered 1998 *Ad Tuendam Fidem* web lag (`CCEO c. 598 §2`)\n   and `5` deduplicated 2022 *Competentias* Arts. 8–10 lags;\n2. **Verified Universal Asymmetry Bands & Post-2022 Split:** Exact 12-year married permanent deacon\n   age band (`23 ≤ age ≤ 34`), orthogonal two-way theological `mandatum` scope flip (`CIC c. 812`\n   vs. `CCEO c. 644`), exact 20-year diocesan vs. eparchial prescription band (`30 ≤ y ≤ 49`,\n   `CIC c. 1270` vs. `CCEO c. 1019`), and post-2022 *Competentias* Art. 9 religious-superior\n   Mass-reduction split (`CIC c. 1308 §§1, 4` *supremus Moderator* vs. `CCEO c. 1052 §1` *Superior Maior*);\n3. **Universal Sacramental, Teaching & Temporal Safety Floors + `Q19`–`Q20` UNSAT Certificates.**",
       "signature": "theorem final_books_sacraments_teaching_temporal_audit_suite :\n    ((FinalBooksBlindAudit.finalBooksCensus.foldl (fun acc r => acc + r.totalCanons) 0) = 594 ∧\n     (FinalBooksBlindAudit.finalBooksCensus.foldl (fun acc r => acc + r.strictInvalidityCount) 0) = 34 ∧\n     ((FinalBooksBlindAudit.finalBooksCensus.filter (fun r => r.totalCanons == 87 || r.totalCanons == 72)).foldl\n       (fun acc r => acc + r.strictInvalidityCount) 0) = 0 ∧\n     (FinalBooksBlindAudit.finalBooksEditionCurrency.filter\n       (fun x => x.isLaggingOnVaticanWeb && !x.alreadyTrackedIn38Ledger)).length = 1) ∧\n    ((∀ age : Nat,",
       "source": "theorem final_books_sacraments_teaching_temporal_audit_suite :\n    ((FinalBooksBlindAudit.finalBooksCensus.foldl (fun acc r => acc + r.totalCanons) 0) = 594 ∧\n     (FinalBooksBlindAudit.finalBooksCensus.foldl (fun acc r => acc + r.strictInvalidityCount) 0) = 34 ∧\n     ((FinalBooksBlindAudit.finalBooksCensus.filter (fun r => r.totalCanons == 87 || r.totalCanons == 72)).foldl\n       (fun acc r => acc + r.strictInvalidityCount) 0) = 0 ∧\n     (FinalBooksBlindAudit.finalBooksEditionCurrency.filter\n       (fun x => x.isLaggingOnVaticanWeb && !x.alreadyTrackedIn38Ledger)).length = 1) ∧\n    ((∀ age : Nat,\n        (FinalBooksBlindAudit.cceoMarriedPermDeaconAgeMet age = true ∧\n         FinalBooksBlindAudit.cicMarriedPermDeaconAgeMet age = false) ↔\n          (23 ≤ age ∧ age ≤ 34)) ∧\n     (∀ (isCatholicUniv isTheology touchesFaithOrMorals : Bool),\n        (isTheology = true → touchesFaithOrMorals = true) →\n        (FinalBooksBlindAudit.cic812MandatumRequired isTheology ≠\n          FinalBooksBlindAudit.cceo644MandatumRequired isCatholicUniv touchesFaithOrMorals ↔\n          ((isTheology = true ∧ isCatholicUniv = false) ∨\n           (isTheology = false ∧ isCatholicUniv = true ∧ touchesFaithOrMorals = true)))) ∧\n     (∀ elapsedYears : Nat,\n        (FinalBooksBlindAudit.ecclesiasticalPrescriptionCompleted\n            .cic1983 .dioceseOrEparchyOrChurchSuiIuris true false elapsedYears = true ∧\n         FinalBooksBlindAudit.ecclesiasticalPrescriptionCompleted\n            .cceo1990 .dioceseOrEparchyOrChurchSuiIuris true false elapsedYears = false) ↔\n          (30 ≤ elapsedYears ∧ elapsedYears ≤ 49)) ∧\n     (FinalBooksBlindAudit.competentias2022ClericalReductionAuthorized .cceo1990 .provincialMajorSuperior true = true ∧\n      FinalBooksBlindAudit.competentias2022ClericalReductionAuthorized .cic1983 .provincialMajorSuperior true = false)) ∧\n    ((∀ (isPriest isAccomplice dangerOfDeath hasFaculty : Bool),\n        isAccomplice = true → dangerOfDeath = false →\n        FinalBooksBlindAudit.penanceAbsolutionValid .cic1983 isPriest isAccomplice dangerOfDeath hasFaculty = false ∧\n        FinalBooksBlindAudit.penanceAbsolutionValid .cceo1990 isPriest isAccomplice dangerOfDeath hasFaculty = false) ∧\n     (∀ (code : FinalBooksBlindAudit.AuditCode) (tier : FinalBooksBlindAudit.EcclesiasticalOwnerTier) (elapsedYears : Nat),\n        FinalBooksBlindAudit.ecclesiasticalPrescriptionCompleted code tier false false elapsedYears = false ∧\n        FinalBooksBlindAudit.ecclesiasticalPrescriptionCompleted code tier true true elapsedYears = false) ∧\n     (∀ env : SMTExportV2.SmtEnvV2,\n        SMTExportV2.evalFormulaV2 env SMTExportV2.q19_sacramental_validity_floor_unsat.formula = false ∧\n        SMTExportV2.evalFormulaV2 env SMTExportV2.q20_good_faith_and_imprescriptible_floor_unsat.formula = false)) := by\n  rcases FinalBooksBlindAudit.final_books_census_594_canons_exact with ⟨h594, _, _, h34, _, _, _, _⟩\n  rcases FinalBooksBlindAudit.teaching_office_zero_strict_invalidity_both_codes with ⟨_, _, hTeach0⟩\n  rcases FinalBooksBlindAudit.web_edition_currency_new_1998_lag_and_deduplicated_2022_lags with ⟨hNewLag1, _, _⟩\n  rcases FinalBooksBlindAudit.temp02_competentias_2022_mass_reduction_superior_split with ⟨hCceoMaj, hCicMaj, _, _⟩\n  exact ⟨⟨h594, h34, hTeach0, hNewLag1⟩,\n         ⟨FinalBooksBlindAudit.sac03_universal_married_perm_deacon_12yr_band,\n          FinalBooksBlindAudit.teach01_universal_mandatum_orthogonal_characterization,\n          FinalBooksBlindAudit.temp01_universal_diocesan_eparchial_prescription_20yr_band,\n          ⟨hCceoMaj, hCicMaj⟩⟩,\n         ⟨fun p a d f ha hd => (FinalBooksBlindAudit.safe_sac01_penance_validity_and_seal_floor p a d f).2.1 ha hd,\n          FinalBooksBlindAudit.safe_temp01_good_faith_and_imprescriptible_floor,\n          fun env => ⟨SMTExportV2.q19_unsat_universal env, SMTExportV2.q20_unsat_universal env⟩⟩⟩",
       "canonRefs": [
@@ -180145,10 +180159,12 @@
         "c. 644",
         "c. 1270",
         "c. 1019",
-        "c. 1308 §1",
+        "c. 1308 §§1",
+        "c. 4",
         "c. 1052 §1"
       ],
       "canonNumbers": [
+        4,
         10,
         598,
         644,
@@ -180194,21 +180210,21 @@
       "startLine": 4707,
       "docStartLine": 4693,
       "endLine": 4738,
-      "doc": "**Cross-Book Theorem 59 (Tier 7 Proposals `#29–#30`, 39 Deduplicated Web Lags & Complete 30/30 Certificate Bridge)**:\nExercises `CanonLaw.AmendmentDossierV5` jointly with `CanonLaw.DossierCertificateBridge`:\n1. **Consolidated 30-Proposal & 39-Web-Lag Inventory:** `2` Tier 7 legislative drafts (`AP-7.1`\n   `2022 CIC c. 1308 §§1, 4` aligned with `2022 CCEO c. 1052 §§1, 6`; `AP-7.2` `CCEO c. 721 §1`\n   explicit `valide` aligned with `CIC c. 962 §1`) extend the dossier from `28` → **`30` total\n   proposals**, incorporating `WL-19` (`CCEO c. 598 §2`) for **`39` unique deduplicated `vatican.va`\n   web lags**, with `0` overlap against all `12` preserved Eastern traditions;\n2. **Universal Tier 7 Repairs & Safety-Floor Preservation:** Universally repairs `TEMP-02`\n   (post-2022 *Competentias* Art. 9 provincial Major Superior Mass-reduction split) and `SAC-02`\n   (general absolution explicit `valide` asymmetry) while preserving quarantined Eastern\n   sacramental traditions (`SAC-04`) and `SAFE-SAC-01/02`, `SAFE-TEMP-01/02`;\n3. **Complete 30/30 Proof-Carrying Certificate Bridge:** Exact 7-tier partition (`8 + 5 + 4 + 4 + 4 +\n   3 + 2 = 30`), ordered 1-to-1 bijection with all V1–V5 proposal IDs, `30/30` verified live repair\n   witnesses, and `30/30` valid SAT+UNSAT mappings into `SMTExportV2.allQueriesAll44`.",
+      "doc": "**Cross-Book Theorem 59 (Tier 7 Proposals `#29–#30`, 39 Deduplicated Web Lags & Complete 30/30 Certificate Bridge)**:\nExercises `CanonLaw.AmendmentDossierV5` jointly with `CanonLaw.DossierCertificateBridge`:\n1. **Consolidated 30-Proposal & 39-Web-Lag Inventory:** `2` Tier 7 legislative drafts (`AP-7.1`\n   `2022 CIC c. 1308 §§1, 4` aligned with `2022 CCEO c. 1052 §§1, 5`; `AP-7.2` `CCEO c. 721 §1`\n   explicit `valide` aligned with `CIC c. 962 §1`) extend the dossier from `28` → **`30` total\n   proposals**, incorporating `WL-19` (`CCEO c. 598 §2`) for **`39` unique deduplicated `vatican.va`\n   web lags**, with `0` overlap against all `12` preserved Eastern traditions;\n2. **Universal Tier 7 Repairs & Safety-Floor Preservation:** Universally repairs `TEMP-02`\n   (post-2022 *Competentias* Art. 9 provincial Major Superior Mass-reduction split) and `SAC-02`\n   (general absolution explicit `valide` asymmetry) while preserving quarantined Eastern\n   sacramental traditions (`SAC-04`) and `SAFE-SAC-01/02`, `SAFE-TEMP-01/02`;\n3. **Complete 30/30 Proof-Carrying Certificate Bridge:** Exact 7-tier partition (`8 + 5 + 4 + 4 + 4 +\n   3 + 2 = 30`), ordered 1-to-1 bijection with all V1–V5 proposal IDs, `30/30` verified live repair\n   witnesses, and `30/30` valid SAT+UNSAT mappings into `SMTExportV2.allQueriesAll44`.",
       "signature": "theorem amendment_dossier_v5_and_30_proposal_certificate_bridge_suite :\n    (AmendmentDossierV5.proposalsV5.length = 2 ∧\n     AmendmentDossierV5.priorProposalCount + AmendmentDossierV5.proposalsV5.length = 30 ∧\n     AmendmentDossierV5.deduplicatedWebLagCount = 39 ∧\n     AmendmentDossierV5.preservedEasternTraditionCanons.length = 12) ∧\n    ((∀ (code : FinalBooksBlindAudit.AuditCode) (level : FinalBooksBlindAudit.ReligiousSuperiorLevel)\n        (hasCause : Bool),\n        AmendmentDossierV5.competentias2022ClericalReductionAuthorizedPatched29 .cic1983 level hasCause =",
       "source": "theorem amendment_dossier_v5_and_30_proposal_certificate_bridge_suite :\n    (AmendmentDossierV5.proposalsV5.length = 2 ∧\n     AmendmentDossierV5.priorProposalCount + AmendmentDossierV5.proposalsV5.length = 30 ∧\n     AmendmentDossierV5.deduplicatedWebLagCount = 39 ∧\n     AmendmentDossierV5.preservedEasternTraditionCanons.length = 12) ∧\n    ((∀ (code : FinalBooksBlindAudit.AuditCode) (level : FinalBooksBlindAudit.ReligiousSuperiorLevel)\n        (hasCause : Bool),\n        AmendmentDossierV5.competentias2022ClericalReductionAuthorizedPatched29 .cic1983 level hasCause =\n          AmendmentDossierV5.competentias2022ClericalReductionAuthorizedPatched29 .cceo1990 level hasCause ∧\n        AmendmentDossierV5.competentias2022ClericalReductionAuthorizedPatched29 code .localSuperior hasCause = false) ∧\n     (∀ hasResolution : Bool,\n        AmendmentDossierV5.cceo721GeneralAbsolutionExplicitInvalidPatched30 hasResolution =\n          FinalBooksBlindAudit.cic962GeneralAbsolutionExplicitInvalid hasResolution)) ∧\n    (DossierCertificateBridge.dossierCertificateLedger30.length = 30 ∧\n     (DossierCertificateBridge.dossierCertificateLedger30.map (·.proposalId)) =\n       DossierCertificateBridge.allRegisteredProposalIds30 ∧\n     DossierCertificateBridge.dossierCertificateLedger30.all (fun e =>\n       e.repairWitnessVerified &&\n       DossierCertificateBridge.hasRegisteredSmtQuery44 e.smtSatQueryId true &&\n       DossierCertificateBridge.hasRegisteredSmtQuery44 e.smtUnsatQueryId false) = true) := by\n  rcases AmendmentDossierV5.dossier_v5_exact_inventory with ⟨hLen2, hTot, h30, hWL39, _, _, _⟩\n  rcases AmendmentDossierV5.dossier_v5_zero_overlap_with_preserved_eastern_traditions with ⟨hEast12, _⟩\n  rcases DossierCertificateBridge.all_30_proposals_have_verified_certificate_entries with\n    ⟨hBr30, hIds30, _, _⟩\n  exact ⟨⟨hLen2, hTot.trans h30, hWL39, hEast12⟩,\n         ⟨fun code level hasCause =>\n            let h29 := AmendmentDossierV5.proposal29_universal_mass_reduction_parity_and_safeguards\n              code level hasCause\n            ⟨h29.1, h29.2.2.1⟩,\n          fun hr =>\n            (AmendmentDossierV5.proposal30_universal_general_absolution_parity_and_eastern_preservation hr).1⟩,\n         ⟨hBr30, hIds30, by decide⟩⟩",
       "canonRefs": [
         "c. 1308 §§1",
         "c. 4",
         "c. 1052 §§1",
-        "c. 6",
+        "c. 5",
         "c. 721 §1",
         "c. 962 §1",
         "c. 598 §2"
       ],
       "canonNumbers": [
         4,
-        6,
+        5,
         598,
         721,
         962,
@@ -183341,7 +183357,7 @@
           "qualifiedName": "CanonLaw.Examples.blind_novelty_stress_tests_four_track_suite",
           "startLine": 4093,
           "endLine": 4132,
-          "doc": "**Cross-Book Theorem 49 (Four-Track Blind Novelty & Edge-Case Stress-Test Synthesis)**:\nExercises `CanonLaw.NoveltyStressTests` end-to-end across all four empirical and Z3 stress tests:\n1. **Stress Test 1 (Non-Linear 4-Instrument CSAM Inclusion Inversion):** Certifies `37/60`\n   fragmented literal profiles (`6/15` clerical), proves `2021 SST` vs. `2023 CCEO` inclusion\n   inverts across sexual delicts vs. CSAM (`SST Art. 6 §1 n. 2°` never covers any adult for CSAM),\n   confirms sacramental-seal immunity (`Art. 3 §1`), and proves every non-cleric minor-abuse action\n   for `victimAge ≤ 10` expires at `7` years before adulthood (`< 18`);\n2. **Stress Test 2 (Blind 68-Canon Penal Discretion Audit):** Certifies `35/35` (100%) specific\n   delicts in 2021 CIC Book VI carry a mandatory primary sanction (`0` purely facultative), while\n   `CCEO c. 1440` (*communicatio in sacris*, untouched by all 23 articles of *Vocare Peccatores*)\n   is the **sole** surviving purely facultative specific delict (`1/32`) splitting against\n   mandatory `2021 CIC c. 1381`, alongside the reversed secondary clerical add-on split on\n   Eucharistic profanation (`CIC c. 1382 §1` `puniri potest` vs. `2023 CCEO c. 1442 §1` `puniatur`);\n3. **Stress Test 3 (3,298-Canon Zero-Orphan & 5-SCC Audit):** Certifies `0` true orphan\n   paragraphs/items, `0` cycles of size `≥ 3`, exact `5` size-2 Tarjan SCCs (`4` CIC + `1` CCEO),\n   and validity-vs-liceity resolution of the 2021 *Pascite* `[1358, 1361]` bidirectional coupling;\n4. **Stress Test 4 (`36,524`-Day `2025–2124` Calendar Collision Sweep):** Exact `36,524` days\n   (`2100` non-leap), `0` Good Friday = `Mar 25` occurrences (`2039`/`2050` → Easter `Apr 10`),\n   exact `13` `Dec 8` Sunday → `Dec 9` DDW `Prot. n. 51/25` transfers, and strict 5-Conference\n   century ordering (`CCCB < USCCB < CBCEW < DBK < Universal CIC`, `5,849` split days).",
+          "doc": "**Cross-Book Theorem 49 (Four-Track Blind Novelty & Edge-Case Stress-Test Synthesis)**:\nExercises `CanonLaw.NoveltyStressTests` end-to-end across all four empirical and Z3 stress tests:\n1. **Stress Test 1 (Non-Linear 4-Instrument CSAM Inclusion Inversion):** Certifies `37/60`\n   fragmented literal profiles (`6/15` clerical), proves `2021 SST` vs. `2023 CCEO` inclusion\n   inverts across sexual delicts vs. CSAM (`SST Art. 6 n. 2°` never covers any adult for CSAM),\n   confirms sacramental-seal immunity (`Art. 3 §1`), and proves every non-cleric minor-abuse action\n   for `victimAge ≤ 10` expires at `7` years before adulthood (`< 18`);\n2. **Stress Test 2 (Blind 68-Canon Penal Discretion Audit):** Certifies `35/35` (100%) specific\n   delicts in 2021 CIC Book VI carry a mandatory primary sanction (`0` purely facultative), while\n   `CCEO c. 1440` (*communicatio in sacris*, untouched by all 23 articles of *Vocare Peccatores*)\n   is the **sole** surviving purely facultative specific delict (`1/32`) splitting against\n   mandatory `2021 CIC c. 1381`, alongside the reversed secondary clerical add-on split on\n   Eucharistic profanation (`CIC c. 1382 §1` `puniri potest` vs. `2023 CCEO c. 1442 §1` `puniatur`);\n3. **Stress Test 3 (3,298-Canon Zero-Orphan & 5-SCC Audit):** Certifies `0` true orphan\n   paragraphs/items, `0` cycles of size `≥ 3`, exact `5` size-2 Tarjan SCCs (`4` CIC + `1` CCEO),\n   and validity-vs-liceity resolution of the 2021 *Pascite* `[1358, 1361]` bidirectional coupling;\n4. **Stress Test 4 (`36,524`-Day `2025–2124` Calendar Collision Sweep):** Exact `36,524` days\n   (`2100` non-leap), `0` Good Friday = `Mar 25` occurrences (`2039`/`2050` → Easter `Apr 10`),\n   exact `13` `Dec 8` Sunday → `Dec 9` DDW `Prot. n. 51/25` transfers, and strict 5-Conference\n   century ordering (`CCCB < USCCB < CBCEW < DBK < Universal CIC`, `5,849` split days).",
           "signature": "theorem blind_novelty_stress_tests_four_track_suite :\n    (NoveltyStressTests.fragmentedProfiles.length = 37 ∧\n     ((∃ c, NoveltyStressTests.sst2021Reserved c = true ∧ NoveltyStressTests.cceo2023C1453Covered c = false) ∧\n      (∃ c, NoveltyStressTests.cceo2023C1453Covered c = true ∧ NoveltyStressTests.sst2021Reserved c = false)) ∧\n     (∀ c, c.offense = .csam → c.victim ≠ .minorUnder18 → NoveltyStressTests.sst2021Reserved c = false) ∧\n     (∀ c, c.learnedInSacramentalSeal = true → NoveltyStressTests.velm2023Covered c = false)) ∧\n    ((NoveltyStressTests.cicPartIICanons.length + NoveltyStressTests.cceoTitleXXVIICanons.length = 68 ∧\n      NoveltyStressTests.cic2021PenalModality 1381 = some .mandatoryOnly ∧",
           "source": "theorem blind_novelty_stress_tests_four_track_suite :\n    (NoveltyStressTests.fragmentedProfiles.length = 37 ∧\n     ((∃ c, NoveltyStressTests.sst2021Reserved c = true ∧ NoveltyStressTests.cceo2023C1453Covered c = false) ∧\n      (∃ c, NoveltyStressTests.cceo2023C1453Covered c = true ∧ NoveltyStressTests.sst2021Reserved c = false)) ∧\n     (∀ c, c.offense = .csam → c.victim ≠ .minorUnder18 → NoveltyStressTests.sst2021Reserved c = false) ∧\n     (∀ c, c.learnedInSacramentalSeal = true → NoveltyStressTests.velm2023Covered c = false)) ∧\n    ((NoveltyStressTests.cicPartIICanons.length + NoveltyStressTests.cceoTitleXXVIICanons.length = 68 ∧\n      NoveltyStressTests.cic2021PenalModality 1381 = some .mandatoryOnly ∧\n      NoveltyStressTests.cceoPost2023PenalModality 1440 = some .purelyFacultative ∧\n      !(NoveltyStressTests.vocarePeccatores2023Canons.contains 1440) ∧\n      NoveltyStressTests.cic2021PenalModality 1382 = some .mandatoryWithOptionalAddon ∧\n      NoveltyStressTests.cceoPost2023PenalModality 1442 = some .mandatoryOnly)) ∧\n    (NoveltyStressTests.verifiedStructuralAudit.trueOrphanParagraphs = 0 ∧\n     NoveltyStressTests.verifiedStructuralAudit.cyclesOfSizeGe3 = 0 ∧\n     NoveltyStressTests.allCorpusSCCs.length = 5 ∧\n     (∀ w r, (NoveltyStressTests.evalC1358C1361Remission w r).validity = .valid ↔ w = true)) ∧\n    (NoveltyStressTests.centuryTotalDays = 36524 ∧\n     NoveltyStressTests.goodFridayOnMar25Years = [] ∧\n     NoveltyStressTests.dec8SundayYears.length = 13 ∧\n     NoveltyStressTests.certifiedCenturyDivergence.massDaysCccbCanada <\n       NoveltyStressTests.certifiedCenturyDivergence.massDaysUsccb ∧\n     NoveltyStressTests.certifiedCenturyDivergence.massDaysDbkGermany <\n       NoveltyStressTests.certifiedCenturyDivergence.massDaysUniversalCIC) := by\n  have h1 := NoveltyStressTests.st1_exhaustive_fragmentation_counts\n  have h2 := NoveltyStressTests.st2_penal_discretion_exact_counts_68_canons\n  have h2a := NoveltyStressTests.st2_communicatio_in_sacris_mandatory_vs_facultative_split\n  have h2b := NoveltyStressTests.st2_eucharistic_profanation_reversed_clerical_addon_split\n  rcases NoveltyStressTests.st3_structural_3298_audit_zero_orphans_and_five_sccs with\n    ⟨_, hOrph, _, _, _, _, _, hCyc, hScc, _⟩\n  have h4a := NoveltyStressTests.st4_century_2025_2124_exact_36524_days\n  have h4b := NoveltyStressTests.st4_good_friday_never_march_25_in_2025_2124\n  have h4c := NoveltyStressTests.st4_dec8_sunday_ddw2025_years_exact\n  have h4d := NoveltyStressTests.st4_five_conference_century_ordering_and_overlap\n  exact ⟨⟨h1.2.1, NoveltyStressTests.st1_sst_and_cceo_inclusion_inverts_across_offenses,\n          NoveltyStressTests.st1_sst_2021_csam_never_covers_any_adult,\n          NoveltyStressTests.st1_sacramental_seal_never_triggers_velm⟩,\n         ⟨h2.1, h2a.1, h2a.2, h2.2.2.2.2.2.2.2.2.2, h2b.1, h2b.2.1⟩,\n         ⟨hOrph, hCyc, hScc,\n          NoveltyStressTests.st3_c1358_c1361_scc_validity_vs_liceity_resolution⟩,\n         ⟨h4a.1, h4b.1, h4c.2, h4d.1, h4d.2.2.2.1⟩⟩",
           "canonRefs": [
@@ -183706,10 +183722,12 @@
         "c. 644",
         "c. 1270",
         "c. 1019",
-        "c. 1308 §1",
+        "c. 1308 §§1",
+        "c. 4",
         "c. 1052 §1"
       ],
       "canonNumbers": [
+        4,
         10,
         598,
         644,
@@ -183731,7 +183749,7 @@
           "qualifiedName": "CanonLaw.Examples.final_books_sacraments_teaching_temporal_audit_suite",
           "startLine": 4596,
           "endLine": 4642,
-          "doc": "**Cross-Book Theorem 57 (Non-Matrimonial Sacraments, Teaching Office & Temporal Goods 594-Canon Audit + `Q19`–`Q20`)**:\nExercises `CanonLaw.FinalBooksBlindAudit` jointly with `CanonLaw.SMTExportV2` (`Q19`–`Q20`),\ncompleting 100% book-level blind auditing across all 7 CIC Books and all 31 CCEO Titles:\n1. **Exact 594-Canon Empirical Census & Edition Currency:** `324` Non-Matrimonial Sacraments +\n   `159` Teaching Office (`0/159` strict explicit `c. 10`/`c. 1495` invalidity across BOTH Codes!)\n   + `111` Temporal Goods & Prescription = **`594` canons** (`362` CIC + `232` CCEO; `34` strict\n   invalidity), certifying `1` newly discovered 1998 *Ad Tuendam Fidem* web lag (`CCEO c. 598 §2`)\n   and `5` deduplicated 2022 *Competentias* Arts. 8–10 lags;\n2. **Verified Universal Asymmetry Bands & Post-2022 Split:** Exact 12-year married permanent deacon\n   age band (`23 ≤ age ≤ 34`), orthogonal two-way theological `mandatum` scope flip (`CIC c. 812`\n   vs. `CCEO c. 644`), exact 20-year diocesan vs. eparchial prescription band (`30 ≤ y ≤ 49`,\n   `CIC c. 1270` vs. `CCEO c. 1019`), and post-2022 *Competentias* Art. 9 religious-superior\n   Mass-reduction split (`CIC c. 1308 §1` *supremus Moderator* vs. `CCEO c. 1052 §1` *Superior Maior*);\n3. **Universal Sacramental, Teaching & Temporal Safety Floors + `Q19`–`Q20` UNSAT Certificates.**",
+          "doc": "**Cross-Book Theorem 57 (Non-Matrimonial Sacraments, Teaching Office & Temporal Goods 594-Canon Audit + `Q19`–`Q20`)**:\nExercises `CanonLaw.FinalBooksBlindAudit` jointly with `CanonLaw.SMTExportV2` (`Q19`–`Q20`),\ncompleting 100% book-level blind auditing across all 7 CIC Books and all 31 CCEO Titles:\n1. **Exact 594-Canon Empirical Census & Edition Currency:** `324` Non-Matrimonial Sacraments +\n   `159` Teaching Office (`0/159` strict explicit `c. 10`/`c. 1495` invalidity across BOTH Codes!)\n   + `111` Temporal Goods & Prescription = **`594` canons** (`362` CIC + `232` CCEO; `34` strict\n   invalidity), certifying `1` newly discovered 1998 *Ad Tuendam Fidem* web lag (`CCEO c. 598 §2`)\n   and `5` deduplicated 2022 *Competentias* Arts. 8–10 lags;\n2. **Verified Universal Asymmetry Bands & Post-2022 Split:** Exact 12-year married permanent deacon\n   age band (`23 ≤ age ≤ 34`), orthogonal two-way theological `mandatum` scope flip (`CIC c. 812`\n   vs. `CCEO c. 644`), exact 20-year diocesan vs. eparchial prescription band (`30 ≤ y ≤ 49`,\n   `CIC c. 1270` vs. `CCEO c. 1019`), and post-2022 *Competentias* Art. 9 religious-superior\n   Mass-reduction split (`CIC c. 1308 §§1, 4` *supremus Moderator* vs. `CCEO c. 1052 §1` *Superior Maior*);\n3. **Universal Sacramental, Teaching & Temporal Safety Floors + `Q19`–`Q20` UNSAT Certificates.**",
           "signature": "theorem final_books_sacraments_teaching_temporal_audit_suite :\n    ((FinalBooksBlindAudit.finalBooksCensus.foldl (fun acc r => acc + r.totalCanons) 0) = 594 ∧\n     (FinalBooksBlindAudit.finalBooksCensus.foldl (fun acc r => acc + r.strictInvalidityCount) 0) = 34 ∧\n     ((FinalBooksBlindAudit.finalBooksCensus.filter (fun r => r.totalCanons == 87 || r.totalCanons == 72)).foldl\n       (fun acc r => acc + r.strictInvalidityCount) 0) = 0 ∧\n     (FinalBooksBlindAudit.finalBooksEditionCurrency.filter\n       (fun x => x.isLaggingOnVaticanWeb && !x.alreadyTrackedIn38Ledger)).length = 1) ∧\n    ((∀ age : Nat,",
           "source": "theorem final_books_sacraments_teaching_temporal_audit_suite :\n    ((FinalBooksBlindAudit.finalBooksCensus.foldl (fun acc r => acc + r.totalCanons) 0) = 594 ∧\n     (FinalBooksBlindAudit.finalBooksCensus.foldl (fun acc r => acc + r.strictInvalidityCount) 0) = 34 ∧\n     ((FinalBooksBlindAudit.finalBooksCensus.filter (fun r => r.totalCanons == 87 || r.totalCanons == 72)).foldl\n       (fun acc r => acc + r.strictInvalidityCount) 0) = 0 ∧\n     (FinalBooksBlindAudit.finalBooksEditionCurrency.filter\n       (fun x => x.isLaggingOnVaticanWeb && !x.alreadyTrackedIn38Ledger)).length = 1) ∧\n    ((∀ age : Nat,\n        (FinalBooksBlindAudit.cceoMarriedPermDeaconAgeMet age = true ∧\n         FinalBooksBlindAudit.cicMarriedPermDeaconAgeMet age = false) ↔\n          (23 ≤ age ∧ age ≤ 34)) ∧\n     (∀ (isCatholicUniv isTheology touchesFaithOrMorals : Bool),\n        (isTheology = true → touchesFaithOrMorals = true) →\n        (FinalBooksBlindAudit.cic812MandatumRequired isTheology ≠\n          FinalBooksBlindAudit.cceo644MandatumRequired isCatholicUniv touchesFaithOrMorals ↔\n          ((isTheology = true ∧ isCatholicUniv = false) ∨\n           (isTheology = false ∧ isCatholicUniv = true ∧ touchesFaithOrMorals = true)))) ∧\n     (∀ elapsedYears : Nat,\n        (FinalBooksBlindAudit.ecclesiasticalPrescriptionCompleted\n            .cic1983 .dioceseOrEparchyOrChurchSuiIuris true false elapsedYears = true ∧\n         FinalBooksBlindAudit.ecclesiasticalPrescriptionCompleted\n            .cceo1990 .dioceseOrEparchyOrChurchSuiIuris true false elapsedYears = false) ↔\n          (30 ≤ elapsedYears ∧ elapsedYears ≤ 49)) ∧\n     (FinalBooksBlindAudit.competentias2022ClericalReductionAuthorized .cceo1990 .provincialMajorSuperior true = true ∧\n      FinalBooksBlindAudit.competentias2022ClericalReductionAuthorized .cic1983 .provincialMajorSuperior true = false)) ∧\n    ((∀ (isPriest isAccomplice dangerOfDeath hasFaculty : Bool),\n        isAccomplice = true → dangerOfDeath = false →\n        FinalBooksBlindAudit.penanceAbsolutionValid .cic1983 isPriest isAccomplice dangerOfDeath hasFaculty = false ∧\n        FinalBooksBlindAudit.penanceAbsolutionValid .cceo1990 isPriest isAccomplice dangerOfDeath hasFaculty = false) ∧\n     (∀ (code : FinalBooksBlindAudit.AuditCode) (tier : FinalBooksBlindAudit.EcclesiasticalOwnerTier) (elapsedYears : Nat),\n        FinalBooksBlindAudit.ecclesiasticalPrescriptionCompleted code tier false false elapsedYears = false ∧\n        FinalBooksBlindAudit.ecclesiasticalPrescriptionCompleted code tier true true elapsedYears = false) ∧\n     (∀ env : SMTExportV2.SmtEnvV2,\n        SMTExportV2.evalFormulaV2 env SMTExportV2.q19_sacramental_validity_floor_unsat.formula = false ∧\n        SMTExportV2.evalFormulaV2 env SMTExportV2.q20_good_faith_and_imprescriptible_floor_unsat.formula = false)) := by\n  rcases FinalBooksBlindAudit.final_books_census_594_canons_exact with ⟨h594, _, _, h34, _, _, _, _⟩\n  rcases FinalBooksBlindAudit.teaching_office_zero_strict_invalidity_both_codes with ⟨_, _, hTeach0⟩\n  rcases FinalBooksBlindAudit.web_edition_currency_new_1998_lag_and_deduplicated_2022_lags with ⟨hNewLag1, _, _⟩\n  rcases FinalBooksBlindAudit.temp02_competentias_2022_mass_reduction_superior_split with ⟨hCceoMaj, hCicMaj, _, _⟩\n  exact ⟨⟨h594, h34, hTeach0, hNewLag1⟩,\n         ⟨FinalBooksBlindAudit.sac03_universal_married_perm_deacon_12yr_band,\n          FinalBooksBlindAudit.teach01_universal_mandatum_orthogonal_characterization,\n          FinalBooksBlindAudit.temp01_universal_diocesan_eparchial_prescription_20yr_band,\n          ⟨hCceoMaj, hCicMaj⟩⟩,\n         ⟨fun p a d f ha hd => (FinalBooksBlindAudit.safe_sac01_penance_validity_and_seal_floor p a d f).2.1 ha hd,\n          FinalBooksBlindAudit.safe_temp01_good_faith_and_imprescriptible_floor,\n          fun env => ⟨SMTExportV2.q19_unsat_universal env, SMTExportV2.q20_unsat_universal env⟩⟩⟩",
           "canonRefs": [
@@ -183742,7 +183760,8 @@
             "c. 644",
             "c. 1270",
             "c. 1019",
-            "c. 1308 §1",
+            "c. 1308 §§1",
+            "c. 4",
             "c. 1052 §1"
           ]
         }
@@ -183786,14 +183805,14 @@
         "c. 1308 §§1",
         "c. 4",
         "c. 1052 §§1",
-        "c. 6",
+        "c. 5",
         "c. 721 §1",
         "c. 962 §1",
         "c. 598 §2"
       ],
       "canonNumbers": [
         4,
-        6,
+        5,
         598,
         721,
         962,
@@ -183811,14 +183830,14 @@
           "qualifiedName": "CanonLaw.Examples.amendment_dossier_v5_and_30_proposal_certificate_bridge_suite",
           "startLine": 4707,
           "endLine": 4738,
-          "doc": "**Cross-Book Theorem 59 (Tier 7 Proposals `#29–#30`, 39 Deduplicated Web Lags & Complete 30/30 Certificate Bridge)**:\nExercises `CanonLaw.AmendmentDossierV5` jointly with `CanonLaw.DossierCertificateBridge`:\n1. **Consolidated 30-Proposal & 39-Web-Lag Inventory:** `2` Tier 7 legislative drafts (`AP-7.1`\n   `2022 CIC c. 1308 §§1, 4` aligned with `2022 CCEO c. 1052 §§1, 6`; `AP-7.2` `CCEO c. 721 §1`\n   explicit `valide` aligned with `CIC c. 962 §1`) extend the dossier from `28` → **`30` total\n   proposals**, incorporating `WL-19` (`CCEO c. 598 §2`) for **`39` unique deduplicated `vatican.va`\n   web lags**, with `0` overlap against all `12` preserved Eastern traditions;\n2. **Universal Tier 7 Repairs & Safety-Floor Preservation:** Universally repairs `TEMP-02`\n   (post-2022 *Competentias* Art. 9 provincial Major Superior Mass-reduction split) and `SAC-02`\n   (general absolution explicit `valide` asymmetry) while preserving quarantined Eastern\n   sacramental traditions (`SAC-04`) and `SAFE-SAC-01/02`, `SAFE-TEMP-01/02`;\n3. **Complete 30/30 Proof-Carrying Certificate Bridge:** Exact 7-tier partition (`8 + 5 + 4 + 4 + 4 +\n   3 + 2 = 30`), ordered 1-to-1 bijection with all V1–V5 proposal IDs, `30/30` verified live repair\n   witnesses, and `30/30` valid SAT+UNSAT mappings into `SMTExportV2.allQueriesAll44`.",
+          "doc": "**Cross-Book Theorem 59 (Tier 7 Proposals `#29–#30`, 39 Deduplicated Web Lags & Complete 30/30 Certificate Bridge)**:\nExercises `CanonLaw.AmendmentDossierV5` jointly with `CanonLaw.DossierCertificateBridge`:\n1. **Consolidated 30-Proposal & 39-Web-Lag Inventory:** `2` Tier 7 legislative drafts (`AP-7.1`\n   `2022 CIC c. 1308 §§1, 4` aligned with `2022 CCEO c. 1052 §§1, 5`; `AP-7.2` `CCEO c. 721 §1`\n   explicit `valide` aligned with `CIC c. 962 §1`) extend the dossier from `28` → **`30` total\n   proposals**, incorporating `WL-19` (`CCEO c. 598 §2`) for **`39` unique deduplicated `vatican.va`\n   web lags**, with `0` overlap against all `12` preserved Eastern traditions;\n2. **Universal Tier 7 Repairs & Safety-Floor Preservation:** Universally repairs `TEMP-02`\n   (post-2022 *Competentias* Art. 9 provincial Major Superior Mass-reduction split) and `SAC-02`\n   (general absolution explicit `valide` asymmetry) while preserving quarantined Eastern\n   sacramental traditions (`SAC-04`) and `SAFE-SAC-01/02`, `SAFE-TEMP-01/02`;\n3. **Complete 30/30 Proof-Carrying Certificate Bridge:** Exact 7-tier partition (`8 + 5 + 4 + 4 + 4 +\n   3 + 2 = 30`), ordered 1-to-1 bijection with all V1–V5 proposal IDs, `30/30` verified live repair\n   witnesses, and `30/30` valid SAT+UNSAT mappings into `SMTExportV2.allQueriesAll44`.",
           "signature": "theorem amendment_dossier_v5_and_30_proposal_certificate_bridge_suite :\n    (AmendmentDossierV5.proposalsV5.length = 2 ∧\n     AmendmentDossierV5.priorProposalCount + AmendmentDossierV5.proposalsV5.length = 30 ∧\n     AmendmentDossierV5.deduplicatedWebLagCount = 39 ∧\n     AmendmentDossierV5.preservedEasternTraditionCanons.length = 12) ∧\n    ((∀ (code : FinalBooksBlindAudit.AuditCode) (level : FinalBooksBlindAudit.ReligiousSuperiorLevel)\n        (hasCause : Bool),\n        AmendmentDossierV5.competentias2022ClericalReductionAuthorizedPatched29 .cic1983 level hasCause =",
           "source": "theorem amendment_dossier_v5_and_30_proposal_certificate_bridge_suite :\n    (AmendmentDossierV5.proposalsV5.length = 2 ∧\n     AmendmentDossierV5.priorProposalCount + AmendmentDossierV5.proposalsV5.length = 30 ∧\n     AmendmentDossierV5.deduplicatedWebLagCount = 39 ∧\n     AmendmentDossierV5.preservedEasternTraditionCanons.length = 12) ∧\n    ((∀ (code : FinalBooksBlindAudit.AuditCode) (level : FinalBooksBlindAudit.ReligiousSuperiorLevel)\n        (hasCause : Bool),\n        AmendmentDossierV5.competentias2022ClericalReductionAuthorizedPatched29 .cic1983 level hasCause =\n          AmendmentDossierV5.competentias2022ClericalReductionAuthorizedPatched29 .cceo1990 level hasCause ∧\n        AmendmentDossierV5.competentias2022ClericalReductionAuthorizedPatched29 code .localSuperior hasCause = false) ∧\n     (∀ hasResolution : Bool,\n        AmendmentDossierV5.cceo721GeneralAbsolutionExplicitInvalidPatched30 hasResolution =\n          FinalBooksBlindAudit.cic962GeneralAbsolutionExplicitInvalid hasResolution)) ∧\n    (DossierCertificateBridge.dossierCertificateLedger30.length = 30 ∧\n     (DossierCertificateBridge.dossierCertificateLedger30.map (·.proposalId)) =\n       DossierCertificateBridge.allRegisteredProposalIds30 ∧\n     DossierCertificateBridge.dossierCertificateLedger30.all (fun e =>\n       e.repairWitnessVerified &&\n       DossierCertificateBridge.hasRegisteredSmtQuery44 e.smtSatQueryId true &&\n       DossierCertificateBridge.hasRegisteredSmtQuery44 e.smtUnsatQueryId false) = true) := by\n  rcases AmendmentDossierV5.dossier_v5_exact_inventory with ⟨hLen2, hTot, h30, hWL39, _, _, _⟩\n  rcases AmendmentDossierV5.dossier_v5_zero_overlap_with_preserved_eastern_traditions with ⟨hEast12, _⟩\n  rcases DossierCertificateBridge.all_30_proposals_have_verified_certificate_entries with\n    ⟨hBr30, hIds30, _, _⟩\n  exact ⟨⟨hLen2, hTot.trans h30, hWL39, hEast12⟩,\n         ⟨fun code level hasCause =>\n            let h29 := AmendmentDossierV5.proposal29_universal_mass_reduction_parity_and_safeguards\n              code level hasCause\n            ⟨h29.1, h29.2.2.1⟩,\n          fun hr =>\n            (AmendmentDossierV5.proposal30_universal_general_absolution_parity_and_eastern_preservation hr).1⟩,\n         ⟨hBr30, hIds30, by decide⟩⟩",
           "canonRefs": [
             "c. 1308 §§1",
             "c. 4",
             "c. 1052 §§1",
-            "c. 6",
+            "c. 5",
             "c. 721 §1",
             "c. 962 §1",
             "c. 598 §2"

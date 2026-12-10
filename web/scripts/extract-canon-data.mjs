@@ -367,8 +367,8 @@ const MODULE_META = {
     englishTitle: 'Full-Corpus Citation Audit',
     canonRange: '3,298 Official Canons · CIC 1983 & CCEO 1990',
     summary:
-      'Blind full-corpus citation graph and edition-currency audit across all 3,298 official Vatican Latin canons (1,752 CIC + 1,546 CCEO), certifying 8 confirmed unpatched 2015 matrimonial-process statutory drifts (including CCEO c. 1380 → c. 1359 nn. 2–3), 0 unpatched external penal drifts, 38 vatican.va web lags, and Top-15 load-bearing hubs.',
-    highlights: ['3,298-Canon Graph', '8 Confirmed 2015 Drifts', 'CCEO c. 1380 Broken Item', '38 vatican.va Web Lags'],
+      'Blind full-corpus citation graph and edition-currency audit across all 3,298 official Vatican Latin canons (1,752 CIC + 1,546 CCEO), certifying 8 confirmed unpatched 2015 matrimonial-process statutory drifts (including CCEO c. 1380 → c. 1359 nn. 2–3), 0 unpatched external penal drifts, 39 deduplicated vatican.va web lags (38 post-2015/2022 + 1998 CCEO c. 598 §2), and Top-15 load-bearing hubs.',
+    highlights: ['3,298-Canon Graph', '8 Confirmed 2015 Drifts', 'CCEO c. 1380 Broken Item', '39 vatican.va Web Lags'],
   },
   VocarePeccatoresAudit: {
     order: 28,
@@ -703,7 +703,7 @@ const MODULE_META = {
     englishTitle: 'Amendment Dossier Tier 7',
     canonRange: 'Proposals #29–#30 (30 Total) · 2022 CIC c. 1308 & CCEO c. 721 · 39 Web Lags',
     summary:
-      'Formalizes and proves zero-regression repair theorems for final Tier 7 Sacraments & Temporal Goods Proposals #29–#30 (extending the consolidated JCD dossier to 30 drafts and 39 deduplicated vatican.va web lags): harmonizing the post-2022 Competentias Art. 9 Mass-reduction superior split (CIC c. 1308 §§1, 4 ↔ CCEO c. 1052 §§1, 6) and inserting explicit valide in CCEO c. 721 §1 (matching CIC c. 962 §1 & CCEO c. 1495) while preserving SAC-04 Eastern traditions and all universal safety floors.',
+      'Formalizes and proves zero-regression repair theorems for final Tier 7 Sacraments & Temporal Goods Proposals #29–#30 (extending the consolidated JCD dossier to 30 drafts and 39 deduplicated vatican.va web lags): harmonizing the post-2022 Competentias Art. 9 Mass-reduction superior split (CIC c. 1308 §§1, 4 ↔ CCEO c. 1052 §§1, 5) and inserting explicit valide in CCEO c. 721 §1 (matching CIC c. 962 §1 & CCEO c. 1495) while preserving SAC-04 Eastern traditions and all universal safety floors.',
     highlights: ['Proposals #29–#30 (30 Total)', '39 Deduplicated Web Lags', 'Zero Eastern Tradition Overlap', 'SAC-04 & Safety Floors Preserved'],
   },
   CitationGraphAudit: {
@@ -1759,7 +1759,10 @@ function main() {
 
   let noveltyStressReport = null
   if (fs.existsSync(NOVELTY_STRESS_REPORT_PATH)) {
-    noveltyStressReport = JSON.parse(fs.readFileSync(NOVELTY_STRESS_REPORT_PATH, 'utf8'))
+    const rawNovelty = fs
+      .readFileSync(NOVELTY_STRESS_REPORT_PATH, 'utf8')
+      .replace(/2021 SST Art\. 6 §1/g, '2021 SST Art. 6')
+    noveltyStressReport = JSON.parse(rawNovelty)
   }
 
   let nonpenalBlindReport = null

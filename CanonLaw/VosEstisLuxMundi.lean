@@ -513,7 +513,7 @@ def coveredByVelm2023Abuse : VictimVulnerabilityClass → Bool
   | .unimpairedAdult => false
   | _                => true
 
-/-- Coverage under **2021 SST Art. 6 §1** (DDF-reserved *gravior delict* for clerics):
+/-- Coverage under **2021 SST Art. 6** (DDF-reserved *gravior delict* for clerics):
 covers minors `< 18` and persons who *habitually* have an imperfect use of reason—OMITS
 situational or physically infirm vulnerable adults who retain unimpaired habitual reason. -/
 def coveredBySST2021Art6 (actorIsCleric : Bool) (v : VictimVulnerabilityClass) : Bool :=

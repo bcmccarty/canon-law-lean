@@ -33,7 +33,7 @@ official cached Vatican Latin corpus (`tools/corpus_data/`) using Z3 5.3.0
       (CCEO c. 663 §2 vs. CIC c. 824 §1), Scripture translation authority split
       (CIC c. 825 §1 vs. CCEO c. 655 §§1, 3), deacon preaching/homily particular
       law dependency (CIC cc. 764, 767 §1 vs. CCEO cc. 610 §3, 614 §4), and
-      detects a brand-new 27-year-old `vatican.va` web-edition lag:
+      detects a brand-new `vatican.va` web-edition lag missing since May 1998:
       `CCEO c. 598 §2` (1998 *Ad Tuendam Fidem* Art. 3) completely missing from
       `cceo_part2_la.html`.
 
@@ -42,8 +42,8 @@ official cached Vatican Latin corpus (`tools/corpus_data/`) using Z3 5.3.0
     CCEO Title XXIII cc. 1007-1054 + cc. 1540-1542 [51]):
     - Synthesizes the exact 20-year diocesan vs. eparchial prescription band
       (years 30..49: CIC c. 1270 30 yr vs. CCEO c. 1019 50 yr), post-2022
-      *Competentias quasdam decernere* Art. 9 residual asymmetry (CIC c. 1308 §1
-      Supreme Moderator vs. CCEO c. 1052 §1 Major Superior + §6 anti-subdelegation),
+      *Competentias quasdam decernere* Art. 9 residual asymmetry (CIC c. 1308 §§1, 4
+      Supreme Moderator vs. CCEO c. 1052 §1 Major Superior + §5 anti-subdelegation),
       absence of a standalone general-lease canon in CCEO (CIC c. 1297 vs.
       CCEO cc. 1041-1042) & oral-foundation documentation (CIC c. 1306 §1 vs.
       CCEO c. 1050), deduplicated cross-check of 5 already-tracked 2022
@@ -707,7 +707,7 @@ def run_z3_scan_c_temporal(cic: dict[int, str], cceo: dict[int, str]) -> dict[st
         "id": "TEMP-02",
         "kind": "SAT_ASYMMETRY",
         "classification": "post_2022_reform_residual_asymmetry",
-        "title": "Post-2022 Competentias Art. 9 Residual Split: Clerical Religious Mass/Liturgy Reduction (CIC c. 1308 §1 Supreme Moderator Only vs. CCEO c. 1052 §1 Any Major Superior + §6 Anti-Subdelegation)",
+        "title": "Post-2022 Competentias Art. 9 Residual Split: Clerical Religious Mass/Liturgy Reduction (CIC c. 1308 §§1, 4 Supreme Moderator Only vs. CCEO c. 1052 §1 Any Major Superior + §5 Anti-Subdelegation)",
         "lean_theorem": "temp02_competentias_2022_mass_reduction_superior_split",
         "z3_result": "sat",
         "witness": {

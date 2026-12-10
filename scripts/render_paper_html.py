@@ -859,7 +859,9 @@ class PaperRenderer:
         return (
             f'<figure class="table-wrap" id="{anchor}">\n'
             f'<figcaption><strong>Table {self.table_num}.</strong> {caption}</figcaption>\n'
+            f'<div class="table-scroll">\n'
             f'<table class="booktabs">\n{thead_html}{tbody_html}</table>\n'
+            f'</div>\n'
             f'</figure>\n'
         )
 
@@ -1140,6 +1142,7 @@ class PaperRenderer:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <title>{html.escape(plain_title)}</title>
 <style>
   @page {{
@@ -1339,6 +1342,17 @@ class PaperRenderer:
     margin-bottom: 6px;
     text-align: left;
   }}
+  @media screen {{
+    .table-scroll {{
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      max-width: 100%;
+    }}
+    .math-display {{
+      overflow-x: auto;
+      max-width: 100%;
+    }}
+  }}
   table.booktabs {{
     width: 100%;
     border-collapse: collapse;
@@ -1384,7 +1398,22 @@ class PaperRenderer:
     font-variant-numeric: tabular-nums;
     color: var(--muted);
   }}
-  .url {{ word-break: break-all; }}
+  .url {{ overflow-wrap: break-word; }}
+  @media screen and (max-width: 640px) {{
+    body {{
+      padding: 18px 16px 40px;
+      font-size: 10.2pt;
+    }}
+    nav.toc-nav ul {{
+      columns: 1;
+    }}
+    section.abstract {{
+      margin: 0 4px 18px;
+    }}
+    code.inline-code {{
+      overflow-wrap: anywhere;
+    }}
+  }}
   @media print {{
     body {{
       padding: 0;
@@ -1392,6 +1421,7 @@ class PaperRenderer:
       font-size: 10.2pt;
     }}
     nav.toc-nav {{ display: none; }}
+    .table-scroll {{ display: contents; }}
     a {{ color: var(--ink); text-decoration: none; }}
   }}
 </style>

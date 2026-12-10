@@ -703,7 +703,7 @@
       "suite": "v2_declare_datatype",
       "logic": "ALL",
       "title": "Temporal goods TEMP-01 (30-49 yr diocesan vs. eparchial prescription band) & TEMP-02 (2022 Competentias superior split)",
-      "canons": "CIC cc. 1270, 1308 §1 (2022 Competentias) vs. CCEO cc. 1019, 1052 §1",
+      "canons": "CIC cc. 1270, 1308 §§1, 4 (2022 Competentias) vs. CCEO cc. 1019, 1052 §1",
       "expected": "sat",
       "actual": "sat",
       "model_verified_in_lean": true,
@@ -714,7 +714,7 @@
       "bool_vars": ["continuous_good_faith", "is_imprescriptible_c199_c1542"],
       "enum_vars": ["owner:EcclesiasticalOwnerTier", "sup:SuperiorLevel"],
       "model_summary": "( (define-fun elapsed_years () Int 30) (define-fun sup () SuperiorLevel majorNonSupreme) (define-fun is_imprescriptible_c199_c1542 () Bool false) (define-fun owner () EcclesiasticalOwnerTier dioceseOrEparchy) (define-fun continuous_good_faith () Bool true) )",
-      "smtlib2": "; CanonLaw.SMTExportV2 Query Q20-SAT: Temporal goods TEMP-01 (30-49 yr diocesan vs. eparchial prescription band) & TEMP-02 (2022 Competentias superior split)\n; Canonical References: CIC cc. 1270, 1308 §1 (2022 Competentias) vs. CCEO cc. 1019, 1052 §1\n(set-logic ALL)\n(set-option :produce-models true)\n(declare-datatype EcclesiasticalOwnerTier ((apostolicSee) (dioceseOrEparchy) (otherPublicJuridicPerson)))\n(declare-datatype SuperiorLevel ((supremeModerator) (majorNonSupreme) (localSuperior)))\n(declare-const elapsed_years Int)\n(declare-const continuous_good_faith Bool)\n(declare-const is_imprescriptible_c199_c1542 Bool)\n(declare-const owner EcclesiasticalOwnerTier)\n(declare-const sup SuperiorLevel)\n(assert (and (<= 0 elapsed_years) (and (= owner dioceseOrEparchy) (and (and continuous_good_faith (and (not is_imprescriptible_c199_c1542) (<= (ite (= owner apostolicSee) 100 30) elapsed_years))) (and (not (and continuous_good_faith (and (not is_imprescriptible_c199_c1542) (<= (ite (= owner apostolicSee) 100 (ite (= owner dioceseOrEparchy) 50 30)) elapsed_years)))) (and (= sup majorNonSupreme) (and (not (= sup supremeModerator)) (or (= sup supremeModerator) (= sup majorNonSupreme)))))))))\n(check-sat)\n(get-model)\n"
+      "smtlib2": "; CanonLaw.SMTExportV2 Query Q20-SAT: Temporal goods TEMP-01 (30-49 yr diocesan vs. eparchial prescription band) & TEMP-02 (2022 Competentias superior split)\n; Canonical References: CIC cc. 1270, 1308 §§1, 4 (2022 Competentias) vs. CCEO cc. 1019, 1052 §1\n(set-logic ALL)\n(set-option :produce-models true)\n(declare-datatype EcclesiasticalOwnerTier ((apostolicSee) (dioceseOrEparchy) (otherPublicJuridicPerson)))\n(declare-datatype SuperiorLevel ((supremeModerator) (majorNonSupreme) (localSuperior)))\n(declare-const elapsed_years Int)\n(declare-const continuous_good_faith Bool)\n(declare-const is_imprescriptible_c199_c1542 Bool)\n(declare-const owner EcclesiasticalOwnerTier)\n(declare-const sup SuperiorLevel)\n(assert (and (<= 0 elapsed_years) (and (= owner dioceseOrEparchy) (and (and continuous_good_faith (and (not is_imprescriptible_c199_c1542) (<= (ite (= owner apostolicSee) 100 30) elapsed_years))) (and (not (and continuous_good_faith (and (not is_imprescriptible_c199_c1542) (<= (ite (= owner apostolicSee) 100 (ite (= owner dioceseOrEparchy) 50 30)) elapsed_years)))) (and (= sup majorNonSupreme) (and (not (= sup supremeModerator)) (or (= sup supremeModerator) (= sup majorNonSupreme)))))))))\n(check-sat)\n(get-model)\n"
     },
     {
       "id": "Q20-UNSAT",

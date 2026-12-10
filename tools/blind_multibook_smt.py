@@ -552,7 +552,6 @@ def run_intersection_a() -> dict[str, Any]:
     return {
         "name": "Intersection A: Book II Religious Temporal Goods x Book V Alienation x Book VI c. 1376 x Book VII Recourse",
         "symbolic_variable_count": len(a1.all_vars),
-        "elapsed_ms": elapsed_ms,
         "findings": findings,
     }
 
@@ -1053,7 +1052,6 @@ def run_intersection_b() -> dict[str, Any]:
     return {
         "name": "Intersection B: Sanatio in Radice (CIC cc. 1161-1165) x Impediments x c. 144 x Consent x CCEO (cc. 795, 848-852)",
         "symbolic_variable_count": len(b1.all_vars),
-        "elapsed_ms": elapsed_ms,
         "findings": findings,
     }
 
@@ -1069,7 +1067,6 @@ def main() -> None:
         "total_symbolic_variables": (
             inter_a["symbolic_variable_count"] + inter_b["symbolic_variable_count"]
         ),
-        "total_elapsed_ms": total_ms,
         "intersections": {
             "intersection_A": inter_a,
             "intersection_B": inter_b,

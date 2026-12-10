@@ -12,11 +12,11 @@ web-edition lags** across 19 checkpoints including newly detected `WL-19`
 `CCEO c. 598 §2`) addressing verified defects certified in
 `CanonLaw.FinalBooksBlindAudit`:
 
-- **Proposal #29 (`AP-7.1` — `2022 CIC c. 1308 §§1, 4` aligned with `2022 CCEO c. 1052 §§1, 6`):**
+- **Proposal #29 (`AP-7.1` — `2022 CIC c. 1308 §§1, 4` aligned with `2022 CCEO c. 1052 §§1, 5`):**
   Harmonizes **`TEMP-02`**, the post-2022 *Competentias quasdam decernere* Art. 9
-  residual religious-superior Mass-reduction asymmetry where `2022 CIC c. 1308 §1`
+  residual religious-superior Mass-reduction asymmetry where `2022 CIC c. 1308 §§1, 4`
   restricts clerical religious Mass-obligation reductions solely to the *supremus
-  Moderator* while `2022 CCEO c. 1052 §1` empowers any *Superior Maior* (with `§ 6`
+  Moderator* while `2022 CCEO c. 1052 §1` empowers any *Superior Maior* (with `§ 5`
   *omni subdelegatione exclusa*). Extends `CIC c. 1308 §§1, 4` to *Superiori maiori*
   with an express anti-subdelegation guard while strictly preserving diocesan/eparchial
   bishop competence, the `ex iusta tantum et necessaria causa` threshold, local-superior
@@ -88,7 +88,7 @@ def proposalsV5 : List AmendmentProposalV5 :=
   [ { proposalNumber := 29
       id := "AP-7.1"
       instrument := .cic
-      citation := "2022 CIC c. 1308 §§1, 4 (aligned with 2022 CCEO c. 1052 §§1, 6)"
+      citation := "2022 CIC c. 1308 §§1, 4 (aligned with 2022 CCEO c. 1052 §§1, 5)"
       touchedCceoCanons := []
       textusVigens :=
         "Can. 1308 — § 1. Reductio onerum Missarum, ex iusta tantum et necessaria causa facienda, reservatur Episcopo dioecesano et supremo Moderatori instituti vitae consecratae vel societatis vitae apostolicae clericalium. ... § 4. Iisdem facultatibus, de quibus in §§ 2 et 3, gaudet supremus Moderator instituti vitae consecratae vel societatis vitae apostolicae clericalium."
@@ -151,7 +151,7 @@ theorem dossier_v5_zero_overlap_with_preserved_eastern_traditions :
 
 /-- Executable patched post-2022 *Competentias* Art. 9 Mass/Liturgy reduction competence
 under **Proposal #29 (`AP-7.1`)**: aligns `2022 CIC c. 1308 §§1, 4` with `2022 CCEO
-c. 1052 §§1, 6` by empowering any Major Superior (`Superiori maiori`, including provincial
+c. 1052 §§1, 5` by empowering any Major Superior (`Superiori maiori`, including provincial
 major superiors, *omni subdelegatione exclusa*) of a clerical institute or society, while
 strictly excluding local superiors and requiring a just and necessary cause. -/
 def competentias2022ClericalReductionAuthorizedPatched29

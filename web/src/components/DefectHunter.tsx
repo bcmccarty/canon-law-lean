@@ -1549,7 +1549,7 @@ open CanonLaw.AmendmentAuditor
                     return (
                       <article
                         key={f.id}
-                        className="border p-4"
+                        className="min-w-0 border p-4"
                         style={{
                           borderColor: 'var(--rule-strong)',
                           backgroundColor: 'var(--bg)',
@@ -1647,7 +1647,7 @@ open CanonLaw.AmendmentAuditor
                               key={t.name}
                               type="button"
                               onClick={() => onJumpToTheorem(t.name, t.module)}
-                              className="font-mono-code text-[12.5px] underline"
+                              className="font-mono-code break-all text-left text-[12.5px] underline"
                               style={{ color: 'var(--accent)' }}
                             >
                               {t.name} ↗
@@ -1661,7 +1661,7 @@ open CanonLaw.AmendmentAuditor
                               key={t.name}
                               type="button"
                               onClick={() => onJumpToTheorem(t.name, t.module)}
-                              className="font-mono-code text-[12.5px] underline"
+                              className="font-mono-code break-all text-left text-[12.5px] underline"
                               style={{ color: isPatched ? 'var(--pass)' : 'var(--syn-type)' }}
                             >
                               {t.name} ↗

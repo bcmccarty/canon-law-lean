@@ -468,6 +468,26 @@ import CanonLaw.CitationGraphAudit
           <p className="mt-1.5 text-[13.5px]" style={{ color: 'var(--ink-secondary)' }}>
             <strong style={{ color: 'var(--ink)' }}>Downloads: </strong>
             <a
+              href="./downloads/remark.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline"
+              style={{ color: 'var(--accent)' }}
+            >
+              Short Remark (PDF)
+            </a>
+            {' · '}
+            <a
+              href="./downloads/remark.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline"
+              style={{ color: 'var(--accent)' }}
+            >
+              Short Remark (HTML)
+            </a>
+            {' · '}
+            <a
               href="./downloads/AMENDMENT_PROPOSALS.md"
               target="_blank"
               rel="noopener noreferrer"

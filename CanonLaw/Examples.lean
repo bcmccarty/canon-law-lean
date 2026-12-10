@@ -4074,7 +4074,7 @@ theorem smt_export_v2_datatypes_and_model_roundtrip_suite :
 Exercises `CanonLaw.NoveltyStressTests` end-to-end across all four empirical and Z3 stress tests:
 1. **Stress Test 1 (Non-Linear 4-Instrument CSAM Inclusion Inversion):** Certifies `37/60`
    fragmented literal profiles (`6/15` clerical), proves `2021 SST` vs. `2023 CCEO` inclusion
-   inverts across sexual delicts vs. CSAM (`SST Art. 6 §1 n. 2°` never covers any adult for CSAM),
+   inverts across sexual delicts vs. CSAM (`SST Art. 6 n. 2°` never covers any adult for CSAM),
    confirms sacramental-seal immunity (`Art. 3 §1`), and proves every non-cleric minor-abuse action
    for `victimAge ≤ 10` expires at `7` years before adulthood (`< 18`);
 2. **Stress Test 2 (Blind 68-Canon Penal Discretion Audit):** Certifies `35/35` (100%) specific
@@ -4591,7 +4591,7 @@ completing 100% book-level blind auditing across all 7 CIC Books and all 31 CCEO
    age band (`23 ≤ age ≤ 34`), orthogonal two-way theological `mandatum` scope flip (`CIC c. 812`
    vs. `CCEO c. 644`), exact 20-year diocesan vs. eparchial prescription band (`30 ≤ y ≤ 49`,
    `CIC c. 1270` vs. `CCEO c. 1019`), and post-2022 *Competentias* Art. 9 religious-superior
-   Mass-reduction split (`CIC c. 1308 §1` *supremus Moderator* vs. `CCEO c. 1052 §1` *Superior Maior*);
+   Mass-reduction split (`CIC c. 1308 §§1, 4` *supremus Moderator* vs. `CCEO c. 1052 §1` *Superior Maior*);
 3. **Universal Sacramental, Teaching & Temporal Safety Floors + `Q19`–`Q20` UNSAT Certificates.** -/
 theorem final_books_sacraments_teaching_temporal_audit_suite :
     ((FinalBooksBlindAudit.finalBooksCensus.foldl (fun acc r => acc + r.totalCanons) 0) = 594 ∧
@@ -4693,7 +4693,7 @@ theorem complete_dual_code_synthesis_smt42_and_cli10_suite :
 /-- **Cross-Book Theorem 59 (Tier 7 Proposals `#29–#30`, 39 Deduplicated Web Lags & Complete 30/30 Certificate Bridge)**:
 Exercises `CanonLaw.AmendmentDossierV5` jointly with `CanonLaw.DossierCertificateBridge`:
 1. **Consolidated 30-Proposal & 39-Web-Lag Inventory:** `2` Tier 7 legislative drafts (`AP-7.1`
-   `2022 CIC c. 1308 §§1, 4` aligned with `2022 CCEO c. 1052 §§1, 6`; `AP-7.2` `CCEO c. 721 §1`
+   `2022 CIC c. 1308 §§1, 4` aligned with `2022 CCEO c. 1052 §§1, 5`; `AP-7.2` `CCEO c. 721 §1`
    explicit `valide` aligned with `CIC c. 962 §1`) extend the dossier from `28` → **`30` total
    proposals**, incorporating `WL-19` (`CCEO c. 598 §2`) for **`39` unique deduplicated `vatican.va`
    web lags**, with `0` overlap against all `12` preserved Eastern traditions;

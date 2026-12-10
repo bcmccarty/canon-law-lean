@@ -1192,7 +1192,7 @@ export function evaluateVelmSim(input: VelmSimInput): VelmSimResult {
   if (isCSAM) {
     // 2023 VELM Art. 1 §1 a) iii & 2021 CIC c. 1398 §1 n. 3°: minors + habitual imperfect/total lack
     // 2023 CCEO c. 1453 §5 n. 3°: minors + habitual total lack of reason
-    // 2021 SST Art. 6 §1 n. 2°: minors < 18 ONLY (cleric only) — NON-LINEAR INVERSION!
+    // 2021 SST Art. 6 n. 2°: minors < 18 ONLY (cleric only) — NON-LINEAR INVERSION!
     coveredVelm2023 =
       v === 'minorUnder18' ||
       v === 'habitualTotalLackOfReason' ||
@@ -1268,7 +1268,7 @@ export function evaluateVelmSim(input: VelmSimInput): VelmSimResult {
       prescriptionLabel = localActive
         ? `Not DDF-Reserved (Local c. 1362 20-Yr Clock Active to Age ${localExpiryAge})`
         : `Not DDF-Reserved (Local c. 1362 20-Yr Clock Prescribed ≥ Age ${localExpiryAge})`
-      prescriptionDetail = `Excluded from DDF reservation under 2021 SST Art. 6 §1 n. 2° (minors < 18 only); handled by local Ordinary under 2021 CIC c. 1398 §1 n. 3° with a 20-year delict-date clock under CIC c. 1362 §1 n. 2° (expires at victim age ${localExpiryAge}).`
+      prescriptionDetail = `Excluded from DDF reservation under 2021 SST Art. 6 n. 2° (minors < 18 only); handled by local Ordinary under 2021 CIC c. 1398 §1 n. 3° with a 20-year delict-date clock under CIC c. 1362 §1 n. 2° (expires at victim age ${localExpiryAge}).`
     } else {
       prescriptionTone = 'warn'
       prescriptionLabel = 'Not DDF-Reserved (Ordinary Book VI / VELM Administrative Scope)'
@@ -1336,7 +1336,7 @@ export function evaluateVelmSim(input: VelmSimInput): VelmSimResult {
       canon: 'VELM × SST × CIC c. 1398 × CCEO c. 1453',
       detail: `${coverageSummary}${
         csamInversionActive
-          ? ' — CSAM non-linear inversion active: 2021 SST Art. 6 §1 n. 2° restricts DDF CSAM strictly to minors < 18.'
+          ? ' — CSAM non-linear inversion active: 2021 SST Art. 6 n. 2° restricts DDF CSAM strictly to minors < 18.'
           : ''
       }`,
       theorem: csamInversionActive

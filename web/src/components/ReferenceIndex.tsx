@@ -104,7 +104,7 @@ const IndexRow: React.FC<{
           }}
         >
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-[13px]">
-            <div className="font-mono-code text-[12.5px]" style={{ color: 'var(--ink-muted)' }}>
+            <div className="font-mono-code break-all text-[12.5px]" style={{ color: 'var(--ink-muted)' }}>
               {decl.qualifiedName} · CanonLaw/{decl.module}.lean:L{decl.startLine}–{decl.endLine}
               {decl.section && (
                 <>
@@ -220,10 +220,10 @@ export const ReferenceIndex: React.FC<ReferenceIndexProps> = ({
   const activeMod = selectedModule !== 'ALL' ? data.modules.find((m) => m.module === selectedModule) : null
 
   return (
-    <div className="mx-auto grid max-w-[1440px] lg:grid-cols-[300px_1fr]">
+    <div className="mx-auto grid max-w-[1440px] grid-cols-1 lg:grid-cols-[300px_1fr]">
       {/* Sticky flat Table of Contents */}
       <aside
-        className="border-b lg:sticky lg:top-[44px] lg:h-[calc(100vh-44px)] lg:overflow-y-auto lg:border-b-0 lg:border-r"
+        className="min-w-0 border-b lg:sticky lg:top-[44px] lg:h-[calc(100vh-44px)] lg:overflow-y-auto lg:border-b-0 lg:border-r"
         style={{ borderColor: 'var(--rule)', backgroundColor: 'var(--bg-subtle)' }}
       >
         <div

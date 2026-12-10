@@ -32,15 +32,15 @@ across the remaining unscanned books of both universal Codes (`594` canons total
      express revocation), cross-eparchial approval non-portability (`CCEO c. 663 §2` vs.
      `CIC c. 824 §1`) & non-liturgical Scripture licensing (`CIC c. 825 §1` vs. `CCEO c. 655 §§1, 3`)
      (`TEACH-02`), deacon homily particular-law gate (`CIC c. 767 §1` vs. `CCEO c. 614 §4`), and
-     a newly detected 27-year-old `vatican.va` edition lag on **`CCEO c. 598 §2`** (1998
-     *Ad Tuendam Fidem* Art. 3 omitted from `cceo_part2_la.html`) (`TEACH-03`).
+     a newly detected `vatican.va` edition lag missing since May 1998 on **`CCEO c. 598 §2`**
+     (1998 *Ad Tuendam Fidem* Art. 3 omitted from `cceo_part2_la.html`) (`TEACH-03`).
    - Universal lay-homily & canonical-degree safety floor (`SAFE-TEACH-01`).
 
 3. **Scan C — Temporal Goods & Ecclesiastical Prescription (`111` canons: `CIC cc. 1254–1310, 197–199` [60] × `CCEO cc. 1007–1054, 1540–1542` [51]):**
    - Certifies the exact **20-year diocesan vs. eparchial prescription band** (`years ∈ [30, 49]`:
      `CIC c. 1270` 30 yr vs. `CCEO c. 1019` 50 yr) (`TEMP-01`), the post-2022 *Competentias quasdam
-     decernere* Art. 9 residual religious-superior split (`2022 CIC c. 1308 §1` Supreme Moderator
-     only vs. `2022 CCEO c. 1052 §1` any Major Superior + `§6` anti-subdelegation) (`TEMP-02`),
+     decernere* Art. 9 residual religious-superior split (`2022 CIC c. 1308 §§1, 4` Supreme Moderator
+     only vs. `2022 CCEO c. 1052 §1` any Major Superior + `§5` anti-subdelegation) (`TEMP-02`),
      standalone third-party lease & oral-foundation asymmetries (`CIC cc. 1297, 1303, 1306 §1` vs.
      `CCEO cc. 1041–1042, 1048 §1, 1050`) (`TEMP-03`), deduplicated verification of the 5 already-
      tracked 2022 *Competentias* Arts. 8–10 web lags, and universal continuous good-faith,
@@ -490,7 +490,7 @@ theorem temp01_universal_diocesan_eparchial_prescription_20yr_band (elapsedYears
   omega
 
 /-- Religious superior rank for post-2022 *Competentias quasdam decernere* Art. 9 reduction of
-Mass / Divine Liturgy obligations (`2022 CIC c. 1308 §1` vs. `2022 CCEO c. 1052 §1`). -/
+Mass / Divine Liturgy obligations (`2022 CIC c. 1308 §§1, 4` vs. `2022 CCEO c. 1052 §1`). -/
 inductive ReligiousSuperiorLevel where
   | supremeModerator
   | provincialMajorSuperior
@@ -498,7 +498,7 @@ inductive ReligiousSuperiorLevel where
   deriving DecidableEq, Repr
 
 /-- Post-2022 *Competentias* Art. 9 Mass/Liturgy reduction competence for clerical institutes:
-`2022 CIC c. 1308 §1` empowers strictly the *supremus Moderator*, whereas `2022 CCEO c. 1052 §1`
+`2022 CIC c. 1308 §§1, 4` empowers strictly the *supremus Moderator*, whereas `2022 CCEO c. 1052 §1`
 empowers any *Superior Maior* (including provincial superiors). -/
 def competentias2022ClericalReductionAuthorized
     (code : AuditCode) (level : ReligiousSuperiorLevel) (hasJustNecessaryCause : Bool) : Bool :=
@@ -512,7 +512,7 @@ def competentias2022ClericalReductionAuthorized
 
 /-- **Z3 Witness Replay (`TEMP-02`):** Certifies the post-2022 *Competentias* Art. 9 residual
 asymmetry where a provincial Major Superior of a clerical institute may reduce Divine Liturgy
-obligations under `2022 CCEO c. 1052 §1` yet not Mass obligations under `2022 CIC c. 1308 §1`. -/
+obligations under `2022 CCEO c. 1052 §1` yet not Mass obligations under `2022 CIC c. 1308 §§1, 4`. -/
 theorem temp02_competentias_2022_mass_reduction_superior_split :
     competentias2022ClericalReductionAuthorized .cceo1990 .provincialMajorSuperior true = true ∧
     competentias2022ClericalReductionAuthorized .cic1983 .provincialMajorSuperior true = false ∧

@@ -191,7 +191,7 @@ export interface SmtQueryEntry {
   checks: number
   sat_count: number
   unsat_count: number
-  elapsed_ms: number
+  elapsed_ms?: number
   witnesses: Record<string, unknown>[]
   unsat_proofs: SmtUnsatProof[]
   lean_replay_theorems: string[]
@@ -206,7 +206,7 @@ export interface SmtReport {
   total_smt_checks: number
   total_sat_witnesses: number
   total_unsat_proofs: number
-  total_elapsed_ms: number
+  total_elapsed_ms?: number
   queries: SmtQueryEntry[]
 }
 
@@ -300,7 +300,7 @@ export interface CrossrefAuditReport {
     confirmed_vatican_web_edition_lag_canons: number
     confirmed_vatican_web_edition_lag_cic: number
     confirmed_vatican_web_edition_lag_cceo: number
-    elapsed_ms: number
+    elapsed_ms?: number
   }
   cic_graph: CrossrefGraphStats
   cceo_graph: CrossrefGraphStats
@@ -345,7 +345,7 @@ export interface VocareDimensionEntry {
   checks: number
   sat_count: number
   unsat_count: number
-  elapsed_ms: number
+  elapsed_ms?: number
   witnesses: VocareWitnessEntry[]
 }
 
@@ -365,7 +365,7 @@ export interface VocareReport {
   total_unsat_proofs: number
   total_witnesses: number
   classification_summary: Record<VocareClassification, number>
-  total_elapsed_ms: number
+  total_elapsed_ms?: number
   dimensions: VocareDimensionEntry[]
 }
 
@@ -382,13 +382,13 @@ export interface MultibookUsdBand {
 export interface MultibookReport {
   z3_version: string
   total_symbolic_variables: number
-  total_elapsed_ms: number
+  total_elapsed_ms?: number
   lean_certificate_module: string
   intersections: {
     intersection_A: {
       name: string
       symbolic_variable_count: number
-      elapsed_ms: number
+      elapsed_ms?: number
       findings: {
         A1_civil_valid_canonical_null_criminal_gap: {
           query_class: string
@@ -422,7 +422,7 @@ export interface MultibookReport {
     intersection_B: {
       name: string
       symbolic_variable_count: number
-      elapsed_ms: number
+      elapsed_ms?: number
       findings: {
         B1_ceased_divine_impediment_and_patriarchal_sanation_split: {
           query_class: string
@@ -574,14 +574,14 @@ export interface CceoDeepReport {
   total_queries: number
   sat_witness_queries: number
   unsat_invariant_proofs: number
-  total_elapsed_ms: number
+  total_elapsed_ms?: number
   lean_kernel_module: string
   modules: Record<
     string,
     {
       name: string
       symbolic_variable_count: number
-      elapsed_ms: number
+      elapsed_ms?: number
       findings: Record<string, CceoDeepFinding>
     }
   >

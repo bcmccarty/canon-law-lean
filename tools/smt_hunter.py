@@ -279,7 +279,6 @@ def run_query_1() -> dict[str, Any]:
         "checks": checks,
         "sat_count": len(witnesses),
         "unsat_count": 2,
-        "elapsed_ms": elapsed_ms,
         "witnesses": witnesses,
         "unsat_proofs": [
             {
@@ -381,7 +380,6 @@ def run_query_2() -> dict[str, Any]:
         "checks": 3,
         "sat_count": 1,
         "unsat_count": 2,
-        "elapsed_ms": elapsed_ms,
         "witnesses": [witness],
         "unsat_proofs": [
             {
@@ -540,7 +538,6 @@ def run_query_3() -> dict[str, Any]:
         "checks": 4,
         "sat_count": 2,
         "unsat_count": 2,
-        "elapsed_ms": elapsed_ms,
         "witnesses": [w_global, w_minor],
         "unsat_proofs": [
             {
@@ -669,7 +666,6 @@ def run_query_4() -> dict[str, Any]:
         "checks": 4,
         "sat_count": 2,
         "unsat_count": 2,
-        "elapsed_ms": elapsed_ms,
         "witnesses": [w_dual_penal, w_accomplice],
         "unsat_proofs": [
             {
@@ -800,7 +796,6 @@ def run_query_5() -> dict[str, Any]:
         "checks": checks,
         "sat_count": len(witnesses),
         "unsat_count": 2,
-        "elapsed_ms": elapsed_ms,
         "witnesses": witnesses,
         "unsat_proofs": [
             {
@@ -954,7 +949,6 @@ def run_query_6() -> dict[str, Any]:
         "checks": 5,
         "sat_count": 2,
         "unsat_count": 3,
-        "elapsed_ms": elapsed_ms,
         "witnesses": [w_holy_day, w_alien],
         "unsat_proofs": [
             {
@@ -1852,7 +1846,6 @@ def main() -> None:
         "total_smt_checks": sum(q["checks"] for q in queries),
         "total_sat_witnesses": sum(q["sat_count"] for q in queries),
         "total_unsat_proofs": sum(q["unsat_count"] for q in queries),
-        "total_elapsed_ms": total_ms,
         "queries": queries,
     }
 
@@ -1871,7 +1864,7 @@ def main() -> None:
     print(f"  SAT witnesses:  {report['total_sat_witnesses']}")
     print(f"  UNSAT proofs:   {report['total_unsat_proofs']}")
     for q in queries:
-        print(f"  [{q['id']}] {q['title']} ({q['elapsed_ms']:.2f} ms)")
+        print(f"  [{q['id']}] {q['title']} ({q['checks']} checks: {q['sat_count']} SAT / {q['unsat_count']} UNSAT)")
         print(f"       SAT:   {q['sat_status']}")
         print(f"       PATCH: {q['patch_status']}")
     print(f"Wrote {os.path.relpath(REPORT_PATH, REPO_ROOT)}")

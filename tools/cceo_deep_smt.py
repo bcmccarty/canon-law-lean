@@ -257,7 +257,6 @@ def run_module_1_initiation() -> dict[str, Any]:
     return {
         "name": "Module 1: Unified Sacraments of Initiation & Infant Holy Communion",
         "symbolic_variable_count": 11,
-        "elapsed_ms": elapsed_ms,
         "findings": findings,
     }
 
@@ -772,7 +771,6 @@ def run_module_2_marriage() -> dict[str, Any]:
     return {
         "name": "Module 2: Eastern Marriage Form, Faculties & Patriarchal Dispensation Scope",
         "symbolic_variable_count": 18,
-        "elapsed_ms": elapsed_ms,
         "findings": findings,
     }
 
@@ -1073,7 +1071,6 @@ def run_module_3_processes() -> dict[str, Any]:
     return {
         "name": "Module 3: Patriarchal Ordinary Tribunal, 2015 Mitis et Misericors Iesus & Eastern Recourse",
         "symbolic_variable_count": 17,
-        "elapsed_ms": elapsed_ms,
         "findings": findings,
     }
 
@@ -1468,7 +1465,6 @@ def run_module_4_temporal_goods() -> dict[str, Any]:
     return {
         "name": "Module 4: Eastern Temporal Goods & Patriarchal Alienation Tiers",
         "symbolic_variable_count": 15,
-        "elapsed_ms": elapsed_ms,
         "findings": findings,
     }
 
@@ -1500,7 +1496,6 @@ def main() -> None:
         "total_queries": len(all_findings),
         "sat_witness_queries": sat_count,
         "unsat_invariant_proofs": unsat_count,
-        "total_elapsed_ms": total_elapsed_ms,
         "lean_kernel_module": "CanonLaw/EasternCodeCore.lean",
         "modules": modules,
     }

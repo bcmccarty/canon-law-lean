@@ -458,7 +458,7 @@ def dossierCertificateLedgerV5Additions : List DossierCertEntry :=
   [ { proposalNumber := 29
       proposalId := "AP-7.1"
       tier := .tier7SacramentsTemporal
-      targetCanons := "2022 CIC c. 1308 §§1, 4 (aligned with 2022 CCEO c. 1052 §§1, 6)"
+      targetCanons := "2022 CIC c. 1308 §§1, 4 (aligned with 2022 CCEO c. 1052 §§1, 5)"
       leanRepairTheorem := "AmendmentDossierV5.proposal29_repairs_competentias_2022_superior_split"
       repairWitnessVerified :=
         AmendmentDossierV5.competentias2022ClericalReductionAuthorizedPatched29

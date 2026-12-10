@@ -1503,7 +1503,7 @@ def formatVelm : VelmQuery → String
         , "----------------------------------------------------------------"
         , "4-INSTRUMENT STATUTORY COVERAGE VECTOR:"
         , s!"  2023 VELM (Art. 1 §§1-2): {vCov}"
-        , s!"  2021 SST  (Art. 6 §1)   : {sCov}"
+        , s!"  2021 SST  (Art. 6)      : {sCov}"
         , s!"  2021 CIC  (c. 1398)     : {lCov}"
         , s!"  2023 CCEO (c. 1453)     : {eCov}"
         , s!"  Cross-Instrument Parity : {parityNote}"

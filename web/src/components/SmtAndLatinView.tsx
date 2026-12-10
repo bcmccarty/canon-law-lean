@@ -379,7 +379,7 @@ open CanonLaw.SMTCertificates
           </h3>
           <p className="text-[14px]" style={{ color: 'var(--ink-secondary)' }}>
             {smt
-              ? `Measured results from ${smt.solver} ${smt.z3_version} across ${smt.total_queries} symbolic multi-canon queries (${smt.total_smt_checks} checks: ${smt.total_sat_witnesses} SAT/Optimal witnesses and ${smt.total_unsat_proofs} UNSAT proofs in ${smt.total_elapsed_ms.toFixed(1)} ms), with every witness, minimality bound, and patched soundness theorem independently certified in ${smt.lean_certificate_path}.`
+              ? `Measured results from ${smt.solver} ${smt.z3_version} across ${smt.total_queries} symbolic multi-canon queries (${smt.total_smt_checks} checks: ${smt.total_sat_witnesses} SAT/Optimal witnesses and ${smt.total_unsat_proofs} UNSAT proofs${typeof smt.total_elapsed_ms === 'number' ? ` in ${smt.total_elapsed_ms.toFixed(1)} ms` : ''}), with every witness, minimality bound, and patched soundness theorem independently certified in ${smt.lean_certificate_path}.`
               : 'SMT synthesis report unavailable.'}
           </p>
         </div>
@@ -400,7 +400,9 @@ open CanonLaw.SMTCertificates
                     <th className="py-2 pr-3 font-bold">Query</th>
                     <th className="py-2 pr-3 font-bold">Symbolic Space &amp; Findings</th>
                     <th className="py-2 pr-3 font-bold">Checks</th>
-                    <th className="py-2 pr-3 text-right font-bold">Z3 Time</th>
+                    <th className="py-2 pr-3 text-right font-bold">
+                      {typeof smt.total_elapsed_ms === 'number' ? 'Z3 Time' : 'Z3 Status'}
+                    </th>
                     <th className="py-2 font-bold">Lean 4 Replay Certificates</th>
                   </tr>
                 </thead>
@@ -439,7 +441,11 @@ open CanonLaw.SMTCertificates
                         {q.sat_count} SAT / {q.unsat_count} UNSAT
                       </td>
                       <td className="whitespace-nowrap py-2.5 pr-3 text-right align-top font-mono-code text-[12.5px]" style={{ color: 'var(--ink)' }}>
-                        {q.elapsed_ms.toFixed(2)} ms
+                        {typeof q.elapsed_ms === 'number' ? (
+                          `${q.elapsed_ms.toFixed(2)} ms`
+                        ) : (
+                          <span className="rect-tag rect-tag-pass">VERIFIED</span>
+                        )}
                       </td>
                       <td className="py-2.5 align-top">
                         <div className="flex flex-col items-start gap-1">

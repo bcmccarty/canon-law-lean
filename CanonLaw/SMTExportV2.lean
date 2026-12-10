@@ -1877,7 +1877,7 @@ theorem q19_unsat_universal :
   simp [q19_sacramental_validity_floor_unsat, q19AbsolutioComplicisValid, evalFormulaV2, hDod]
 
 /-! ### Q20: Temporal Goods Prescription (`TEMP-01`), Post-2022 *Competentias* Mass Reduction (`TEMP-02`) & `SAFE-TEMP-01`
-(`CIC cc. 198, 199, 1270, 1308 §1` vs. `CCEO cc. 1019, 1052 §1, 1541, 1542`) -/
+(`CIC cc. 198, 199, 1270, 1308 §§1, 4` vs. `CCEO cc. 1019, 1052 §1, 1541, 1542`) -/
 
 def ecclesiasticalOwnerTierDecl : SmtEnumDecl :=
   { name := "EcclesiasticalOwnerTier"
@@ -1911,7 +1911,7 @@ def q20CceoPrescribed : SmtFormulaV2 :=
     , .geInt (.var "elapsed_years") q20CceoPrescriptionYears
     ]
 
-/-- `TEMP-02`: Under 2022 *Competentias quasdam decernere* Art. 9, `CIC c. 1308 §1` grants
+/-- `TEMP-02`: Under 2022 *Competentias quasdam decernere* Art. 9, `CIC c. 1308 §§1, 4` grants
     Mass-obligation reduction ONLY to the *supremus Moderator*, whereas `CCEO c. 1052 §1`
     grants it to any *Superior Maior*. -/
 def q20CicSuperiorCanReduceMass : SmtFormulaV2 :=
@@ -1924,7 +1924,7 @@ def q20CceoSuperiorCanReduceMass : SmtFormulaV2 :=
 def q20_temporal_prescription_and_competentias_sat : SmtQueryV2 :=
   { id := "Q20-SAT"
     title := "Temporal goods TEMP-01 (30-49 yr diocesan vs. eparchial prescription band) & TEMP-02 (2022 Competentias superior split)"
-    canons := "CIC cc. 1270, 1308 §1 (2022 Competentias) vs. CCEO cc. 1019, 1052 §1"
+    canons := "CIC cc. 1270, 1308 §§1, 4 (2022 Competentias) vs. CCEO cc. 1019, 1052 §1"
     enumDecls := [ecclesiasticalOwnerTierDecl, superiorLevelDecl]
     intVars := ["elapsed_years"]
     boolVars := ["continuous_good_faith", "is_imprescriptible_c199_c1542"]

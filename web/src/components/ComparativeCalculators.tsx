@@ -402,8 +402,8 @@ open CanonLaw.FinalBooksBlindAudit CanonLaw.AmendmentDossierV5
                       </div>
                       <div className="font-mono-code text-[11.5px]" style={{ color: 'var(--ink-muted)' }}>
                         {previewProposal29
-                          ? 'Patched CIC c. 1308 (AP-7.1) vs. CCEO c. 1052 §1'
-                          : '2022 CIC c. 1308 §1 vs. 2022 CCEO c. 1052 §1'}
+                          ? 'Patched CIC c. 1308 §§1, 4 (AP-7.1) vs. CCEO c. 1052 §§1, 5'
+                          : '2022 CIC c. 1308 §§1, 4 vs. 2022 CCEO c. 1052 §§1, 5'}
                       </div>
                     </td>
                     <td className="py-2 pr-3 align-top">
@@ -456,7 +456,7 @@ open CanonLaw.FinalBooksBlindAudit CanonLaw.AmendmentDossierV5
               {reductionDiverges && (
                 <p>
                   <strong style={{ color: 'var(--accent)' }}>Post-2022 Competentias Art. 9 Split: </strong>
-                  A provincial Major Superior may reduce Divine Liturgy obligations under 2022 CCEO c. 1052 §1, whereas 2022 CIC c. 1308 §1 restricts religious reduction solely to the Supreme Moderator. Toggle Proposal #29 (AP-7.1) to preview harmonized parity.
+                  A provincial Major Superior may reduce Divine Liturgy obligations under 2022 CCEO c. 1052 §1, whereas 2022 CIC c. 1308 §§1, 4 restrict religious reduction solely to the Supreme Moderator. Toggle Proposal #29 (AP-7.1) to preview harmonized parity.
                 </p>
               )}
               {previewProposal29 && !reductionDiverges && cicReductionCurrent !== cceoReductionCurrent && (

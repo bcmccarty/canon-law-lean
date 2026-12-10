@@ -312,7 +312,6 @@ def run_diff1_prescription() -> dict:
         "checks": checks,
         "sat_count": sat_count,
         "unsat_count": unsat_count,
-        "elapsed_ms": _ms(t0),
         "witnesses": witnesses,
     }
 
@@ -533,7 +532,6 @@ def run_diff2_imputability_age() -> dict:
         "checks": checks,
         "sat_count": sat_count,
         "unsat_count": unsat_count,
-        "elapsed_ms": _ms(t0),
         "witnesses": witnesses,
     }
 
@@ -771,7 +769,6 @@ def run_diff3_imposition_procedure() -> dict:
         "checks": checks,
         "sat_count": sat_count,
         "unsat_count": unsat_count,
-        "elapsed_ms": _ms(t0),
         "witnesses": witnesses,
     }
 
@@ -991,7 +988,6 @@ def run_diff4_censures_remission() -> dict:
         "checks": checks,
         "sat_count": sat_count,
         "unsat_count": unsat_count,
-        "elapsed_ms": _ms(t0),
         "witnesses": witnesses,
     }
 
@@ -1192,7 +1188,6 @@ def run_diff5_harmonized_delicts() -> dict:
         "checks": checks,
         "sat_count": sat_count,
         "unsat_count": unsat_count,
-        "elapsed_ms": _ms(t0),
         "witnesses": witnesses,
     }
 
@@ -1232,21 +1227,21 @@ def main() -> None:
         "total_unsat_proofs": sum(d["unsat_count"] for d in dimensions),
         "total_witnesses": len(all_witnesses),
         "classification_summary": counts_by_class,
-        "total_elapsed_ms": _ms(t_total),
         "dimensions": dimensions,
     }
 
+    total_ms = _ms(t_total)
     out_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "vocare_report.json")
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(report, f, indent=2, ensure_ascii=False)
         f.write("\n")
 
-    print(f"Z3 {report['z3_version']} Vocare Peccatores Differential Audit COMPLETE in {report['total_elapsed_ms']} ms")
+    print(f"Z3 {report['z3_version']} Vocare Peccatores Differential Audit COMPLETE in {total_ms} ms")
     print(f"Total SMT checks: {report['total_smt_checks']} ({report['total_sat_checks']} SAT, {report['total_unsat_proofs']} UNSAT)")
     print(f"Total distinct witnesses: {report['total_witnesses']}")
     print(f"Classification breakdown: {json.dumps(counts_by_class)}")
     for d in dimensions:
-        print(f"  [{d['id']}] {d['title']}: {len(d['witnesses'])} witnesses ({d['checks']} checks, {d['elapsed_ms']} ms)")
+        print(f"  [{d['id']}] {d['title']}: {len(d['witnesses'])} witnesses ({d['checks']} checks)")
         for w in d["witnesses"]:
             print(f"    - ({w['classification']}) {w['id']}: {w['label']}")
     print(f"Wrote: {out_path}")

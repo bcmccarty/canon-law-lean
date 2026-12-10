@@ -1301,7 +1301,6 @@ def main() -> None:
             "confirmed_vatican_web_edition_lag_canons": detector_c["total_lagging_canons"],
             "confirmed_vatican_web_edition_lag_cic": detector_c["lagging_cic_canons"],
             "confirmed_vatican_web_edition_lag_cceo": detector_c["lagging_cceo_canons"],
-            "elapsed_ms": elapsed_ms,
         },
         "cic_graph": cic_graph_out,
         "cceo_graph": cceo_graph_out,

@@ -17,7 +17,7 @@ of the Gregorian liturgical calendar across five Episcopal Conferences:
    Exhaustively enumerates all `37/60` fragmented `(offense, victim, role)`
    profiles (`6/15` clerical profiles), proving a **non-linear cross-instrument
    inclusion inversion** between sexual delicts (`CCEO ⊂ SST = CIC ⊂ VELM`) and
-   CSAM (`SST ⊂ CCEO ⊂ CIC = VELM`, because 2021 SST Art. 6 §1 n. 2° covers
+   CSAM (`SST ⊂ CCEO ⊂ CIC = VELM`, because 2021 SST Art. 6 n. 2° covers
    `minorum infra aetatem duodeviginti annorum` only), plus the exact Z3-optimized
    maximum minor age (**age 10 → extinguished at age 17**) for the 7-year
    pre-majority prescription trap affecting **2023 VELM Art. 6 f) Lay Moderators**.
@@ -80,7 +80,7 @@ def stressTestAnchors : List StressTestLatinAnchor :=
       citation := "Art. 6 f)"
       verbatimText := "lay faithful who are or who were Moderators of international associations of the faithful recognized or erected by the Apostolic See, for acts committed durante munere." }
   , { instrument := "2021 SST Normae de delictis (Oct 11, 2021)"
-      citation := "Art. 6 §1 nn. 1°-2°"
+      citation := "Art. 6 nn. 1°-2°"
       verbatimText := "1° delictum contra sextum Decalogi praeceptum cum minore infra aetatem duodeviginti annorum a clerico commissum vel cum eo, qui habitualiter rationis usum imperfectum habet ... 2° comparatio, detentio, exhibitio vel divulgatio, libidinis vel lucri causa, imaginum pornographicarum minorum infra aetatem duodeviginti annorum quovis modo et quolibet instrumento a clerico patrata." }
   , { instrument := "2021 CIC Book VI (Pascite Gregem Dei)"
       citation := "c. 1398 §1 n. 3° & c. 1362 §1 n. 2°"
@@ -176,7 +176,7 @@ def velm2023Covered (c : FourInstrumentCase) : Bool :=
           | _ => true
     subj && act
 
-/-- 2021 SST (*Normae de delictis*, Art. 6 §1 nn. 1°–2°) DDF judicial reservation.
+/-- 2021 SST (*Normae de delictis*, Art. 6 nn. 1°–2°) DDF judicial reservation.
 Crucially: cleric-only, and for CSAM (`n. 2°`) restricted strictly to
 `minorum infra aetatem duodeviginti annorum` (omitting ALL adults!). -/
 def sst2021Reserved (c : FourInstrumentCase) : Bool :=
@@ -287,7 +287,7 @@ theorem st1_exhaustive_fragmentation_counts :
 /-- Kernel replay of novel Z3 witness `T1_2_csam_habitual_imperfect_four_way_inversion`:
 clerical CSAM involving an adult with habitual imperfect use of reason is covered
 by 2023 VELM Art. 1 §1 a) iii and 2021 CIC c. 1398 §1 n. 3°, yet EXCLUDED from
-both 2021 SST Art. 6 §1 n. 2° and 2023 CCEO c. 1453 §5 n. 3°. -/
+both 2021 SST Art. 6 n. 2° and 2023 CCEO c. 1453 §5 n. 3°. -/
 theorem st1_witness_csam_habitual_imperfect_four_way_inversion :
     let c := mkLiteralProfile .csam .habitualImperfectReason .cleric
     velm2023Covered c = true ∧
@@ -299,7 +299,7 @@ theorem st1_witness_csam_habitual_imperfect_four_way_inversion :
 /-- Kernel replay of novel Z3 witness `T1_3_csam_total_lack_of_reason_sst_exclusion`:
 clerical CSAM involving an adult with total habitual lack of reason is covered by
 2023 VELM, 2021 CIC c. 1398 §1 n. 3°, AND 2023 CCEO c. 1453 §5 n. 3°, yet STILL
-falls outside DDF reservation under 2021 SST Art. 6 §1 n. 2°. -/
+falls outside DDF reservation under 2021 SST Art. 6 n. 2°. -/
 theorem st1_witness_csam_total_lack_sst_exclusion :
     let c := mkLiteralProfile .csam .habitualTotalLackOfReason .cleric
     velm2023Covered c = true ∧
@@ -364,7 +364,7 @@ theorem st1_sacramental_seal_never_triggers_velm (c : FourInstrumentCase)
     velm2023Covered c = false := by
   simp [velm2023Covered, hSeal]
 
-/-- Universal UNSAT theorem (`T1_7`): 2021 SST Art. 6 §1 n. 2° NEVER reserves
+/-- Universal UNSAT theorem (`T1_7`): 2021 SST Art. 6 n. 2° NEVER reserves
 CSAM of any adult (`victim ≠ .minorUnder18`) to the DDF. -/
 theorem st1_sst_2021_csam_never_covers_any_adult (c : FourInstrumentCase)
     (hCsam : c.offense = .csam) (hAdult : c.victim ≠ .minorUnder18) :
