@@ -862,6 +862,8 @@ def generate_lean_audit(report: dict[str, Any]) -> str:
 
     cic_sccs_str = ", ".join("[" + ", ".join(str(x) for x in scc) + "]" for scc in cic_g["nontrivial_sccs"])
     cceo_sccs_str = ", ".join("[" + ", ".join(str(x) for x in scc) + "]" for scc in cceo_g["nontrivial_sccs"])
+    inc_rows_str = ",\n".join(inc_rows)
+    ed_rows_str = ",\n".join(ed_rows)
 
     return f'''import CanonLaw.Basic
 
@@ -1011,7 +1013,7 @@ post-promulgation amended zones (2015 *Mitis Iudex*, 2015 *Mitis et Misericors I
 2021 *Pascite Gregem Dei*, and 2023 *Vocare Peccatores*). -/
 def incomingPointerAuditTable : List IncomingPointerAuditEntry :=
   [
-{(",\n").join(inc_rows)}
+{inc_rows_str}
   ]
 
 /-- Filters audited incoming pointers by triage status. -/
@@ -1125,7 +1127,7 @@ structure VaticanEditionCheckpoint where
 /-- Complete **32-checkpoint** edition-currency audit of official `vatican.va` Latin pages. -/
 def vaticanEditionCheckpoints : List VaticanEditionCheckpoint :=
   [
-{(",\n").join(ed_rows)}
+{ed_rows_str}
   ]
 
 /-- Sum of canon counts across a list of edition-currency checkpoints. -/
